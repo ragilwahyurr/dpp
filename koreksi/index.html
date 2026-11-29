@@ -3140,7 +3140,8 @@ $('rabfile').addEventListener('change', e => { const f = e.target.files[0]; e.ta
 
 try { const S0 = SRC(); if (S0 && S0.tkdbRows) applyTkdbRows(S0.tkdbRows); } catch {}
 showSrcStatus();
-let rcRes = null, rcFile = '', rcSev = null, rcSheets = null;
+let rcRes = null, rcFile = '', rcSev = null, rcSheets = null, rcSig = '';
+const rcSigNow = () => { let P = null; try { P = curPaket; } catch {} return [P ? P.nama + P.pagu : '', (res && res.meta && res.meta.uraian || []).join('|')].join('#'); };
 async function unduh(blob, nama) {
   const dl = await dlP;
   if (dl) { try { await dl.save({ filename: nama, data: blob }); toast('Tersimpan: ' + nama); } catch (e) { toast(e && e.code === 'declined' ? 'Penyimpanan dibatalkan' : 'Belum tersimpan'); } return; }
@@ -3164,6 +3165,7 @@ function rabCek() {
     else if (spekNama) kira = spekNama;
     else if (opsi.length) { const rek = opsi.filter(o => /rekap/i.test(o.s.name)).map(o => o.n); const rab = opsi.filter(o => /rab/i.test(o.s.name)); kira = (rab.find(o => rek.some(n => ENGINE.dice(n, o.n) > 0.9)) || rab[0] || opsi[0]).n; }
   }
+  rcSig = rcSigNow();
   rcRes = ENGINE.analyzeRab(rcSheets, { ssh: sshData, survei: hargaSurvei(), riwayat: riwayatHarga, nama: P?.nama || kira, sheet: dipilih ? dipilih.s.name : '', paket: P ? Object.assign({}, P, { uraianFM: P.uraianFM }) : {}, uraianSpek: (res && res.meta && res.meta.uraian) || [], tahun: new Date().getFullYear() });
   simpanRiwayat(rcRes);
   const pl = (rcRes.meta && rcRes.meta.pilihan) || [];
@@ -3290,7 +3292,7 @@ $('rccopy').addEventListener('click', async () => {
 });
 function setMode(m) {
   mode = m; try { localStorage.setItem('spek-mode', m); } catch {}
-  if (m === 'rab' && rcSheets) rabCek();
+  if (m === 'rab' && rcSheets && (!rcRes || rcSig !== rcSigNow())) rabCek();
   document.body.className = 'm-' + m;
   document.querySelectorAll('.mseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
   $('lead').textContent = LEAD[m]; $('lead').hidden = !LEAD[m];
