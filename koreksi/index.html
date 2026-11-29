@@ -265,7 +265,7 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
     </div>
     <div class="card sum" aria-live="polite">
       <h2>Ringkasan pemeriksaan spek</h2>
-      <div class="file" id="fname"></div>
+      <div class="file" id="fname" hidden></div>
       <div id="spekcek"></div>
       <div class="counts" hidden>
         <button class="cnt k" data-sev="kritis" aria-pressed="false"><span class="num" id="nk">0</span><span>Kritis</span></button>
@@ -3319,8 +3319,11 @@ function render() {
   const base = res.findings.filter(f => !sevF || f.sev === sevF);
   const kats = [...new Set(res.findings.map(f => f.kat))];
   const nNeed = base.filter(needs).length;
-  $('chips').innerHTML = (mode === 'perbaiki' && nNeed ? `<button class="chip need" data-k="__need" aria-pressed="${katF === '__need'}">Perlu diisi <span>${nNeed}</span></button>` : '') + ['Semua', ...kats].map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${(k === 'Semua' && !katF) || k === katF}">${esc(k)} <span>${k === 'Semua' ? base.length : base.filter(f => f.kat === k).length}</span></button>`).join('');
+  $('chips').innerHTML = (mode === 'perbaiki' && nNeed ? `<button class="chip need" data-k="__need" aria-pressed="${katF === '__need'}">Perlu diisi <span>${nNeed}</span></button>` : '') + ['Semua', ...kats.slice().sort((a, b) => { const U = ['Isian kosong', 'Data paket', 'Nilai paket', 'HPS', 'Uraian pekerjaan', 'Peralatan', 'SBU', 'Personil', 'IBPRP', 'Keselamatan konstruksi', 'TKDN', 'Metode pelaksanaan', 'Metode pemilihan', 'Durasi', 'Tidak konsisten', 'Angka ≠ terbilang', 'Sisa template', 'Penomoran', 'Ejaan'], x = U.indexOf(a), y = U.indexOf(b); return (x < 0 ? 50 : x) - (y < 0 ? 50 : y); })].map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${(k === 'Semua' && !katF) || k === katF}">${esc(k)} <span>${k === 'Semua' ? base.length : base.filter(f => f.kat === k).length}</span></button>`).join('');
   let show = base.filter(f => !katF || (katF === '__need' ? needs(f) : f.kat === katF));
+  const URUT = ['Isian kosong', 'Data paket', 'Nilai paket', 'HPS', 'Uraian pekerjaan', 'Peralatan', 'SBU', 'Personil', 'IBPRP', 'Keselamatan konstruksi', 'TKDN', 'Metode pelaksanaan', 'Metode pemilihan', 'Durasi', 'Tidak konsisten', 'Angka ≠ terbilang', 'Sisa template', 'Penomoran', 'Ejaan'];
+  const ku = k => { const i = URUT.indexOf(k); return i < 0 ? 50 : i; }, so = { kritis: 0, penting: 1, info: 2 };
+  show = show.slice().sort((a, b) => ku(a.kat) - ku(b.kat) || a.kat.localeCompare(b.kat) || so[a.sev] - so[b.sev] || a.id - b.id);
   if (mode === 'perbaiki') show = [...show.filter(needs), ...show.filter(f => !needs(f))];
   $('ttl').textContent = `Temuan (${show.length})`;
   $('list').innerHTML = show.length ? show.map(f => `<article class="f ${f.sev}${sel[f.id] ? ' chosen' : ''}" data-id="${f.id}"><div class="h"><span class="tag sev">${f.sev[0].toUpperCase() + f.sev.slice(1)}</span><span class="tag">${esc(f.kat)}</span></div><div class="fm">${msgH(f.msg)}</div>${f.kutip && !(mode === 'perbaiki' && !/[a-z]/.test(f.kutip)) ? `<blockquote class="q">${esc(f.kutip)}</blockquote>` : ''}<div class="loc">${esc(f.loc)}</div>${fxHtml(f)}</article>`).join('')
