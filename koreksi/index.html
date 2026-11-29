@@ -116,7 +116,7 @@ textarea{min-height:70px;resize:vertical}
 .mseg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 body.m-periksa .fx,body.m-periksa .bar,body.m-periksa .onlyfix{display:none!important}
 body.m-perbaiki .onlycheck{display:none!important}
-body.m-rab .spekonly,body.m-rab .onlycheck,body.m-rab .onlyfix,body.m-rab .bar{display:none!important}
+body.m-rab .spekonly,body.m-rab .onlycheck,body.m-rab .onlyfix,body.m-rab .bar,body.m-hps .spekonly,body.m-hps .onlycheck,body.m-hps .onlyfix,body.m-hps .bar{display:none!important}body:not(.m-hps) .onlyhps{display:none!important}.hpstot{margin:6px 0 12px;display:grid;gap:6px}.hpstot div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field)}.hpstot div b{font-variant-numeric:tabular-nums}.hpstot .kur b{color:#0f7a3d}.hpstot .tam b{color:#c62828}
 body:not(.m-rab) .onlyrab{display:none!important}
 .sshbox{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}.sshbox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.mtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.mtab th,.mtab td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.mtab th{color:var(--mut);font-weight:600}.mtab td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mtab .up{color:#b42318;font-weight:600}.mtab .ok{color:#067647;font-weight:600}.mtab small{color:var(--mut)}
 h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.ceklist{list-style:none;margin:0 0 12px;padding:0;font-size:14px}.ceklist li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ceklist li:last-child{border-bottom:0}.ceklist .ic{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}.ceklist .ok .ic{background:#dcfae6;color:#067647}.ceklist .x .ic{background:#fee4e2;color:#b42318}.ceklist .na .ic{background:#f2f4f7;color:#667085}.ceklist b{display:block;font-weight:500}.ceklist small{color:var(--mut);display:block}.ceklist small.ada{color:#b42318;font-weight:600}.ceklist ul.ckt{margin:4px 0 0;padding-left:18px;color:#667085;font-size:13px;line-height:1.45}.ceklist ul.ckt li{display:list-item;border:0;padding:1px 0}.fm{margin:6px 0;line-height:1.55}ul.ml{margin:4px 0 2px;padding-left:20px}ul.ml li{margin:2px 0}.ceklist ul.ml{padding-left:16px}.ptab-wrap.fit{display:inline-block;max-width:100%}.ptab.fit{width:auto;min-width:0;table-layout:auto}.ptab.fit td,.ptab.fit th{white-space:nowrap}ol.butir{margin:6px 0 4px;padding-left:22px}ol.butir li{margin:0 0 8px;line-height:1.5}ol.butir .bt{display:inline-block;font-size:11px;font-weight:600;text-transform:capitalize;padding:0 6px;border-radius:6px;background:#f2f4f7;color:#475467}ol.butir .bt.kritis{background:#fee4e2;color:#b42318}ol.butir .bt.penting{background:#fef0c7;color:#b54708}ol.butir .bs{color:var(--mut);font-size:13.5px}ol.butir small.lok{color:var(--mut)}.ptab-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}.ptab{width:100%;min-width:1080px;border-collapse:collapse;table-layout:fixed;font-size:13.5px}.ptab th,.ptab td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;overflow-wrap:anywhere}.ptab thead th{background:#eef2f9;color:#1f2a44;font-weight:600;text-align:left;position:sticky;top:0}.ptab tr>*:first-child{border-left:0}.ptab tr>*:last-child{border-right:0}.ptab thead tr:first-child th{border-top:0}.ptab tbody tr:last-child td{border-bottom:0}.ptab tbody tr:nth-child(even){background:#fafbfd}.ptab .n{text-align:right;font-variant-numeric:tabular-nums}.ptab td.n{white-space:nowrap}.ptab td.w{white-space:normal}.ptab .c{text-align:center}.ptab small{color:var(--mut)}.ptab .up{color:#b42318;font-weight:600}.ptab .ok{color:#067647}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5}.badge.up{background:#fee4e2;color:#b42318}.badge.ok{background:#dcfae6;color:#067647}.badge.nt{background:#f2f4f7;color:#475467}h3.kel small{color:var(--mut);font-weight:400}
@@ -181,8 +181,8 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
 .rvf .b{flex:1 1 200px}
 @media(max-width:600px){.bar{padding:8px 12px;gap:6px}.bar .tools{width:100%;flex-wrap:nowrap}.bar .tools .b{flex:1;padding:0 8px;font-size:14px}.bar small{display:none}.bar b{font-size:15px}.toast{bottom:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.drops.drops2{grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.drops.drops2{grid-template-columns:1fr}}#rcdrop[hidden]{display:none}.navm{padding-top:14px}.mseg.mseg2{max-width:none;margin:0;background:#e8edf7}.mseg.mseg2 button{color:var(--navy)}.mseg.mseg2 button[aria-pressed=true]{background:var(--navy);color:#fff}.mseg.mseg2 button:focus-visible{outline-color:var(--navy)}
-.ml li b{font-weight:600}.ml li .mdet{display:block;color:var(--mut);font-size:.93em;margin:1px 0 4px}.ml li.lain{list-style:none;color:var(--mut);font-style:italic}#bar{display:none!important}</style>
+.drops.drops2{grid-template-columns:1fr 1fr 1fr;gap:12px}.hpsic b{font-size:10px!important}@media(max-width:980px){.drops.drops2{grid-template-columns:1fr 1fr}}@media(max-width:720px){.drops.drops2{grid-template-columns:1fr}}#rcdrop[hidden]{display:none}.navm{padding-top:14px}.mseg.mseg2{max-width:none;margin:0;background:#e8edf7;grid-template-columns:repeat(4,1fr)}@media(max-width:620px){.mseg.mseg2{grid-template-columns:repeat(2,1fr)}}.mseg.mseg2 button{color:var(--navy)}.mseg.mseg2 button[aria-pressed=true]{background:var(--navy);color:#fff}.mseg.mseg2 button:focus-visible{outline-color:var(--navy)}
+.ml li b{font-weight:600}.ml li .mdet{display:block;color:var(--mut);font-size:.93em;margin:1px 0 4px}.ml li.lain{list-style:none;color:var(--mut);font-style:italic}#bar{display:none!important}.ptab td.kur{color:#0f7a3d;font-weight:600}.ptab td.tam{color:#c62828;font-weight:600}.hpsT col.c2{width:26%}</style>
 </head>
 <body>
 <header class="top"><div class="in"><img class="mark" src="data:image/png;base64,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" alt="Logo Kementerian PU"><div><b>Koreksi Spek dan RAB</b><small>Dinas Pekerjaan Umum dan Tata Ruang · Kabupaten Paser</small></div>
@@ -199,10 +199,15 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
         <div class="doc"><div class="sheet xl"><i style="top:14px"></i><i style="top:24px"></i><i style="top:34px"></i><i style="top:44px"></i><b>Rp</b></div>
           <div><strong id="rablbl">Unggah RAB (.xlsx / .xls)</strong><br><small>Dipakai untuk Periksa RAB, juga untuk spesifikasi bahan &amp; TKDN di Periksa/Perbaiki Spek.</small></div></div>
       </label>
+      <label class="drop rabdrop" id="hpsdrop" for="hpsfile">
+        <input type="file" id="hpsfile" accept=".xlsx,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <div class="doc"><div class="sheet xl hpsic"><i style="top:14px"></i><i style="top:24px"></i><i style="top:34px"></i><i style="top:44px"></i><b>HPS</b></div>
+          <div><strong id="hpslbl">Unggah HPS (.xlsx / .xls)</strong><br><small>Dipakai untuk Periksa HPS, dibandingkan dengan RAB.</small></div></div>
+      </label>
       </div>
         <div class="err" id="err"></div>
 </section>
-<nav class="band navm"><div class="mseg mseg2" role="group" aria-label="Menu utama"><button type="button" data-mode="periksa" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Periksa Spek</button><button type="button" data-mode="perbaiki" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Perbaiki Spek</button><button type="button" data-mode="rab" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Periksa RAB</button></div></nav>
+<nav class="band navm"><div class="mseg mseg2" role="group" aria-label="Menu utama"><button type="button" data-mode="periksa" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Periksa Spek</button><button type="button" data-mode="perbaiki" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Perbaiki Spek</button><button type="button" data-mode="rab" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Periksa RAB</button><button type="button" data-mode="hps" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg>Periksa HPS</button></div></nav>
 <section class="band spekonly">
   <p class="lead" id="lead"></p>
   <div class="topg">
@@ -297,6 +302,21 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
     <li><b>Perbaikan</b>Setiap temuan punya pilihan perbaikan. Perbaikan diterapkan ke file asli dengan format tetap utuh, lalu file baru diperiksa ulang. "Perbaikan cepat" hanya memilih yang aman: ejaan dan nama peraturan.</li>
   </ul>
   <p class="note">Ini alat bantu verifikasi. Temuan tetap perlu dicek manual. Batas nilai mengacu Pasal 38 Perpres 46/2025 dan Permen PUPR 10/2021; ubah di Pengaturan jika aturan berubah.</p>
+</section>
+<section class="band onlyhps" id="hpssec">
+  <div class="topg">
+    <div>
+      <h2>Temuan HPS</h2>
+      <div class="list" id="hpslist"><div class="empty">Belum ada file HPS.</div></div>
+    </div>
+    <div class="card sum" aria-live="polite">
+      <h2>Ringkasan pemeriksaan HPS</h2>
+      <div id="hpsmeta"><p class="empty" style="margin:0">Belum ada file HPS.</p></div>
+      <div class="tools"><button class="b" id="hpscopy" type="button" disabled>Salin catatan</button></div>
+    </div>
+  </div>
+  <h2 style="margin-top:22px">Item pekerjaan yang nilainya berbeda dengan RAB</h2>
+  <div id="hpstbl"><div class="empty">Unggah HPS dan RAB untuk membandingkan.</div></div>
 </section>
 <section class="band onlyrab" id="rabsec">
   <div class="topg">
@@ -855,13 +875,14 @@ async function parseXlsx(buf) {
   let ss = [];
   if (names.includes('xl/sharedStrings.xml')) { const x = await unzipEntry(buf, 'xl/sharedStrings.xml'); ss = [...x.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => unx([...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(t => t[1]).join(''))); }
   const wb = await unzipEntry(buf, 'xl/workbook.xml'), rels = names.includes('xl/_rels/workbook.xml.rels') ? await unzipEntry(buf, 'xl/_rels/workbook.xml.rels') : '';
-  const sheets = [...wb.matchAll(/<sheet [^>]*name="([^"]*)"[^>]*r:id="([^"]*)"/g)].map(m => { const t = (rels.match(new RegExp(`Id="${m[2]}"[^>]*Target="([^"]*)"`)) || rels.match(new RegExp(`Target="([^"]*)"[^>]*Id="${m[2]}"`)) || [])[1] || ''; return { name: unx(m[1]), path: t ? 'xl/' + t.replace(/^\/?xl\//, '').replace(/^\//, '') : '' }; });
+  const sheets = [...wb.matchAll(/<sheet [^>]*name="([^"]*)"[^>]*r:id="([^"]*)"[^>]*/g)].map(m => { const t = (rels.match(new RegExp(`Id="${m[2]}"[^>]*Target="([^"]*)"`)) || rels.match(new RegExp(`Target="([^"]*)"[^>]*Id="${m[2]}"`)) || [])[1] || ''; return { name: unx(m[1]), hidden: /state="(hidden|veryHidden)"/.test(m[0]), path: t ? 'xl/' + t.replace(/^\/?xl\//, '').replace(/^\//, '') : '' }; });
   const out = [];
   for (const s of sheets) {
     if (!s.path || !names.includes(s.path)) continue;
     const x = await unzipEntry(buf, s.path), rows = [], grid = [];
     const colIdx = ref => { const m = String(ref).match(/^([A-Z]+)/); let n = 0; if (m) for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
-    const SHR = {};
+    const SHR = {}, hidCols = [];
+    for (const cm of x.matchAll(/<col ([^>]*)\/?>/g)) if (/hidden="(1|true)"/.test(cm[1])) { const a = +((cm[1].match(/min="(\d+)"/) || [])[1] || 0), b = +((cm[1].match(/max="(\d+)"/) || [])[1] || a); if (a && b - a < 200) for (let q = a; q <= b; q++) hidCols.push(q - 1); }
     for (const rm of x.matchAll(/<row([^>]*)>([\s\S]*?)<\/row>/g)) {
       const cells = [], rn = +((rm[1].match(/\br="(\d+)"/) || [])[1] || 0), hid = /hidden="(1|true)"/.test(rm[1]), g = { r: rn, c: {}, f: {}, hidden: hid };
       let auto = 0;
@@ -878,7 +899,7 @@ async function parseXlsx(buf) {
       if (cells.length) rows.push(cells);
       if (Object.keys(g.c).length) grid.push(g);
     }
-    out.push({ name: s.name, rows, grid });
+    out.push({ name: s.name, rows, grid, hidden: !!s.hidden, hidCols });
   }
   return out;
 }
@@ -1914,6 +1935,8 @@ function analyzeRab(sheets, opt) {
   }
   const sumItem = items.reduce((a, x) => a + (x.jm || 0), 0);
   meta.jumlah = sumItem; meta.jumlahItem = items.length;
+  meta.items = items.map(x => ({ r: x.r, uraian: x.uraian, sat: x.sat, vol: x.vol, hs: x.hs, jm: x.jm, kode: x.kode, seksi: x.seksi ? String(x.seksi.judul || '') : '' }));
+  meta.hidRows = g.filter(x => x.hidden).map(x => ({ r: x.r, t: teksBaris(x, H), isi: isNum(x.c[H.jm]) || (H.vol != null && isNum(x.c[H.vol])) }));
   if (totalRow && beda(totalRow.v, sumItem, 2)) add('kritis', 'Hitungan', `Jumlah total RAB ${rp0(totalRow.v)}, padahal jumlah seluruh item ${rp0(sumItem)} (selisih ${rp0(totalRow.v - sumItem)}).`, sel(sh, totalRow.r, H.jm));
   if (nolVol.length) add('penting', 'Isi RAB', `${nolVol.length} item pekerjaan bervolume 0 masih tercantum di sheet RAB: ${nolVol.slice(0, 8).map(x => nmItem(x.uraian) || 'tanpa uraian').join('; ')}${nolVol.length > 8 ? `; dan ${nolVol.length - 8} item lain` : ''}.`, sel(sh, nolVol[0].r, H.vol ?? H.jm), 'Kalau tidak dikerjakan, item tersebut dihapus saja dari RAB biar tidak membingungkan.');
   if (tanpaUraian.length) add('penting', 'Isi RAB', `${tanpaUraian.length} baris di sheet RAB berisi volume/harga tetapi nama item pekerjaannya kosong.`, sel(sh, tanpaUraian[0].r, H.uraian), `Nama item pekerjaannya tolong diisi (baris ${tanpaUraian.map(x => x.r).join(', ')}).`);
@@ -2185,6 +2208,70 @@ function catatanRabDocx(R, info) {
     ['word/document.xml', doc], ['word/styles.xml', styles]]);
 }
 const nmItem = t => String(t || '').replace(/^\s*(?:(?:[A-Za-z]|[IVXL]+|\d+)(?:\.\d+)+\.?|(?:[A-Za-z]|[IVXL]+|\d+)[.)]|[a-z](?=\s+[A-Z0-9]))\s+(?=\S)/, '').replace(/\s+/g, ' ').replace(/[\s;,:.]+$/, '').trim();
+
+// ===== Periksa HPS: bandingkan HPS dengan RAB konsultan
+function analyzeHps(hpsSheets, rabSheets, opt) {
+  const O = opt || {}, F = [];
+  const add = (tingkat, kat, msg, lok, saran) => F.push({ tingkat, kat, msg, lok: lok || '', saran: saran || '' });
+  const sama = hpsSheets === rabSheets;
+  const shH = O.sheetHps || ((hpsSheets.find(x => /hps|harga perkiraan/i.test(x.name) && cariHeaderRab(x.grid || [])) || {}).name) || '';
+  const H = analyzeRab(hpsSheets, { nama: O.nama, sheet: shH });
+  if (!H.meta) return { meta: null, findings: [{ tingkat: 'kritis', kat: 'Berkas', msg: 'Sheet HPS tidak ditemukan (butuh kolom Uraian, Harga Satuan, dan Jumlah).', lok: '', saran: '' }] };
+  const shR = O.sheetRab || (sama ? ((rabSheets.find(x => x.name !== H.meta.sheetAsli && /^(rab|rencana)/i.test(x.name.trim()) && cariHeaderRab(x.grid || [])) || {}).name || '') : '');
+  const R = rabSheets ? analyzeRab(rabSheets, { nama: O.nama, sheet: shR }) : null;
+  if (R && R.meta && sama && R.meta.sheetAsli === H.meta.sheetAsli) return { meta: null, findings: [{ tingkat: 'kritis', kat: 'Berkas', msg: 'File ini hanya punya satu sheet RAB/HPS. Unggah file HPS dan file RAB secara terpisah.', lok: '', saran: '' }] };
+  const sh = H.meta.sheet, meta = { hps: { sheet: sh, total: H.meta.total, jumlah: H.meta.jumlah, nama: H.meta.nama, items: H.meta.items.length }, rab: R && R.meta ? { sheet: R.meta.sheet, total: R.meta.total, jumlah: R.meta.jumlah, nama: R.meta.nama, items: R.meta.items.length } : null };
+  // --- yang di-hide
+  const hs = hpsSheets.find(x => x.name === H.meta.sheetAsli) || {};
+  const hidSheets = hpsSheets.filter(x => x.hidden).map(x => x.name.trim());
+  const hidRows = H.meta.hidRows || [], hidIsi = hidRows.filter(x => x.isi);
+  const huruf = n => { let t = ''; n++; while (n > 0) { const m = (n - 1) % 26; t = String.fromCharCode(65 + m) + t; n = Math.floor((n - 1) / 26); } return t; };
+  const hidCols = (hs.hidCols || []).filter(c => (hs.grid || []).some(g => g.c[c] != null));
+  meta.hidden = { sheets: hidSheets, rows: hidRows.length, rowsIsi: hidIsi.length, cols: hidCols.map(huruf) };
+  if (hidRows.length) { const L = (hidIsi.length ? hidIsi : hidRows).filter(x => x.t).map(x => nmItem(x.t).slice(0, 70)); add(hidIsi.length ? 'kritis' : 'penting', 'Di-hide', `Ada ${hidRows.length} baris yang di-hide di sheet ${sh}${hidIsi.length ? `, ${hidIsi.length} di antaranya berisi volume/harga` : ''}. Item pekerjaan yang di-hide: ${L.slice(0, 10).join('; ')}${L.length > 10 ? `; dan ${L.length - 10} item lain` : ''}${L.length === 1 ? '; ' : ''}.`, '', 'Baris yang di-hide tolong dibuka (unhide) dan dicek, karena tetap ikut terhitung di jumlah HPS.'); }
+  if (hidCols.length) add('penting', 'Di-hide', `Kolom ${hidCols.map(huruf).join(', ')} di sheet ${sh} di-hide, padahal ada isinya.`, '', 'Kolom yang di-hide tolong dibuka dan dicek isinya.');
+  if (hidSheets.length) add('penting', 'Di-hide', `Ada ${hidSheets.length} sheet yang di-hide di file HPS: ${hidSheets.join('; ')}${hidSheets.length === 1 ? '; ' : ''}.`, '', 'Sheet yang di-hide tolong dibuka dan dicek, siapa tahu dipakai di rumus HPS.');
+  // --- hitungan HPS sendiri
+  H.findings.filter(f => /^(Hitungan|Rumus & hitungan)$/.test(f.kat)).forEach(f => F.push(Object.assign({}, f, { kat: 'Hitungan HPS' })));
+  if (!R || !R.meta) { add('info', 'Berkas', 'File RAB belum diunggah, jadi HPS belum bisa dibandingkan dengan RAB.', '', 'Unggah RAB konsultan di kotak Unggah RAB.'); return { meta, findings: F }; }
+  // --- pasangkan item HPS dengan item RAB
+  const nk = t => nmItem(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const RI = R.meta.items.map((x, i) => ({ ...x, i, k: nk(x.uraian), ks: nk(x.seksi) })), pakai = new Set(), pasang = [];
+  const HI = H.meta.items.map(x => ({ ...x, k: nk(x.uraian), ks: nk(x.seksi) }));
+  const cari = (h, uji) => { let best = null, sk = 0; for (const r of RI) { if (pakai.has(r.i)) continue; const v = uji(h, r); if (v > sk) { sk = v; best = r; } } return best; };
+  const tahap = [
+    (h, r) => h.k && h.k === r.k && h.ks === r.ks ? 2 - Math.abs(r.i - h.i) / 1e5 : 0,
+    (h, r) => h.k && h.k === r.k ? 1.5 - Math.abs(r.i - h.i) / 1e5 : 0,
+    (h, r) => { const d = h.k && r.k ? dice(h.k, r.k) : 0; return d >= 0.85 ? d + (h.sat && h.sat.toLowerCase() === String(r.sat).toLowerCase() ? 0.05 : 0) - Math.abs(r.i - h.i) / 1e5 : 0; }
+  ];
+  HI.forEach((h, i) => { h.i = i; });
+  const sisaH = new Set(HI.map(h => h.i));
+  for (const uji of tahap) for (const h of HI) { if (!sisaH.has(h.i)) continue; const r = cari(h, uji); if (r) { pakai.add(r.i); sisaH.delete(h.i); pasang.push({ h, r }); } }
+  pasang.sort((a, b) => a.r.i - b.r.i);
+  const hilang = RI.filter(r => !pakai.has(r.i)), tambah = HI.filter(h => sisaH.has(h.i));
+  const n0 = v => v == null ? 0 : v, bedaV = (a, b) => Math.abs(n0(a) - n0(b)) > 1e-6 * Math.max(1, Math.abs(n0(b)));
+  const nm = x => nmItem(x.uraian) || 'tanpa uraian', pct = (a, b) => b ? ((a - b) / b * 100) : 0, fp = v => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
+  const volB = pasang.filter(p => bedaV(p.h.vol, p.r.vol)), hsB = pasang.filter(p => beda(n0(p.h.hs), n0(p.r.hs), 0.5)), satB = pasang.filter(p => p.h.sat && p.r.sat && p.h.sat.toLowerCase().replace(/[^a-z0-9]/g, '') !== String(p.r.sat).toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const naik = hsB.filter(p => n0(p.h.hs) > n0(p.r.hs));
+  meta.items = pasang.filter(p => bedaV(p.h.vol, p.r.vol) || beda(n0(p.h.hs), n0(p.r.hs), 0.5) || beda(n0(p.h.jm), n0(p.r.jm), 0.5)).map(p => ({ uraian: nm(p.h), sat: p.h.sat || p.r.sat, volR: p.r.vol, volH: p.h.vol, hsR: p.r.hs, hsH: p.h.hs, jmR: p.r.jm, jmH: p.h.jm, d: n0(p.h.jm) - n0(p.r.jm) }));
+  meta.hilang = hilang.map(r => ({ uraian: nm(r), jm: r.jm })); meta.tambah = tambah.map(h => ({ uraian: nm(h), jm: h.jm }));
+  meta.cocok = pasang.length;
+  const L = (a, f, n = 8) => a.slice(0, n).map(f).join('; ') + (a.length > n ? `; dan ${a.length - n} item lain` : '') + (a.length === 1 ? '; ' : '');
+  if (hilang.length) add('kritis', 'Item pekerjaan', `${hilang.length} item pekerjaan di RAB tidak ada di HPS: ${L(hilang, r => `${nm(r)} :: di RAB ${rp0(n0(r.jm))}`)}.`, '', 'Tolong dicek, apakah item ini memang sengaja dihapus dari HPS.');
+  if (tambah.length) add('penting', 'Item pekerjaan', `${tambah.length} item pekerjaan di HPS tidak ada di RAB: ${L(tambah, h => `${nm(h)} :: di HPS ${rp0(n0(h.jm))}`)}.`, '', 'Item tambahan di HPS harus ada dasar perhitungannya.');
+  if (satB.length) add('penting', 'Volume', `Satuan ${satB.length} item pekerjaan di HPS tidak sama dengan RAB: ${L(satB, p => `${nm(p.h)} :: di RAB ${p.r.sat}, sedangkan di HPS ${p.h.sat}`)}.`, '');
+  if (volB.length) add('penting', 'Volume', `Volume ${volB.length} item pekerjaan di HPS tidak sama dengan RAB: ${L(volB, p => `${nm(p.h)} :: di RAB ${fmtAngka(n0(p.r.vol))} ${p.r.sat}, sedangkan di HPS ${fmtAngka(n0(p.h.vol))} ${p.h.sat || p.r.sat}`)}.`, '', 'Volume HPS sebaiknya sama dengan RAB. Kalau memang diubah, catat alasannya.');
+  if (naik.length) add('kritis', 'Harga satuan', `Harga satuan ${naik.length} item pekerjaan di HPS lebih tinggi dari RAB: ${L(naik, p => `${nm(p.h)} :: di RAB ${rp0(n0(p.r.hs))}, sedangkan di HPS ${rp0(n0(p.h.hs))} (${fp(pct(n0(p.h.hs), n0(p.r.hs)))})`)}.`, '', 'Harga satuan HPS tidak boleh lebih tinggi dari RAB tanpa dasar yang jelas.');
+  const turun = hsB.filter(p => n0(p.h.hs) < n0(p.r.hs));
+  if (turun.length) add('info', 'Harga satuan', `Harga satuan ${turun.length} item pekerjaan di HPS lebih rendah dari RAB: ${L(turun.slice().sort((a, b) => (n0(a.h.jm) - n0(a.r.jm)) - (n0(b.h.jm) - n0(b.r.jm))), p => `${nm(p.h)} :: di RAB ${rp0(n0(p.r.hs))}, sedangkan di HPS ${rp0(n0(p.h.hs))} (${fp(pct(n0(p.h.hs), n0(p.r.hs)))})`, 10)}.`, '');
+  // --- total
+  const tR = R.meta.total || R.meta.jumlah, tH = H.meta.total || H.meta.jumlah, jR = R.meta.jumlah, jH = H.meta.jumlah;
+  meta.selisih = tH - tR; meta.persen = pct(tH, tR); meta.selisihItem = jH - jR;
+  meta.tR = tR; meta.tH = tH; meta.jR = jR; meta.jH = jH;
+  if (beda(tH, tR, 1) || beda(jH, jR, 1)) { const naikT = beda(tH, tR, 1) ? tH > tR : jH > jR; add(naikT ? 'kritis' : 'info', 'Total', `Nilai HPS ${naikT ? 'lebih besar' : 'lebih kecil'} dari RAB: ${beda(jH, jR, 1) ? `Jumlah harga pekerjaan :: di RAB ${rp0(jR)}, sedangkan di HPS ${rp0(jH)} (${jH > jR ? 'bertambah' : 'berkurang'} ${rp0(Math.abs(jH - jR))}, ${fp(pct(jH, jR))}); ` : ''}Total (termasuk PPN, dibulatkan) :: di RAB ${rp0(tR)}, sedangkan di HPS ${rp0(tH)}${beda(tH, tR, 1) ? ` (${tH > tR ? 'bertambah' : 'berkurang'} ${rp0(Math.abs(tH - tR))}, ${fp(pct(tH, tR))})` : ' (sama, karena dibulatkan)'}.`, '', naikT ? 'Nilai HPS lebih besar dari RAB konsultan, tolong dicek dasar perubahannya.' : (beda(jH, jR, 1) && !beda(tH, tR, 1) ? 'Jumlah harga pekerjaan berubah tetapi total akhirnya sama. Tolong cek apakah angka pembulatan/total di HPS diketik manual.' : '')); }
+  if (O.pagu && tH > O.pagu) add('kritis', 'Total', `Total HPS ${rp0(tH)} lebih besar dari pagu DPA ${rp0(O.pagu)}.`, '', '');
+  return { meta, findings: F };
+}
 const teksMsg = m => String(m || '').replace(/ :: /g, ': ');
 function pecahMsg(m) {
   const s = String(m || '');
@@ -2745,7 +2832,7 @@ function cekRiwayat(meta, riwayat, add, namaPaket) {
 
 /*ENDRAB*/
 
-return { analyzeRab, catatanRabDocx, parseSshFile, parseCsv, pdfText, kunciMat, HARGA_WILAYAH, SUMBER_WILAYAH, MAT, UPAH, kunciUpah, isTemplate, rekamHarga, kunciLokasi, KELOMPOK, kelompokRab, diTabel, pecahMsg, saranRab, saranAlat, ALAT_KAITAN, parseXlsx, rabSpek, SPEK_UMUM, RAB_KUNCI, parseDocx, modelFromXml, analyze, parseDPA, parseFisikMurni, parseTemplateTKDN, matchPaket, pickTemplate, dice, terbilang2num, angka2num, num2terbilang, applyOps, applyToDocx, rezip, KATA_GEDUNG };
+return { analyzeRab, analyzeHps, catatanRabDocx, parseSshFile, parseCsv, pdfText, kunciMat, HARGA_WILAYAH, SUMBER_WILAYAH, MAT, UPAH, kunciUpah, isTemplate, rekamHarga, kunciLokasi, KELOMPOK, kelompokRab, diTabel, pecahMsg, saranRab, saranAlat, ALAT_KAITAN, parseXlsx, rabSpek, SPEK_UMUM, RAB_KUNCI, parseDocx, modelFromXml, analyze, parseDPA, parseFisikMurni, parseTemplateTKDN, matchPaket, pickTemplate, dice, terbilang2num, angka2num, num2terbilang, applyOps, applyToDocx, rezip, KATA_GEDUNG };
 })();
 if (typeof module !== 'undefined') module.exports = ENGINE;
 
@@ -2770,8 +2857,8 @@ const SPEK_CEK = [
   ['Metode pelaksanaan', /^Metode pelaksanaan$/]
 ];
 let model = null, fname = '', res = null, sevF = null, katF = null, kataManual = false, srcBuf = null, baseName = '', sel = {}, mode = 'periksa';
-try { const m0 = localStorage.getItem('spek-mode'); if (m0 === 'perbaiki' || m0 === 'rab') mode = m0; } catch {}
-const LEAD = { periksa: '', perbaiki: '', rab: '' };
+try { const m0 = localStorage.getItem('spek-mode'); if (m0 === 'perbaiki' || m0 === 'rab' || m0 === 'hps') mode = m0; } catch {}
+const LEAD = { periksa: '', perbaiki: '', rab: '', hps: '' };
 const needs = f => !f.fix.some(o => o.rec);
 const blank = (o, vals) => (o.input || []).some((x, j) => !String(vals[j] ?? '').trim());
 function autoSelect() { sel = {}; res.findings.forEach(f => { let k = f.fix.findIndex(o => o.rec); if (k < 0) k = f.fix.findIndex(o => o.manual); if (k >= 0) sel[f.id] = { o: k, vals: (f.fix[k].input || []).map(x => x.def) }; }); }
@@ -3182,7 +3269,7 @@ async function rcLoad(f) {
   if (!f) return; $('rcerr').textContent = '';
   if (!/\.xlsx?$/i.test(f.name)) { $('rcerr').textContent = 'RAB harus file Excel (.xlsx atau .xls).'; return; }
   $('rclbl').textContent = 'Membaca ' + f.name + '…';
-  try { rcSheets = await ENGINE.parseXlsx(await f.arrayBuffer()); rcFile = f.name; $('rcsheet').innerHTML = '<option>—</option>'; rcSev = null; rabCek(); if (model) run(); $('rclbl').textContent = 'RAB: ' + f.name + ' (klik untuk ganti)'; toast(`${rcRes.findings.length} temuan pada RAB`); }
+  try { rcSheets = await ENGINE.parseXlsx(await f.arrayBuffer()); rcFile = f.name; $('rcsheet').innerHTML = '<option>—</option>'; rcSev = null; rabCek(); if (model) run(); if (hpsSheets) hpsCek(); $('rclbl').textContent = 'RAB: ' + f.name + ' (klik untuk ganti)'; toast(`${rcRes.findings.length} temuan pada RAB`); }
   catch (err) { $('rcerr').textContent = 'RAB tidak terbaca: ' + (err.message || err); $('rclbl').textContent = 'Pilih atau seret file RAB konsultan (.xlsx / .xls)'; }
 }
 $('rcsheet').addEventListener('change', () => { if (rcSheets) { rabCek(); toast('Sheet RAB diganti'); } });
@@ -3434,6 +3521,53 @@ $('copy').addEventListener('click', async () => {
   const L = ['LAPORAN KOREKSI SPESIFIKASI TEKNIS', fname, `Kritis: ${$('nk').textContent} | Penting: ${$('np').textContent} | Info: ${$('ni').textContent}`, ''];
   res.findings.forEach((f, i) => { L.push(`${i + 1}. [${f.sev.toUpperCase()}] ${f.kat} — ${f.msg.replace(/ :: /g, ': ')}`, `   Lokasi: ${f.loc}`); if (f.kutip) L.push('   Kutipan: ' + f.kutip.replace(/\n/g, ' / ')); L.push(''); });
   try { await navigator.clipboard.writeText(L.join('\n')); toast('Laporan disalin. Tempel di Word atau WhatsApp.'); } catch { toast('Browser menolak menyalin.'); }
+});
+
+let hpsSheets = null, hpsFile = '', hpsRes = null;
+async function hpsLoad(f) {
+  if (!f) return;
+  if (!/\.xlsx?$/i.test(f.name)) { toast('HPS harus file Excel (.xlsx atau .xls).'); return; }
+  $('hpslbl').textContent = 'Membaca ' + f.name + '…';
+  try { hpsSheets = await ENGINE.parseXlsx(await f.arrayBuffer()); hpsFile = f.name; $('hpslbl').textContent = 'HPS: ' + f.name; hpsCek(); setMode('hps'); toast(`${hpsRes.findings.length} temuan pada HPS`); }
+  catch (err) { $('hpslbl').textContent = 'Unggah HPS (.xlsx / .xls)'; toast('HPS tidak terbaca: ' + (err.message || err)); }
+}
+function hpsCek() {
+  if (!hpsSheets) return;
+  let P = null; try { P = curPaket; } catch {}
+  hpsRes = ENGINE.analyzeHps(hpsSheets, rcSheets, { nama: P ? P.nama : '', pagu: P ? P.pagu : 0 });
+  hpsRender();
+}
+function hpsRender() {
+  const R = hpsRes; if (!R) return;
+  const M = R.meta, F = R.findings, o = { kritis: 0, penting: 1, info: 2 }, URUT = ['Total', 'Di-hide', 'Item pekerjaan', 'Harga satuan', 'Volume', 'Hitungan HPS', 'Berkas'];
+  const ku = k => { const i = URUT.indexOf(k); return i < 0 ? 50 : i; };
+  const show = F.slice().sort((a, b) => ku(a.kat) - ku(b.kat) || o[a.tingkat] - o[b.tingkat]);
+  $('hpslist').innerHTML = show.length ? show.map(f => `<article class="f ${f.tingkat}"><div class="h"><span class="tag sev">${f.tingkat[0].toUpperCase() + f.tingkat.slice(1)}</span><span class="tag">${esc(f.kat)}</span>${f.lok ? `<span class="lok">${esc(f.lok)}</span>` : ''}</div><div class="fm">${msgH(f.msg)}</div>${f.butir ? `<ol class="butir">${f.butir.map(b => `<li>${b.singkat ? esc(b.msg) : msgH(b.msg)}${b.lok ? ` <small class="lok">${esc(b.lok)}</small>` : ''}</li>`).join('')}</ol>` : ''}${f.saran ? `<p class="sr">${msgH(f.saran)}</p>` : ''}</article>`).join('') : '<div class="empty">Tidak ada temuan. HPS sama dengan RAB.</div>';
+  const IT = (M && M.items) || [], rpx = v => v == null ? '–' : 'Rp' + Math.round(v).toLocaleString('id-ID'), ax = v => v == null ? '–' : (+v).toLocaleString('id-ID', { maximumFractionDigits: 3 });
+  const cls = (a, b) => a != null && b != null && Math.abs(a - b) > 1e-6 * Math.max(1, Math.abs(b)) ? (a < b ? ' class="n kur"' : ' class="n tam"') : ' class="n"';
+  $('hpstbl').innerHTML = !M ? '' : !M.rab ? '<div class="empty">Unggah file RAB konsultan untuk membandingkan.</div>' : IT.length ? `<div class="ptab-wrap"><table class="ptab hpsT"><colgroup><col style="width:4%"><col class="c2"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th>No</th><th>Item pekerjaan</th><th>Sat</th><th class="n">Volume RAB</th><th class="n">Volume HPS</th><th class="n">Harga satuan RAB</th><th class="n">Harga satuan HPS</th><th class="n">Jumlah RAB</th><th class="n">Jumlah HPS</th><th class="n">Selisih</th></tr></thead><tbody>${IT.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.uraian)}</td><td>${esc(x.sat || '')}</td><td class="n">${ax(x.volR)}</td><td${cls(x.volH, x.volR)}>${ax(x.volH)}</td><td class="n">${rpx(x.hsR)}</td><td${cls(x.hsH, x.hsR)}>${rpx(x.hsH)}</td><td class="n">${rpx(x.jmR)}</td><td${cls(x.jmH, x.jmR)}>${rpx(x.jmH)}</td><td class="n ${x.d < 0 ? 'kur' : 'tam'}">${x.d < 0 ? '−' : '+'}${rpx(Math.abs(x.d))}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="8"><b>Jumlah selisih item di atas</b></td><td class="n"><b>${IT.reduce((a, x) => a + x.d, 0) < 0 ? '−' : '+'}${rpx(Math.abs(IT.reduce((a, x) => a + x.d, 0)))}</b></td></tr></tfoot></table></div>` : '<div class="empty">Semua item pekerjaan di HPS nilainya sama dengan RAB.</div>';
+  if (!M) { $('hpsmeta').innerHTML = `<p class="empty" style="margin:0">${esc(F[0] ? F[0].msg : 'HPS tidak terbaca.')}</p>`; $('hpscopy').disabled = true; return; }
+  const kat = re => F.filter(f => re.test(f.kat)), IC = { ok: '✓', x: '✗', na: '–' };
+  const ring = f => { const [h, l] = ENGINE.pecahMsg(f.msg); return (h || f.msg).replace(/:$/, '').split(/\.(\s|$)/)[0]; };
+  const item = (label, T, na, ok) => { const st = na ? 'na' : T.length ? 'x' : 'ok'; return `<li class="${st}"><span class="ic">${IC[st]}</span><span><b>${esc(label)}</b><small class="${st === 'x' ? 'ada' : ''}">${esc(na || (T.length ? 'Ada temuan' : ok || 'Sesuai'))}</small>${st === 'x' ? `<ul class="ckt">${T.map(f => `<li>${esc(ring(f))}</li>`).join('')}</ul>` : ''}</span></li>`; };
+  const noRab = !M.rab ? 'Belum bisa dicek: RAB belum diunggah' : '';
+  const d = M.rab ? M.tH - M.tR : 0, dj = M.rab ? M.jH - M.jR : 0, tot = M.rab ? `<div class="hpstot"><div><span>Total RAB</span><b>${rpx(M.tR)}</b></div><div><span>Total HPS</span><b>${rpx(M.tH)}</b></div><div class="${d < 0 || (!d && dj < 0) ? 'kur' : d > 0 || dj > 0 ? 'tam' : ''}"><span>${d < 0 ? 'Berkurang' : d > 0 ? 'Bertambah' : 'Selisih total'}</span><b>${d ? rpx(Math.abs(d)) + ' (' + (M.persen > 0 ? '+' : '') + M.persen.toFixed(2).replace('.', ',') + '%)' : 'Rp0'}</b></div>${dj && Math.abs(dj - d) > 1 ? `<div class="${dj < 0 ? 'kur' : 'tam'}"><span>Jumlah harga pekerjaan ${dj < 0 ? 'berkurang' : 'bertambah'}</span><b>${rpx(Math.abs(dj))}</b></div>` : ''}</div>` : '';
+  const nmP = (M.hps && M.hps.nama) || '';
+  $('hpsmeta').innerHTML = `${nmP ? `<div class="ckp">${esc(nmP)}</div>` : ''}${tot}<ul class="ceklist">${[
+    item('Tidak ada baris, kolom, atau sheet yang di-hide', kat(/^Di-hide$/)),
+    item('Semua item pekerjaan RAB ada di HPS', kat(/^Item pekerjaan$/), noRab),
+    item('Volume sama dengan RAB', kat(/^Volume$/), noRab),
+    item('Harga satuan tidak lebih tinggi dari RAB', kat(/^Harga satuan$/).filter(f => f.tingkat !== 'info'), noRab, M.rab && kat(/^Harga satuan$/).length ? 'Sesuai (ada yang lebih rendah)' : ''),
+    item('Hitungan HPS benar', kat(/^Hitungan HPS$/))
+  ].join('')}</ul>`;
+  $('hpscopy').disabled = false;
+}
+$('hpsfile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; hpsLoad(f); });
+(() => { const z = $('hpsdrop'); ['dragenter', 'dragover'].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.add('over'); })); ['dragleave', 'drop'].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.remove('over'); })); z.addEventListener('drop', e => hpsLoad(e.dataTransfer.files[0])); })();
+$('hpscopy').addEventListener('click', async () => {
+  if (!hpsRes) return; const M = hpsRes.meta || {}, rpx = v => 'Rp' + Math.round(v || 0).toLocaleString('id-ID');
+  const t = [`CATATAN PEMERIKSAAN HPS – ${(M.hps && M.hps.nama) || hpsFile}`, M.rab ? `Total RAB ${rpx(M.tR)} · Total HPS ${rpx(M.tH)} · ${M.tH < M.tR ? 'Berkurang' : 'Selisih'} ${rpx(Math.abs(M.tH - M.tR))}` : '', '', ...hpsRes.findings.map((f, i) => { const [h, l] = ENGINE.pecahMsg(f.msg); return `${i + 1}. ${l ? h + l.map(x => '\n   - ' + x.replace(' :: ', ': ')).join('') : f.msg.replace(/ :: /g, ': ')}${f.butir ? f.butir.map(b => '\n   - ' + b.msg.replace(/ :: /g, ': ')).join('') : ''}${f.saran ? '\n   Saran: ' + f.saran : ''}`; })].join('\n');
+  try { await navigator.clipboard.writeText(t); toast('Catatan HPS disalin.'); } catch { toast('Browser menolak menyalin.'); }
 });
 setMode(mode); run();
 }
