@@ -23,8 +23,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .top small{font-size:14px;opacity:.85;display:block}
 .band{padding:18px max(4vw,14px) 0;max-width:1240px;margin:0 auto}
 .lead{color:var(--mut);margin:0 0 16px;max-width:70ch;font-size:15px}
-.topg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
-@media(max-width:760px){.topg{grid-template-columns:minmax(0,1fr)}.top b{font-size:19px}.top small{font-size:13px}}
+.topg{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px);gap:20px;align-items:start}.topg>.card.sum{position:sticky;top:12px}.mainlist>h2:first-child,.topg>div>.card.src{margin-top:16px}
+@media(max-width:860px){.topg{grid-template-columns:minmax(0,1fr)}.topg>.card.sum{position:static;order:-1}}@media(max-width:760px){.topg{grid-template-columns:minmax(0,1fr)}.top b{font-size:19px}.top small{font-size:13px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px #22346812}
 .drop{position:relative;border:2px dashed #9fb0d4;border-radius:16px;background:var(--card);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:200px;cursor:pointer;box-shadow:0 2px 10px #22346812;transition:transform .15s,border-color .15s}
 .drop:hover,.drop.over{border-color:var(--acc);background:var(--soft)}
@@ -219,21 +219,11 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
         <p class="note">Terisi otomatis untuk paket non-gedung (jalan, trotoar, lampu, drainase). Kosongkan untuk mematikan pemeriksaan ini.</p>
         <p><button class="b" id="ulang" type="button">Periksa ulang dengan pengaturan ini</button></p>
       </details>
-    </div>
-    <div class="card sum" aria-live="polite">
-      <h2>Ringkasan temuan</h2>
-      <div class="file" id="fname"></div>
-      <div class="counts">
-        <button class="cnt k" data-sev="kritis" aria-pressed="false"><span class="num" id="nk">0</span><span>Kritis</span></button>
-        <button class="cnt p" data-sev="penting" aria-pressed="false"><span class="num" id="np">0</span><span>Penting</span></button>
-        <button class="cnt i" data-sev="info" aria-pressed="false"><span class="num" id="ni">0</span><span>Info</span></button>
+      <div class="onlycheck mainlist">
+        <h2 id="ttl">Temuan</h2>
+        <div class="chips" id="chips"></div>
+        <div class="list" id="list"></div>
       </div>
-      <p class="verdict onlycheck" id="verdict"></p>
-      <div class="fixsum onlyfix"><div><b id="nauto">0</b><small>diperbaiki otomatis sesuai aturan</small></div><div class="m"><b id="nman">0</b><small>perlu diisi atau dicek manual</small></div></div>
-      <button class="b pri autobtn" id="auto" type="button">Perbaiki berkas ini</button>
-      <div class="tools"><button class="b" id="copy" type="button">Salin laporan</button><button class="b" id="demo" type="button">Lihat contoh</button></div>
-    </div>
-  </div>
   <div class="card src onlyfix" id="srccard">
     <div class="srch"><h2>Data paket: DPA · Fisik Murni · RUP · Template TKDN</h2><span class="sst" id="sst">Belum disinkronkan</span></div>
     <div class="tools" style="margin-top:10px"><button class="b pri" id="sync" type="button">Sinkronkan dari Google Sheets &amp; Drive</button><button class="b" id="pclear" type="button">Kosongkan isian</button></div>
@@ -272,13 +262,23 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
       <p class="note">Di claude.ai aplikasi memakai sambungan Google Sheets &amp; Drive milik Claude. Di luar Claude (file .html, HP, GitHub Pages) aplikasi memakai URL Apps Script di atas. Sheet yang dibaca: DATA, RUP SIRUP, TEMPLATE TKDN, dan DATABASE TKDN. Semua PDF DPA di folder tersebut dibaca. Ganti ID folder saat ada DPA baru (pergeseran/perubahan).</p>
     </details>
   </div>
+    </div>
+    <div class="card sum" aria-live="polite">
+      <h2>Ringkasan temuan</h2>
+      <div class="file" id="fname"></div>
+      <div class="counts">
+        <button class="cnt k" data-sev="kritis" aria-pressed="false"><span class="num" id="nk">0</span><span>Kritis</span></button>
+        <button class="cnt p" data-sev="penting" aria-pressed="false"><span class="num" id="np">0</span><span>Penting</span></button>
+        <button class="cnt i" data-sev="info" aria-pressed="false"><span class="num" id="ni">0</span><span>Info</span></button>
+      </div>
+      <p class="verdict onlycheck" id="verdict"></p>
+      <div class="fixsum onlyfix"><div><b id="nauto">0</b><small>diperbaiki otomatis sesuai aturan</small></div><div class="m"><b id="nman">0</b><small>perlu diisi atau dicek manual</small></div></div>
+      <button class="b pri autobtn" id="auto" type="button">Perbaiki berkas ini</button>
+      <div class="tools"><button class="b" id="copy" type="button">Salin laporan</button><button class="b" id="demo" type="button">Lihat contoh</button></div>
+    </div>
+  </div>
 </section>
 
-<section class="band sec onlycheck">
-  <h2 id="ttl">Temuan</h2>
-  <div class="chips" id="chips"></div>
-  <div class="list" id="list"></div>
-</section>
 
 <section class="band sec onlycheck" style="padding-bottom:8px">
   <h2>Yang diperiksa</h2>
@@ -310,6 +310,8 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
         <div class="row"><label class="b" for="sshfile" style="cursor:pointer">Unggah SSH terbaru (.xlsx / .xls / .csv / .pdf)</label><input type="file" id="sshfile" accept=".xlsx,.xls,.csv,.pdf,application/pdf" hidden><button class="b" id="sshdel" type="button" hidden>Hapus SSH</button></div>
         
         <details class="set" id="sshman" style="margin-top:8px"><summary>Isi / ubah harga SSH &amp; survei lokasi</summary><div style="overflow-x:auto"><table class="mtab" id="sshmanf"></table></div><button class="b" id="sshmansave" type="button" style="margin-top:8px">Simpan harga pembanding</button> <small style="color:var(--mut)" id="srcw"></small></details></div>
+    <h2 id="rcttl" style="margin-top:18px">Temuan RAB</h2>
+      <div class="list" id="rclist"><div class="empty">Belum ada file RAB.</div></div>
     </div>
     <div class="card sum" aria-live="polite">
       <h2>Ringkasan pemeriksaan RAB</h2>
@@ -331,8 +333,6 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
     </div>
   </div>
   <div id="rcmat"></div>
-  <h2 id="rcttl" style="margin-top:22px">Temuan RAB</h2>
-  <div class="list" id="rclist"><div class="empty">Belum ada file RAB.</div></div>
 </section>
 <div class="bar" id="bar"><div><b id="nsel">0 perbaikan dipilih</b><small id="barnote">Cek data paket di atas, lalu klik Perbaiki.</small></div><div class="tools"><button class="b" id="quick" type="button" hidden>Pilih perbaikan cepat</button><button class="b go" id="apply" type="button">Perbaiki</button></div></div>
 <div id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvt"><div id="rvbox"><div class="rvh"><b id="rvt">Perbaikan sesuai aturan</b><small id="rvs"></small></div><div class="rvb" id="rvb"></div><div class="rvf"><button class="b" id="rvclose" type="button">Tinjau dulu di daftar</button><button class="b pri" id="rvapply" type="button">Perbaiki</button></div></div></div>
