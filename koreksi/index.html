@@ -2433,6 +2433,7 @@ function cekHsd(sheets, mat, add) {
 }
 
 /* ---------- Volume & backup ---------- */
+const nmItem = t => String(t || '').replace(/^\s*(?:(?:[A-Za-z]|[IVXL]+|\d+)(?:\.\d+)+\.?|(?:[A-Za-z]|[IVXL]+|\d+)[.)])\s+(?=\S)/, '').replace(/\s+/g, ' ').replace(/[\s;,:.]+$/, '').trim();
 function cekVolume(sheets, S, H, items, meta, add) {
   const nn = s => String(s || '').toLowerCase().replace(/pek(erjaan|\.)\s*/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const cand = isTemplate(sheets) ? sheets.filter(x => /^(back up|volume)$/i.test(x.name.trim())) : sheets.filter(x => x !== S && /backup|back up|\bboq\b|\bbq\b|kuantitas|volume|perhitungan vol/i.test(x.name));
@@ -2474,14 +2475,14 @@ function cekVolume(sheets, S, H, items, meta, add) {
     if (k >= ptr) ptr = k + 1;
     const b = rows[k]; it.backup = b;
     const s1 = satNorm(it.sat), s2 = satNorm(b.sat);
-    if (b.sat && it.sat && s1 !== s2 && !(s1 === 'm' || s2 === 'm')) satBeda.push(`baris ${it.r} "${it.uraian}": RAB ${fmtAngka(it.vol)} ${it.sat}, backup ${fmtAngka(b.vol)} ${b.sat}`);
+    if (b.sat && it.sat && s1 !== s2 && !(s1 === 'm' || s2 === 'm')) satBeda.push(`${nmItem(it.uraian)} di sheet RAB ${fmtAngka(it.vol)} ${it.sat}, sedangkan di sheet backup ${fmtAngka(b.vol)} ${b.sat}`);
     else if (Math.abs((it.vol || 0) - b.vol) > Math.max(0.005, b.vol * 0.005)) res.beda.push({ it, b });
     else res.cocok++;
   }
   const sh = S.name;
-  if (res.beda.length) add('kritis', 'Volume', `${res.beda.length} volume di RAB beda dengan backup-nya, mis. ${res.beda.slice(0, 3).map(({ it, b }) => `"${it.uraian}" RAB ${fmtAngka(it.vol)} ${it.sat}, backup ${fmtAngka(b.vol)} ${b.sat || it.sat}`).join('; ')}.`, sel(sh, res.beda[0].it.r, H.vol ?? H.jm), res.beda.map(({ it, b }) => `baris ${it.r}: ${fmtAngka(it.vol)} → ${fmtAngka(b.vol)} (${b.sh} baris ${b.r})`).slice(0, 20).join('; ') + '. Volume di RAB tolong disamakan dengan backup ya.');
-  if (satBeda.length) add('kritis', 'Volume', `${satBeda.length} item satuannya beda antara RAB dan backup: ${satBeda.slice(0, 4).join('; ')}.`, '', 'Satuan dan volume di RAB tolong ikut backup. Kalau di RAB pakai Ls, rincian volumenya tetap harus ada.');
-  if (res.tanpa.length && !isTemplate(sheets)) add('penting', 'Volume', `${res.tanpa.length} item RAB belum ada backup volumenya: ${res.tanpa.slice(0, 5).map(x => `"${x.uraian}" ${fmtAngka(x.vol)} ${x.sat}`).join('; ')}${res.tanpa.length > 5 ? '; …' : ''}.`, sel(sh, res.tanpa[0].r, H.vol ?? H.jm), 'Tolong ditambahkan perhitungan volumenya di backup.');
+  if (res.beda.length) add('kritis', 'Volume', `Volume ${res.beda.length} item pekerjaan di sheet RAB tidak sama dengan di sheet backup: ${res.beda.slice(0, 6).map(({ it, b }) => `${nmItem(it.uraian)} di sheet RAB ${fmtAngka(it.vol)} ${it.sat}, sedangkan di sheet backup ${fmtAngka(b.vol)} ${b.sat || it.sat}`).join('; ')}${res.beda.length > 6 ? `; dan ${res.beda.length - 6} item lain` : ''}.`, sel(sh, res.beda[0].it.r, H.vol ?? H.jm), 'Volume di sheet RAB tolong disamakan dengan hasil hitungan di sheet backup.');
+  if (satBeda.length) add('kritis', 'Volume', `Satuan ${satBeda.length} item pekerjaan di sheet RAB tidak sama dengan di sheet backup: ${satBeda.slice(0, 6).join('; ')}${satBeda.length > 6 ? `; dan ${satBeda.length - 6} item lain` : ''}.`, '', 'Satuan dan volume di sheet RAB tolong mengikuti sheet backup. Kalau di RAB pakai Ls, rincian volumenya tetap harus ada di backup.');
+  if (res.tanpa.length && !isTemplate(sheets)) add('penting', 'Volume', `${res.tanpa.length} item pekerjaan di sheet RAB belum ada hitungan volumenya di sheet backup: ${res.tanpa.slice(0, 6).map(x => `${nmItem(x.uraian)} (${fmtAngka(x.vol)} ${x.sat})`).join('; ')}${res.tanpa.length > 6 ? `; dan ${res.tanpa.length - 6} item lain` : ''}.`, sel(sh, res.tanpa[0].r, H.vol ?? H.jm), 'Tolong ditambahkan perhitungan volumenya di sheet backup.');
   const isi = rows.filter(x => x.vol > 0), rinci = isi.filter(x => x.adaDim);
   { // rumus aritmatika backup: volume = perkalian ukuran (P × L × T × jumlah)
     const salah = isi.filter(x => x.dims && x.dims.length >= 2).filter(x => { const pr = x.dims.reduce((a, v) => a * v, 1); return Math.abs(pr - x.vol) > Math.max(0.01, Math.abs(x.vol) * 0.005); });
@@ -2493,9 +2494,9 @@ function cekVolume(sheets, S, H, items, meta, add) {
     if (ketikB.length >= 3) add('info', 'Rumus backup', `${ketikB.length} volume di backup diketik angka, bukan rumus perkalian ukurannya, mis. ${ketikB.slice(0, 4).map(x => `${x.sh} baris ${x.r} "${x.ur.slice(0, 40)}"`).join('; ')}.`, `${ketikB[0].sh}!baris ${ketikB[0].r}`, 'Sebaiknya volume backup pakai rumus (mis. =D5*E5*F5) biar bisa ditelusuri.');
     if (errB.length) add('kritis', 'Rumus backup', `Ada ${errB.length} sel error di sheet backup (#VALUE!/#REF!/dll.): ${errB.slice(0, 6).join(', ')}${errB.length > 6 ? ', …' : ''}.`, errB[0], 'Tolong rumus yang error di backup diperbaiki dulu ya.');
   }
-  if (isi.length >= 5 && rinci.length / isi.length < 0.3) add('penting', 'Volume', `Backup volume (${res.backup.join(', ')}) cuma berisi angka volume, ${isi.length - rinci.length} dari ${isi.length} baris tidak ada rincian ukurannya (panjang, lebar, tinggi, jumlah).`, '', 'Backup-nya tolong dirinci per elemen sesuai gambar, biar volumenya bisa dicek ulang di lapangan.');
+  if (isi.length >= 5 && rinci.length / isi.length < 0.3) add('penting', 'Volume', `Sheet backup (${res.backup.join(', ')}) hanya berisi angka volume: ${isi.length - rinci.length} dari ${isi.length} item pekerjaan tidak ada rincian ukurannya (panjang, lebar, tinggi, jumlah).`, '', 'Backup-nya tolong dirinci per elemen sesuai gambar, biar volumenya bisa dicek ulang di lapangan.');
   const adaRumus = (S.grid || []).some(q => q.f && Object.keys(q.f).length);
-  if (adaRumus && H.vol != null) { const ketik = items.filter(x => x.vol > 0 && x.backup && !((S.grid.find(q => q.r === x.r) || {}).f || {})[H.vol]); if (ketik.length >= 5) add('info', 'Volume', `${ketik.length} volume di RAB diketik ulang, tidak ditautkan (link) ke sheet backup, jadi rawan beda kalau backup-nya direvisi, mis. ${ketik.slice(0, 5).map(x => `"${x.uraian}"`).join(', ')}${ketik.length > 5 ? ', …' : ''}.`, sel(sh, ketik[0].r, H.vol), 'Sebaiknya volume RAB pakai rumus yang merujuk langsung ke sel backup.'); }
+  if (adaRumus && H.vol != null) { const ketik = items.filter(x => x.vol > 0 && x.backup && !((S.grid.find(q => q.r === x.r) || {}).f || {})[H.vol]); if (ketik.length >= 5) add('info', 'Volume', `Volume ${ketik.length} item pekerjaan di sheet RAB diketik manual, tidak diambil (link) dari sheet backup, jadi bisa beda kalau backup direvisi: ${ketik.slice(0, 6).map(x => nmItem(x.uraian)).join('; ')}${ketik.length > 6 ? `; dan ${ketik.length - 6} item lain` : ''}.`, sel(sh, ketik[0].r, H.vol), 'Sebaiknya volume di sheet RAB pakai rumus yang mengambil langsung dari sel di sheet backup.'); }
   if (lain.length) add('info', 'Isi berkas', `Di berkas juga ada sheet backup paket lain: ${lain.slice(0, 4).join('; ')}.`, '', 'Hapus sheet backup paket lain biar tidak ketuker.');
   return res;
 }
@@ -2684,14 +2685,14 @@ function cekTemplate(sheets, S, H, items, meta, add, tahun) {
   for (const it of it2) {
     const f = (G.get(it.r) || {}).f || {};
     const fv = f[H.vol], fh = f[H.hs], fj = f[H.jm];
-    if (!fv) { if (it.vol && !/^(bh|buah|bua|pcs|pc)\.?$/i.test(String(it.sat || '').trim())) volKetik.push(it); } else { const m = String(fv).match(/'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+)/); if (m && /back\s*up/i.test(m[1])) { const b = bkRow.get(+m[3]); if (b && !(b.f || {})[colIdxH(m[2])] && isNum(b.c[colIdxH(m[2])]) && b.c[colIdxH(m[2])] !== 0) bkKetik.push(`baris ${it.r} → Back Up!${m[2]}${m[3]}`); } else if (!m || !/^volume/i.test(m[1].trim())) volLain.push(`baris ${it.r} (=${fv})`); }
+    if (!fv) { if (it.vol && !/^(bh|buah|bua|pcs|pc)\.?$/i.test(String(it.sat || '').trim())) volKetik.push(it); } else { const m = String(fv).match(/'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+)/); if (m && /back\s*up/i.test(m[1])) { const b = bkRow.get(+m[3]); if (b && !(b.f || {})[colIdxH(m[2])] && isNum(b.c[colIdxH(m[2])]) && b.c[colIdxH(m[2])] !== 0) bkKetik.push(it); } else if (!m || !/^volume/i.test(m[1].trim())) volLain.push(it); }
     if (it.vol > 0) { if (it.hs == null || it.hs === 0) hsKosong.push(it); else if (!fh && !/^(ls|lump)/i.test(it.sat)) hsKetik.push(it); }
     if (!fj) jmSalah.push(`baris ${it.r} "${it.uraian.slice(0, 40)}" ${it.jm == null ? 'jumlah harga kosong' : 'jumlah harga diketik'}`);
   }
-  const daftar = a => a.slice(0, 8).map(x => typeof x === 'string' ? x : `baris ${x.r} "${x.uraian.slice(0, 45)}"`).join('; ') + (a.length > 8 ? `; … (${a.length} baris)` : '');
-  if (volKetik.length) add('penting', 'Volume', `${volKetik.length} kuantitas di RAB diketik langsung, tidak link ke sheet Back Up: ${daftar(volKetik)}.`, sel(sh, volKetik[0].r, H.vol), 'Kuantitas di RAB tolong pakai rumus link ke kolom VOLUME di sheet Back Up, sesuai template.');
-  if (bkKetik.length) add('penting', 'Volume', `${bkKetik.length} volume di Back Up diketik langsung tanpa rumus jumlah × panjang × lebar × tinggi: ${daftar(bkKetik)}.`, '', 'Volume di Back Up tolong dihitung pakai kolom JUMLAH, PANJANG, LEBAR, TINGGI yang sudah ada di template.');
-  if (volLain.length) add('info', 'Volume', `${volLain.length} kuantitas link ke sheet selain Back Up: ${daftar(volLain)}.`, '', 'Sebaiknya semua kuantitas diambil dari Back Up biar mudah ditelusuri.');
+  const daftar = a => a.slice(0, 8).map(x => typeof x === 'string' ? x : nmItem(x.uraian).slice(0, 60)).join('; ') + (a.length > 8 ? `; dan ${a.length - 8} item lain` : '');
+  if (volKetik.length) add('penting', 'Volume', `Volume ${volKetik.length} item pekerjaan di sheet RAB diketik manual, tidak diambil (link) dari sheet Back Up: ${daftar(volKetik)}.`, sel(sh, volKetik[0].r, H.vol), 'Kuantitas di RAB tolong pakai rumus link ke kolom VOLUME di sheet Back Up, sesuai template.');
+  if (bkKetik.length) add('penting', 'Volume', `Volume ${bkKetik.length} item pekerjaan di sheet Back Up diketik manual, tanpa rumus jumlah × panjang × lebar × tinggi: ${daftar(bkKetik)}.`, '', 'Volume di Back Up tolong dihitung pakai kolom JUMLAH, PANJANG, LEBAR, TINGGI yang sudah ada di template.');
+  if (volLain.length) add('info', 'Volume', `Volume ${volLain.length} item pekerjaan di sheet RAB diambil dari sheet lain, bukan dari sheet Back Up: ${daftar(volLain)}.`, '', 'Sebaiknya semua volume di sheet RAB diambil dari sheet Back Up biar mudah ditelusuri.');
   if (hsKosong.length) add('kritis', 'Rumus', `${hsKosong.length} item RAB harga satuannya kosong/nol: ${daftar(hsKosong)}.`, sel(sh, hsKosong[0].r, H.hs), 'Harga satuannya tolong diisi dengan link ke AHSP. Kalau item tidak dipakai, hapus barisnya.');
   if (hsKetik.length) add('penting', 'Rumus', `${hsKetik.length} harga satuan di RAB diketik langsung, tidak link ke sheet AHSP/Analisa: ${daftar(hsKetik)}.`, sel(sh, hsKetik[0].r, H.hs), 'Harga satuan tolong pakai link ke kolom harga di sheet AHSP sesuai template.');
   if (jmSalah.length) add('kritis', 'Rumus', `${jmSalah.length} jumlah harga di RAB tidak pakai rumus kuantitas × harga satuan: ${daftar(jmSalah)}.`, '', 'Kolom JUMLAH HARGA tolong pakai rumus =kuantitas×harga satuan di setiap baris.');
