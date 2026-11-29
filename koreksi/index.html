@@ -913,8 +913,8 @@ function rabSpek(sheets, nama) {
     for (const k in RAB_KUNCI) {
       if (!RAB_KUNCI[k].test(cell)) continue;
       if (k === 'Kabel Listrik' && /\bNYY\b|NYFGBY/i.test(cell)) continue;
-      if (k === 'Semen Portland' && /mortar|instan/i.test(cell)) continue;
-      const LIT = { 'Semen Portland': /semen|portland|\bPC\b/i, 'Bata Merah': /bata merah|batu bata/i };
+      if (k === 'Semen Portland' && /mortar|instan|serat semen|papan semen|lis ?plank|grc|glass ?block|kalsi|fiber/i.test(cell)) continue;
+      const LIT = { 'Semen Portland': /semen|portland/i, 'Bata Merah': /bata merah|batu bata/i };
       if (LIT[k] && !LIT[k].test(cell)) { (hits[k] = hits[k] || []).push({ spek: SPEK_UMUM[k], skor: -5, sheet: s.name }); continue; }
       let spek = cell.replace(BUANG, '').replace(BUANG2, '').replace(/\s+/g, ' ').trim(); spek = spek.charAt(0).toUpperCase() + spek.slice(1);
       const skor = (/\d/.test(spek) ? 3 : 0) + (/mm|cm|\bm\b|inch|inci|"|watt|\bW\b|kV|BjT|K-?\d{3}|fc'?|tebal|ukuran|ø|Ø|x\s*\d/i.test(spek) ? 3 : 0) + (/^(upah|tukang|pekerja|mandor|sewa|alat)/i.test(spek) ? -9 : 0) - spek.length / 60;
@@ -1224,7 +1224,7 @@ function analyze(model, opt = {}) {
       if (a == null || b == null || Math.abs(a - b) <= 0.001) continue;
       const rp = !!m[1], inner = m[3].trim(), tbA = styleLike(inner, num2terbilang(a) + (/rupiah/i.test(inner) ? ' rupiah' : ''));
       const angB = rp ? Math.round(b).toLocaleString('id-ID') : fmtAngka(b);
-      add('kritis', 'Angka ≠ terbilang', `Angka ${rp ? fmtRp(a) : fmtAngka(a)} tidak sama dengan terbilangnya "${inner}" (= ${rp ? fmtRp(b) : fmtAngka(b)}).`, i, m[0], {
+      add('kritis', 'Angka ≠ terbilang', `Angka di spek ${rp ? fmtRp(a) : fmtAngka(a)}, sedangkan terbilangnya "${inner}" bernilai ${rp ? fmtRp(b) : fmtAngka(b)}.`, i, m[0], {
         fix: [
           { label: `Ikuti angka: terbilang menjadi "${tbA}"`, rec: true, ops: [RE(i, inner, tbA)] },
           { label: `Ikuti terbilang: angka menjadi "${angB}"`, ops: [RE(i, angkaTxt, angB)] },
@@ -1250,7 +1250,7 @@ function analyze(model, opt = {}) {
     if (set.length < 2) continue;
     if (O.masa && (k === 'pelaksanaan' ? O.masa.pel : O.masa.pem)) continue;
     const uniq = dur[k].filter((d, j, a) => a.findIndex(x => x.teks === d.teks) === j);
-    add('kritis', 'Tidak konsisten', `Masa ${k} disebut berbeda-beda: ${uniq.map(d => `"${d.teks}"`).join(', ')}.`, dur[k][0].i, dur[k].map(d => loc[d.i].split(' · ')[0] + ': ' + d.teks).join('\n'), {
+    add('kritis', 'Tidak konsisten', `Masa ${k} di spek tidak sama di beberapa tempat: ${uniq.map(d => d.teks).join('; ')}${uniq.length === 1 ? '; ' : ''}.`, dur[k][0].i, dur[k].map(d => loc[d.i].split(' · ')[0] + ': ' + d.teks).join('\n'), {
       fix: uniq.map((u, j) => ({ label: `Pakai "${u.teks}" di semua tempat`, rec: j === 0, ops: dur[k].filter(d => d.hari !== u.hari).map(d => RE(d.i, d.teks, u.teks)) })), edit: false
     });
   }
@@ -1262,38 +1262,38 @@ function analyze(model, opt = {}) {
     if (pagu == null && /pagu/i.test(t)) pagu = v;
     if (hps == null && /HPS|Harga Perkiraan Sendiri/i.test(t) && !/pagu/i.test(t.split(/Rp/i)[0].slice(-60))) { hps = v; iH = i; }
   });
-  if (pagu != null && hps != null && hps > pagu) add('kritis', 'Nilai paket', `HPS (${fmtRp(hps)}) melebihi pagu anggaran (${fmtRp(pagu)}).`, iH, undefined, { saran: 'Turunkan HPS atau periksa kembali pagu di DPA. Perbaiki di RAB/HPS lebih dulu, lalu samakan angkanya di dokumen ini.' });
-  if (hps != null && /Pengadaan Langsung/i.test(full) && hps > O.batasPL) add('kritis', 'Nilai paket', `Metode Pengadaan Langsung, tetapi HPS ${fmtRp(hps)} melebihi batas ${fmtRp(O.batasPL)} untuk pekerjaan konstruksi (Pasal 38 Perpres 46/2025).`, iH, undefined, { saran: 'Ganti metode pemilihan (Tender/Tender Cepat) atau sesuaikan nilai paket. Jangan memecah paket untuk menghindari tender.' });
+  if (pagu != null && hps != null && hps > pagu) add('kritis', 'Nilai paket', `HPS ${fmtRp(hps)} lebih besar dari pagu anggaran ${fmtRp(pagu)}.`, iH, undefined, { saran: 'Turunkan HPS atau periksa kembali pagu di DPA. Perbaiki di RAB/HPS lebih dulu, lalu samakan angkanya di dokumen ini.' });
+  if (hps != null && /Pengadaan Langsung/i.test(full) && hps > O.batasPL) add('kritis', 'Nilai paket', `Metode pemilihannya Pengadaan Langsung, sedangkan HPS ${fmtRp(hps)} sudah lewat batas ${fmtRp(O.batasPL)} untuk pekerjaan konstruksi (Pasal 38 Perpres 46/2025).`, iH, undefined, { saran: 'Ganti metode pemilihan (Tender/Tender Cepat) atau sesuaikan nilai paket. Jangan memecah paket untuk menghindari tender.' });
   const iR = paras.findIndex(p => /tingkat\s+resiko|tingkat\s+risiko/i.test(p.text) && /kecil/i.test(p.text) && p.tbl < 0);
-  if (iR >= 0 && hps != null && hps > O.batasKecil) add('penting', 'Keselamatan konstruksi', `Tingkat risiko ditulis Kecil, padahal HPS ${fmtRp(hps)} di atas ${fmtRp(O.batasKecil)}.`, iR, undefined, { fix: [{ label: 'Ubah menjadi Sedang', rec: true, ops: [RE(iR, /Kecil/, 'Sedang')] }] });
+  if (iR >= 0 && hps != null && hps > O.batasKecil) add('penting', 'Keselamatan konstruksi', `Tingkat risiko di spek ditulis Kecil, sedangkan HPS ${fmtRp(hps)} sudah di atas ${fmtRp(O.batasKecil)}.`, iR, undefined, { fix: [{ label: 'Ubah menjadi Sedang', rec: true, ops: [RE(iR, /Kecil/, 'Sedang')] }] });
 
   // 4b. Data paket vs DPA / Fisik Murni / SIRUP
   if (PK) {
     const sumberTxt = `Sumber: ${SRC}.`;
     if (namaPaket && PK.nama && normKey(namaPaket) !== normKey(PK.nama)) {
       const reN = namaPaket.split(/\s+/).map(escRe).join('\\s*'), rx = new RegExp(reN, 'i'), hits = paras.map((q, k) => rx.test(q.text) ? k : -1).filter(k => k >= 0);
-      if (hits.length) add('kritis', 'Data paket', `Nama paket di spek berbeda dengan ${PK.sumber?.dpa || 'data paket'}: "${PK.nama}" (${hits.length} tempat).`, hits[0], `Spek: ${namaPaket}\nDPA : ${PK.nama}`, {
+      if (hits.length) add('kritis', 'Data paket', `Nama paket di spek "${namaPaket}", sedangkan di ${PK.sumber?.dpa || 'data paket'} "${PK.nama}" (${hits.length} tempat).`, hits[0], `Spek: ${namaPaket}\nDPA : ${PK.nama}`, {
         fix: [{ label: `Samakan nama paket dengan DPA di ${hits.length} tempat`, rec: true, ops: hits.flatMap(k => [{ t: 're', i: k, re: reN, flags: 'gi', repl: `{case:${PK.nama}}` }, { t: 're', i: k, re: `(${escRe(PK.nama)})(?=[A-Za-z])`, flags: 'gi', repl: '{m} ' }]) }], edit: false, saran: sumberTxt });
     }
     paras.forEach((p, i) => {
       if (p.tbl >= 0) return;
       const t = p.text, val = (t.split(/:\s*/).slice(1).join(':') || '').trim();
-      if (isMAK(t) && PK.mak && /\d/.test(val) && normKey(val) !== normKey(PK.mak)) add('kritis', 'Data paket', `MAK di spek (${val}) berbeda dengan ${PK.sumber?.dpa || 'Fisik Murni'}: ${PK.mak}.`, i, undefined, { fix: [{ label: `Ganti dengan ${PK.mak}`, rec: true, ops: [RE(i, val, PK.mak)] }], saran: sumberTxt });
-      if (isRUP(t) && PK.rup && /\d/.test(val) && normKey(val) !== normKey(PK.rup)) add('kritis', 'Data paket', `Kode RUP di spek (${val}) berbeda dengan data: ${PK.rup}.`, i, undefined, { fix: [{ label: `Ganti dengan ${PK.rup}`, rec: true, ops: [RE(i, val, PK.rup)] }], saran: sumberTxt });
+      if (isMAK(t) && PK.mak && /\d/.test(val) && normKey(val) !== normKey(PK.mak)) add('kritis', 'Data paket', `MAK di spek ${val}, sedangkan di ${PK.sumber?.dpa || 'Fisik Murni'} ${PK.mak}.`, i, undefined, { fix: [{ label: `Ganti dengan ${PK.mak}`, rec: true, ops: [RE(i, val, PK.mak)] }], saran: sumberTxt });
+      if (isRUP(t) && PK.rup && /\d/.test(val) && normKey(val) !== normKey(PK.rup)) add('kritis', 'Data paket', `Kode RUP di spek ${val}, sedangkan di data paket ${PK.rup}.`, i, undefined, { fix: [{ label: `Ganti dengan ${PK.rup}`, rec: true, ops: [RE(i, val, PK.rup)] }], saran: sumberTxt });
       if (/^\s*Pagu/i.test(t) && PK.pagu) {
         const mm = t.match(/Rp\.?\s*([\d.,]+)/), v = mm ? rupiahIn(t) : null;
         if (v != null && Math.abs(v - PK.pagu) > 0.5) {
           const angka = mm[1].replace(/[,.-]+$/, ''), baru = Math.round(PK.pagu).toLocaleString('id-ID') + (/,00$/.test(angka) ? ',00' : ''), tb = t.match(/\(\s*([A-Za-z][A-Za-z\s]+?)\s*\)/);
           const ops = [RE(i, angka, baru)]; if (tb) ops.push(RE(i, tb[1], styleLike(tb[1], num2terbilang(PK.pagu) + (/rupiah/i.test(tb[1]) ? ' rupiah' : ''))));
-          add('kritis', 'Data paket', `Pagu di spek ${fmtRp(v)} berbeda dengan ${PK.sumber?.dpa || 'data'}: ${fmtRp(PK.pagu)}.`, i, undefined, { fix: [{ label: `Ganti pagu menjadi ${fmtRp(PK.pagu)} beserta terbilangnya`, rec: true, ops }], saran: sumberTxt });
+          add('kritis', 'Data paket', `Pagu di spek ${fmtRp(v)}, sedangkan di ${PK.sumber?.dpa || 'data paket'} ${fmtRp(PK.pagu)}.`, i, undefined, { fix: [{ label: `Ganti pagu menjadi ${fmtRp(PK.pagu)} beserta terbilangnya`, rec: true, ops }], saran: sumberTxt });
         }
       }
-      if (/^\s*HPS/i.test(t) && PK.pagu) { const v = rupiahIn(t); if (v != null && v > PK.pagu) add('kritis', 'Data paket', `HPS ${fmtRp(v)} melebihi pagu DPA ${fmtRp(PK.pagu)}.`, i, undefined, { saran: 'Turunkan HPS di RAB/HPS lebih dulu, lalu samakan di dokumen ini.' }); }
+      if (/^\s*HPS/i.test(t) && PK.pagu) { const v = rupiahIn(t); if (v != null && v > PK.pagu) add('kritis', 'Data paket', `HPS ${fmtRp(v)} lebih besar dari pagu DPA ${fmtRp(PK.pagu)}.`, i, undefined, { saran: 'Turunkan HPS di RAB/HPS lebih dulu, lalu samakan di dokumen ini.' }); }
       for (const [lab, kode, nama] of [['Sub Kegiatan', PK.sub, PK.subNama], ['Kegiatan', PK.keg, PK.kegNama]]) {
         if (!nama || !new RegExp(`^\\s*${lab}\\s*:`, 'i').test(t)) continue;
         if (normKey(val) === normKey(nama) || dice(val, nama) >= 0.995) continue;
         const resmi = nama === nama.toUpperCase() ? titleCase(nama.toLowerCase()) : nama;
-        add('penting', 'Data paket', `Nama ${lab.toLowerCase()} berbeda dengan DPA (${kode}): "${nama}".`, i, `Spek: ${val}\nDPA : ${nama}`, { fix: [{ label: `Samakan dengan DPA: "${resmi}"`, rec: true, ops: [RE(i, val, resmi)] }], saran: sumberTxt });
+        add('penting', 'Data paket', `Nama ${lab.toLowerCase()} di spek "${val}", sedangkan di DPA (${kode}) "${nama}".`, i, `Spek: ${val}\nDPA : ${nama}`, { fix: [{ label: `Samakan dengan DPA: "${resmi}"`, rec: true, ops: [RE(i, val, resmi)] }], saran: sumberTxt });
       }
     });
   }
@@ -1316,15 +1316,15 @@ function analyze(model, opt = {}) {
         n++; const F_ = +f, A_ = +a, FA = +fa, kurung = /^\(/.test(lab), L = x => kurung ? `(${x})` : x;
         ev.push(F_ * A_);
         if (F_ !== 1 || A_ !== 1) allOne = false;
-        if (F_ < 1 || F_ > 5 || A_ < 1 || A_ > 5) add('kritis', 'IBPRP', `Nilai F=${F_} atau A=${A_} di luar skala 1–5.`, idx, undefined, { saran: 'Nilai kekerapan (F) dan keparahan (A) harus 1 sampai 5. Isi ulang di tabel.', edit: false });
+        if (F_ < 1 || F_ > 5 || A_ < 1 || A_ > 5) add('kritis', 'IBPRP', `Nilai F=${F_} atau A=${A_} di tabel IBPRP di luar skala 1–5.`, idx, undefined, { saran: 'Nilai kekerapan (F) dan keparahan (A) harus 1 sampai 5. Isi ulang di tabel.', edit: false });
         const harus = TR(F_ * A_);
-        if (F_ * A_ !== FA) add('kritis', 'IBPRP', `Perkalian salah: ${F_} × ${A_} = ${F_ * A_}, tertulis ${FA}.`, idx, undefined, { fix: [{ label: `Ubah nilai menjadi ${F_ * A_} dan tingkat menjadi ${harus}`, rec: true, ops: [{ t: 'cell', i: idx, c: c + 2, text: String(F_ * A_) }, { t: 'cell', i: idx, c: c + 3, text: L(harus) }] }], edit: false });
-        else if (lab.toLowerCase().replace(/[()\s]/g, '') !== harus.toLowerCase()) add('penting', 'IBPRP', `Nilai risiko ${F_ * A_} seharusnya tingkat "${harus}", tertulis "${lab}".`, idx, undefined, { fix: [{ label: `Ubah tingkat menjadi ${L(harus)}`, rec: true, ops: [{ t: 'cell', i: idx, c: c + 3, text: L(harus) }] }], edit: false });
+        if (F_ * A_ !== FA) add('kritis', 'IBPRP', `Perkalian di tabel IBPRP ${F_} × ${A_} = ${F_ * A_}, sedangkan yang tertulis ${FA}.`, idx, undefined, { fix: [{ label: `Ubah nilai menjadi ${F_ * A_} dan tingkat menjadi ${harus}`, rec: true, ops: [{ t: 'cell', i: idx, c: c + 2, text: String(F_ * A_) }, { t: 'cell', i: idx, c: c + 3, text: L(harus) }] }], edit: false });
+        else if (lab.toLowerCase().replace(/[()\s]/g, '') !== harus.toLowerCase()) add('penting', 'IBPRP', `Nilai risiko ${F_ * A_} termasuk tingkat ${harus}, sedangkan yang tertulis ${lab}.`, idx, undefined, { fix: [{ label: `Ubah tingkat menjadi ${L(harus)}`, rec: true, ops: [{ t: 'cell', i: idx, c: c + 3, text: L(harus) }] }], edit: false });
         c += 3;
       }
-      if (ev.length >= 2 && ev[1] > ev[0]) add('penting', 'IBPRP', `Risiko sisa (${ev[1]}) lebih besar dari risiko awal (${ev[0]}).`, idx, undefined, { saran: 'Risiko sisa setelah pengendalian seharusnya sama atau lebih kecil. Periksa nilai F/A sisa atau perkuat pengendaliannya.', edit: false });
+      if (ev.length >= 2 && ev[1] > ev[0]) add('penting', 'IBPRP', `Risiko sisa ${ev[1]} lebih besar dari risiko awal ${ev[0]}.`, idx, undefined, { saran: 'Risiko sisa setelah pengendalian seharusnya sama atau lebih kecil. Periksa nilai F/A sisa atau perkuat pengendaliannya.', edit: false });
       const ci = r.findIndex((x, k) => k >= 3 && k <= 5 && /demo|masyarakat|dampak/i.test(x) && !/UU|Permen|Perpres|PP\s|SNI|Peraturan|Undang/i.test(x) && x.length < 40);
-      if (ci >= 0) add('info', 'IBPRP', `Kolom peraturan berisi "${r[ci]}". Isi dengan peraturan/persyaratan, bukan dampak.`, idx, undefined, { fix: [{ label: 'Ganti isi kolom peraturan', rec: true, input: [{ label: 'Peraturan/persyaratan', def: 'Permen PUPR 10/2021; Permenaker 01/1980' }], ops: [{ t: 'cell', i: idx, c: ci, text: '{v}' }] }], edit: false });
+      if (ci >= 0) add('info', 'IBPRP', `Kolom peraturan di tabel IBPRP berisi "${r[ci]}", sedangkan seharusnya peraturan/persyaratan, bukan dampak.`, idx, undefined, { fix: [{ label: 'Ganti isi kolom peraturan', rec: true, input: [{ label: 'Peraturan/persyaratan', def: 'Permen PUPR 10/2021; Permenaker 01/1980' }], ops: [{ t: 'cell', i: idx, c: ci, text: '{v}' }] }], edit: false });
     });
     // baris data & gaya label
     const dataRows = rows.map((r, ri) => ({ r, ri })).filter(x => x.r.length >= 16 && /^\d+\.?$/.test((x.r[0] || '').trim()));
@@ -1408,17 +1408,17 @@ function analyze(model, opt = {}) {
       if (isFootRow(r, rows[0])) return;
       const v = (r[col] || '').match(/(\d+(?:[.,]\d+)?)\s*%/);
       if (!v && /\bPDN\b/.test(r.join(' ')) && /^\s*-?\s*$|PDN/i.test(r[col] || '')) return;
-      if (!v) { if (r[nm] && !/\[[A-Z ]+\]/.test(r.join(' '))) add('penting', 'TKDN', `Nilai TKDN untuk "${r[nm]}" belum diisi.`, idx, undefined, { fix: [tk(idx, '')], edit: false }); return; }
+      if (!v) { if (r[nm] && !/\[[A-Z ]+\]/.test(r.join(' '))) add('penting', 'TKDN', `Nilai TKDN untuk ${String(r[nm]).replace(/\s+/g, ' ').trim()} belum diisi.`, idx, undefined, { fix: [tk(idx, '')], edit: false }); return; }
       const val = parseFloat(v[1].replace(',', '.'));
       if (val > 100) add('kritis', 'TKDN', `Nilai TKDN ${v[0]} melebihi 100%.`, idx, undefined, { fix: [tk(idx, '')], edit: false });
       if (val < 100) (seen[v[1]] = seen[v[1]] || []).push({ nama: r[nm], idx });
     });
     for (const k in seen) if (seen[k].length > 1 && new Set(seen[k].map(s => s.nama)).size > 1 && !(O.tkdn && (pickTemplate(O.tkdn, [PK?.nama, namaPaket].filter(Boolean).join(' ')) || pickTemplate(O.tkdn, judul))?.items.some(x => x.nilai && seen[k].some(s => dice(s.nama, x.material) >= 0.8))))
-      add('penting', 'TKDN', `Nilai TKDN ${k}% sama persis untuk ${seen[k].map(s => `"${s.nama}"`).join(' dan ')}. Kemungkinan salin-tempel; cek sertifikat masing-masing produk.`, seen[k][0].idx, undefined, {
+      add('penting', 'TKDN', `Nilai TKDN ${k}% sama persis untuk beberapa material: ${seen[k].map(s => String(s.nama).replace(/\s+/g, ' ').trim()).join('; ')}. Kemungkinan salin-tempel, tolong cek sertifikat masing-masing produk.`, seen[k][0].idx, undefined, {
         fix: [{ label: 'Isi nilai sesuai sertifikat masing-masing', manual: true, input: seen[k].map(s => ({ label: `${s.nama} (sekarang ${k}%)`, def: '' })), ops: seen[k].map((s, j) => ({ t: 'cell', i: s.idx, c: col, text: `{v${j}}` })) }], edit: false
       });
   });
-  paras.forEach((p, i) => { const m = p.text.match(/komitmen[^%]*?TKDN[^%]*?(\d+(?:[.,]\d+)?)\s*%/i); if (m && parseFloat(m[1].replace(',', '.')) < 25) add('penting', 'TKDN', `Komitmen TKDN ${m[1]}% di bawah batas umum 25%.`, i, undefined, { fix: [{ label: 'Ganti nilai komitmen', input: [{ label: 'Nilai (%)', def: '25' }], ops: [RE(i, m[1] + '%', '{v}%')] }] }); });
+  paras.forEach((p, i) => { const m = p.text.match(/komitmen[^%]*?TKDN[^%]*?(\d+(?:[.,]\d+)?)\s*%/i); if (m && parseFloat(m[1].replace(',', '.')) < 25) add('penting', 'TKDN', `Komitmen TKDN di spek ${m[1]}%, sedangkan batas umumnya 25%.`, i, undefined, { fix: [{ label: 'Ganti nilai komitmen', input: [{ label: 'Nilai (%)', def: '25' }], ops: [RE(i, m[1] + '%', '{v}%')] }] }); });
 
   // 6b. Template TKDN
   let TP = O.tkdn ? (pickTemplate(O.tkdn, [PK?.nama, namaPaket].filter(Boolean).join(' ')) || pickTemplate(O.tkdn, judul)) : null;
@@ -1442,7 +1442,7 @@ function analyze(model, opt = {}) {
       if (!it) return; used.add(it.material);
       if (cs >= 0 && it.spekSrc === 'RAB' && it.spek) {
         const lama = String(r[cs] || '').replace(/\s+/g, ' ').trim();
-        if (lama && !/\[/.test(lama) && normKey(lama) !== normKey(it.spek)) add('penting', 'TKDN', `Spesifikasi "${String(r[nm]).replace(/\s+/g, ' ').trim()}" di spek ("${lama}") berbeda dengan RAB: "${it.spek}".`, idx, undefined, { fix: [{ label: `Ganti dengan spesifikasi dari RAB: ${it.spek}`, rec: true, ops: [{ t: 'cell', i: idx, c: cs, text: it.spek }] }, { label: 'Gabungkan: spek lama + spek RAB', ops: [{ t: 'cell', i: idx, c: cs, text: `${it.spek}, ${lama}` }] }], edit: false });
+        if (lama && !/\[/.test(lama) && normKey(lama) !== normKey(it.spek)) add('penting', 'TKDN', `Spesifikasi ${String(r[nm]).replace(/\s+/g, ' ').trim()} di spek "${lama}", sedangkan di RAB "${it.spek}".`, idx, undefined, { fix: [{ label: `Ganti dengan spesifikasi dari RAB: ${it.spek}`, rec: true, ops: [{ t: 'cell', i: idx, c: cs, text: it.spek }] }, { label: 'Gabungkan: spek lama + spek RAB', ops: [{ t: 'cell', i: idx, c: cs, text: `${it.spek}, ${lama}` }] }], edit: false });
       }
       if (!it.nilai || it.pdn) return;
       nilaiAkhir[ri] = it.nilai;
@@ -1454,19 +1454,19 @@ function analyze(model, opt = {}) {
       if (cst >= 0 && it.status) ops.push({ t: 'cell', i: idx, c: cst, text: it.status });
       if (cs >= 0 && it.spek && /\[|^$/.test(spBersih)) ops.push({ t: 'cell', i: idx, c: cs, text: it.spek });
       else if (spekBaru != null) ops.push({ t: 'cell', i: idx, c: cs, text: spekBaru });
-      add('penting', 'TKDN', `Nilai TKDN "${r[nm]}" (${r[col] || 'kosong'}) belum sesuai ${it.src || 'template ' + TP.jenis}: ${it.nilai}${it.sertif ? ' — ' + it.sertif : ''}.`, idx, undefined, { fix: [{ label: `Isi dari ${it.src || 'template ' + TP.jenis}: ${it.nilai}`, rec: true, ops }], edit: false });
+      add('penting', 'TKDN', `Nilai TKDN ${String(r[nm]).replace(/\s+/g, ' ').trim()} di spek ${r[col] || 'kosong'}, sedangkan di ${it.src || 'template ' + TP.jenis} ${it.nilai}${it.sertif ? ' (' + it.sertif + ')' : ''}.`, idx, undefined, { fix: [{ label: `Isi dari ${it.src || 'template ' + TP.jenis}: ${it.nilai}`, rec: true, ops }], edit: false });
     });
     const numOps = []; let nn = 0;
     const hRi = new Set(hapus.map(h => h.ri));
     rows.slice(1).forEach((r, k) => { if (isFootRow(r, rows[0]) || !r.some(x => String(x).trim()) || hRi.has(k + 1)) return; nn++; if (!String(r[0] || '').trim() || String(r[0]).trim() !== String(nn)) numOps.push({ t: 'cell', i: paras.findIndex(p => p.tbl === ti && p.row === k + 1), c: 0, text: String(nn) }); });
-    if (hapus.length) add('penting', 'TKDN', `${hapus.length} material di tabel TKDN tidak ada di RAB: ${hapus.map(h => h.nama).join('; ')}.`, hapus[0].idx, undefined, { fix: [{ label: `Hapus ${hapus.length} baris material yang tidak ada di RAB`, rec: true, ops: hapus.map(h => ({ t: 'delrow', i: h.idx })).concat(numOps) }], edit: false });
+    if (hapus.length) add('penting', 'TKDN', `${hapus.length} material di tabel TKDN tidak ada di RAB: ${hapus.map(h => h.nama).join('; ')}${hapus.length === 1 ? '; ' : ''}.`, hapus[0].idx, undefined, { fix: [{ label: `Hapus ${hapus.length} baris material yang tidak ada di RAB`, rec: true, ops: hapus.map(h => ({ t: 'delrow', i: h.idx })).concat(numOps) }], edit: false });
     else if (numOps.length) add('info', 'TKDN', `Nomor urut tabel TKDN kosong atau tidak berurutan di ${numOps.length} baris.`, paras.findIndex(p => p.tbl === ti), undefined, { fix: [{ label: 'Nomori ulang berurutan', rec: true, ops: numOps }], edit: false });
     const miss = TP.items.concat((O.tkdnExtra || []).filter(x => x.tambah && !TP.items.some(t => normKey(t.material) === normKey(x.material)))).filter(x => !used.has(x.material) && x.nilai && !x.skip && (/alam/i.test(x.status || '') || O.rabBahan || !LINGKUP || LINGKUP.has(x.material)));
     if (miss.length) {
       const i0 = paras.findIndex(p => p.tbl === ti), lastData = rows.map((r, ri) => ri > 0 && !isFootRow(r, rows[0]) && r.some(x => String(x).trim()) ? ri : -1).filter(x => x > 0).pop();
       let no = rows.slice(1).filter(r => !isFootRow(r, rows[0]) && r.some(x => String(x).trim())).length - hapus.length;
       const ops = miss.flatMap((x, j) => { no++; const cells = rows[0].map((h, c) => c === 0 ? String(no) : c === nm ? x.material : c === cs ? x.spek : c === cst ? x.status : c === col ? x.nilai : ''); const er = empty[j]; if (er != null) { const ix = paras.findIndex(p => p.tbl === ti && p.row === er); return cells.map((v, c) => ({ t: 'cell', i: ix, c, text: v })); } return [{ t: 'addrow', i: paras.findIndex(p => p.tbl === ti && p.row === lastData), cells }]; });
-      add('penting', 'TKDN', `${miss.length} material ${O.rabBahan ? 'di RAB' : 'di template ' + TP.jenis} belum ada di tabel TKDN: ${miss.map(x => x.material).join(', ')}.`, i0, undefined, { fix: [{ label: `Tambahkan ${miss.length} material ${O.rabBahan ? 'dari RAB' : 'dari template'}`, rec: true, ops }], edit: false });
+      add('penting', 'TKDN', `${miss.length} material ${O.rabBahan ? 'di RAB' : 'di template ' + TP.jenis} belum ada di tabel TKDN: ${miss.map(x => x.material).join('; ')}${miss.length === 1 ? '; ' : ''}.`, i0, undefined, { fix: [{ label: `Tambahkan ${miss.length} material ${O.rabBahan ? 'dari RAB' : 'dari template'}`, rec: true, ops }], edit: false });
     }
     // baris Total / % TKDN dihitung ulang
     const pctv = x => { const q = String(x || '').replace(/\s+/g, '').match(/(\d+(?:[.,]\d+)?)%/); return q ? parseFloat(q[1].replace(',', '.')) : null; };
@@ -1516,7 +1516,7 @@ function analyze(model, opt = {}) {
       if (fr && namaGanti) fix.push({ label: `Ganti "${fr[0].trim()}" dengan nama paket "${namaGanti}"`, rec: true, ops: [RE(i, fr[0].trim(), namaGanti)] });
       if (p.tbl < 0) fix.push({ label: 'Hapus paragraf ini', rec: !(fr && namaGanti), ops: [{ t: 'del', i }] });
       fix.push({ label: `Ganti kata "${k0}" dengan`, input: [{ label: 'Kata pengganti', def: '' }], ops: [RE(i, new RegExp(escRe(k0), 'i'), '{v}', 'gi')] });
-      add('penting', 'Sisa template', `Memuat kata di luar lingkup paket: ${ks.map(k => `"${k}"`).join(', ')}. Kemungkinan sisa dokumen lain.`, i, snip(p.text, low.indexOf(k0), k0.length), { fix, edit: p.tbl < 0 });
+      add('penting', 'Sisa template', `Ada kata di luar lingkup paket: ${ks.join('; ')}${ks.length === 1 ? '; ' : ''}. Kemungkinan sisa dokumen lain.`, i, snip(p.text, low.indexOf(k0), k0.length), { fix, edit: p.tbl < 0 });
     });
   }
 
@@ -1539,7 +1539,7 @@ function analyze(model, opt = {}) {
     const jenis = /LAMPU|PJU|PENERANGAN/i.test(judul + ' ' + (PK?.nama || '')) ? 'pju' : 'gedung';
     // uraian pekerjaan (daftar item setelah "... item pekerjaan sebagai berikut")
     const ui = paras.findIndex(p => p.tbl < 0 && /(item|uraian|jenis)\s+pekerjaan[^.]{0,40}(berikut|meliputi)/i.test(p.text));
-    const items = uraianPekerjaan(paras);
+    const items = uraianPekerjaan(paras).filter(x => !/smkk|keselamatan dan kesehatan kerja|\bk3\b/i.test(x));
     if (hi < 0) { if (items.length) add('penting', 'Metode pelaksanaan', 'Bagian Metode Pelaksanaan tidak ditemukan, padahal uraian pekerjaan tersedia.', ui, undefined, { edit: false, saran: 'Tambahkan butir "Metode Pelaksanaan" pada bab Spesifikasi Teknis dengan sub-bagian untuk setiap uraian pekerjaan.' }); return; }
     if (/pelaksanan\b/i.test(paras[hi].text)) add('info', 'Ejaan', 'Judul "Metode Pelaksanan" salah ketik.', hi, undefined, { fix: [{ label: 'Ubah menjadi "Metode Pelaksanaan"', rec: true, ops: [RE(hi, /Pelaksanan/i, 'Pelaksanaan')] }], edit: false });
     { const nx = paras.slice(hi + 1).find(p => p.text.trim()); if (nx && /^\s*PASAL\s+[IVX\d]+\b/.test(nx.text.trim())) return; }
@@ -1595,12 +1595,12 @@ function analyze(model, opt = {}) {
     const fromEi = hd.ei + 1, toEi = paras[last].ei + 1;
     const ops = [{ t: 'section', i: hi, from: fromEi, to: toEi, h: hTpl >= 0 ? hi + 1 + hTpl : -1, b: bTpl >= 0 ? hi + 1 + bTpl : -1, text: '{v}' }];
     const addTeks = missing.map(k => '# ' + METODE[k].judul + '\n' + METODE[k].isi.join('\n')).join('\n\n');
-    const msg = [ringkas.length ? `uraian metode terlalu ringkas untuk ${ringkas.map(k => METODE[k].judul.replace(/^Pekerjaan /, '').toLowerCase()).join(', ')}` : '', missing.length ? `belum ada metode untuk ${missing.map(k => METODE[k].judul.replace(/^Pekerjaan /, '').toLowerCase()).join(', ')}` : '', luar.length ? `${luar.length} paragraf berisi pekerjaan/bahan di luar lingkup pekerjaan (${[...new Set(luar.map(x => x.k))].join(', ')})` : ''].filter(Boolean).join('; ');
+    const msg = [ringkas.length ? `Uraian metode terlalu ringkas :: ${ringkas.map(k => METODE[k].judul.replace(/^Pekerjaan /, '').toLowerCase()).join(', ')}` : '', missing.length ? `Belum ada metode :: ${missing.map(k => METODE[k].judul.replace(/^Pekerjaan /, '').toLowerCase()).join(', ')}` : '', luar.length ? `${luar.length} paragraf di luar lingkup pekerjaan :: ${[...new Set(luar.map(x => x.k))].join(', ')}` : ''].filter(Boolean).join('; ');
     const fix = [];
     if (items.length && !unmapped.length || items.length && unmapped.length < items.length) fix.push({ label: 'Susun ulang Metode Pelaksanaan sesuai uraian pekerjaan (teks bisa diubah)', rec: true, area: true, input: [{ label: 'Isi Metode Pelaksanaan. Baris diawali "# " = judul sub-bagian; baris lain = butir metode.', def: teks }], ops });
     if (luar.length) fix.push({ label: `Hanya hapus ${luar.length} paragraf di luar lingkup pekerjaan`, rec: !fix.length, ops: luar.map(x => ({ t: 'del', i: x.i })) });
     if (missing.length && hTpl >= 0) fix.push({ label: 'Hanya tambahkan metode yang belum ada (isi lama dipertahankan)', area: true, input: [{ label: 'Metode yang ditambahkan', def: addTeks }], ops: [{ t: 'section', i: last, from: paras[last].ei + 1, to: paras[last].ei + 1, h: hi + 1 + hTpl, b: bTpl >= 0 ? hi + 1 + bTpl : -1, text: '{v}', cont: true }] });
-    add('penting', 'Metode pelaksanaan', `Metode pelaksanaan tidak sesuai uraian pekerjaan (${items.map(ttlCase).join(', ') || 'uraian tidak terbaca'}): ${msg}.`, hi, undefined, { fix, edit: false, saran: fix.length ? '' : 'Uraian pekerjaan tidak terbaca otomatis; susun metode per item pekerjaan secara manual.' });
+    add('penting', 'Metode pelaksanaan', `Metode pelaksanaan belum sesuai uraian pekerjaan: ${msg}${msg.includes('; ') ? '' : '; '}.`, hi, undefined, { fix, edit: false, saran: fix.length ? '' : 'Uraian pekerjaan tidak terbaca otomatis; susun metode per item pekerjaan secara manual.' });
     if (fix.length) F.forEach(f => { if (f.kat === 'Sisa template' && f.i > hi && f.i <= last) f.dalamMetode = true; });
   })();
 
@@ -1615,7 +1615,7 @@ function analyze(model, opt = {}) {
     const cap = s => String(s).trim().replace(/\b[a-z]/g, c => c.toUpperCase());
     if (!O.alat || !O.alat.length) {
       if (!isi.length) add('penting', 'Peralatan', 'Tabel peralatan utama masih kosong. Pilih 1–3 alat di Data paket.', i0, undefined, { edit: false });
-      else if (isi.length > 3) add('info', 'Peralatan', `Peralatan utama berisi ${isi.length} jenis; batas yang dipakai paling banyak 3 jenis.`, i0, undefined, { edit: false });
+      else if (isi.length > 3) add('info', 'Peralatan', `Peralatan utama di spek ada ${isi.length} jenis, sedangkan batasnya paling banyak 3 jenis.`, i0, undefined, { edit: false });
       return;
     }
     const want = O.alat.slice(0, 3), dataRows = rows.length - 1;
@@ -1627,7 +1627,7 @@ function analyze(model, opt = {}) {
       if (ri <= dataRows) cells.forEach((v, c) => ops.push({ t: 'cell', i: idx(ri), c, text: v })); else ops.push({ t: 'addrow', i: idx(dataRows), cells });
     });
     for (let ri = want.length + 1; ri <= dataRows; ri++) if (idx(ri) >= 0) ops.push({ t: 'delrow', i: idx(ri) });
-    add('penting', 'Peralatan', `Peralatan utama di spek (${isi.map(x => x.j + (x.k ? ' ' + x.k : '')).join('; ') || 'kosong'}) belum sesuai peralatan paket: ${want.map(w => cap(w.jenis)).join(', ')}.`, i0, undefined, { fix: [{ label: `Isi tabel peralatan: ${want.map(w => cap(w.jenis) + (w.kapasitas && w.kapasitas !== '-' ? ' (' + w.kapasitas + ')' : '')).join('; ')}`, rec: true, ops }], edit: false });
+    add('penting', 'Peralatan', `Peralatan utama di spek belum sesuai peralatan paket: Di spek :: ${isi.map(x => x.j + (x.k ? ' ' + x.k : '')).join(', ') || 'kosong'}; Seharusnya :: ${want.map(w => cap(w.jenis)).join(', ')}.`, i0, undefined, { fix: [{ label: `Isi tabel peralatan: ${want.map(w => cap(w.jenis) + (w.kapasitas && w.kapasitas !== '-' ? ' (' + w.kapasitas + ')' : '')).join('; ')}`, rec: true, ops }], edit: false });
   })();
 
   // 13. Metode pemilihan pengadaan (ikut template)
@@ -1643,9 +1643,9 @@ function analyze(model, opt = {}) {
     const ada = {};
     WANT.forEach(([lab, val]) => {
       const j = lines.find(x => normKey(paras[x].text.split(':')[0]).startsWith(normKey(lab).slice(0, 10)));
-      if (j == null) { salah.push(`${lab} belum ada`); return; }
+      if (j == null) { salah.push(`${lab} :: belum ada di spek`); return; }
       ada[lab] = j; const t = paras[j].text, cur = t.slice(t.indexOf(':') + 1).trim();
-      if (normKey(cur) !== normKey(val)) { salah.push(`${lab}: "${cur}" seharusnya "${val}"`); ops.push({ t: 'para', i: j, text: lab + sepOf(t) + val }); }
+      if (normKey(cur) !== normKey(val)) { salah.push(`${lab} :: di spek "${cur}", sedangkan seharusnya "${val}"`); ops.push({ t: 'para', i: j, text: lab + sepOf(t) + val }); }
     });
     const kurang = WANT.filter(([lab]) => ada[lab] == null);
     if (kurang.length && lines.length) { const last = lines[lines.length - 1]; ops.push({ t: 'section', i: last, from: paras[last].ei + 1, to: paras[last].ei + 1, h: -1, b: lines[0], text: kurang.map(([l, v]) => '- ' + l + sep0 + v).join('\n'), cont: true }); }
@@ -1663,7 +1663,7 @@ function analyze(model, opt = {}) {
         const n = +m[1], satuan = (m[3] || 'hari').toLowerCase();
         if (n === val && satuan === 'hari') return;
         const asli = m[0].slice(m[0].indexOf(m[1]));
-        add('penting', 'Durasi', `${nama} di spek ${m[1]}${m[2] ? ' (' + m[2] + ')' : ''} ${satuan}, isian paket ${val} hari kalender.`, i, undefined, { fix: [{ label: `Ganti menjadi ${val} (${ter(val)}) hari kalender`, rec: true, ops: [RE(i, asli, `${val} (${ter(val)}) hari kalender`)] }], edit: false });
+        add('penting', 'Durasi', `${nama} di spek ${m[1]}${m[2] ? ' (' + m[2] + ')' : ''} ${satuan}, sedangkan di isian paket ${val} hari kalender.`, i, undefined, { fix: [{ label: `Ganti menjadi ${val} (${ter(val)}) hari kalender`, rec: true, ops: [RE(i, asli, `${val} (${ter(val)}) hari kalender`)] }], edit: false });
       });
     };
     cek(M.pel, /masa\s+pelaksanaan[^\d]{0,30}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)(?:\s+kalender)?/i, 'Masa pelaksanaan');
@@ -1724,7 +1724,7 @@ function analyze(model, opt = {}) {
       const m = p.text.match(/tingkat\s+r[ie]siko\s+(?:kecelakaan\s+kerja|keselamatan(?:\s+\w+)?|pekerjaan)[^.]*?\b(kecil|sedang|besar|rendah|tinggi|menengah)\b/i);
       if (!m) return;
       if (m[1].toLowerCase() === harus.toLowerCase()) return;
-      add('penting', 'IBPRP', `Tingkat risiko tertulis "${m[1]}", padahal nilai risiko tertinggi di tabel IBPRP ${ibMaks} = ${harus} (1–4 Kecil, 5–12 Sedang, 15–25 Besar).`, i, undefined, { fix: [{ label: `Ubah tingkat risiko menjadi ${harus}`, rec: true, ops: [RE(i, new RegExp(`\\b${m[1]}\\b`), m[1][0] === m[1][0].toUpperCase() ? harus : harus.toLowerCase())] }], edit: false });
+      add('penting', 'IBPRP', `Tingkat risiko di spek tertulis ${m[1]}, sedangkan nilai risiko tertinggi di tabel IBPRP ${ibMaks} termasuk ${harus} (1–4 Kecil, 5–12 Sedang, 15–25 Besar).`, i, undefined, { fix: [{ label: `Ubah tingkat risiko menjadi ${harus}`, rec: true, ops: [RE(i, new RegExp(`\\b${m[1]}\\b`), m[1][0] === m[1][0].toUpperCase() ? harus : harus.toLowerCase())] }], edit: false });
     });
   })();
 
@@ -1735,7 +1735,7 @@ function analyze(model, opt = {}) {
     if (norm(URAIAN_OVR) === norm(uraianAsli)) return;
     const idx = uraianIdx(paras); if (!idx.length) return;
     const a = idx[0], z = idx[idx.length - 1];
-    add('penting', 'Uraian pekerjaan', `Uraian pekerjaan di spek (${uraianAsli.length} item) berbeda dengan isian aplikasi (${URAIAN_OVR.length} item).`, a, undefined, { edit: false, fix: [{ label: `Ganti daftar uraian pekerjaan: ${URAIAN_OVR.join('; ')}`, rec: true, ops: [{ t: 'section', i: a, from: paras[a].ei, to: paras[z].ei + 1, h: -1, b: a, keepNum: false, text: URAIAN_OVR.join('\n') }] }] });
+    add('penting', 'Uraian pekerjaan', `Uraian pekerjaan di spek ada ${uraianAsli.length} item, sedangkan di isian aplikasi ${URAIAN_OVR.length} item.`, a, undefined, { edit: false, fix: [{ label: `Ganti daftar uraian pekerjaan: ${URAIAN_OVR.join('; ')}`, rec: true, ops: [{ t: 'section', i: a, from: paras[a].ei, to: paras[z].ei + 1, h: -1, b: a, keepNum: false, text: URAIAN_OVR.join('\n') }] }] });
   })();
 
   // 20. Nilai HPS sesuai isian / FISIK MURNI
@@ -1750,7 +1750,7 @@ function analyze(model, opt = {}) {
       const kur = m[3].match(/\(\s*([^)]*)\)/);
       if (kur) ops.push(RE(i, kur[1].trim(), ter));
       else { const pg = paras.find(q => q.tbl < 0 && /^\s*pagu/i.test(q.text) && /\(\s*[A-Za-z]/.test(q.text)); ops[0] = RE(i, new RegExp(`${escRe(m[2])}(?![\\s\\S]*\\d)`), baru + (pg && /\(\s{1,}/.test(pg.text) ? ` ( ${ter} )` : ` (${ter})`)); }
-      add('kritis', 'HPS', `Nilai HPS di spek Rp${m[2]} berbeda dengan HPS paket Rp${baru}.`, i, undefined, { edit: false, fix: [{ label: `Ganti HPS menjadi Rp${baru}${kur ? ' beserta terbilangnya' : ''}`, rec: true, ops }] });
+      add('kritis', 'HPS', `Nilai HPS di spek Rp${m[2]}, sedangkan HPS paket Rp${baru}.`, i, undefined, { edit: false, fix: [{ label: `Ganti HPS menjadi Rp${baru}${kur ? ' beserta terbilangnya' : ''}`, rec: true, ops }] });
     });
   })();
 
@@ -1768,8 +1768,8 @@ function analyze(model, opt = {}) {
     const kalimat = sbuFM ? (sbuFM.match(/subklasifikasi[\s\S]*$/i) || [''])[0].replace(/^subklasifikasi/i, 'Subklasifikasi').trim() : '';
     const lama = blokS.find(j => /peraturan\s+menteri\s+PU[^.]*?(19|8)\s+tahun\s+(2014|2022)|permen\s*PU(PR)?\s*(19\/2014|8\/2022)|PUPR?\s*(nomor|no\.?)?\s*(19|8)\s+tahun\s+(2014|2022)/i.test(paras[j].text));
     const salah = [];
-    if (target.length && (ada.length !== target.length || ada.some(k => !target.includes(k)))) salah.push(`subklasifikasi di spek ${ada.join(', ') || 'tidak tercantum'}, FISIK MURNI ${target.join(' atau ')}`);
-    if (lama != null) salah.push('masih merujuk Peraturan Menteri PU 19/2014 (sudah diganti)');
+    if (target.length && (ada.length !== target.length || ada.some(k => !target.includes(k)))) salah.push(`Subklasifikasi :: di spek ${ada.join(', ') || 'tidak tercantum'}, sedangkan di FISIK MURNI ${target.join(' atau ')}`);
+    if (lama != null) salah.push('Dasar aturan :: masih merujuk Peraturan Menteri PU 19/2014, sedangkan aturan ini sudah diganti');
     const sub = blokS.find(j => j !== iS && kode(paras[j].text).length) ?? blokS.find(j => kode(paras[j].text).length) ?? (lama != null ? lama : null);
     const ops = [];
     const opsi = blokS.filter(j => j !== iS && (kode(paras[j].text).length || /SBU\s+ketentuan|\bklasifikasi\b/i.test(paras[j].text)));
@@ -1783,10 +1783,10 @@ function analyze(model, opt = {}) {
       const kb = (sbuFM ? [...sbuFM.matchAll(/KBLI\s*(\d{5})/g)].map(m => m[1]) : (target.length ? target : ada).map(k => KBLI[k]).filter(Boolean));
       const kbN = [...paras[iN].text.matchAll(/KBLI\s*[–-]?\s*(\d{5})/gi)].map(m => m[1]);
       const NM = { 41011: 'Konstruksi Gedung Hunian', 41012: 'Konstruksi Gedung Perkantoran', 41013: 'Konstruksi Gedung Industri', 41014: 'Konstruksi Gedung Perbelanjaan', 41015: 'Konstruksi Gedung Kesehatan', 41016: 'Konstruksi Gedung Pendidikan', 41017: 'Konstruksi Gedung Penginapan', 41018: 'Konstruksi Gedung Tempat Hiburan dan Olahraga', 41019: 'Konstruksi Gedung Lainnya', 43305: 'Pertamanan' };
-      if (kb.length && kbN.length && (kbN.some(k => !kb.includes(k)) || kb.some(k => !kbN.includes(k)))) { salah.push(`KBLI di perizinan ${kbN.join(', ')}, seharusnya ${kb.join(' atau ')}`); ops.push(RE(iN, /KBLI\s*[–-]?\s*\d{5}[^()]*?(?=\s*\(|\s*$|\.\s*$)/i, kb.map(k => `KBLI ${k} ${NM[k] || ''}`.trim()).join(' atau '))); }
+      if (kb.length && kbN.length && (kbN.some(k => !kb.includes(k)) || kb.some(k => !kbN.includes(k)))) { salah.push(`KBLI di perizinan :: di spek ${kbN.join(', ')}, sedangkan seharusnya ${kb.join(' atau ')}`); ops.push(RE(iN, /KBLI\s*[–-]?\s*\d{5}[^()]*?(?=\s*\(|\s*$|\.\s*$)/i, kb.map(k => `KBLI ${k} ${NM[k] || ''}`.trim()).join(' atau '))); }
     }
     if (!salah.length) return;
-    add('penting', 'SBU', `Persyaratan SBU belum sesuai: ${salah.join('; ')}.`, sub ?? iS, undefined, { fix: ops.length ? [{ label: kalimat ? `Samakan SBU dengan FISIK MURNI: ${kalimat}` : 'Perbaiki KBLI perizinan', rec: true, ops }] : [], edit: false, saran: ops.length ? '' : 'Sesuaikan subklasifikasi SBU dan KBLI dengan paket (Permen PU 6/2025).' });
+    add('penting', 'SBU', `Persyaratan SBU belum sesuai: ${salah.join('; ')}${salah.length === 1 ? '; ' : ''}.`, sub ?? iS, undefined, { fix: ops.length ? [{ label: kalimat ? `Samakan SBU dengan FISIK MURNI: ${kalimat}` : 'Perbaiki KBLI perizinan', rec: true, ops }] : [], edit: false, saran: ops.length ? '' : 'Sesuaikan subklasifikasi SBU dan KBLI dengan paket (Permen PU 6/2025).' });
   })();
 
   // 18. Terbilang HPS
@@ -3302,7 +3302,7 @@ function spekCek() {
   if (!res) { box.innerHTML = ''; return; }
   let R = null; try { R = rcRes; } catch {}
   const T = spekTemuan(), IC = { ok: '✓', x: '✗', na: '–' };
-  const ring = m => { let t = String(m).replace(/\s*\("[^"]*"\)/g, '').replace(/\s*\([^()]*\)/g, ''); const [h, l] = ENGINE.pecahMsg(t); if (l && l.length && h) t = h.replace(/:$/, ''); t = t.split(/\.(\s|$)|: /)[0].replace(/\s+/g, ' ').trim(); return t.length > 90 ? t.slice(0, 88).replace(/\s\S*$/, '') + '…' : t; };
+  const ring = m => { const sd = String(m).match(/^(.+?) di spek\b.*?, sedangkan (?:di |HPS )?(RAB|DPA|FISIK MURNI|Fisik Murni|isian paket|data paket|paket|template)/); if (sd) return `${sd[1]} di spek tidak sama dengan ${sd[2]}`; let t = String(m).replace(/\s*\("[^"]*"\)/g, '').replace(/\s*\([^()]*\)/g, ''); const [h, l] = ENGINE.pecahMsg(t); if (l && l.length && h) t = h.replace(/:$/, ''); t = t.split(/\.(\s|$)|: |, sedangkan/)[0].replace(/\s+/g, ' ').trim(); return t.length > 90 ? t.slice(0, 88).replace(/\s\S*$/, '') + '…' : t; };
   const na = i => i === 0 && !curPaket ? (SRC() ? 'Belum bisa dicek: paket tidak ketemu di DPA' : 'Belum bisa dicek: data DPA belum disinkronkan') : i === 1 && !R && !T[1].length ? 'Belum bisa dicek: RAB belum diunggah' : '';
   const CL = SPEK_CEK.map(([label], i) => {
     const n = na(i), list = [...new Set(T[i].map(f => ring(f.msg)))].slice(0, 6), dulu = spekPrev && spekPrev[i];
@@ -3323,7 +3323,7 @@ function render() {
   let show = base.filter(f => !katF || (katF === '__need' ? needs(f) : f.kat === katF));
   if (mode === 'perbaiki') show = [...show.filter(needs), ...show.filter(f => !needs(f))];
   $('ttl').textContent = `Temuan (${show.length})`;
-  $('list').innerHTML = show.length ? show.map(f => `<article class="f ${f.sev}${sel[f.id] ? ' chosen' : ''}" data-id="${f.id}"><div class="h"><span class="tag sev">${f.sev[0].toUpperCase() + f.sev.slice(1)}</span><span class="tag">${esc(f.kat)}</span></div><p>${esc(f.msg)}</p>${f.kutip && !(mode === 'perbaiki' && !/[a-z]/.test(f.kutip)) ? `<blockquote class="q">${esc(f.kutip)}</blockquote>` : ''}<div class="loc">${esc(f.loc)}</div>${fxHtml(f)}</article>`).join('')
+  $('list').innerHTML = show.length ? show.map(f => `<article class="f ${f.sev}${sel[f.id] ? ' chosen' : ''}" data-id="${f.id}"><div class="h"><span class="tag sev">${f.sev[0].toUpperCase() + f.sev.slice(1)}</span><span class="tag">${esc(f.kat)}</span></div><div class="fm">${msgH(f.msg)}</div>${f.kutip && !(mode === 'perbaiki' && !/[a-z]/.test(f.kutip)) ? `<blockquote class="q">${esc(f.kutip)}</blockquote>` : ''}<div class="loc">${esc(f.loc)}</div>${fxHtml(f)}</article>`).join('')
     : `<div class="empty">Tidak ada temuan pada filter ini.</div>`;
 }
 function fxHtml(f) {
@@ -3367,7 +3367,7 @@ function openReview() {
   $('rvs').textContent = `${auto.length} perbaikan akan diterapkan. ${man.length} temuan belum diisi atau perlu dicek manual, dan akan dibiarkan.`;
   const tg = f => `<span class="tag" style="background:${f.sev === 'kritis' ? 'var(--bad);color:#fff' : f.sev === 'penting' ? 'var(--acc)' : 'var(--navy);color:#fff'}">${esc(f.kat)}</span>`;
   $('rvb').innerHTML = `<div><h3>Akan diperbaiki (${auto.length})</h3><ul>${auto.map(([f, o]) => `<li>${tg(f)}<span>${esc(o.label)}</span><small>${esc(f.loc)}</small></li>`).join('') || '<li><span>Tidak ada.</span></li>'}</ul></div>`
-    + (man.length ? `<div><h3 class="m">Dibiarkan: belum diisi atau perlu dicek manual (${man.length})</h3><ul>${man.map(f => `<li class="m">${tg(f)}<span>${esc(f.msg)}</span><button type="button" data-go="${f.id}">Lihat &amp; isi</button></li>`).join('')}</ul></div>` : '')
+    + (man.length ? `<div><h3 class="m">Dibiarkan: belum diisi atau perlu dicek manual (${man.length})</h3><ul>${man.map(f => `<li class="m">${tg(f)}<span>${esc(f.msg.replace(/ :: /g, ': '))}</span><button type="button" data-go="${f.id}">Lihat &amp; isi</button></li>`).join('')}</ul></div>` : '')
     + `<p class="note" style="margin:0">Nilai IBPRP yang dinilai ulang adalah usulan berdasarkan jenis bahayanya. Cek kembali sebelum dokumen ditetapkan.</p>`;
   $('rvapply').disabled = !srcBuf;
   $('rv').hidden = false; $('rvapply').focus();
@@ -3429,7 +3429,7 @@ $('demo').addEventListener('click', () => { srcBuf = null; model = SAMPLE; fname
 $('copy').addEventListener('click', async () => {
   if (!res) return;
   const L = ['LAPORAN KOREKSI SPESIFIKASI TEKNIS', fname, `Kritis: ${$('nk').textContent} | Penting: ${$('np').textContent} | Info: ${$('ni').textContent}`, ''];
-  res.findings.forEach((f, i) => { L.push(`${i + 1}. [${f.sev.toUpperCase()}] ${f.kat} — ${f.msg}`, `   Lokasi: ${f.loc}`); if (f.kutip) L.push('   Kutipan: ' + f.kutip.replace(/\n/g, ' / ')); L.push(''); });
+  res.findings.forEach((f, i) => { L.push(`${i + 1}. [${f.sev.toUpperCase()}] ${f.kat} — ${f.msg.replace(/ :: /g, ': ')}`, `   Lokasi: ${f.loc}`); if (f.kutip) L.push('   Kutipan: ' + f.kutip.replace(/\n/g, ' / ')); L.push(''); });
   try { await navigator.clipboard.writeText(L.join('\n')); toast('Laporan disalin. Tempel di Word atau WhatsApp.'); } catch { toast('Browser menolak menyalin.'); }
 });
 setMode(mode); run();
