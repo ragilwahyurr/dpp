@@ -2955,7 +2955,14 @@ function rabTkdn() {
 function rabBahan() { if (!rab) return null; const rt = rabTkdn(); return Object.keys(rab.spek).filter(rabPunya).concat(rt ? rt.flatMap(v => [v.material].concat(v.rabNama || [])) : []); }
 function tkdnList() { const s = SRC(); if (!s) return null; const RA = rabAlam(); return (s.tkdn || []).map(r => { const o = tkEdit[tkKey(r)] || {}; let v = Object.assign({}, r); const alam = /alam/i.test(r.status); if (alam && RA && !RA.includes(r.material)) v.skip = true; if (!alam) { if (o.pid != null) { const d = dbPick(r.material, o.pid, r.jenis); if (d) v = Object.assign(v, d); } else if (!String(r.nilai).trim()) { const d = dbPick(r.material, null, r.jenis); if (d) v = Object.assign(v, d); } const sp = spekFor(r.material, r.jenis, r.spek, o); v.spek = sp.spek; v.spekSrc = sp.src; const k = dbKey(r.material, r.jenis); if (rab && !rabPunya(k)) v.skip = true; } if (o.nilai != null) v.nilai = o.nilai; if (o.sertif != null) v.sertif = o.sertif; return v; }); }
 function tkdnExtra() { const rt = rabTkdn(); if (rt) return rt; if (!DBTK) return null; const s = SRC(), dipakai = new Set(((s && s.tkdn) || []).map(r => dbKey(r.material, r.jenis)).filter(Boolean)); return Object.keys(DBTK.m).map(k => { const d = dbPick(k, (tkEdit['*|' + k] || {}).pid); if (!d) return null; const sp = spekFor(k, '', '', tkEdit['*|' + k]); return { jenis: '*', material: k, spek: sp.spek, spekSrc: sp.src, status: 'TKDN', nilai: d.nilai, sertif: d.sertif, src: 'database TKDN Kemenperin', kunci: [], tambah: !!(rab && rabPunya(k) && !dipakai.has(k)) }; }).filter(Boolean); }
-const mcpP = (window.claude && window.claude.use) ? window.claude.use('mcp').catch(() => null) : Promise.resolve(null);
+let mcpCache = null;
+async function getMcp() {
+  if (mcpCache) return mcpCache;
+  for (let i = 0; i < 40 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 250));
+  if (!(window.claude && window.claude.use)) return null;
+  try { mcpCache = await window.claude.use('mcp'); } catch { mcpCache = null; }
+  return mcpCache;
+}
 const pl = r => r && (r.payload ?? r);
 const vals = r => { const p = pl(r); return (p && (p.values || p.content?.values)) || []; };
 function srcStatus(txt, cls) { $('sst').textContent = txt; $('sst').className = 'sst' + (cls ? ' ' + cls : ''); }
@@ -3001,9 +3008,9 @@ async function syncWeb() {
   toast(ok ? 'Data paket tersinkron' : 'Sinkronisasi gagal');
 }
 async function sync() {
-  const mcp = await mcpP;
+  const mcp = await getMcp();
   if (!mcp && WEB.ada()) return syncWeb();
-  if (!mcp) { $('srcmsg').className = 'srcmsg bad'; $('srcmsg').textContent = 'Di luar claude.ai, sinkronisasi memakai Apps Script: isi URL Apps Script dan kode rahasia di Pengaturan sumber data. Isian di bawah tetap bisa diketik manual.'; return; }
+  if (!mcp) { $('srcmsg').className = 'srcmsg bad'; $('srcmsg').textContent = (window.claude && window.claude.use) ? 'Sambungan Google Sheets belum diizinkan untuk aplikasi ini. Tekan Sinkronkan lagi, lalu pilih Izinkan bila diminta. Kalau tetap gagal, cek Google Drive dan Google Sheets sudah tersambung di claude.ai › Settings › Connectors.' : 'Aplikasi ini dibuka di luar claude.ai, jadi tidak bisa memakai sambungan Google Sheets. Buka lewat claude.ai, atau isi URL Apps Script dan kode rahasia di Pengaturan sumber data. Isian di bawah tetap bisa diketik manual.'; return; }
   $('sync').disabled = true; srcStatus('Menyinkronkan…', 'run'); $('srcmsg').className = 'srcmsg'; $('srcmsg').textContent = '';
   const out = { dpa: [], fisik: { data: [], sirup: [] }, tkdn: [], files: [], at: Date.now(), label: cfg.label }, msgs = [];
   const gv = range => mcp.callTool('Google Sheets', 'get_values', { spreadsheetId: cfg.sheet, range }, { cache: false });
@@ -3351,7 +3358,7 @@ async function kirimFM() {
   if (!model || !res) return;
   const baris = P?.barisFM;
   if (!baris) { m.className = 'srcmsg bad'; m.textContent = 'Belum terkirim: paket ini belum ada di sheet DATA FISIK MURNI. Tambahkan dulu baris paketnya di sheet, Sinkronkan, lalu klik Perbaiki lagi.'; return; }
-  const mcp = await mcpP;
+  const mcp = await getMcp();
   if (!mcp && !WEB.ada()) { m.className = 'srcmsg bad'; m.textContent = 'Belum terkirim ke FISIK MURNI: di luar claude.ai, isi URL Apps Script dan kode rahasia di Pengaturan sumber data.'; return; }
   m.className = 'srcmsg'; m.textContent = `Mengirim ke FISIK MURNI baris ${baris}…`;
   const ur = (res.meta.uraianPakai || []).slice(0, 15); while (ur.length < 15) ur.push('');
