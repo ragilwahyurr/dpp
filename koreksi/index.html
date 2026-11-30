@@ -2976,26 +2976,44 @@ function errText(e, srv) {
   return `${srv}: ${e && e.message || 'gagal dihubungi'}.`;
 }
 const WEB = {
-  ada: () => /^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.webapp || ''),
+  ada: () => /^https:\/\/script\.google(usercontent)?\.com\/.+\/(exec|dev)(\?.*)?$/.test(cfg.webapp || ''),
   async get(params) {
     const u = new URL(cfg.webapp); Object.entries(Object.assign({ kunci: cfg.kunci || '' }, params)).forEach(([k, v]) => u.searchParams.set(k, v));
-    const r = await fetch(u.toString(), { redirect: 'follow' }); const j = await r.json(); if (!j.ok) throw new Error(j.pesan || 'Apps Script menolak permintaan'); return j;
+    let r; try { r = await fetch(u.toString(), { redirect: 'follow' }); } catch (e) { throw new Error('Tidak bisa menghubungi Apps Script. Cek internet, dan pastikan URL yang ditempel adalah URL aplikasi web berakhiran /exec'); }
+    return WEB.baca(r);
+  },
+  async baca(r) {
+    const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {}
+    if (!j) {
+      if (/accounts\.google\.com|ServiceLogin|signin/i.test(t)) throw new Error('Apps Script meminta login. Di Deploy › Kelola deployment, ubah "Yang memiliki akses" menjadi "Siapa saja" (bukan "Siapa saja yang memiliki akun Google"), lalu simpan');
+      if (/Script function not found|doGet|doPost/i.test(t)) throw new Error('Fungsi doGet tidak ditemukan. Pastikan seluruh isi skrip sudah ditempel dan disimpan, lalu Deploy › Kelola deployment › Edit › Versi baru');
+      if (/maximum execution time|waktu eksekusi/i.test(t)) throw new Error('Apps Script melewati batas waktu 6 menit. Pakai skrip versi 2 (PDF dibaca satu per satu)');
+      if (/authoriz|izin|permission/i.test(t)) throw new Error('Apps Script belum diberi izin. Buka editor Apps Script, jalankan fungsi doGet sekali lalu Izinkan, kemudian deploy ulang');
+      throw new Error('Balasan Apps Script bukan data (HTTP ' + r.status + '). Cek URL /exec dan deploy ulang skripnya');
+    }
+    if (!j.ok) throw new Error(j.pesan || 'Apps Script menolak permintaan'); return j;
   },
   async post(body) {
     const r = await fetch(cfg.webapp, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ kunci: cfg.kunci || '', sheet: cfg.sheet }, body)) });
-    const j = await r.json(); if (!j.ok) throw new Error(j.pesan || 'Apps Script menolak permintaan'); return j;
+    return WEB.baca(r);
   }
 };
-$('cfTest').addEventListener('click', async () => { const m = $('cfMsg'); if (!WEB.ada()) { m.className = 'srcmsg bad'; m.textContent = 'Isi URL Apps Script dulu (berakhiran /exec).'; return; } m.className = 'srcmsg'; m.textContent = 'Menghubungi Apps Script…'; try { await WEB.get({ aksi: 'ping' }); m.textContent = 'Tersambung ke Apps Script.'; } catch (e) { m.className = 'srcmsg bad'; m.textContent = 'Gagal: ' + (e.message || e) + '. Cek URL, kode rahasia, dan akses deployment "Siapa saja".'; } });
+$('cfTest').addEventListener('click', async () => { const m = $('cfMsg'); if (!WEB.ada()) { m.className = 'srcmsg bad'; m.textContent = cfg.webapp ? 'URL belum benar. Yang ditempel harus URL aplikasi web dari Deploy (https://script.google.com/macros/s/…/exec), bukan alamat editor Apps Script.' : 'Isi URL Apps Script dulu (berakhiran /exec).'; return; } m.className = 'srcmsg'; m.textContent = 'Menghubungi Apps Script…'; try { const j = await WEB.get({ aksi: 'ping', sheet: cfg.sheet, folder: cfg.folder }); const c = j.cek || []; m.className = c.some(x => /tidak|BELUM/.test(x)) ? 'srcmsg bad' : 'srcmsg'; m.textContent = 'Tersambung ke Apps Script' + (j.versi ? ' (skrip versi ' + j.versi + ')' : ' (skrip versi lama, sebaiknya diganti versi 2)') + '. ' + c.join(' · '); } catch (e) { m.className = 'srcmsg bad'; m.textContent = 'Gagal: ' + (e.message || e) + '.'; } });
 async function syncWeb() {
   $('sync').disabled = true; srcStatus('Menyinkronkan lewat Apps Script…', 'run'); $('srcmsg').className = 'srcmsg'; $('srcmsg').textContent = 'Membaca spreadsheet dan PDF DPA. Sinkron pertama bisa sampai 1–2 menit.';
   const out = { dpa: [], fisik: { data: [], sirup: [] }, tkdn: [], files: [], at: Date.now(), label: cfg.label, via: 'Apps Script' }, msgs = [];
   try {
-    const j = await WEB.get({ aksi: 'sync', sheet: cfg.sheet, folder: cfg.folder }), V = j.values || {};
+    let j = await WEB.get({ aksi: 'sync', sheet: cfg.sheet, folder: cfg.folder, daftarSaja: '1' }), V = j.values || {};
+    let pdf = j.pdf || [];
+    if (!pdf.length && cfg.folder) {
+      let D = null; try { D = await WEB.get({ aksi: 'daftar', sheet: cfg.sheet, folder: cfg.folder }); } catch (e) { if (!/tidak dikenal/i.test(e.message)) msgs.push('Daftar PDF DPA: ' + e.message + '.'); }
+      if (D) { const L = D.pdf || []; for (let i = 0; i < L.length; i++) { $('srcmsg').textContent = `Membaca PDF DPA ${i + 1} dari ${L.length}: ${L[i].title}${L[i].cache ? '' : ' (pertama kali, agak lama)'}…`; try { pdf.push(await WEB.get({ aksi: 'pdf', sheet: cfg.sheet, folder: cfg.folder, id: L[i].id })); } catch (e) { msgs.push(`PDF "${L[i].title}": ${e.message}.`); } } }
+      else { j = await WEB.get({ aksi: 'sync', sheet: cfg.sheet, folder: cfg.folder }); V = j.values || V; pdf = j.pdf || []; }
+    }
     if (V.tkdb) out.tkdbRows = V.tkdb;
     out.fisik = ENGINE.parseFisikMurni(V.data || [], V.sirup || [], V.alat || []);
     if (V.template) out.tkdn = ENGINE.parseTemplateTKDN(V.template);
-    (j.pdf || []).forEach(f => { const e = ENGINE.parseDPA(f.text || '', cfg.label); out.dpa.push(...e); out.files.push({ title: f.title, n: e.length }); });
+    pdf.forEach(f => { const e = ENGINE.parseDPA(f.text || '', cfg.label); out.dpa.push(...e); out.files.push({ title: f.title, n: e.length }); });
     if (!out.dpa.length) { const lama = SRC(); if (lama && lama.dpa && lama.dpa.length) { out.dpa = lama.dpa; msgs.push('Isi PDF DPA belum terbaca lewat Apps Script; data DPA sebelumnya tetap dipakai.'); } }
     msgs.push(...(j.pesan || []));
   } catch (e) { msgs.push('Apps Script: ' + (e.message || e)); }
@@ -3008,6 +3026,7 @@ async function syncWeb() {
   toast(ok ? 'Data paket tersinkron' : 'Sinkronisasi gagal');
 }
 async function sync() {
+  if (!(window.claude && window.claude.use) && WEB.ada() && !/claude\.ai|claudeusercontent/.test(location.hostname)) return syncWeb();
   const mcp = await getMcp();
   if (!mcp && WEB.ada()) return syncWeb();
   if (!mcp) { $('srcmsg').className = 'srcmsg bad'; $('srcmsg').textContent = (window.claude && window.claude.use) ? 'Sambungan Google Sheets belum diizinkan untuk aplikasi ini. Tekan Sinkronkan lagi, lalu pilih Izinkan bila diminta. Kalau tetap gagal, cek Google Drive dan Google Sheets sudah tersambung di claude.ai › Settings › Connectors.' : 'Aplikasi ini dibuka di luar claude.ai, jadi tidak bisa memakai sambungan Google Sheets. Buka lewat claude.ai, atau isi URL Apps Script dan kode rahasia di Pengaturan sumber data. Isian di bawah tetap bisa diketik manual.'; return; }
