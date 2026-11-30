@@ -1843,7 +1843,9 @@ function analyze(model, opt = {}) {
   const ord = { kritis: 0, penting: 1, info: 2 };
   F.sort((a, b) => ord[a.sev] - ord[b.sev] || a.i - b.i);
   F.forEach((f, k) => f.id = k);
-  return { findings: F, meta: { uraian: uraianAsli.slice(), uraianPakai: uraianPekerjaan(paras).slice(), namaPaket, paket: PK, tkdnJenis: TP ? TP.jenis : '', tkdnList, judul: judul.replace(/\s+/g, ' ').trim().slice(0, 160), paragraf: paras.filter(p => p.tbl < 0).length, tabel: tables.length, hps, pagu, kataLuar } };
+  const masaSpek = (() => { const ambil = re => { for (const p of paras) { if (p.tbl >= 0) continue; const m = p.text.match(re); if (m) { const n = +m[1], st = (m[3] || 'hari').toLowerCase(); return st === 'bulan' ? n * 30 : n; } } return 0; };
+    return { pel: ambil(/masa\s+pelaksanaan[^\d]{0,30}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)(?:\s+kalender)?/i) || ambil(/(?:jangka\s+waktu|waktu\s+pelaksanaan|dilaksanakan\s+(?:dalam|selama))[^.]{0,120}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari)\s+kalender/i) || ambil(/(?:jangka\s+waktu|waktu\s+pelaksanaan|dilaksanakan\s+(?:dalam|selama))[^.\d]{0,60}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)/i), pem: ambil(/masa\s+(?:waktu\s+)?pemeliharaan[^\d]{0,40}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)(?:\s+kalender)?/i) }; })();
+  return { findings: F, meta: { masaSpek, uraian: uraianAsli.slice(), uraianPakai: uraianPekerjaan(paras).slice(), namaPaket, paket: PK, tkdnJenis: TP ? TP.jenis : '', tkdnList, judul: judul.replace(/\s+/g, ' ').trim().slice(0, 160), paragraf: paras.filter(p => p.tbl < 0).length, tabel: tables.length, hps, pagu, kataLuar } };
 }
 
 /*RAB*/
@@ -3376,6 +3378,9 @@ function run() {
   curPaket = paketFor(r0.meta.namaPaket);
   if (rabSheets) rabPakai(curPaket?.nama || r0.meta.namaPaket);
   if (curPaket && !curPaket.hps && r0.meta.hps) { curPaket.hps = r0.meta.hps; curPaket.hpsSrc = 'dari spek'; }
+  if (curPaket) { const MS = r0.meta.masaSpek || {};
+    if (!paketEdit.masa && MS.pel) { const fm = parseInt(curPaket.masa) || 0; curPaket.masa = String(MS.pel); curPaket.masaSrc = 'dari spek' + (fm && fm !== MS.pel ? ` · Fisik Murni ${fm} hari` : ''); }
+    if (!paketEdit.pelihara && MS.pem) { const fm = parseInt(curPaket.pelihara) || 0; curPaket.pelihara = String(MS.pem); curPaket.pelSrc = 'dari spek' + (fm && fm !== MS.pem ? ` · Fisik Murni ${fm} hari` : ''); } }
   if (uraianEdit[urKey()]) opt.uraian = uraianEdit[urKey()];
   opt.paket = curPaket; opt.tkdn = tkdnList(); opt.tkdnExtra = tkdnExtra(); opt.alat = alatFor(r0.meta, curPaket); opt.masa = { pel: parseInt(curPaket?.masa) || 0, pem: parseInt(curPaket?.pelihara) || 0 }; opt.rabBahan = rabBahan(); opt.rabAlam = rabAlam();
   res = (curPaket || opt.tkdn) ? ENGINE.analyze(model, opt) : r0;
