@@ -3125,7 +3125,7 @@ function rabPakai(nm0) {
   const m = $('rabmsg'), nm = nm0 || ($('pNama') && $('pNama').value) || '';
   const r = ENGINE.rabSpek(rabSheets, nm), spek = r.spek, n = Object.keys(spek).length;
   rab = { nama: rabNama, spek, sheets: rabSheets.length };
-  m.className = 'srcmsg'; m.innerHTML = `RAB <b>${esc(rabNama)}</b> terbaca${r.pakai.length ? ` dari sheet <b>${r.pakai.map(esc).join(', ')}</b>` : ''}${r.judul ? ` (${esc(r.judul)})` : ''}. ${n} jenis bahan: ${Object.keys(spek).map(esc).join(', ') || '-'}.`;
+  m.className = 'srcmsg'; m.innerHTML = '';
 }
 async function loadRab(f) {
   const m = $('rabmsg'); if (!f) return;
