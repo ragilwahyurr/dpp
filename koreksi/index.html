@@ -1223,7 +1223,13 @@ function analyze(model, opt = {}) {
   const full = paras.map(p => p.text).join('\n');
   const judul = paras.slice(0, 12).map(p => p.text).join(' ');
 
-  const namaPaket = ((paras.slice(0, 20).find(p => p.tbl < 0 && p.text.trim().length >= 12 && p.text.trim().length <= 200 && p.text.trim() === p.text.trim().toUpperCase() && /PEMBANGUNAN|REHABILITASI|PEMASANGAN|PENINGKATAN|LANJUTAN|PEMELIHARAAN|RENOVASI|PENATAAN|PENGADAAN|PERBAIKAN/.test(p.text) && !/SPESIFIKASI|DINAS|PEMERINTAH/.test(p.text)) || {}).text || '').replace(/\s+/g, ' ').trim();
+  const namaPaket = ((paras.slice(0, 20).find(p => p.tbl < 0 && p.text.trim().length >= 12 && p.text.trim().length <= 200 && p.text.trim() === p.text.trim().toUpperCase() && /PEMBANGUNAN|REHABILITASI|PEMASANGAN|PENINGKATAN|LANJUTAN|PEMELIHARAAN|RENOVASI|PENATAAN|PENGADAAN|PERBAIKAN/.test(p.text) && !/SPESIFIKASI|DINAS|PEMERINTAH/.test(p.text)) || {}).text || '').replace(/\s+/g, ' ').trim() || (() => {
+    const KW = /pembangunan|rehabilitasi|pemasangan|peningkatan|lanjutan|pemeliharaan|renovasi|penataan|pengadaan|perbaikan|rehab\b/i;
+    for (const p of paras.slice(0, 90)) { if (p.tbl >= 0) continue; const m = p.text.match(/^\s*(?:nama\s+paket(?:\s+pekerjaan)?|nama\s+pekerjaan|paket\s+pekerjaan|pekerjaan|kegiatan\s+pekerjaan)\s*:\s*(.{8,200})$/i); if (m && KW.test(m[1])) return m[1].replace(/\s+/g, ' ').trim(); }
+    const i = paras.slice(0, 12).findIndex(p => /^\s*spesifikasi\s+teknis/i.test(p.text));
+    if (i >= 0) for (const p of paras.slice(i + 1, i + 4)) { const t = p.text.replace(/\s+/g, ' ').trim(); if (p.tbl < 0 && t.length >= 12 && t.length <= 200 && KW.test(t) && !/dinas|pemerintah/i.test(t)) return t; }
+    return '';
+  })();
   const isMAK = t => /Mata Anggaran|\bMAK\b/i.test(t), isRUP = t => /Kode\s*RUP/i.test(t);
   // 1. Placeholder
   const PH = /\.{5,}|…{2,}|\[(DATA TIDAK TERSEDIA|CEK SERTIFIKAT|SESUAI RAB|ISI[^\]]*)\]|\bx{3,}\b|\bTBD\b/i;
@@ -3504,7 +3510,7 @@ async function load(file) {
   $('err').style.display = 'none';
   if (!/\.docx$/i.test(file.name)) { showErr('File harus berformat .docx. Untuk file .doc, simpan ulang sebagai .docx di Word.'); return; }
   if (typeof DecompressionStream === 'undefined') { showErr('Browser ini belum mendukung pembacaan .docx. Gunakan Chrome, Edge, atau Safari versi terbaru.'); return; }
-  try { const buf = await file.arrayBuffer(); model = await ENGINE.parseDocx(buf.slice(0)); srcBuf = buf; spekPrev = null; baseName = file.name; fname = file.name; kataManual = false; run(); toast('Selesai diperiksa'); }
+  try { const buf = await file.arrayBuffer(); model = await ENGINE.parseDocx(buf.slice(0)); srcBuf = buf; spekPrev = null; paketPick = ''; paketEdit = {}; baseName = file.name; fname = file.name; kataManual = false; run(); toast('Selesai diperiksa'); }
   catch (e) { showErr(e.message || 'File tidak bisa dibaca.'); }
 }
 const showErr = m => { $('err').textContent = m; $('err').style.display = 'block'; };
