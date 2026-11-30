@@ -1190,14 +1190,14 @@ const KATA_GEDUNG = ['atap', 'kusen', 'plafond', 'plafon', 'keramik', 'pengecata
 /* ---------- Analisis ---------- */
 let URAIAN_OVR = null;
 function uraianIdx(paras) {
-  const ui = paras.findIndex(p => p.tbl < 0 && /(item|uraian|jenis)\s+pekerjaan[^.]{0,40}(berikut|meliputi)|pekerjaan\s+yang\s+(akan\s+)?dilaksanakan[^:]{0,200}(antara\s+lain|meliputi|sebagai\s+berikut)/i.test(p.text)), idx = []; let nid = null;
+  const ui = paras.findIndex(p => p.tbl < 0 && /(item|uraian|jenis)\s+pekerjaan[^.]{0,40}(berikut|meliputi)|lingkup\s+pekerjaan[^.]{0,40}(antara\s+lain|meliputi|sebagai\s+berikut)|pekerjaan\s+yang\s+(akan\s+)?dilaksanakan[^:]{0,200}(antara\s+lain|meliputi|sebagai\s+berikut)/i.test(p.text)), idx = []; let nid = null;
   if (ui >= 0) for (let k = ui + 1; k < paras.length && k < ui + 40; k++) { const p = paras[k], t = p.text.replace(/\s+/g, ' ').trim(); if (!t) continue; const kapital = /^[A-Z0-9 &(),\/.\-]+$/.test(t) && /[A-Z]{4}/.test(t); if (p.tbl >= 0 || !p.num || t.length > 90 || (!kapital && (p.lvl <= paras[ui].lvl || (idx.length && p.nid !== nid)))) break; if (!idx.length) nid = p.nid; idx.push(k); }
   return idx;
 }
 function uraianPekerjaan(paras) {
   if (URAIAN_OVR && URAIAN_OVR.length) return URAIAN_OVR.slice();
   const ui = paras.findIndex(p => p.tbl < 0 && /(item|uraian|jenis)\s+pekerjaan[^.]{0,40}(berikut|meliputi)|pekerjaan\s+yang\s+(akan\s+)?dilaksanakan[^:]{0,200}(antara\s+lain|meliputi|sebagai\s+berikut)/i.test(p.text)), items = [];
-  if (ui >= 0) for (let k = ui + 1; k < paras.length && k < ui + 40; k++) { const p = paras[k], t = p.text.replace(/\s+/g, ' ').trim(); if (!t) continue; const kapital = /^[A-Z0-9 &(),\/.\-]+$/.test(t) && /[A-Z]{4}/.test(t); if (p.tbl >= 0 || !p.num || t.length > 90 || (!kapital && (p.lvl <= paras[ui].lvl || (items.length && p.nid !== items.nid)))) break; if (!items.length) items.nid = p.nid; items.push(t); }
+  if (ui >= 0) for (let k = ui + 1; k < paras.length && k < ui + 40; k++) { const p = paras[k], t = p.text.replace(/\s+/g, ' ').trim(); if (!t) continue; const kapital = /^[A-Z0-9 &(),\/.\-]+$/.test(t) && /[A-Z]{4}/.test(t); if (p.tbl >= 0 || !p.num || t.length > 90 || (!kapital && ((p.lvl <= paras[ui].lvl && (p.nid === paras[ui].nid || !/:\s*$/.test(paras[ui].text.trim()))) || (items.length && p.nid !== items.nid)))) break; if (!items.length) items.nid = p.nid; items.push(t); }
   return items;
 }
 function isFootRow(r, head) { const t = r.join(' '); return /\b(total|jumlah|rata-rata)\b|%\s*tkdn/i.test(t) || (r.length < head.length && r.length <= 3 && /\d/.test(t)); }
@@ -1845,7 +1845,8 @@ function analyze(model, opt = {}) {
   F.forEach((f, k) => f.id = k);
   const masaSpek = (() => { const ambil = re => { for (const p of paras) { if (p.tbl >= 0) continue; const m = p.text.match(re); if (m) { const n = +m[1], st = (m[3] || 'hari').toLowerCase(); return st === 'bulan' ? n * 30 : n; } } return 0; };
     return { pel: ambil(/masa\s+pelaksanaan[^\d]{0,30}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)(?:\s+kalender)?/i) || ambil(/(?:jangka\s+waktu|waktu\s+pelaksanaan|dilaksanakan\s+(?:dalam|selama))[^.]{0,120}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari)\s+kalender/i) || ambil(/(?:jangka\s+waktu|waktu\s+pelaksanaan|dilaksanakan\s+(?:dalam|selama))[^.\d]{0,60}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)/i), pem: ambil(/masa\s+(?:waktu\s+)?pemeliharaan[^\d]{0,40}?(\d+)\s*(?:\(\s*([^)]*?)\s*\))?\s*(hari|bulan)(?:\s+kalender)?/i) }; })();
-  return { findings: F, meta: { masaSpek, uraian: uraianAsli.slice(), uraianPakai: uraianPekerjaan(paras).slice(), namaPaket, paket: PK, tkdnJenis: TP ? TP.jenis : '', tkdnList, judul: judul.replace(/\s+/g, ' ').trim().slice(0, 160), paragraf: paras.filter(p => p.tbl < 0).length, tabel: tables.length, hps, pagu, kataLuar } };
+  const sbuSpek = (() => { const kd = t => /\b(BG|PB)\s*0*\d{1,3}\b/.test(t); const iS = paras.findIndex(p => p.tbl < 0 && /sertifikat\s+badan\s+usaha|\bSBU\b/i.test(p.text)); if (iS < 0) return ''; for (let j = iS; j < paras.length && j < iS + 6; j++) { const t = paras[j].text.replace(/\s+/g, ' ').trim(); if (paras[j].tbl < 0 && kd(t)) return t.replace(/[;,]?\s*(dan|atau)?\s*$/i, '').replace(/\s*sesuai\s+Peraturan[\s\S]*$/i, '').trim(); } return ''; })();
+  return { findings: F, meta: { masaSpek, sbuSpek, uraian: uraianAsli.slice(), uraianPakai: uraianPekerjaan(paras).slice(), namaPaket, paket: PK, tkdnJenis: TP ? TP.jenis : '', tkdnList, judul: judul.replace(/\s+/g, ' ').trim().slice(0, 160), paragraf: paras.filter(p => p.tbl < 0).length, tabel: tables.length, hps, pagu, kataLuar } };
 }
 
 /*RAB*/
@@ -3336,9 +3337,10 @@ const urKey = () => fname || '-';
 function fillUraian(meta, P) {
   const ta = $('pUr'); if (document.activeElement === ta) return;
   const ed = uraianEdit[urKey()], spek = meta.uraian || [];
-  const list = ed || (spek.length ? spek : (P?.uraianFM || []));
+  let R = null; try { R = rcRes; } catch {} const rabU = (R && R.meta && R.meta.items ? [...new Set(R.meta.items.map(x => x.seksi).filter(Boolean))] : []);
+  const list = ed || (spek.length ? spek : rabU.length ? rabU : (P?.uraianFM || []));
   ta.value = list.join('\n'); ta.rows = Math.min(16, Math.max(4, list.length + 1)); ta.classList.toggle('chg', !!ed);
-  $('sUr').textContent = ed ? 'isian' : spek.length ? 'dari spek teknis' : (P?.uraianFM?.length ? 'Fisik Murni' : '');
+  $('sUr').textContent = ed ? 'isian' : spek.length ? 'dari spek teknis' : rabU.length ? 'dari RAB' : (P?.uraianFM?.length ? 'Fisik Murni' : '');
 }
 $('pUr').addEventListener('change', e => { const l = e.target.value.split(/\n/).map(s => s.replace(/^\s*([-•*]|\d+[.)]|[a-z][.)])\s+/i, '').trim()).filter(Boolean); const spek = (res && res.meta.uraian) || []; if (l.join('|') === spek.join('|')) delete uraianEdit[urKey()]; else uraianEdit[urKey()] = l; try { localStorage.setItem('spek-uraian', JSON.stringify(uraianEdit)); } catch {} run(); });
 $('urReset').addEventListener('click', () => { delete uraianEdit[urKey()]; try { localStorage.setItem('spek-uraian', JSON.stringify(uraianEdit)); } catch {} run(); toast('Uraian kembali sesuai spek'); });
@@ -3380,6 +3382,7 @@ function run() {
   if (curPaket && !curPaket.hps && r0.meta.hps) { curPaket.hps = r0.meta.hps; curPaket.hpsSrc = 'dari spek'; }
   if (curPaket) { const MS = r0.meta.masaSpek || {};
     if (!paketEdit.masa && MS.pel) { const fm = parseInt(curPaket.masa) || 0; curPaket.masa = String(MS.pel); curPaket.masaSrc = 'dari spek' + (fm && fm !== MS.pel ? ` · Fisik Murni ${fm} hari` : ''); }
+    const SB = r0.meta.sbuSpek; if (!paketEdit.sbu && SB) { const k = t => (String(t || '').match(/\b(BG|PB)\s*0*\d{1,3}\b/g) || []).map(x => x.replace(/\s+/g, '')).sort().join('+'); const fm = curPaket.sbu || ''; curPaket.sbu = SB; curPaket.sbuSrc = 'dari spek' + (fm && k(fm) !== k(SB) ? ` · Fisik Murni ${(fm.match(/\b(BG|PB)\s*0*\d{1,3}\b/g) || []).join(', ')}` : ''); }
     if (!paketEdit.pelihara && MS.pem) { const fm = parseInt(curPaket.pelihara) || 0; curPaket.pelihara = String(MS.pem); curPaket.pelSrc = 'dari spek' + (fm && fm !== MS.pem ? ` · Fisik Murni ${fm} hari` : ''); } }
   if (uraianEdit[urKey()]) opt.uraian = uraianEdit[urKey()];
   opt.paket = curPaket; opt.tkdn = tkdnList(); opt.tkdnExtra = tkdnExtra(); opt.alat = alatFor(r0.meta, curPaket); opt.masa = { pel: parseInt(curPaket?.masa) || 0, pem: parseInt(curPaket?.pelihara) || 0 }; opt.rabBahan = rabBahan(); opt.rabAlam = rabAlam();
@@ -3408,7 +3411,7 @@ function spekCek() {
   if (!res) { box.innerHTML = ''; return; }
   let R = null; try { R = rcRes; } catch {}
   const T = spekTemuan(), IC = { ok: '✓', x: '✗', na: '–' };
-  const ring = m => { const sd = String(m).match(/^(.+?) di spek\b.*?, sedangkan (?:di |HPS )?(RAB|DPA|FISIK MURNI|Fisik Murni|isian paket|data paket|paket|template)/); if (sd) return `${sd[1]} di spek tidak sama dengan ${sd[2]}`; let t = String(m).replace(/\s*\("[^"]*"\)/g, '').replace(/\s*\([^()]*\)/g, ''); const [h, l] = ENGINE.pecahMsg(t); if (l && l.length && h) t = h.replace(/:$/, ''); t = t.split(/\.(\s|$)|: |, sedangkan/)[0].replace(/\s+/g, ' ').trim(); return t.length > 90 ? t.slice(0, 88).replace(/\s\S*$/, '') + '…' : t; };
+  const ring = m => { const sd = / :: /.test(m) ? null : String(m).match(/^(.+?) di spek\b.*?, sedangkan (?:di |HPS )?(RAB|DPA|FISIK MURNI|Fisik Murni|isian paket|data paket|paket|template)/); if (sd) return `${sd[1]} di spek tidak sama dengan ${sd[2]}`; let t = String(m).replace(/\s*\("[^"]*"\)/g, '').replace(/\s*\([^()]*\)/g, ''); const [h, l] = ENGINE.pecahMsg(t); if (l && l.length && h) t = h.replace(/:$/, ''); t = t.split(/\.(\s|$)|: |, sedangkan/)[0].replace(/\s+/g, ' ').trim(); return t.length > 90 ? t.slice(0, 88).replace(/\s\S*$/, '') + '…' : t; };
   const na = i => i === 0 && !curPaket ? (SRC() ? 'Belum bisa dicek: paket tidak ketemu di DPA' : 'Belum bisa dicek: data DPA belum disinkronkan') : i === 1 && !R && !T[1].length ? 'Belum bisa dicek: RAB belum diunggah' : '';
   const CL = SPEK_CEK.map(([label], i) => {
     const n = na(i), list = [...new Set(T[i].map(f => ring(f.msg)))].slice(0, 6), dulu = spekPrev && spekPrev[i];
