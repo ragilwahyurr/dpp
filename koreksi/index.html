@@ -2919,7 +2919,7 @@ function rabPunya(k) {
   const re = ENGINE.RAB_KUNCI[k]; if (!re) return true;
   return rows.some(x => x.kat && re.test(String(x.kat))) || (k === 'Cat Tembok' && rows.some(x => /^cat\b/i.test(nmRab(x)) && [x.namaAn].concat(x.anList || []).some(a => /tembok|dinding|plafon|plafond|beton|bata/i.test(String(a || '')))));
 }
-const ALAM_RE = { 'batu gunung': /batu\s*(gunung|kali|belah)/i, 'batu pecah': /batu\s*pecah|split|kerikil|koral|agregat kasar/i, 'pasir pasang': /pasir\s*pasang/i, 'pasir beton': /pasir\s*(beton|cor)|agregat halus/i, 'pasir urug': /pasir\s*urug/i, 'tanah urug': /tanah\s*(urug|timbun|biasa|liat)/i, 'sirtu': /sirtu/i };
+const ALAM_RE = { 'batu gunung': /batu\s*(gunung|kali|belah)/i, 'batu pecah': /batu\s*pecah|split|kerikil|koral|agregat kasar/i, 'pasir pasang': /pasir\s*pasang/i, 'pasir beton': /pasir\s*(beton|cor)|agregat halus/i, 'pasir urug': /pasir\s*urug/i, 'tanah urug': /tanah\s*(urug|timbun|biasa|liat)/i, 'sirtu': /sirtu/i, 'tanah subur': /tanah\s*(subur|humus|merah)|kompos|pupuk kandang|material perbaikan tanah/i, 'rumput': /^rumput|bibit rumput|tanaman|pohon|bibit/i };
 function rabAlam() {
   let R = null; try { R = rcRes; } catch {}
   const rows = rab && R && R.meta && R.meta.material && R.meta.material.rows; if (!rows || !rows.length) return null;
@@ -2928,7 +2928,7 @@ function rabAlam() {
 }
 function rabRows() { let R = null; try { R = rcRes; } catch {} const rows = rab && R && R.meta && R.meta.material && R.meta.material.rows; return rows && rows.length ? rows : null; }
 const kunciRab = t => { for (const k in ENGINE.RAB_KUNCI) if (ENGINE.RAB_KUNCI[k].test(t)) { if (k === 'Semen Portland' && /mortar|instan|warna/i.test(t)) continue; return k; } return null; };
-const TK_ALIAS = [['Sekrup', /sekrup|skrup|screw|srew|baut atap|roofing/i], ['Dynabolt', /dyna\s*bol/i], ['Baut dan Mur', /\bbaut\b|\bmur\b|\bbolt\b/i], ['Paku', /\bpaku\b(?!.*keling)/i], ['Kawat Bendrat', /bendrat|kawat (beton|ikat|tali|bakar)/i], ['Hollow Galvalum', /hollow/i], ['Engsel', /engsel|hinge/i], ['Saklar', /sakl?ar|sakelar/i], ['Stop Kontak', /stop\s*kontak|kotak kontak/i], ['Pipa Conduit', /pipa listrik|conduit|konduit/i], ['Fitting Conduit', /tee\s*-?\s*dus|t-?dus|\bdus\b|elbow|mongkok|inbow|knee|sambungan (pipa|conduit)|\bsok\b/i], ['Klem Pipa', /\bklem\b/i], ['Panel / Plafon PVC', /(panel|plafon|plafond|lis|list)\s*pvc/i], ['Semen Nat (Tile Grout)', /semen (warna|nat)|\bnat\b|grout/i], ['Sealant', /sealant|silicon|silikon/i], ['Thinner', /thinner|tiner|pengencer/i]];
+const TK_ALIAS = [['Sekrup', /sekrup|skrup|screw|srew|baut atap|roofing/i], ['Dynabolt', /dyna\s*bol/i], ['Baut dan Mur', /\bbaut\b|\bmur\b|\bbolt\b/i], ['Paku', /\bpaku\b(?!.*keling)/i], ['Kawat Bendrat', /bendrat|kawat (beton|ikat|tali|bakar)/i], ['Hollow Galvalum', /hollow/i], ['Engsel', /engsel|hinge/i], ['Saklar', /sakl?ar|sakelar/i], ['Stop Kontak', /stop\s*kontak|kotak kontak/i], ['Pipa Conduit', /pipa listrik|conduit|konduit/i], ['Fitting Conduit', /l\s*-?\s*bow\b|tee\s*-?\s*dus|t-?dus|\bdus\b|elbow|mongkok|inbow|knee|sambungan (pipa|conduit)|\bsok\b/i], ['Klem Pipa', /\bklem\b/i], ['Fitting Lampu', /fitting|fiting|lamp ?holder/i], ['Kawat Las', /las ?dop|kawat las|elektroda/i], ['Lem Kayu', /\blem\b/i], ['Handle Pintu & Jendela', /handle|pegangan pintu|tarikan pintu/i], ['Minyak Bekisting', /minyak bekisting|form ?oil|mould ?oil/i], ['Panel / Plafon PVC', /(panel|plafon|plafond|lis|list)\s*pvc/i], ['Semen Nat (Tile Grout)', /semen (warna|nat)|\bnat\b|grout/i], ['Sealant', /sealant|silicon|silikon/i], ['Thinner', /thinner|tiner|pengencer/i]];
 const aliasTk = t => { if (!DBTK) return null; const a = TK_ALIAS.find(([k, re]) => DBTK.m[k] && re.test(t)); return a ? a[0] : null; };
 const KAYU_RE = /^(kayu|dolken|balok|papan|usuk|kaso|bambu|ulin|bengkirai|meranti|gelam|kamper|jati|kruing|borneo)\b|\bkayu (kelas|ulin|bengkirai|meranti|gelam|bekisting|kamper|jati)/i;
 const nmRab = x => String(x.kat || '').replace(/\s*\*\)\s*$/, '').replace(/\s+/g, ' ').trim();
@@ -2936,7 +2936,7 @@ function rabTkdn() {
   const rows = rabRows(); if (!rows) return null;
   const s = SRC(), tpl = (s && s.tkdn) || [], out = [], by = {};
   rows.forEach(x => {
-    const nm = nmRab(x); if (!nm || /^air\b/i.test(nm)) return;
+    const nm = nmRab(x); if (!nm || /^air\b/i.test(nm) || /^(pek\.|pekerjaan\b|upah\b|sewa\b|biaya\b)/i.test(nm)) return;
     const alamK = Object.keys(ALAM_RE).find(a => ALAM_RE[a].test(nm));
     if (alamK) { const t = tpl.find(r => /alam/i.test(r.status) && r.material.toLowerCase().trim() === alamK); const mat = t ? t.material : nm; if (by[mat.toLowerCase()]) { by[mat.toLowerCase()].rabNama.push(nm); return; } const o = tkEdit['*|' + mat] || {}; const v = { jenis: '*', material: mat, rabNama: [nm], spek: o.spek != null ? o.spek : (t ? t.spek : ''), status: 'Material alam', nilai: '100%', sertif: '', src: 'material alam', tambah: true, dariRab: true }; by[mat.toLowerCase()] = v; out.push(v); return; }
     let k = kunciRab(nm); const catTembok = /^cat\b/i.test(nm) && [x.namaAn].concat(x.anList || []).some(a => /tembok|dinding|plafon|plafond|beton|bata/i.test(String(a || '')));
