@@ -83,14 +83,15 @@ main{max-width:760px;margin:auto;padding:16px max(4vw,14px) 60px}
 .stt{margin-left:auto;font:700 11.5px Inter;border-radius:999px;padding:3px 9px;background:var(--zone);color:var(--navy)}
 .stt.ok{background:#e6f4ea;color:#137333}.stt.no{background:#fdecea;color:#b3261e}
 .kpv{display:flex;gap:8px;align-items:end;margin-top:10px;flex-wrap:wrap}
-.kpv .f{flex:1 1 140px}
+.kpv .f{flex:1 1 100px}
 .kpv button{min-height:46px;font-size:13.5px;background:var(--zone);border:0;color:var(--navy);flex:none}
-.kls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.kls label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:600;color:var(--mute);line-height:1.2}
-.kls label span{display:flex;align-items:center;gap:5px;min-height:18px;white-space:nowrap}
-.kls label span::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--c)}
-.kls input{min-height:44px;border:1px solid var(--editln);border-radius:10px;background:var(--edit);padding:8px 8px;font:600 16px Inter,sans-serif;color:var(--ink);width:100%;text-align:center}
+.kls{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin-top:10px}
+.kls label{display:flex;align-items:center;gap:8px;min-height:50px;padding:3px 3px 3px 8px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;background:#fff;cursor:text}
+.kls label span{flex:1;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+.kls label:has(input:not(:placeholder-shown)){background:#fffdf3}
+.kls input{flex:none;width:54px;min-height:42px;border:1px solid var(--editln);border-radius:8px;background:var(--edit);padding:6px;font:600 16px Inter,sans-serif;color:var(--ink);text-align:center}
 .kls input:focus{background:#fff6d1}
+.kls label:last-child{grid-column:1/-1}
 .kp select{width:100%;min-height:46px;margin-top:10px;border:1px solid var(--editln);border-radius:10px;background:var(--edit);padding:10px;font:15px Inter,sans-serif;color:var(--ink)}
 .kpr{margin-top:8px;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
 .kpr b{color:var(--ink);font-weight:600}
@@ -146,7 +147,7 @@ details.set summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
  .stick{position:sticky;top:12px}
 }
 @media(max-width:700px){.brand small{display:none}.brand b{font-size:17px}.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:380px){.kls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:320px){.kls{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -212,7 +213,7 @@ const K=[
 {k:'listrik',s:2,n:'Instalasi Listrik',sat:'Estimasi',b:.01,t:'e',o:'L'},
 {k:'air',s:2,n:'Instalasi Air Bersih',sat:'Estimasi',b:.01,t:'e',o:'A'},
 {k:'drainase',s:2,n:'Drainase Limbah',sat:'m1',b:.015,t:'u'}];
-const KL=['Tdk rusak','Sgt ringan','Ringan','Sedang','Berat','Sgt berat','Tdk sesuai'];
+const KL=['Tidak rusak','Sangat ringan','Ringan','Sedang','Berat','Sangat berat','Tidak sesuai / tidak ada'];
 const KC=['#0f9d58','#7cb342','#c0ca33','#fbc02d','#fb8c00','#e53935','#6d4c41'];
 const WT=[0,.2,.35,.5,.7,.85,1];
 const MB='Membahayakan keselamatan',TM='Tidak membahayakan keselamatan',TA='Tidak ada kerusakan';
@@ -341,7 +342,7 @@ function kompHTML(c,b){
   const v=(b.v&&b.v[c.k])||[];
   const vol=c.t==='p'?'<label class="f"><span>Volume total</span><input value="100%" readonly></label>':'<label class="f"><span>Volume total ('+c.sat+')</span><input data-k="'+c.k+'" data-i="0" inputmode="decimal" value="'+esc(v[0]??'')+'"></label>';
   return'<div class="kp">'+head+'<div class="kpv">'+vol+'<button type="button" data-semua="'+c.k+'">Semua tidak rusak</button></div>'+
-  '<div class="kls">'+KL.map((l,j)=>'<label style="--c:'+KC[j]+'"><span>'+l+(c.t==='p'?' (%)':'')+'</span><input data-k="'+c.k+'" data-i="'+(j+1)+'" inputmode="decimal" value="'+esc(v[j+1]??'')+'"></label>').join('')+'</div><div class="kpr" id="rs_'+c.k+'"></div></div>'}
+  '<div class="kls">'+KL.map((l,j)=>'<label style="--c:'+KC[j]+'"><span>'+l+'</span><input data-k="'+c.k+'" data-i="'+(j+1)+'" inputmode="decimal" placeholder="'+(c.t==='p'?'%':'')+'" aria-label="'+c.n+' '+l+(c.t==='p'?' (%)':'')+'" value="'+esc(v[j+1]??'')+'"></label>').join('')+'</div><div class="kpr" id="rs_'+c.k+'"></div></div>'}
 function hasilUpd(r){const b=r.bangunan[bi];if(!b)return;const h=hitB(b);
   const pos=Math.min(100,h.tot/.6*100);
   $('#hasil').innerHTML='<div class="res"><div class="big">'+pct(h.tot)+'</div><span class="pill '+kelas(h.kes)+'">'+h.kes+'</span><small>Total nilai kerusakan · '+h.nOk+' dari '+K.length+' komponen lengkap</small>'+
