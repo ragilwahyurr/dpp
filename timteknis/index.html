@@ -237,7 +237,7 @@ async function save(){const d=S.draft,p=P();if(!d||!p)return;
  const btns=$$('#save,[data-save]');btns.forEach(b=>b.disabled=true);setMsg('Menyimpan ke sheet PHO…');
  try{const cur=(await vals('PHO!A2:C2000')).map((r,i)=>({i:i+2,k:r[0],wk:parseInt(r[2])||0}));const hit=cur.find(r=>r.k===p.k&&r.wk===d.wk);
   if(hit)await call('update_values',{spreadsheetId:SID,range:`PHO!A${hit.i}:N${hit.i}`,values:[row]});
-  else{const last=cur.reduce((a,r)=>Math.max(a,r.k?r.i:0),1);await call('update_values',{spreadsheetId:SID,range:`PHO!A${last+1}:N${last+1}`,values:[row]})}
+  else await call('append_values',{spreadsheetId:SID,range:'PHO!A1:N1',values:[row]})
   // status PHO berlaku untuk paket: tandai juga baris lain bila dibatalkan
   if(d.status!=='Sudah PHO'){const olds=cur.filter(r=>r.k===p.k&&r.wk!==d.wk);const ph=S.rows.filter(r=>r.k===p.k&&r.wk!==d.wk&&/sudah/i.test(r.status));for(const r of ph){const o=olds.find(x=>x.wk===r.wk);if(o)await call('update_values',{spreadsheetId:SID,range:`PHO!K${o.i}:L${o.i}`,values:[['Berjalan','']]})}}
   const nr=parseRow(row,0);S.rows=S.rows.filter(r=>!(r.k===p.k&&r.wk===d.wk));if(d.status!=='Sudah PHO')S.rows.forEach(r=>{if(r.k===p.k){r.status='Berjalan';r.tglPho=''}});S.rows.push(nr);persist();
@@ -357,7 +357,7 @@ function masuk(){if(!siapGis()){setTimeout(masuk,300);return}tc.requestAccessTok
 function login(on,t){const b=$('#login');if(!b)return;b.hidden=!on;if(t)$('#loginT').textContent=t}
 function perluToken(){if(tokOk())return Promise.resolve();return new Promise((ok,no)=>{tunggu.push({ok,no});login(true,'Sesi login Google habis. Ketuk Masuk untuk melanjutkan.')})}
 async function gsheet(tool,inp,ulang){await perluToken();const base='https://sheets.googleapis.com/v4/spreadsheets/'+inp.spreadsheetId+'/values/'+encodeURIComponent(inp.range);
- const r=tool==='get_values'?await fetch(base,{headers:{Authorization:'Bearer '+TOK.t}}):await fetch(base+'?valueInputOption=RAW',{method:'PUT',headers:{Authorization:'Bearer '+TOK.t,'Content-Type':'application/json'},body:JSON.stringify({range:inp.range,majorDimension:'ROWS',values:inp.values})});
+ const r=tool==='get_values'?await fetch(base,{headers:{Authorization:'Bearer '+TOK.t}}):tool==='append_values'?await fetch(base+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{Authorization:'Bearer '+TOK.t,'Content-Type':'application/json'},body:JSON.stringify({range:inp.range,majorDimension:'ROWS',values:inp.values})}):await fetch(base+'?valueInputOption=RAW',{method:'PUT',headers:{Authorization:'Bearer '+TOK.t,'Content-Type':'application/json'},body:JSON.stringify({range:inp.range,majorDimension:'ROWS',values:inp.values})});
  if(r.status===401&&!ulang){TOK=null;lss('tt_tok',null);return gsheet(tool,inp,true)}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:r.status===403?'forbidden':r.status===404?'notfound':'tool_error',message:(j.error&&j.error.message)||('HTTP '+r.status),retryable:r.status===429||r.status>=500};return{payload:j}}
 MCP={callTool:(sv,tool,inp)=>gsheet(tool,inp)};
