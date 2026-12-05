@@ -104,16 +104,18 @@ main{max-width:760px;margin:auto;padding:16px max(4vw,14px) 60px}
 .kpr{margin-top:8px;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
 .kpr b{color:var(--ink);font-weight:600}
 .kpr .bh{color:var(--bad);font-weight:700}
-.tglw{display:flex;gap:8px}
-.tglb{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;border:1px solid var(--editln);border-radius:10px;background:var(--edit);padding:0 12px;font:500 16px Inter,sans-serif;text-align:left}
+.tglw{display:flex;gap:8px;width:100%}
+.tf{min-width:0;max-width:100%}
+.tglb{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:46px;border:1px solid var(--editln);border-radius:10px;background:var(--edit);padding:0 12px;font:500 16px Inter,sans-serif;text-align:left}
 .tglb svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
 .tglw .tamb{min-height:46px;flex:none}
 .cal{margin-top:6px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;box-shadow:0 6px 20px #22346822}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.calh b{font:600 15px Inter}
 .calh button{min-height:40px;min-width:44px;padding:0;border:0;background:var(--zone);color:var(--navy);font-size:20px}
 .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal{max-width:100%;overflow:hidden}.calg button{min-width:0}
 .calg i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
-.calg button{min-height:40px;padding:0;border:0;border-radius:9px;background:var(--field);font:500 15px Inter}
+.calg button{min-height:38px;padding:0;border:0;border-radius:9px;background:var(--field);font:500 15px Inter}
 .calg button.now{box-shadow:inset 0 0 0 2px var(--acc)}.calg button.on{background:var(--navy);color:#fff}
 .sketsa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .sketsa img{max-width:100%;max-height:220px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -306,11 +308,11 @@ function vData(r){
    fld('NPSN','data-f="npsn"',r.npsn,{im:'numeric'})+fld('Desa','data-f="desa"',r.desa)+
    fld('Alamat','data-f="alamat"',r.alamat,{full:1,ta:1})+'</div></section>'+
   '<section class="card"><h2>Surat permohonan dari sekolah</h2><div class="grid2">'+
-   fld('Nomor surat','data-f="noMasuk"',r.noMasuk,{full:1})+fld('Tanggal surat','data-f="tglMasuk"',r.tglMasuk,{type:'date'})+
+   fld('Nomor surat','data-f="noMasuk"',r.noMasuk,{full:1})+tfld('Tanggal surat','tglMasuk','r',r.tglMasuk)+
    fld('Perihal','data-f="perihal"',r.perihal,{full:1,ph:per,hint:'Kosongkan untuk memakai: '+esc(per)})+'</div></section>'+
   '</div><div class="col">'+
   '<section class="card"><h2>Surat penilaian (keluar)</h2><div class="grid2">'+
-   fld('Tanggal surat','data-f="tglSurat"',r.tglSurat,{type:'date'})+fld('Nomor urut surat','data-f="noUrut"',r.noUrut,{hint:'Boleh kosong untuk diisi tangan',im:'numeric'})+
+   tfld('Tanggal surat','tglSurat','r',r.tglSurat)+fld('Nomor urut surat','data-f="noUrut"',r.noUrut,{hint:'Boleh kosong untuk diisi tangan',im:'numeric'})+
    '</div><p class="hint" id="noPrev"></p></section>'+
   '<section class="card"><h2>Bangunan yang diperiksa</h2><ul class="bl" id="bl"></ul><button type="button" class="tamb" id="bTambahB">+ Tambah bangunan</button>'+
    '<p class="hint">Isi nama bangunan. Luas dan penilaian tiap bangunan diisi di menu Penilaian.</p></section>'+
@@ -332,17 +334,20 @@ function vNilai(r){
   $('#vnilai').innerHTML=chips+'<div class="cols"><div class="col"><div class="stick">'+
    '<section class="card"><h2>Identitas bangunan<span class="sv" id="sv"></span></h2><div class="grid2">'+
     fld('Nama bangunan','data-b="nama"',b.nama,{full:1})+fld('Luas bangunan (m²)','data-b="luas"',b.luas,{im:'decimal'})+fld('Jumlah lantai','data-b="lantai"',b.lantai,{im:'numeric'})+
-    fld('NUP (No Urut Perolehan)','data-b="nup"',b.nup)+'<div class="f"><span>Tanggal survei</span><div class="tglw"><button type="button" class="tglb" id="tglB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="tglT"></span></button><button type="button" class="tamb" id="tglH">Hari ini</button></div><div class="cal" id="cal" hidden></div></div>'+
+    fld('NUP (No Urut Perolehan)','data-b="nup"',b.nup)+tfld('Tanggal survei','tgl','b',b.tgl)+
     fld('Koordinat','data-b="koord"',b.koord,{full:1,ph:'-1.8920, 116.1950'})+'</div></section>'+
   '</div></div><div class="col">'+kom+'<section class="card"><h2>Hasil penilaian</h2><div id="hasil"></div></section></div></div>';
-  hasilUpd(r);tglTampil()}
-let calY=0,calM=0;
-function tglTampil(){const b=R()&&R().bangunan[bi],e=$('#tglT');if(!b||!e)return;e.textContent=b.tgl?tglID(b.tgl):'Pilih tanggal'}
-function setTgl(v){const b=R().bangunan[bi];b.tgl=v;simpan();tglTampil();$('#cal').hidden=true}
-function calRender(){const c=$('#cal'),b=R().bangunan[bi];const first=new Date(calY,calM,1),n=new Date(calY,calM+1,0).getDate(),off=(first.getDay()+6)%7;const hi=hariIni();
+  hasilUpd(r)}
+let calY=0,calM=0,CT=null;
+const tfld=(lab,k,sc,v)=>'<div class="f tf"><span>'+lab+'</span><div class="tglw"><button type="button" class="tglb" data-dk="'+k+'" data-ds="'+sc+'" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>'+(v?tglID(v):'Pilih tanggal')+'</span></button><button type="button" class="tamb" data-hk="'+k+'" data-ds="'+sc+'">Hari ini</button></div><div class="cal" hidden></div></div>';
+const tglGet=(k,sc)=>sc==='b'?(R().bangunan[bi]||{})[k]:R()[k];
+function tglSet(k,sc,v){const o=sc==='b'?R().bangunan[bi]:R();o[k]=v;simpan();
+  const btn=document.querySelector('.tglb[data-dk="'+k+'"]');if(btn){btn.querySelector('span').textContent=tglID(v);btn.closest('.tf').querySelector('.cal').hidden=true}
+  if(k==='tglSurat')noPrev(R())}
+function calRender(){const c=CT.el,cur=tglGet(CT.k,CT.s);const first=new Date(calY,calM,1),n=new Date(calY,calM+1,0).getDate(),off=(first.getDay()+6)%7;const hi=hariIni();
   let g='';for(let i=0;i<off;i++)g+='<span></span>';
-  for(let d=1;d<=n;d++){const v=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');g+='<button type="button" data-tg="'+v+'" class="'+(v===b.tgl?'on ':'')+(v===hi?'now':'')+'">'+d+'</button>'}
-  c.innerHTML='<div class="calh"><button type="button" data-cm="-1" aria-label="Bulan sebelumnya">‹</button><b>'+BLN[calM]+' '+calY+'</b><button type="button" data-cm="1" aria-label="Bulan berikutnya">›</button></div><div class="calg">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>'<i>'+x+'</i>').join('')+g+'</div><div class="acts" style="margin-top:8px"><button type="button" class="tamb" data-tg="'+hi+'">Hari ini</button><button type="button" class="tamb" id="calX">Tutup</button></div>'}
+  for(let d=1;d<=n;d++){const v=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');g+='<button type="button" data-tg="'+v+'" class="'+(v===cur?'on ':'')+(v===hi?'now':'')+'">'+d+'</button>'}
+  c.innerHTML='<div class="calh"><button type="button" data-cm="-1" aria-label="Bulan sebelumnya">‹</button><b>'+BLN[calM]+' '+calY+'</b><button type="button" data-cm="1" aria-label="Bulan berikutnya">›</button></div><div class="calg">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>'<i>'+x+'</i>').join('')+g+'</div><div class="acts" style="margin-top:8px"><button type="button" class="tamb" data-tg="'+hi+'">Hari ini</button><button type="button" class="tamb" data-calx="1">Tutup</button></div>'}
 function kompHTML(c,b){
   const head='<div class="kph"><b>'+c.n+'</b><span class="sat">'+(c.t==='e'?'estimasi':c.sat)+' · bobot '+pct(c.b,1).replace(',0%','%')+'</span><span class="stt" id="st_'+c.k+'"></span></div>';
   if(c.t==='e'){const i=+(b.est&&b.est[c.k])||0;
@@ -403,11 +408,12 @@ document.addEventListener('change',e=>{const t=e.target,r=R();if(!r)return;
     if(j.set){SET=Object.assign({},DEF_SET,j.set);ls.set('pkb_set',SET)}if(!DATA[cur])cur=Object.keys(DATA)[0]||'';simpanLokal();tampil();$('#cadSt').textContent=n+' sekolah dipulihkan dari cadangan.'}).catch(()=>{$('#cadSt').textContent='File bukan cadangan aplikasi ini.'})}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const r=R();
   if(t.dataset.bi!==undefined){bi=+t.dataset.bi;vNilai(r);return}
-  if(t.id==='tglB'){const c=$('#cal');if(!c.hidden){c.hidden=true;return}const v=(r.bangunan[bi].tgl||hariIni()).split('-');calY=+v[0];calM=+v[1]-1;calRender();c.hidden=false;return}
-  if(t.id==='tglH'){setTgl(hariIni());return}
+  if(t.dataset.dk){const c=t.closest('.tf').querySelector('.cal');const buka=c.hidden;$$('.cal').forEach(x=>x.hidden=true);if(!buka)return;
+    CT={k:t.dataset.dk,s:t.dataset.ds,el:c};const v=(tglGet(CT.k,CT.s)||hariIni()).split('-');calY=+v[0];calM=+v[1]-1;calRender();c.hidden=false;return}
+  if(t.dataset.hk){tglSet(t.dataset.hk,t.dataset.ds,hariIni());return}
   if(t.dataset.cm){calM+=+t.dataset.cm;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}calRender();return}
-  if(t.dataset.tg){setTgl(t.dataset.tg);return}
-  if(t.id==='calX'){$('#cal').hidden=true;return}
+  if(t.dataset.tg){tglSet(CT.k,CT.s,t.dataset.tg);return}
+  if(t.dataset.calx){CT.el.hidden=true;return}
   if(t.dataset.semua){const c=K.find(x=>x.k===t.dataset.semua),b=r.bangunan[bi];b.v=b.v||{};const a=b.v[c.k]=b.v[c.k]||[];
     const G=c.t==='p'?100:num(a[0]);if(c.t!=='p'&&!G){const i=$('[data-k="'+c.k+'"][data-i="0"]');i.focus();return}
     for(let j=1;j<=7;j++)a[j]='';a[1]=String(G);$$('[data-k="'+c.k+'"]').forEach(i=>i.value=a[+i.dataset.i]??'');simpan();hasilUpd(r);return}
