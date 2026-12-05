@@ -404,13 +404,11 @@ let logoImg=null;function preview(){const e=check();if(e.length){note('Belum bis
  const go=()=>[...pv.querySelectorAll('canvas')].forEach((cv,i)=>drawCanvas(d.pages[i],cv,logoImg));if(LOGO){logoImg=new Image();logoImg.onload=go;logoImg.src=LOGO.src}else go();return d}
 $('#bPv').onclick=()=>{if(preview())$('#pvwrap').scrollIntoView({behavior:'smooth'})};
 async function savePlain(bytes,fn){const file=new File([bytes],fn,{type:'application/pdf'});
- const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- if(ios&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});return 'share'}
  const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return 'dl'}
 let DL=null;(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){}})();
 $('#bPdf').onclick=async()=>{const d=preview();if(!d)return;const bytes=toPDF(d,LOGO);const fn=fname();
  const label=`${S.tujuan||'-'} · ${tgl(S.berangkat)} · ${S.peg.length} org`;HIST=[{label,when:new Date().toLocaleString('id-ID'),S:structuredClone(S)},...HIST.filter(h=>h.label!==label)].slice(0,20);save();
- if(!DL){try{const how=await savePlain(bytes,fn);note(how==='share'?`<b>PDF siap</b> — ${esc(fn)} (${d.pages.length} halaman). Di menu Bagikan pilih <b>Simpan ke File</b>, atau kirim langsung lewat WhatsApp.`:`<b>PDF terunduh</b> — ${esc(fn)} (${d.pages.length} halaman). Cek folder Unduhan/Download.`,'ok')}catch(err){note(err&&err.name==='AbortError'?'Penyimpanan dibatalkan.':'PDF gagal disimpan: '+esc(err&&err.message||err),'bad')}return}
+ if(!DL){try{const how=await savePlain(bytes,fn);note(`<b>PDF tersimpan</b> — ${esc(fn)} (${d.pages.length} halaman). Di iPhone ada di aplikasi <b>File</b> → <b>Unduhan</b>; di Android di folder <b>Download</b>.`,'ok')}catch(err){note(err&&err.name==='AbortError'?'Penyimpanan dibatalkan.':'PDF gagal disimpan: '+esc(err&&err.message||err),'bad')}return}
  try{const r=await DL.save({filename:fn,data:new Blob([bytes],{type:'application/pdf'})});
   note(`<b>PDF tersimpan</b> — ${esc(fn)} (${d.pages.length} halaman).`,'ok')}
  catch(err){const c=err&&err.code;note(c==='declined'?'Penyimpanan dibatalkan.':c==='rate_limited'?'Masih ada konfirmasi simpan yang terbuka, coba lagi sebentar.':'File tidak bisa disimpan di tampilan ini ('+esc(c||err)+'). Buka aplikasi dari tautannya di claude.ai.','bad')}};
