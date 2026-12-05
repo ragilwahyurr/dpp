@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#223468"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Surat Tugas"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=1"><link rel="manifest" href="manifest.json">
 <title>SPPD Cipta Karya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: kantor dinas, tenang dan teliti — formulir yang cepat diisi dengan jempol
    IDEA: map berkas SPPD bercap biru: tiap bagian adalah satu lembar yang dicentang
    PICTURE: pratinjau lembar PDF asli yang dirender langsung di bawah formulir
-   COLOUR and TYPE: kobalt #1240e0, putih, hitam, zona #eef2ff; Space Grotesk + Inter
+   COLOUR and TYPE: kobalt #1240e0, putih, hitam, zona #eef2ff; Inter
    LAYOUT: satu kolom 640px, kartu bertumpuk, bilah aksi lengket di bawah */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mut:#55658a;--line:#d5def0;--zone:#e8eefa;--acc:#223468;--acc2:#223468;--sun:#fcb717;--ok:#0f9d58;--bad:#d93025}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
 header{background:#223468;color:#fff;padding:18px max(4vw,16px) 16px;border-bottom:5px solid var(--sun);display:flex;align-items:center;gap:14px}header img{width:50px;height:50px;flex:none;border-radius:8px;box-shadow:0 0 0 2px #fff3}
-header h1{font:800 24px/1.1 Montserrat,"Arial Black",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 5px}
+header h1{font:800 24px/1.1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 5px}
 header p{margin:0;font-size:14px;opacity:.85}
 main{max-width:680px;margin:0 auto;padding:12px max(3vw,12px)}
 details.card{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px #22346812;border-radius:16px;margin:12px 0;overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font:600 17px/1.2 "Space Grotesk",sans-serif;min-height:52px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font:700 17px/1.2 Inter,system-ui,sans-serif;min-height:52px}
 summary::-webkit-details-marker{display:none}
 summary .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#14213d;display:grid;place-items:center;font-size:14px}
 summary .s{margin-left:auto;font:500 13px Inter,sans-serif;color:var(--mut);text-align:right}
@@ -35,7 +35,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pri{background:var(--sun);color:#223468;border-color:#e9a40c}
 .navy{background:var(--acc);color:#fff;border-color:var(--acc)}
-.wa{background:#0f9d58;color:#fff;border-color:#0f9d58}
+.wa{background:#25d366;color:#fff;border-color:#1fb855;text-shadow:0 1px 1px #0002}.wa svg{width:20px;height:20px;flex:none;fill:currentColor}
 .chips{display:grid;gap:8px}
 .chip{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;align-items:center;gap:6px;background:var(--zone);border-radius:10px;padding:6px 6px 6px 10px}
 .chip b{font-weight:600}.chip small{display:block;color:var(--mut);font-size:13px}
@@ -46,7 +46,7 @@ button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid v
 .chk input:checked{background:var(--sun);border-color:var(--sun)}
 .chk input:checked::after{content:"";width:6px;height:11px;border:solid var(--acc);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:5}
-.bar>*{flex:1;max-width:220px}
+.bar>*{flex:1;max-width:220px;white-space:nowrap;padding-inline:10px}.bar #bPv{flex:.75}
 #msg{max-width:680px;margin:0 auto;padding:0 max(3vw,12px)}
 .note{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px;background:var(--zone);border-left:4px solid var(--acc2)}
 .note.ok{border-color:var(--ok)}.note.bad{border-color:var(--bad)}
@@ -74,7 +74,7 @@ button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid v
 dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog .body{padding:18px}
-dialog h3{margin:0;font:600 19px "Space Grotesk"}
+dialog h3{margin:0;font:600 19px Inter}
 .logo{display:flex;align-items:center;gap:12px}.logo img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}
 @media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}header h1{font-size:21px}}
 @media(prefers-reduced-motion:no-preference){details.card[open] .body{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
@@ -84,8 +84,8 @@ dialog h3{margin:0;font:600 19px "Space Grotesk"}
 <header><img id="hlogo" alt=""><div><h1>SPPD Cipta Karya</h1><p>Isi data perjalanan dinas → simpan PDF → kirim WA</p></div></header>
 <main id="app"></main>
 <div id="msg"></div>
-<main><section id="pvwrap" hidden><h2 style="font:600 20px 'Space Grotesk';margin:18px 0 10px">Pratinjau dokumen</h2><div id="pv"></div></section></main>
-<nav class="bar"><button id="bPv" class="navy">Pratinjau</button><button id="bPdf" class="pri">Simpan PDF</button><button id="bWa" class="wa">Kirim WA</button></nav>
+<main><section id="pvwrap" hidden><h2 style="font:600 20px Inter;margin:18px 0 10px">Pratinjau dokumen</h2><div id="pv"></div></section></main>
+<nav class="bar"><button id="bPv" class="navy">Pratinjau</button><button id="bPdf" class="pri">Simpan PDF</button><button id="bWa" class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg>Kirim WA</button></nav>
 <dialog id="cal"><div class="body" id="calb"></div></dialog>
 <dialog id="dlg"><form class="body" id="dlgf" method="dialog"></form></dialog>
 <script>
@@ -342,7 +342,7 @@ ${[['telaah','Telaahan Staf'],['nota','Nota Dinas'],['st','Surat Tugas'],['sppd'
 <details class="card"><summary><span class="n">9</span>Riwayat & data pegawai<span class="s">${HIST.length} riwayat · ${M.length} pegawai</span></summary><div class="body">
 <div class="list">${HIST.map((h,i)=>`<div class="li"><span>${esc(h.label)}<small>${esc(h.when)}</small></span><button data-hl="${i}">Pakai</button><button data-hd="${i}" aria-label="Hapus riwayat">✕</button></div>`).join('')||'<p class="hint">Riwayat terisi otomatis setiap PDF disimpan (di perangkat ini).</p>'}</div>
 <button id="baru">Mulai SPPD baru (data pegawai tetap)</button>
-<h3 style="font:600 16px 'Space Grotesk';margin:8px 0 0">Data pegawai</h3>
+<h3 style="font:600 16px Inter;margin:8px 0 0">Data pegawai</h3>
 <div class="list">${M.map(p=>`<div class="li"><span>${esc(p.nama)}<small>${esc(nipT(p.nip))} · ${esc(p.gol)}</small></span><button data-ed="${p.id}">Ubah</button><button data-del="${p.id}" aria-label="Hapus pegawai">✕</button></div>`).join('')}</div>
 <button data-ed="__new">+ Tambah pegawai</button>
 </div></details>`;
