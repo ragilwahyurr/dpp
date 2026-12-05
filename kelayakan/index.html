@@ -27,6 +27,7 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid v
 button:disabled{opacity:.55;cursor:wait}
 .pri{background:var(--acc);border-color:#e9a40c;color:var(--navy)}
 .navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.wa{background:#25d366;color:#fff;border-color:#1fb855;display:inline-flex;align-items:center;gap:8px;min-width:150px;min-height:50px;font-size:16px;text-decoration:none;justify-content:center;border-radius:10px;border:1px solid #1fb855;font-weight:600}.wa svg{width:20px;height:20px;fill:currentColor;flex:none}
 .dang{background:#fdecea;border-color:#f3b8b3;color:var(--bad)}
 .top{background:var(--navy);color:#fff;padding:18px max(4vw,14px) 14px;border-bottom:5px solid var(--acc)}
 .top>div{max-width:760px;margin:auto}
@@ -379,7 +380,7 @@ function vCetak(r){
   '<section class="card"><h2>Berkas yang dicetak</h2><div class="docs">'+
    '<label><input type="checkbox" data-doc="surat" checked><span>Surat penilaian</span></label>'+
    r.bangunan.map((b,i)=>'<label><input type="checkbox" data-doc="'+i+'" checked><span>Formulir '+(i+1)+' · '+esc(b.nama||'Bangunan '+(i+1))+'</span></label>').join('')+
-  '</div><div class="acts" style="margin-top:16px"><button type="button" class="navy" id="bPv">Pratinjau</button><button type="button" class="pri" id="bPdf">Unduh PDF</button><span class="muted" id="cst"></span></div><div id="pv"></div></section>'+
+  '</div><div class="acts" style="margin-top:16px"><button type="button" class="navy" id="bPv">Pratinjau</button><button type="button" class="pri" id="bPdf">Simpan PDF</button><button type="button" class="wa" id="bWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg>Kirim WA</button><span class="muted" id="cst"></span></div><div id="cmsg" class="note" hidden></div><div id="pv"></div></section>'+
   '</div></div>'}
 function cekKosong(r){const k=[];if(!r.sekolah)k.push('Nama sekolah');if(!r.npsn)k.push('NPSN');if(!r.alamat)k.push('Alamat');if(!r.desa)k.push('Desa');
   if(!r.noMasuk)k.push('Nomor surat dari sekolah');if(!r.tglMasuk)k.push('Tanggal surat dari sekolah');if(!r.tglSurat)k.push('Tanggal surat penilaian');
@@ -422,7 +423,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.id==='bSkH'){const k=cur+'_'+bi;delete SK[k];ls.set('pkb_sk',SK);if(db)db.doc('sketsa/'+k).delete().catch(()=>{});sktRender();return}
   if(t.id==='bPv'){pratinjau();return}
   if(t.id==='bCad'){const d=new Date();simpanFile('Cadangan Kelayakan Bangunan '+hariIni()+'.json',new Blob([JSON.stringify({versi:1,data:DATA,set:SET},null,1)],{type:'application/json'}),$('#cadSt'));return}
-  if(t.id==='bPdf'){unduh();return}});
+  if(t.id==='bPdf'){unduh('simpan');return}
+  if(t.id==='bWa'){unduh('wa');return}
+  if(t.id==='bShare'){bagikan();return}});
 let setT;function simpanSet(){if(!db){tandai('Tersimpan di HP ini','ok');return}clearTimeout(setT);tandai('Menyimpan…');setT=setTimeout(()=>db.doc('pengaturan/umum').set(Object.assign({},SET)).then(()=>tandai('Tersimpan','ok'),()=>tandai('Belum tersimpan','bad')),900)}
 function muatSketsa(f){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=1000,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>230000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}
@@ -562,10 +565,23 @@ async function pratinjau(){const sel=pilihan(),st=$('#cst');if(!sel.length){st.t
   st.innerHTML='<span class="spin"></span>Menyiapkan…';const d=await buatDoc(sel);const pv=$('#pv');pv.innerHTML='';
   d.pages.forEach(p=>{const c=document.createElement('canvas');pv.appendChild(c);d.canvas(p,c,Math.min(3,Math.max(1.4,(pv.clientWidth||700)*2/p.w)))});
   st.textContent=d.pages.length+' halaman';pv.firstChild&&pv.firstChild.scrollIntoView({behavior:'smooth',block:'start'})}
-async function unduh(){const sel=pilihan(),st=$('#cst'),r=R();if(!sel.length){st.textContent='Pilih minimal satu berkas.';return}
-  st.innerHTML='<span class="spin"></span>Membuat PDF…';const d=await buatDoc(sel);const u=d.pdf();
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let siapBagi=null;
+function pesan(h,c){const m=$('#cmsg');if(m){m.className='note '+(c||'ok');m.innerHTML=h;m.hidden=false}}
+async function bagikan(){const{file,aksi}=siapBagi||{};if(!file)return;
+  try{await navigator.share({files:[file],title:file.name});pesan(aksi==='wa'?'<b>PDF dibagikan</b> — '+esc(file.name)+'.':'<b>PDF disimpan</b> — '+esc(file.name)+'. Pastikan memilih <b>Simpan ke File</b>.')}
+  catch(e){if(e&&e.name==='NotAllowedError'){pesan('Ketuk tombol di bawah untuk membuka menu Bagikan.<div class="acts" style="margin-top:8px"><button type="button" class="'+(aksi==='wa'?'wa':'pri')+'" id="bShare">'+(aksi==='wa'?'Kirim ke WhatsApp':'Simpan ke File')+'</button></div>','wait')}
+    else pesan(e&&e.name==='AbortError'?(aksi==='wa'?'Pengiriman dibatalkan.':'Penyimpanan dibatalkan.'):'Menu Bagikan gagal dibuka.','bad')}}
+async function unduh(aksi){const sel=pilihan(),st=$('#cst'),r=R();if(!sel.length){st.textContent='Pilih minimal satu berkas.';return}
+  $('#cmsg').hidden=true;st.innerHTML='<span class="spin"></span>Membuat PDF…';const d=await buatDoc(sel);const u=d.pdf();st.textContent='';
   const fn='Penilaian Kerusakan '+(r.sekolah||'Sekolah').replace(/[^\w .&-]/g,'').trim()+'.pdf';
-  await simpanFile(fn,new Blob([u],{type:'application/pdf'}),st)}
+  const file=new File([u],fn,{type:'application/pdf'});
+  if(dl){/* tampilan di dalam Claude */try{await dl.save({filename:fn,data:file});pesan(aksi==='wa'?'<b>PDF tersimpan</b> — '+esc(fn)+'. Buka WhatsApp, pilih kontak, lalu lampirkan lewat 📎 → Dokumen.<div class="acts" style="margin-top:8px"><a class="wa" href="https://wa.me/" target="_blank" rel="noopener">Buka WhatsApp</a></div>':'<b>PDF tersimpan</b> — '+esc(fn)+' ('+d.pages.length+' halaman).')}
+    catch(e){pesan(e&&e.code==='declined'?'Penyimpanan dibatalkan.':e&&e.code==='host_unavailable'?'Aplikasi ini tidak bisa menyimpan file. Buka lewat browser.':'PDF gagal disimpan, coba lagi.','bad')}return}
+  const bisaBagi=navigator.canShare&&navigator.canShare({files:[file]});
+  if(bisaBagi&&(aksi==='wa'||IOS)){siapBagi={file,aksi};await bagikan();return}
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  pesan(aksi==='wa'?'Perangkat ini tidak bisa melampirkan file langsung ke WhatsApp. PDF <b>'+esc(fn)+'</b> sudah diunduh — buka WhatsApp, pilih kontak, lalu lampirkan lewat 📎 → Dokumen.<div class="acts" style="margin-top:8px"><a class="wa" href="https://wa.me/" target="_blank" rel="noopener">Buka WhatsApp</a></div>':'<b>PDF tersimpan</b> — '+esc(fn)+' ('+d.pages.length+' halaman), di folder <b>Download</b>.')}
 window.__uji={hitB,buatDoc,DATA:()=>DATA,set:(d)=>{DATA=d;cur=Object.keys(d)[0];tampil()},pdf:async s=>{const d=await buatDoc(s);return d.pdf()}};
 
 /* ===== mulai ===== */
