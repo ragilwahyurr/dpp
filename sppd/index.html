@@ -221,7 +221,7 @@ function docNota(c,peg){c.page(true);title(c,'NOTA DINAS');header4(c,[['Kepada',
  c.y=para(c.d,c.ml,c.y,c.w,`Adapun perjalanan dinas ini dibebankan pada Kegiatan ${v(S.kegiatan)} dengan kode rekening nomor : ${v(S.rekening)}.`,{j:1,lh:5.4})+3;
  c.y=para(c.d,c.ml,c.y,c.w,'Demikian Nota Dinas ini kami sampaikan untuk mendapatkan pertimbangan dan arahan lebih lanjut.',{j:1,lh:5.4})+2;sigNota(c)}
 function docST(c,peg){c.page(true);title(c,'SURAT TUGAS','NOMOR : '+fullST());
- c.y=kv(c.d,c.ml,22,c.y,'Dasar',S.dasar||dots,c.w,{j:1})+4;c.d.T(c.pw/2,c.y,'MEMERINTAHKAN :',{f:'B',a:'c'});c.y+=8;
+ c.y=kv(c.d,c.ml,22,c.y,'Dasar',S.dasar||'',c.w,{j:1})+4;c.d.T(c.pw/2,c.y,'MEMERINTAHKAN :',{f:'B',a:'c'});c.y+=8;
  c.d.T(c.ml,c.y,'Kepada');c.d.T(c.ml+22,c.y,':');const x=c.ml+25,sz=11,lh=5.2;
  peg.forEach((p,i)=>{const rows=[['Nama',p.nama],['Pangkat/Gol',p.gol||'-'],['NIP',nipT(p.nip)],['Jabatan',p.jab||'-']];const hh=rows.reduce((a,r)=>a+wrap(r[1],c.w-60,'R',sz).length*lh,0)+3;c.need(hh);
   c.d.T(x,c.y,(i+1)+'.');rows.forEach(([l,vv])=>{c.y=kv(c.d,x+7,28,c.y,l,vv,c.w-32,{f:l==='Nama'?'B':'R'})});c.y+=3});
@@ -262,7 +262,7 @@ function sppdPage(d,pw,ph,p,i,fs){d.add(pw,ph);const lh=fs*.43,hw=pw/2,x0=10,x1=
  d.B(X0,8,VW,Y-8);return Math.max(yL,Y)}
 function docSPPD(d,peg){const [a,b]=PAPER[S.kertas];const pw=b,ph=a;peg.forEach((p,i)=>{for(let fs=9.5;fs>=6.5;fs-=.5){const y=sppdPage(d,pw,ph,p,i,fs);if(y<=ph-6||fs<=7)break;d.pages.pop()}})}
 function docLap(c,peg){c.page(true);title(c,'LAPORAN PERJALANAN DINAS');const sec=(n,t)=>{c.need(14);c.d.T(c.ml,c.y,n,{f:'B'});c.d.T(c.ml+9,c.y,t,{f:'B'});c.y+=6.5};
- sec('I.','DASAR');c.d.T(c.ml+9,c.y,'1.');c.y=para(c.d,c.ml+15,c.y,c.w-15,S.dasar||dots,{j:1,lh:5.2})+1;c.d.T(c.ml+9,c.y,'2.');c.y=para(c.d,c.ml+15,c.y,c.w-15,`Surat Tugas Kepala Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser Nomor : ${fullST()} Tanggal ${tgl(tglSurat())}`,{j:1,lh:5.2})+4;
+ sec('I.','DASAR');let nd=1;if((S.dasar||'').trim()){c.d.T(c.ml+9,c.y,'1.');c.y=para(c.d,c.ml+15,c.y,c.w-15,S.dasar,{j:1,lh:5.2})+1;nd=2}c.d.T(c.ml+9,c.y,nd+'.');c.y=para(c.d,c.ml+15,c.y,c.w-15,`Surat Tugas Kepala Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser Nomor : ${fullST()} Tanggal ${tgl(tglSurat())}`,{j:1,lh:5.2})+4;
  sec('II.','PELAKSANA TUGAS');pegBlock(c,peg,[['Nama','nama'],['Pangkat/Gol','gol'],['NIP','nip'],['Jabatan','jab']]);c.y+=1;
  sec('III.','TUJUAN PERJALANAN DINAS');c.y=para(c.d,c.ml+9,c.y,c.w-9,S.tujuan||dots,{lh:5.2})+4;
  sec('IV.','MAKSUD PERJALANAN DINAS');c.y=para(c.d,c.ml+9,c.y,c.w-9,S.maksud||dots,{j:1,lh:5.2})+4;
