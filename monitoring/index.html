@@ -14,7 +14,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pri{background:var(--acc);border-color:#e9a40c;color:var(--navy)}.nav{background:var(--navy);border-color:var(--navy);color:#fff}
 .scroll{overflow-x:auto}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body.embed header.top,body.embed #upd,body.embed .who{display:none!important}body.embed .tabs{top:0!important}body.embed{background:var(--bg)}
+body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display:none!important}body.embed .tabs{top:0!important}body.embed{background:var(--bg)}
 </style></head><body>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -142,7 +142,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797285858';</script>
+<script>window.MON_BUILD='1797286027';</script>
 
 <script>
 {
@@ -390,7 +390,7 @@ function vLpse(){
  const rows=[];S.K.forEach(k=>['prc','fsk','pws'].forEach(j=>{if(k.sub[j])rows.push([k,j,stp(k,j)||''])}));
  const grp=s=>rows.filter(r=>r[2]===s);
  const blok=(s,judul)=>{const R=grp(s);return `<section class="card"><h2>${judul}<span class="r badge">${R.length}</span></h2>${R.length?`<div class="pk">${R.map(([k,j])=>{const d=D(k.id)[j]||{},sub=k.sub[j];return `<button class="pki" data-open="${k.id}" style="--c:${diLpse(s)?'#fcb717':s==='kontrak'?'#0f9d58':'#9fb0d4'}"><div><b>${esc(JENIS[j])} · ${esc(k.nama)}</b><small>${esc(sub.metode||'')} · Pagu ${jt(sub.pagu)}${d.kode?' · Kode '+esc(d.kode):''}${sub.pejabat?' · '+esc(sub.pejabat):''}</small></div><div class="rt">${diLpse(s)&&(d.tgl_mdp||d.tgl_lpse)?`<span class="badge b-warn">${hari(d.tgl_mdp||d.tgl_lpse)} hari</span>`:''}${penyedia(k,j)?`<small>${esc(penyedia(k,j))}</small>`:''}${d.dpp?`<small>DPP ${Object.values(d.dpp).filter(Boolean).length}/${DOCS[j].length}</small>`:''}</div></button>`}).join('')}</div>`:'<p class="muted">Kosong.</p>'}</section>`};
- $('#view').innerHTML=`<p class="muted" style="margin-top:0">Pengadaan per jenis (perencanaan, fisik, pengawasan). Status otomatis: ekspor dokumen DPP = Upload paket, tanggal MDP terisi = Tayang, nilai kontrak terisi = Kontrak.</p><p><a class="badge b-nav" style="padding:8px 14px" href="../kerja/">Isi data di Ruang Kerja Tim Teknis →</a></p>
+ $('#view').innerHTML=`<p class="kjlink"><a class="badge b-nav" style="padding:8px 14px" href="../kerja/">Isi data di Ruang Kerja Tim Teknis →</a></p>
  ${blok('tayang','Tayang di LPSE')}${blok('upload','Upload paket')}${blok('gagal','Gagal / tender ulang')}
  <details class="card"><summary style="cursor:pointer;font-weight:700">Belum dimulai (${grp('').length}) dan sudah kontrak (${grp('kontrak').length})</summary><div style="margin-top:12px">${blok('','Belum dimulai')}${blok('kontrak','Sudah kontrak')}</div></details>`;
 }
