@@ -602,11 +602,13 @@ async function simpan(k,j,v,info,btn){
 }
 
 /* ---------- Pengguna (pengelola) ---------- */
+const MENU=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress']];
+const menuTxt=m=>m==null?'Semua':!m.length?'Tidak ada (Monitoring saja)':m.map(x=>(MENU.find(y=>y[0]===x)||[,x])[1]).join(', ');
 function vUser(){
  const pr={atasan:'Atasan (hanya lihat)',pengelola:'Pengelola',anggota:'Anggota tim'},akt=S.users.filter(u=>u.aktif).length;
  $('#view').innerHTML=`<section class="card"><h2>Pengguna aplikasi<span class="r badge ${akt>=10?'b-bad':''}">${akt} / 10 aktif</span></h2>
- <div class="scroll"><table class="t"><thead><tr><th>Nama</th><th>Jabatan</th><th>Peran</th><th>Status</th><th></th></tr></thead><tbody>
- ${S.users.map(u=>`<tr><td><b style="font-weight:600">${esc(u.nama)}</b></td><td>${esc(u.jabatan||'')}</td><td>${pr[u.peran]}</td><td>${u.aktif?'<span class="badge b-ok">Aktif</span>':'<span class="badge">Nonaktif</span>'}</td><td><button data-u="${u.id}">Ubah</button></td></tr>`).join('')}
+ <div class="scroll"><table class="t"><thead><tr><th>Nama</th><th>Jabatan</th><th>Peran</th><th>Menu Ruang Kerja</th><th>Status</th><th></th></tr></thead><tbody>
+ ${S.users.map(u=>`<tr><td><b style="font-weight:600">${esc(u.nama)}</b></td><td>${esc(u.jabatan||'')}</td><td>${pr[u.peran]}</td><td>${menuTxt(u.menu)}</td><td>${u.aktif?'<span class="badge b-ok">Aktif</span>':'<span class="badge">Nonaktif</span>'}</td><td><button data-u="${u.id}">Ubah</button></td></tr>`).join('')}
  </tbody></table></div><div class="acts"><button class="pri" id="uAdd" ${akt>=10?'disabled':''}>Tambah pengguna</button></div>
  <p class="note">Maksimal 10 pengguna aktif. Atasan bisa melihat semua menu tetapi tidak bisa mengubah data. Pengguna baru masuk dengan PIN sementara lalu wajib menggantinya.</p></section>
  <section class="card"><h2>Pengaturan</h2><div class="grid"><label class="f w"><span>Alamat aplikasi DPP (kosongkan = aplikasi DPP di situs yang sama)</span><input id="cD" placeholder="../" value="${esc(S.cfg.dpp_url||'')}"></label></div>
@@ -620,12 +622,13 @@ function formUser(u){
  <label class="f"><span>Nama (tampil di daftar masuk)</span><input id="uN" required value="${esc(u?u.nama:'')}"></label>
  <label class="f"><span>Jabatan</span><input id="uJ" value="${esc(u?u.jabatan||'':'')}" placeholder="mis. Tim Teknis, Pejabat Pengadaan, Kabid"></label>
  <label class="f"><span>Peran</span><select id="uP">${opt([['anggota','Anggota tim (isi data)'],['pengelola','Pengelola (isi data + kelola pengguna)'],['atasan','Atasan (hanya lihat)']],u?u.peran:'anggota')}</select></label>
+ <div class="f"><span>Menu di Ruang Kerja (kosongkan semua = hanya Monitoring)</span><div class="docs">${MENU.map(([a,b])=>`<label><input type="checkbox" data-mn="${a}" ${!u||u.menu==null||u.menu.includes(a)?'checked':''}>${b}</label>`).join('')}</div></div>
  <label class="f" style="flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="uA" style="width:22px;height:22px" ${!u||u.aktif?'checked':''}> Aktif</label>
  <label class="f"><span>${u?'Reset PIN (kosongkan jika tidak direset)':'PIN sementara (6 angka)'}</span><input id="uPin" inputmode="numeric" maxlength="6" ${u?'':'required'}></label>
  <div class="acts"><button type="button" id="uX">Batal</button><button class="pri">Simpan</button></div><p class="msg bad" id="uE"></p></form>`);
  $('#uX').onclick=tutupModal;
  $('#fU').onsubmit=async e=>{e.preventDefault();const E={maks_10:'Sudah 10 pengguna aktif',pin_6_angka:'PIN harus 6 angka',nama_sudah_ada:'Nama sudah dipakai',tidak_bisa_turunkan_diri:'Tidak bisa menonaktifkan / menurunkan akun sendiri',pin_wajib:'PIN sementara wajib diisi'};
-  try{const r=await rpc('mon_kelola_user',{p_token:S.tok,p_id:u?u.id:null,p_nama:$('#uN').value,p_jabatan:$('#uJ').value,p_peran:$('#uP').value,p_aktif:$('#uA').checked,p_pin:$('#uPin').value||null});
+  try{const r=await rpc('mon_kelola_user',{p_token:S.tok,p_id:u?u.id:null,p_nama:$('#uN').value,p_jabatan:$('#uJ').value,p_peran:$('#uP').value,p_aktif:$('#uA').checked,p_pin:$('#uPin').value||null,p_menu:(()=>{const c=[...document.querySelectorAll('#modbox [data-mn]')];const on=c.filter(x=>x.checked).map(x=>x.dataset.mn);return on.length===c.length?null:on})()});
    if(r.error){$('#uE').textContent=E[r.error]||r.error;return}
    tutupModal();await muat();if(S.me.peran!=='pengelola'){tabs()}render();toast('Pengguna disimpan')}catch(x){$('#uE').textContent=x.message}};
 }
