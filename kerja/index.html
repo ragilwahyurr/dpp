@@ -146,6 +146,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .prs{display:grid;gap:6px}.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:6px}@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 40px}.pr [data-pn]{grid-column:1;grid-row:2}}
 .x{min-height:44px;min-width:40px;padding:0;color:var(--bad);border-color:#f3c4bd}.tamb{margin-top:8px;min-height:40px;font-size:14px;border-style:dashed;color:var(--navy);width:100%}
 .ks2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 18px;margin-bottom:14px!important;border-left:5px solid var(--acc)}.ks2 small{display:block;color:var(--mute);font-size:12.5px}.ks2 b{display:block;font-size:16px;line-height:1.3}.ks2 span{display:block;font-size:13px;color:var(--mute);margin-top:2px}.ks2 .in{margin:2px 0}
+.langk{margin:0;padding-left:20px;display:grid;gap:14px}.langk small{color:var(--mute)}
 .kak{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
 .svs{font-size:12.5px;font-weight:500;color:var(--mute)}
 .jseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.jseg button{flex:1 1 140px;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}
@@ -367,6 +368,7 @@ const milikSaya=k=>pj(k)===S.me.nama||['prc','fsk','pws'].some(j=>k.sub[j]&&pjbS
 const subLpse=k=>['prc','fsk','pws'].filter(j=>k.sub[j]&&(lpSemua()||pjbSaya(k,j)));
 async function mulai(){
  try{await muat()}catch(e){if(S.tok)layarLogin(e.message);return}
+ await gStatus();
  $('#who').hidden=false;$('#tabs').hidden=false;
  const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(pr[S.me.peran])}</b>`;
@@ -475,16 +477,31 @@ const GCID='709582637352-u6huravcl8tf06guov93gk0d2v1koa77.apps.googleusercontent
 const GSC=['https://www.googleapis.com/auth/spreadsheets','https://www.googleapis.com/auth/drive','https://www.googleapis.com/auth/script.external_request','https://www.googleapis.com/auth/script.scriptapp','https://www.googleapis.com/auth/userinfo.email'].join(' ');
 const lj={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const nm2=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
-const tokOk=()=>{const t=lj.get('dpp_tok');return t&&t.t&&t.exp>Date.now()+60000?t:null};
-let GTC=null,GW=[];
-function gMasuk(){if(!window.google||!google.accounts||!google.accounts.oauth2){setTimeout(gMasuk,300);return}
- if(!GTC)GTC=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSC,callback:r=>{if(r&&r.access_token){lj.set('dpp_tok',{t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000});lj.set('dpp_pernah',1);if(S.tab==='lpse')render()}},error_callback:()=>toast('Login Google dibatalkan',1)});
- GTC.requestAccessToken({prompt:lj.get('dpp_pernah')?'':'consent'})}
-async function gapi(m,fn,args){const t=tokOk();if(!t)throw new Error('login');
- const r=await fetch('https://script.googleapis.com/v1/scripts/'+GSID[m]+':run',{method:'POST',headers:{Authorization:'Bearer '+t.t,'Content-Type':'application/json'},body:JSON.stringify({function:fn,parameters:args,devMode:true})});
- if(r.status===401){lj.del('dpp_tok');throw new Error('login')}
- const j=await r.json().catch(()=>({}));if(j.error){const d=(j.error.details||[])[0]||{};throw new Error(d.errorMessage||j.error.message||'Gagal memanggil Apps Script')}
- return j.response?j.response.result:null}
+let GCC=null;
+function gHubungkan(){if(!window.google||!google.accounts||!google.accounts.oauth2){setTimeout(gHubungkan,300);return}
+ if(!GCC)GCC=google.accounts.oauth2.initCodeClient({client_id:GCID,scope:GSC,ux_mode:'popup',callback:async r=>{if(!r||!r.code){toast('Dibatalkan',1);return}
+  try{const res=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,aksi:'hubungkan',code:r.code})});const j=await res.json();
+   if(j.error)throw new Error(j.error==='tanpa_refresh'?'Google tidak memberi izin jangka panjang. Hapus akses aplikasi di myaccount.google.com/permissions lalu coba lagi.':j.error);
+   toast('Google terhubung: '+(j.email||''));await gStatus();S.lpSeg={};render()}catch(x){toast(x.message,1)}},error_callback:()=>toast('Dibatalkan',1)});
+ GCC.requestCode()}
+async function gStatus(){try{S.gStat=await rpc('mon_google_status',{p_token:S.tok})}catch(e){S.gStat=null}return S.gStat}
+async function gapi(m,fn,args){
+ const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn,args})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
+ const j=await r.json().catch(()=>({error:'Server tidak menjawab'}));
+ if(j.error){if(j.error==='sesi_habis'){keluar(true)}if(j.error==='belum_terhubung'&&S.gStat)S.gStat.terhubung=false;throw new Error(j.error)}
+ return j.result}
+function kartuHubung(){
+ if(S.me.peran!=='pengelola')return `<div class="card empty"><p style="margin:0">Data LPSE diambil dari spreadsheet DPP lewat server. Penghubung Google belum diaktifkan pengelola, hubungi pengelola aplikasi.</p></div>`;
+ const g=S.gStat||{};
+ return `<section class="card"><h2>Hubungkan spreadsheet DPP (sekali saja)</h2><p class="muted" style="margin-top:0">Setelah terhubung, semua akun dengan menu LPSE memakai data spreadsheet DPP tanpa login Google. Akses dijalankan dari server atas nama akun Google pemilik spreadsheet.</p>
+ <ol class="langk"><li><b>Client secret</b> ${g.secret?'<span class="badge b-ok">tersimpan</span>':''}<br><small>Google Cloud Console → APIs &amp; Services → Credentials → OAuth client yang dipakai aplikasi DPP → salin <i>Client secret</i>.</small>
+  <div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="gSec" type="password" autocomplete="off" placeholder="${g.secret?'Ganti client secret (opsional)':'Tempel client secret'}" style="flex:1"><button type="button" class="nav" id="gSecOk">Simpan</button></div></li>
+ <li><b>Status aplikasi OAuth</b><br><small>OAuth consent screen → Publishing status → <b>Publish app</b> (In production). Kalau tetap "Testing", sambungan putus sendiri setiap 7 hari.</small></li>
+ <li><b>Hubungkan</b> ${g.terhubung?`<span class="badge b-ok">terhubung${g.email?' · '+esc(g.email):''}</span>`:''}<br><small>Masuk dengan akun Google pemilik spreadsheet DPP lalu izinkan.</small><div style="margin-top:6px"><button type="button" class="pri" id="gHub" ${g.secret?'':'disabled'}>${g.terhubung?'Hubungkan ulang':'Hubungkan Google'}</button></div></li></ol></section>`;
+}
+function pasangHubung(){const s=$('#gSecOk');if(!s)return;
+ s.onclick=async()=>{const v=$('#gSec').value.trim();if(!v){toast('Tempel client secret dulu',1);return}try{const r=await rpc('mon_google_set',{p_token:S.tok,p_secret:v});if(r.error)throw new Error(r.error);$('#gSec').value='';await gStatus();toast('Client secret tersimpan');render()}catch(x){toast(x.message,1)}};
+ $('#gHub').onclick=gHubungkan}
 const dpp=m=>{const c=lj.get('dpp_'+m)||{};return {D:c.D||null,DC:c.DC||{},cur:c.cur||''}};
 function dppSimpan(m,o){const DC={};Object.keys(o.DC||{}).slice(-40).forEach(k=>DC[k]=o.DC[k]);lj.set('dpp_'+m,{D:o.D,DC,cur:o.cur||''})}
 function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(x=>norm(x.n)===t)||D.paket.find(x=>{const q=norm(x.n);return q&&(q.includes(t)||t.includes(q))})||null}
@@ -498,11 +515,11 @@ function vLpse(k){
  if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
  const j=S.dj,m=DM[j],st=dpp(m),p=cariPk(st.D,k),r=p&&st.DC[nm2(p.n)];
  const seg=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>`;
- const login=!tokOk();
+ const login=!(S.gStat&&S.gStat.terhubung);
  if(!st.D||(p&&!r)){
-  $('#view').innerHTML=seg+`<div class="card empty">${login?`<p style="margin:0 0 12px">Data LPSE diambil dari spreadsheet yang sama dengan aplikasi DPP. Masuk dengan akun Google pemilik spreadsheet.</p><button class="pri" id="gIn">Masuk dengan Google</button>`:'<p>Memuat data dari spreadsheet DPP…</p>'}</div>`;
+  $('#view').innerHTML=seg+(login?kartuHubung():'<div class="card empty"><p>Memuat data dari spreadsheet DPP…</p></div>');pasangHubung();
   if(!login)segarL(k,j);return}
- if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini belum ada di spreadsheet DPP ${JENIS[j]} Murni.${login?'<p><button class="pri" id="gIn">Masuk dengan Google untuk memuat ulang</button></p>':''}</div>`;if(!login)segarL(k,j,true);return}
+ if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini belum ada di spreadsheet DPP ${JENIS[j]} Murni.</div>`+(login?kartuHubung():'');pasangHubung();if(!login)segarL(k,j,true);return}
  const D_=st.D,E=D_.ekstra||{};
  const ring=ringH(r,j);
  const pers=(r.personil||[]).map(x=>`<li><b>${esc(x.jabatan)}</b>${x.keahlian?` <small class="muted">${esc(x.keahlian)}</small>`:''}</li>`).join('')||'<li class="muted">Belum ada personil di KAK</li>';
@@ -530,7 +547,7 @@ function vLpse(k){
   ${ro()?'':'<div class="acts" style="margin-top:14px"><button type="button" class="pri" id="gEks">Ekspor PDF</button><span class="svs" id="gSt"></span></div>'}<div id="gHasil"></div>
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
  </div></div></fieldset>
- ${login?'<div class="card cekbar" style="margin-top:14px"><p>Data dari penyimpanan HP. Masuk Google untuk menyimpan perubahan dan mengambil data terbaru.</p><button class="pri" id="gIn">Masuk dengan Google</button></div>':''}`;
+ ${login?`<div style="margin-top:14px">${kartuHubung()}</div>`:''}`;
  syncMon(k,j,r,p);
  if(!login&&!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
 }
@@ -539,7 +556,7 @@ async function segarL(k,j,paksa){const m=DM[j];try{const st=dpp(m);
  if(!st.D||paksa||Date.now()-(S['lpM'+m]||0)>300000){st.D=await gapi(m,'murniMuat',[]);S['lpM'+m]=Date.now();dppSimpan(m,st)}
  const p=cariPk(st.D,k);if(p){const d=await gapi(m,'murniDetail',[p.n]);st.DC[nm2(p.n)]=d;dppSimpan(m,st)}
  const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}
- catch(e){if(e.message==='login'){if(S.tab==='lpse')render()}else toast('Gagal memuat data DPP: '+e.message,1)}}
+ catch(e){if(e.message==='belum_terhubung'){if(S.tab==='lpse')render()}else toast('Gagal memuat data DPP: '+e.message,1)}}
 function statusOf(r,p,o,D_){const f=r.kontrak||{};const nk=(D_.kontrak||[]).find(x=>x.tipe==='nilai');
  if(nk&&num(f[nk.k]))return 'kontrak';if(r.tanggal)return 'tayang';if((p&&p.ada)||o.ekspor)return 'upload';return ''}
 async function syncMon(k,j,r,p,ekspor){if(ro())return;
@@ -560,13 +577,13 @@ async function syncMon(k,j,r,p,ekspor){if(ro())return;
 function pasangLpse(k){
  const v=$('#view'),j=S.dj,m=DM[j];
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
- v.querySelectorAll('#gIn').forEach(b=>b.onclick=gMasuk);
+ pasangHubung();
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel);s.textContent=teks||'Menyimpan…';
   try{const r=await gapi(m,'murniSimpan',[p.n,d]);const st2=dpp(m);if(r&&r.nama){st2.DC[nm2(p.n)]=r;dppSimpan(m,st2)}s.textContent='✓ Tersimpan';
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
-  catch(e){s.textContent=e.message==='login'?'Masuk Google dulu':'Gagal: '+e.message;if(e.message==='login')gMasuk()}};
+  catch(e){s.textContent=e.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+e.message}};
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
  v.onchange=e=>{const i=e.target;if(!i.closest('.lp'))return;
   if(i.dataset.g){kirim({[i.dataset.g]:i.value},'[data-sv1]','Menyimpan '+({tanggal:'tanggal MDP',masa:'masa pelaksanaan',hps:'HPS'}[i.dataset.g])+'…');return}
@@ -585,7 +602,7 @@ function pasangLpse(k){
    if(r.pesan){hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
    const D_=dpp(m).D;hs.innerHTML=`<p class="msg ok">${r.berhasil||0} PDF tersimpan${r.gagal&&r.gagal.length?', gagal: '+esc(r.gagal.join('; ')):''}.</p><ul>${(r.file||[]).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.dokumen)}</a></li>`).join('')}</ul>${D_&&D_.folderDpp?`<p class="note">Folder: <a href="${esc(D_.folderDpp)}" target="_blank" rel="noopener">DPP</a> · <a href="${esc(D_.folderMdp)}" target="_blank" rel="noopener">MDP &amp; BA Reviu</a></p>`:''}`;
    if(r.berhasil){const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}await syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,(r.file||[]).map(x=>x.dokumen));toast('Status: '+SPL[stp(k,j)||''])}}
-  catch(e){b.disabled=false;t.textContent='';if(e.message==='login'){gMasuk();toast('Masuk Google dulu',1)}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}};
+  catch(e){b.disabled=false;t.textContent='';if(e.message==='belum_terhubung'){toast('Google belum terhubung',1);render()}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}};
  $('#gEks').onclick=()=>ek(false);
 }
 
