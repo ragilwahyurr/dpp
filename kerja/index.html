@@ -147,6 +147,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .x{min-height:44px;min-width:40px;padding:0;color:var(--bad);border-color:#f3c4bd}.tamb{margin-top:8px;min-height:40px;font-size:14px;border-style:dashed;color:var(--navy);width:100%}
 .ks2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 18px;margin-bottom:14px!important;border-left:5px solid var(--acc)}.ks2 small{display:block;color:var(--mute);font-size:12.5px}.ks2 b{display:block;font-size:16px;line-height:1.3}.ks2 span{display:block;font-size:13px;color:var(--mute);margin-top:2px}.ks2 .in{margin:2px 0}
 .langk{margin:0;padding-left:20px;display:grid;gap:14px}.langk small{color:var(--mute)}
+.pkfil{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pkfil .seg{flex:1 1 auto}.pkfil .seg button small{opacity:.7;font-weight:500}.pkfil select{flex:1 1 180px;width:auto;min-height:40px}
 .kak{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
 .svs{font-size:12.5px;font-weight:500;color:var(--mute)}
 .jseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.jseg button{flex:1 1 140px;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}
@@ -195,6 +196,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="pkov" hidden><div id="pkbox" role="dialog" aria-modal="true" aria-label="Pilih paket">
  <div class="hd"><b>Pilih paket</b><button id="pkX" aria-label="Tutup">✕</button></div>
  <input class="in" id="pkq" type="search" placeholder="Cari nama paket…" autocomplete="off">
+ <div class="pkfil"><div class="seg" id="pkm"></div><select class="in" id="pkk" aria-label="Lokasi"></select></div>
  <div class="seg" id="pkf"><button type="button" data-m="1">Paket saya</button><button type="button" data-m="0">Semua paket</button></div>
  <div id="pklist"></div>
 </div></div>
@@ -385,6 +387,18 @@ $('#bOut').onclick=()=>{$('#cekwrap').hidden=true;keluar()};$('#bPin').onclick=(
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
 
 /* ---------- Pilih paket ---------- */
+const KEC=['Batu Engau','Batu Sopang','Kuaro','Long Ikis','Long Kali','Muara Komam','Muara Samu','Pasir Belengkong','Tanah Grogot','Tanjung Harapan'];
+const DESA={"tanah grogot": "Tanah Grogot", "senaken": "Tanah Grogot", "tepian batang": "Tanah Grogot", "janju": "Tanah Grogot", "sempulang": "Tanah Grogot", "jone": "Tanah Grogot", "padang pengrapat": "Tanah Grogot", "padang pangrapat": "Tanah Grogot", "rantau panjang": "Tanah Grogot", "pulau rantau": "Tanah Grogot", "sungai tuak": "Tanah Grogot", "pepara": "Tanah Grogot", "muara pasir": "Tanah Grogot", "prepat": "Tanah Grogot", "perepat": "Tanah Grogot", "tanah priuk": "Tanah Grogot", "tanah periuk": "Tanah Grogot", "sungai langir": "Tanah Grogot", "tapis": "Tanah Grogot", "kuaro": "Kuaro", "rangan": "Kuaro", "modang": "Kuaro", "sandeley": "Kuaro", "keluang lolo": "Kuaro", "keluang paser jaya": "Kuaro", "lolo": "Kuaro", "pasir mayang": "Kuaro", "kerta bumi": "Kuaro", "pondong baru": "Kuaro", "padang jaya": "Kuaro", "kendarom": "Kuaro", "air mati": "Kuaro", "klempang sari": "Kuaro", "long ikis": "Long Ikis", "kayungo sari": "Long Ikis", "kayungo": "Long Ikis", "jemparing": "Long Ikis", "olung": "Long Ikis", "lombok": "Long Ikis", "samuntai": "Long Ikis", "semuntai": "Long Ikis", "tajur": "Long Ikis", "muara adang": "Long Ikis", "teluk waru": "Long Ikis", "long gelang": "Long Ikis", "tiwei": "Long Ikis", "belimbing": "Long Ikis", "bukit saloka": "Long Ikis", "bukit seloka": "Long Ikis", "krayan jaya": "Long Ikis", "sekurau jaya": "Long Ikis", "krayan sentosa": "Long Ikis", "krayan makmur": "Long Ikis", "krayan bahagia": "Long Ikis", "sawit jaya": "Long Ikis", "kerta bhakti": "Long Ikis", "adang jaya": "Long Ikis", "pait": "Long Ikis", "perigi": "Long Ikis", "tokul adang": "Long Ikis", "nipaulo": "Long Ikis", "long kali": "Long Kali", "sebakung taka": "Long Kali", "sebakung v": "Long Kali", "sebakung": "Long Kali", "muara telake": "Long Kali", "muara adang ii": "Long Kali", "mendik makmur": "Long Kali", "mendik karya": "Long Kali", "mendik bakti": "Long Kali", "mendik": "Long Kali", "munggu": "Long Kali", "muara pias": "Long Kali", "muara toyu": "Long Kali", "pinang jatuh": "Long Kali", "pinang jatus": "Long Kali", "perkuwen": "Long Kali", "muara lambakan": "Long Kali", "bente tualan": "Long Kali", "kepala telake": "Long Kali", "petiku": "Long Kali", "maruat": "Long Kali", "sekendui": "Long Kali", "rantau belimbing": "Long Kali", "samurangau": "Batu Sopang", "busui": "Batu Sopang", "batu kajang": "Batu Sopang", "legai": "Batu Sopang", "sungai terik": "Batu Sopang", "kasungai": "Batu Sopang", "rantau buta": "Batu Sopang", "rantau buita": "Batu Sopang", "rantau layung": "Batu Sopang", "songka": "Batu Sopang", "padang malut": "Batu Sopang", "muara komam": "Muara Komam", "batu butok": "Muara Komam", "uko": "Muara Komam", "muara langon": "Muara Komam", "muara kuaro": "Muara Komam", "prayon": "Muara Komam", "muara payang": "Muara Komam", "long sayo": "Muara Komam", "swan slutung": "Muara Komam", "lusan": "Muara Komam", "binangon": "Muara Komam", "sekuan makmur": "Muara Komam", "pasir belengkong": "Pasir Belengkong", "paser belengkong": "Pasir Belengkong", "suatang baru": "Pasir Belengkong", "suatang": "Pasir Belengkong", "sangkuriman": "Pasir Belengkong", "damit": "Pasir Belengkong", "bekoso": "Pasir Belengkong", "lempesu": "Pasir Belengkong", "suliliran baru": "Pasir Belengkong", "suliliran": "Pasir Belengkong", "laburan baru": "Pasir Belengkong", "laburan": "Pasir Belengkong", "seniung jaya": "Pasir Belengkong", "kresik bura": "Pasir Belengkong", "tampakan": "Batu Engau", "tempakan": "Batu Engau", "lamu": "Batu Engau", "lomu": "Batu Engau", "kerang dayu": "Batu Engau", "kerang dayo": "Batu Engau", "kerang": "Batu Engau", "riwang": "Batu Engau", "langgai": "Batu Engau", "petangis": "Batu Engau", "mengkudu": "Batu Engau", "segendang": "Batu Engau", "saing prupuk": "Batu Engau", "saing perupuk": "Batu Engau", "bai jaya": "Batu Engau", "pengguren": "Batu Engau", "tebru paser damai": "Batu Engau", "tebru": "Batu Engau", "muser": "Muara Samu", "libur dinding": "Muara Samu", "rantau atas": "Muara Samu", "rantau bitung": "Muara Samu", "suweto": "Muara Samu", "muara andeh": "Muara Samu", "biu": "Muara Samu", "tanjung pinang": "Muara Samu", "luan": "Muara Samu", "tanjung aru": "Tanjung Harapan", "lori": "Tanjung Harapan", "tunas kladen": "Tanjung Harapan", "keladen": "Tanjung Harapan", "slengot": "Tanjung Harapan", "labuang kallo": "Tanjung Harapan", "senipah": "Tanjung Harapan", "random": "Tanjung Harapan"};
+function kecOf(nm){const s=String(nm||'').toLowerCase().replace(/\s+/g,' ');
+ const m=/kec(?:amatan)?\.?\s*([a-z ]+?)(?:,|\.|kab|$)/.exec(s);if(m){const c=m[1].replace(/\s/g,'');const f=KEC.find(k=>k.toLowerCase().replace(/\s/g,'')===c);if(f)return f}
+ if(/tersebar/.test(s))return'Tersebar';if(/kaltim|samarinda|kodam/.test(s))return'Luar Kab. Paser';
+ const d=/(?:desa|kelurahan)\s+([a-z ]+)/.exec(s);if(d){const w=d[1].trim();const hit=Object.keys(DESA).sort((a,b)=>b.length-a.length).find(k=>w.startsWith(k));return hit?DESA[hit]:''}
+ for(const k of KEC)if(s.includes(k.toLowerCase()))return k;
+ return'Tanah Grogot'}
+const metOf=k=>{const m=(k.sub.fsk&&k.sub.fsk.metode)||(k.sub.prc&&k.sub.prc.metode)||(k.sub.pws&&k.sub.pws.metode)||'';return /tender|seleksi/i.test(m)?'Tender':m?'PL':''};
+const kecK=k=>k._kec||(k._kec=kecOf(k.nama));
+let FM='',FK='';
+
 function bukaPilih(){$('#pkov').hidden=false;$('#pkq').value='';isiPilih();setTimeout(()=>$('#pkq').focus(),50)}
 function isiPilih(){
  const mode=S.tab==='lpse'?'lpse':S.tab==='ver'?'semua':'pj',f=$('#pkf');
@@ -392,19 +406,27 @@ function isiPilih(){
  if(mode==='lpse'){f.innerHTML='<button type="button" data-m="1">Paket saya (pejabat pengadaan)</button><button type="button" data-m="0">Semua paket</button>';f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===!S.lpAll))}
  else{f.innerHTML='<button type="button" data-m="1">Paket saya</button><button type="button" data-m="0">Semua paket</button>';f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===S.mine))}
  $('#pkbox .hd b').textContent=mode==='lpse'?'Pilih paket LPSE':mode==='semua'?'Pilih paket untuk asistensi':'Pilih paket';
- const q=norm($('#pkq').value),L=S.K.filter(k=>(mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||milikSaya(k))))&&(!q||norm(k.nama).includes(q)));
+ const base=S.K.filter(k=>mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||milikSaya(k))));
+ const cM=m=>base.filter(k=>!m||metOf(k)===m).length;
+ $('#pkm').innerHTML=[['','Semua'],['PL','PL'],['Tender','Tender']].map(([v,l])=>`<button type="button" data-fm="${v}" aria-pressed="${FM===v}">${l} <small>${cM(v)}</small></button>`).join('');
+ const ks={};base.filter(k=>!FM||metOf(k)===FM).forEach(k=>{const c=kecK(k)||'Belum diketahui';ks[c]=(ks[c]||0)+1});
+ const ord=[...KEC,'Tersebar','Luar Kab. Paser','Belum diketahui'].filter(c=>ks[c]);if(FK&&!ks[FK])FK='';
+ $('#pkk').innerHTML=`<option value="">Semua lokasi (${Object.values(ks).reduce((a,b)=>a+b,0)})</option>`+ord.map(c=>`<option value="${esc(c)}" ${FK===c?'selected':''}>${esc(c)} (${ks[c]})</option>`).join('');
+ const q=norm($('#pkq').value),L=base.filter(k=>(!FM||metOf(k)===FM)&&(!FK||(kecK(k)||'Belum diketahui')===FK)&&(!q||norm(k.nama).includes(q)));
  L.sort((a,b)=>TH.findIndex(t=>t[0]===tahap(a))-TH.findIndex(t=>t[0]===tahap(b)));
  $('#pklist').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="empty">${mode==='lpse'&&!lpSemua()?'Tidak ada paket dengan pejabat pengadaan atas nama Anda di sheet paket pl.':mode==='pj'&&S.mine?'Belum ada paket atas nama Anda (sebagai PJ tim teknis atau pejabat pengadaan). Pilih "Semua paket".':'Tidak ada paket yang cocok.'}</p>`;
 }
 function itemPaket(k){
  const t=tahap(k);
- return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>Pagu ${jt(k.pagu)}${k.sub.fsk&&k.sub.fsk.metode?' · Fisik '+esc(k.sub.fsk.metode):''}${pj(k)?' · '+esc(pj(k)):''}</small></div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
+ return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>${esc(metOf(k)||'-')} · ${esc(kecK(k)||'Lokasi belum diketahui')} · Pagu ${jt(k.pagu)}${pj(k)?' · PJ '+esc(pj(k)):''}</small></div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
 }
 function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;S.pd=null;S.pt='in';$('#pkov').hidden=true;tabs();render();scrollTo(0,0)}
 function bukaDetail(id){tutupDet();pilih(id)}
 $('#pkbtn').onclick=bukaPilih;$('#pkX').onclick=()=>$('#pkov').hidden=true;
 $('#pkov').onclick=e=>{if(e.target.id==='pkov')$('#pkov').hidden=true;const b=e.target.closest('[data-pick]');if(b)pilih(b.dataset.pick)};
 $('#pkq').oninput=isiPilih;
+$('#pkm').onclick=e=>{const b=e.target.closest('[data-fm]');if(!b)return;FM=b.dataset.fm;isiPilih()};
+$('#pkk').onchange=e=>{FK=e.target.value;isiPilih()};
 $('#pkf').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(S.tab==='lpse'){S.lpAll=b.dataset.m!=='1';if(S.tab==='lpse'&&cur())render()}else{S.mine=b.dataset.m==='1';ls.set('kj_mine',S.mine?'1':'0')}isiPilih()};
 
 /* ---------- Tab ---------- */
