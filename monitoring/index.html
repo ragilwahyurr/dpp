@@ -140,7 +140,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797252202';</script>
+<script>window.MON_BUILD='1797252327';</script>
 
 <script>
 {
@@ -639,6 +639,10 @@ function formUser(u){
 /* ---------- Mulai ---------- */
 if(S.tok)mulai();else layarLogin();
 }
+
+/* pindah aplikasi selalu memuat versi terbaru */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../monitoring/"],a[href^="../kerja/"]');if(!a)return;e.preventDefault();location.href=a.getAttribute('href').split('?')[0]+'?v='+Date.now()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- cek versi baru (seperti aplikasi Kontrak & SPJ) ---------- */
 {const VER=window.MON_BUILD||'';
  const cekVersi=async()=>{if(!VER||VER.includes('{'))return;try{const t=await fetch(location.pathname+'?cek='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/MON_BUILD='([^']+)'/);if(m&&m[1]!==VER)document.getElementById('upd').hidden=false}catch(e){}};
