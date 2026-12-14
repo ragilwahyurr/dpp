@@ -140,7 +140,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797252327';</script>
+<script>window.MON_BUILD='1797252585';</script>
 
 <script>
 {
@@ -349,7 +349,6 @@ function vDash(){
  <section class="card"><h2>Posisi semua kegiatan<span class="r muted">ketuk untuk melihat daftarnya</span></h2>
   <div class="stack">${TH.map(t=>cnt[t[0]]?`<i style="width:${cnt[t[0]]/K.length*100}%;background:${t[2]}" title="${t[1]}"></i>`:'').join('')}</div>
   <div class="pipe" style="margin-top:10px">${TH.map(t=>`<button data-th="${t[0]}" style="--c:${t[2]}"><b>${cnt[t[0]]||0}</b><span>${t[1]}</span></button>`).join('')}</div>
-  <p class="note">Data paket dari file PROGRESS (diperbarui ${S.srcAt?wkt(S.srcAt):'–'}). Status kontrak terbaca otomatis dari sheet KONTRAK dan paket pl.</p>
  </section>
  <div class="two">
   <section class="card"><h2>Perlu perhatian<span class="r badge ${warn.length?'b-warn':'b-ok'}">${warn.length}</span></h2>
