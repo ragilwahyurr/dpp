@@ -222,7 +222,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797237591';</script>
+<script>window.MON_BUILD='1797237734';</script>
 
 <script>
 {
@@ -737,8 +737,9 @@ function vProg(k){
  const e=prog(k),ph=((D(k.id).prg||{}).pho||{}).ok;
  if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),60)))}
  const sub=S.pt||'in',dv=D(k.id),vr=dv.ver||{},pw=dv.pws||{};
- if(S.pd.pengawas==null)S.pd.pengawas=(dv.prg||{}).pengawas||((pw.personil||[]).find(x=>x.nama)||{}).nama||'';
- const kons=`<div class="card ks2"><div><small>Konsultan perencana</small><b>${esc(vr.orang||'Belum diisi di Asistensi')}</b><span>${esc(konsultanPrc(k)||'')}</span></div><div><small>Konsultan pengawas</small>${ro()?`<b>${esc(S.pd.pengawas||'—')}</b>`:`<input class="in" data-pf="pengawas" value="${esc(S.pd.pengawas)}" placeholder="Nama pengawas lapangan">`}<span>${esc(k.sub.pws?(penyedia(k,'pws')||'Pengawasan belum kontrak'):'Tidak ada paket pengawasan')}</span></div></div>`;
+ const pgS=(dv.prg||{}).pengawas||'';if(S.pd.pengawas==null){S.pd.pengawas=pgS;S.pd.pwBeda=(dv.prg||{}).pwBeda!=null?!!(dv.prg||{}).pwBeda:!!(pgS&&pgS!==(vr.orang||''))}
+ const pgEf=S.pd.pwBeda?S.pd.pengawas:(vr.orang||'');
+ const kons=`<div class="card ks2"><div><small>Konsultan perencana</small><b>${esc(vr.orang||'Belum diisi di Asistensi')}</b><span>${esc(konsultanPrc(k)||'')}</span></div><div><small>Konsultan pengawas</small>${ro()?`<b>${esc(pgEf||'—')}</b>`:S.pd.pwBeda?`<input class="in" data-pf="pengawas" value="${esc(S.pd.pengawas)}" placeholder="Nama konsultan pengawas"><button type="button" class="lnk3" data-pwb="0">Samakan dengan konsultan perencana</button>`:`<b>${esc(vr.orang||'Belum diisi di Asistensi')}</b><span>Sama dengan konsultan perencana · <button type="button" class="lnk3" data-pwb="1">Ganti jika berbeda</button></span>`}<span>${esc(k.sub.pws?(penyedia(k,'pws')||'Pengawasan belum kontrak'):'Tidak ada paket pengawasan')}</span></div></div>`;
  $('#view').innerHTML=`<div class="tp">${kons}<div class="sub2"><button type="button" data-pt="in" aria-pressed="${sub==='in'}">Input progress</button><button type="button" data-pt="rw" aria-pressed="${sub==='rw'}">Riwayat paket (${e.length})</button></div>${sub==='rw'?riwProg(k):formProg(k)}</div>`;
  const w=$('.tp .wk [aria-pressed=true]');if(w){const r=w.parentElement;r.scrollLeft=w.offsetLeft-r.clientWidth/2+w.clientWidth/2}
 }
@@ -779,11 +780,12 @@ function pasangProg(k){
  v.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.pt=b.dataset.pt;render()});
  const ps=$('#pjSel');ps&&(ps.onchange=()=>simpan(k,'info',{...(D(k.id).info||{}),pj:ps.value},ps.value?'PJ: '+ps.value:'PJ dikosongkan'));
  v.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{S.pd=draftProg(k,+b.dataset.wo);S.pt='in';render()});
- const ke=w=>{S.pd=draftProg(k,Math.max(1,Math.min(60,w)));render()};
+ const ke=w=>{const o=S.pd;S.pd=draftProg(k,Math.max(1,Math.min(60,w)));if(o){S.pd.pengawas=o.pengawas;S.pd.pwBeda=o.pwBeda}render()};
  v.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>ke(S.pd.wk+ +b.dataset.ws));
  v.querySelectorAll('[data-wk],[data-wj]').forEach(b=>b.onclick=()=>ke(+(b.dataset.wk||b.dataset.wj)));
  v.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{S.pd._og=S.pd._og===b.dataset.tg?'':b.dataset.tg;render()});
  v.querySelectorAll('[data-thp]').forEach(b=>b.onclick=()=>{const a=thpArr(S.pd.tahap),x=b.dataset.thp,i=a.indexOf(x);if(i>=0)a.splice(i,1);else a.push(x);S.pd.tahap=a;S.pd._og=thpGrup(x);render()});
+ v.querySelectorAll('[data-pwb]').forEach(b=>b.onclick=()=>{S.pd.pwBeda=b.dataset.pwb==='1';if(S.pd.pwBeda&&!S.pd.pengawas){const pw=D(k.id).pws||{};S.pd.pengawas=((pw.personil||[]).find(x=>x.nama)||{}).nama||''}render()});
  v.querySelectorAll('[data-thx]').forEach(b=>b.onclick=()=>{S.pd.tahap=thpArr(S.pd.tahap).filter(x=>x!==b.dataset.thx);render()});
  v.querySelectorAll('[data-pho]').forEach(b=>b.onclick=()=>{S.pd.pho=b.dataset.pho==='1';if(S.pd.pho&&!S.pd.tglPho)S.pd.tglPho=today();render()});
  v.querySelectorAll('[data-pf]').forEach(i=>i.oninput=i.onchange=()=>{S.pd[i.dataset.pf]=i.value;
@@ -798,7 +800,7 @@ function pasangProg(k){
   if(d.pho&&!d.tglPho){toast('Isi tanggal PHO',1);return}
   const val=JSON.parse(JSON.stringify(D(k.id).prg||{}));val.entri=(val.entri||[]).filter(x=>+x.minggu!==d.wk);
   val.entri.push({id:d.id||Date.now().toString(36),minggu:d.wk,tgl:d.tgl,tahap:(t=>d.pho?(t||'Sudah PHO'):t)(thpArr(d.tahap).join('; ')),rencana:ren,realisasi:real,catatan:d.cat.trim(),oleh:S.me.nama});
-  val.pengawas=(d.pengawas||'').trim();
+  val.pwBeda=!!d.pwBeda;val.pengawas=(d.pwBeda?(d.pengawas||''):((D(k.id).ver||{}).orang||'')).trim();
   val.pho=d.pho?{...(val.pho||{}),ok:true,tgl:d.tglPho,no_ba:d.noBa}:{...(val.pho||{}),ok:false};
   sv.disabled=true;const wk=d.wk;
   const ok=await simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':''));
