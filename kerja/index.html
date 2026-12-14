@@ -174,6 +174,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #pvo .pvb{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#18203a;color:#fff;border-bottom:3px solid var(--acc)}#pvo .pvb b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pvo .pvb button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font:inherit;font-weight:600;flex:none}#pvo .pvb button.pri{background:var(--acc);color:var(--navy);border-color:var(--acc)}
 #pvo .pvs{flex:1;overflow:auto;padding:16px 12px 40px;-webkit-overflow-scrolling:touch}#pvo .pvw{width:min(100%,816px);margin:0 auto;overflow:hidden;box-shadow:0 4px 18px #0008;background:#fff}#pvo .pvw .pg{transform-origin:0 0}#pvo .pvn{text-align:center;color:#9fb0d4;font-size:12px;margin:6px 0 16px}
+.tp.pcm #pcmBack,.tp.pcm #iBack{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;font-size:16px;font-weight:700;border-radius:12px;background:var(--navy);color:#fff;margin-bottom:4px}.tp.pcm #pcmBack{width:100%}.tp.pcm .ippbar{align-items:center;margin-bottom:10px}
 .ippbar{display:flex;justify-content:space-between;gap:8px}.lnk2.del{color:var(--bad)}
 .rhalo{margin:0 0 12px;color:var(--mute);font-size:15px}.rhalo b{color:var(--navy)}
 .rgrid{display:grid;gap:14px}@media(min-width:980px){.rgrid{grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:start}}
@@ -246,7 +247,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797251571';</script>
+<script>window.MON_BUILD='1797251699';</script>
 
 <script>
 {
@@ -881,7 +882,7 @@ function vPcm(){
  const k=S.pcmId&&S.K.find(x=>x.id===S.pcmId);
  if(!k)return vPcmDaftar();
  const P=PCMD(k),L=P.ipp||[],sub=S.pcmSub||'pcm';
- const head=`<button type="button" class="lnk2" id="pcmBack">‹ Daftar paket tender</button><div class="card pcmh"><b>${esc(k.nama)}</b><span>${esc(penyedia(k,'fsk')||'Penyedia belum tercatat')} · Kontrak ${k.sub.fsk.nilai?rp(k.sub.fsk.nilai):'–'}</span></div>
+ const head=`<button type="button" class="lnk2" id="pcmBack"><span style="font-size:22px;line-height:1">‹</span> Kembali ke daftar paket tender</button><div class="card pcmh"><b>${esc(k.nama)}</b><span>${esc(penyedia(k,'fsk')||'Penyedia belum tercatat')} · Kontrak ${k.sub.fsk.nilai?rp(k.sub.fsk.nilai):'–'}</span></div>
  <div class="sub2"><button type="button" data-ps="pcm" aria-pressed="${sub==='pcm'}">BA PCM ${P.pcm?'✓':''}</button><button type="button" data-ps="ipp" aria-pressed="${sub==='ipp'}">Izin Pelaksanaan (${L.length})</button></div>`;
  $('#view').innerHTML=`<div class="tp pcm">${head}${sub==='ipp'?formIppWrap(k):formPcm(k)}</div>`;
  pasangPcm(k);
@@ -917,7 +918,7 @@ function formIppWrap(k){
  if(S.ippI==null)return `<div class="card"><h2>Izin Pelaksanaan Pekerjaan</h2>${L.length?`<div class="rlist">${L.map((x,i)=>`<button type="button" class="rrow" data-ii="${i}"><span class="rnm"><b>${esc((x.pekerjaan||[]).map(p=>p.uraian).filter(Boolean).join(', ')||'Tanpa uraian')}</b><small>${esc(x.no||'Tanpa nomor')} · ${tglP(x.tgl)}</small></span><span class="rr"><span class="rchip" style="--c:${x.keputusan==='tolak'?'#d93025':x.keputusan==='catatan'?'#fcb717':'#0f9d58'}">${KPT[x.keputusan]||'-'}</span></span></button>`).join('')}</div>`:'<p class="muted">Belum ada izin pelaksanaan untuk paket ini.</p>'}<button type="button" class="pri" id="iNew" style="margin-top:10px">+ Buat izin pelaksanaan baru</button></div>`;
  if(!S.ippD||S.ippD._k!==k.id){S.ippD=draftIpp(k,S.ippI>=0?S.ippI:null);S.ippD._k=k.id}
  const d=S.ippD,lama=S.ippI>=0;
- return `<div class="ippbar"><button type="button" class="lnk2" id="iBack">‹ Daftar izin pelaksanaan</button>${lama?'<button type="button" class="lnk2 del" id="iDel">Hapus IPP ini</button>':''}</div>
+ return `<div class="ippbar"><button type="button" class="lnk2" id="iBack"><span style="font-size:22px;line-height:1">‹</span> Daftar IPP</button>${lama?'<button type="button" class="lnk2 del" id="iDel">Hapus IPP ini</button>':''}</div>
  <div class="card"><h2>${lama?'Ubah':'Buat'} izin pelaksanaan</h2><div class="grid">${fi('Nomor','no',d.no,'mis. …/IPP/DPUTR-CK/XII/2026',1,0)}${fi('Tanggal permohonan penyedia','tgl',d.tgl,'',0,'date')}${fi('Tanggal persetujuan','tglSetuju',d.tglSetuju,'',0,'date')}</div></div>
  <div class="card"><h2>Pekerjaan yang dimohonkan</h2><datalist id="dlThp">${TAHAP.flatMap(([,a])=>a).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${d.pekerjaan.map((p,i)=>`<div class="ippr"><div class="ippn">${i+1}</div><div class="grid">${`<label class="f w"><span>Uraian pekerjaan</span><input list="dlThp" data-iu="${i}" value="${esc(p.uraian)}" placeholder="mis. Pengecoran sloof"></label><label class="f"><span>Lokasi / bagian</span><input data-il="${i}" value="${esc(p.lokasi)}" placeholder="mis. As A–D"></label><label class="f"><span>Volume</span><input data-iv="${i}" value="${esc(p.volume)}" placeholder="mis. 4,5 m³"></label><label class="f"><span>Rencana mulai</span><input type="date" data-im="${i}" value="${esc(p.mulai)}"></label>`}</div>${d.pekerjaan.length>1?`<button type="button" class="x" data-ix="${i}" aria-label="Hapus">×</button>`:''}</div>`).join('')}<button type="button" class="tamb" id="iAdd">+ Tambah pekerjaan</button></div>
  <div class="card"><h2>Pemeriksaan kesiapan</h2><div class="docs">${CEK_IPP.map(([a,b])=>`<label><input type="checkbox" data-ic="${a}" ${d.cek[a]?'checked':''}>${b}</label>`).join('')}</div></div>
