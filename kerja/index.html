@@ -363,6 +363,7 @@ const tabOk=()=>TABS.filter(t=>bolehTab(t[0]));
 const kataNama=s=>String(s||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>2);
 const pjbSaya=(k,j)=>{const p=String((k.sub[j]||{}).pejabat||'').toLowerCase().trim();if(!p)return false;const w=kataNama(S.me.nama);return p.split(/\s+/).every(x=>w.includes(x))};
 const lpSemua=()=>S.me.peran==='atasan'||(S.me.peran==='pengelola'&&S.lpAll);
+const milikSaya=k=>pj(k)===S.me.nama||['prc','fsk','pws'].some(j=>k.sub[j]&&pjbSaya(k,j));
 const subLpse=k=>['prc','fsk','pws'].filter(j=>k.sub[j]&&(lpSemua()||pjbSaya(k,j)));
 async function mulai(){
  try{await muat()}catch(e){if(S.tok)layarLogin(e.message);return}
@@ -371,7 +372,7 @@ async function mulai(){
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(pr[S.me.peran])}</b>`;
  $('#sync').textContent='Tersinkron '+wkt(S.last);
  if(!cur())S.cur=null;
- if(!S.K.some(k=>pj(k)===S.me.nama))S.mine=false;
+ if(!S.K.some(milikSaya))S.mine=false;
  if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
  if(!bolehTab(S.tab))S.tab=tabOk()[0][0];
  tabs();render();
@@ -389,9 +390,9 @@ function isiPilih(){
  if(mode==='lpse'){f.innerHTML='<button type="button" data-m="1">Paket saya (pejabat pengadaan)</button><button type="button" data-m="0">Semua paket</button>';f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===!S.lpAll))}
  else{f.innerHTML='<button type="button" data-m="1">Paket saya</button><button type="button" data-m="0">Semua paket</button>';f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===S.mine))}
  $('#pkbox .hd b').textContent=mode==='lpse'?'Pilih paket LPSE':mode==='semua'?'Pilih paket untuk asistensi':'Pilih paket';
- const q=norm($('#pkq').value),L=S.K.filter(k=>(mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||pj(k)===S.me.nama)))&&(!q||norm(k.nama).includes(q)));
+ const q=norm($('#pkq').value),L=S.K.filter(k=>(mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||milikSaya(k))))&&(!q||norm(k.nama).includes(q)));
  L.sort((a,b)=>TH.findIndex(t=>t[0]===tahap(a))-TH.findIndex(t=>t[0]===tahap(b)));
- $('#pklist').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="empty">${mode==='lpse'&&!lpSemua()?'Tidak ada paket dengan pejabat pengadaan atas nama Anda di sheet paket pl.':mode==='pj'&&S.mine?'Belum ada paket dengan PJ atas nama Anda. Pilih "Semua paket", lalu tunjuk diri Anda sebagai PJ di Ringkasan.':'Tidak ada paket yang cocok.'}</p>`;
+ $('#pklist').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="empty">${mode==='lpse'&&!lpSemua()?'Tidak ada paket dengan pejabat pengadaan atas nama Anda di sheet paket pl.':mode==='pj'&&S.mine?'Belum ada paket atas nama Anda (sebagai PJ tim teknis atau pejabat pengadaan). Pilih "Semua paket".':'Tidak ada paket yang cocok.'}</p>`;
 }
 function itemPaket(k){
  const t=tahap(k);
