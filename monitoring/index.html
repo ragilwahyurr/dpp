@@ -135,9 +135,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #modbox h3{margin:0 0 12px;font-size:18px;color:var(--navy)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0004;max-width:92vw}
 #toast.bad{background:var(--bad)}
+#upd{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100;background:#fcb717;color:#223468;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:94vw}#upd[hidden]{display:none}#upd button{min-height:40px;background:#223468;color:#fff;border-color:#223468}
 </style>
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
+<div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
+<script>window.MON_BUILD='1797232687';</script>
 
 <script>
 {
@@ -636,5 +639,11 @@ function formUser(u){
 /* ---------- Mulai ---------- */
 if(S.tok)mulai();else layarLogin();
 }
+/* ---------- cek versi baru (seperti aplikasi Kontrak & SPJ) ---------- */
+{const VER=window.MON_BUILD||'';
+ const cekVersi=async()=>{if(!VER||VER.includes('{'))return;try{const t=await fetch(location.pathname+'?cek='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/MON_BUILD='([^']+)'/);if(m&&m[1]!==VER)document.getElementById('upd').hidden=false}catch(e){}};
+ setInterval(cekVersi,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cekVersi()});setTimeout(cekVersi,15000);
+ document.getElementById('updBtn').onclick=()=>location.replace(location.pathname+'?v='+Date.now());}
+
 </script>
 </body></html>
