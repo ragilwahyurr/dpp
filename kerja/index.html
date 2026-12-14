@@ -66,7 +66,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .two{display:grid;gap:14px}@media(min-width:980px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .lst{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .lst li{padding:10px 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--c,var(--navy))}
-.lst li button{all:unset;cursor:pointer;display:block;width:100%}
+.lst li button:not(.del){all:unset;cursor:pointer;display:block;width:100%}
 .lst b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}.lst small{font-size:12.5px;color:var(--mute)}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 .t th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -106,7 +106,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .del{min-height:34px;padding:0 10px;font-size:12.5px;color:var(--bad);border-color:#f3c4bd;background:#fff}
 .chart{width:100%;height:190px;display:block}
 .ro .acts .sv,.ro .addrow{display:none}
-.mslh{display:flex;flex-wrap:wrap;gap:6px}.mslh button{min-height:40px;font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:20px;text-align:left;line-height:1.3}.mslh button[aria-pressed=true]{background:#fff8e6;border-color:var(--acc);color:var(--navy);font-weight:700}.mslh button[aria-pressed=true]::before{content:'✓ '}
+.asl li{display:block}.asl .del{flex:none}
+.msl{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px}.msl:empty{display:none}.msl li{padding:6px 6px 6px 4px;border-bottom:1px solid var(--line)}.msl li{display:list-item}.msl li span{display:inline}.msl li button{float:right;min-height:30px;min-width:34px;padding:0;font-size:13px;color:var(--bad);border-color:#f3c4bd;margin-left:8px}
 
 #mod{position:fixed;inset:0;z-index:60;background:#0f1e3d88;display:grid;place-items:center;padding:14px}
 #modbox{width:min(460px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 50px #0005}
@@ -138,6 +139,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #kfr,#dfr{width:100%;display:block;background:var(--bg);height:calc(100vh - 110px);min-height:620px;border:1px solid var(--line);border-radius:16px}
 .ifh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:16px 16px 0 0;padding:12px 16px;margin-top:14px}
 .ifh b{font-size:15.5px}.ifh small{display:block;color:#cfd8f5;font-size:12.5px}.ifh button{min-height:38px;font-size:13.5px;background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.lp{display:grid;gap:14px}@media(min-width:900px){.lp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}.lpc{display:grid;gap:14px;align-content:start}.lp .card{margin:0}
+.kv2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}.kv2 dt{color:var(--mute)}.kv2 dd{margin:0;font-weight:600}.kv2 .kos{color:var(--bad);font-weight:500;font-size:13px}
+.ur{margin:0;padding-left:22px;display:grid;gap:6px}.ur li{display:flex;gap:6px}.ur li input{flex:1}
+.prs{display:grid;gap:6px}.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:6px}@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 40px}.pr [data-pn]{grid-column:1;grid-row:2}}
+.x{min-height:44px;min-width:40px;padding:0;color:var(--bad);border-color:#f3c4bd}.tamb{margin-top:8px;min-height:40px;font-size:14px;border-style:dashed;color:var(--navy);width:100%}
+.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
+.svs{font-size:12.5px;font-weight:500;color:var(--mute)}
 .jseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.jseg button{flex:1 1 140px;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}
 /* progress ala aplikasi Tim Teknis */
 .tp .cols{display:grid;gap:14px}@media(min-width:900px){.tp .cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
@@ -179,7 +187,6 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <main id="view">
  <div class="login"><div class="card"><h1>Memuat…</h1><p class="muted">Menyiapkan aplikasi.</p></div></div>
 </main>
-<div id="dppwrap" class="ifw" hidden><iframe id="dfr" title="Aplikasi Dokumen Persiapan Pengadaan"></iframe></div>
 <div id="cekwrap" class="ifw" hidden></div>
 
 <div id="pkov" hidden><div id="pkbox" role="dialog" aria-modal="true" aria-label="Pilih paket">
@@ -296,14 +303,14 @@ function daftarKonsultan(){
  const M={};
  const add=(nama,j,k)=>{if(!nama)return;const id=kslug(nama);if(!id)return;M[id]=M[id]||{id,nama,prc:[],pws:[]};if(k&&!M[id][j].includes(k))M[id][j].push(k)};
  S.K.forEach(k=>{if(k.sub.prc)add(konsultanPrc(k),'prc',k);if(k.sub.pws)add(penyedia(k,'pws'),'pws',k)});
- Object.entries(S.KONS).forEach(([id,o])=>{const n=(o.data||{}).nama;if(!n)return;M[id]=M[id]||{id,nama:n,prc:[],pws:[]};M[id].info=o.data;M[id].nama=n});
+ Object.entries(S.KONS).forEach(([id,o])=>{const n=(o.data||{}).nama;if(!n||(o.data||{}).jenis==='orang')return;M[id]=M[id]||{id,nama:n,prc:[],pws:[]};M[id].info=o.data;M[id].nama=n});
  return Object.values(M).sort((a,b)=>a.nama.localeCompare(b.nama));
 }
 
 
 /* ---------- Login ---------- */
 async function layarLogin(err){
- $('#who').hidden=true;$('#tabs').hidden=true;$('#cekwrap').hidden=true;$('#dppwrap').hidden=true;
+ $('#who').hidden=true;$('#tabs').hidden=true;$('#cekwrap').hidden=true;
  let names=[];try{names=await rpc('mon_daftar_nama')}catch(e){err=e.message}
  const pr={atasan:'Atasan',pengelola:'Pengelola',anggota:'Anggota tim'};
  $('#view').innerHTML=`<div class="login"><form class="card" id="fLogin">
@@ -374,7 +381,7 @@ function itemPaket(k){
  const t=tahap(k);
  return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>Pagu ${jt(k.pagu)}${k.sub.fsk&&k.sub.fsk.metode?' · Fisik '+esc(k.sub.fsk.metode):''}${pj(k)?' · '+esc(pj(k)):''}</small></div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
 }
-function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;S.pd=null;S.pt='in';S.apDone=null;$('#pkov').hidden=true;if(S.tab==='kons')S.tab='ring';tabs();render();scrollTo(0,0)}
+function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;S.pd=null;S.pt='in';$('#pkov').hidden=true;tabs();render();scrollTo(0,0)}
 function bukaDetail(id){tutupDet();pilih(id)}
 $('#pkbtn').onclick=bukaPilih;$('#pkX').onclick=()=>$('#pkov').hidden=true;
 $('#pkov').onclick=e=>{if(e.target.id==='pkov')$('#pkov').hidden=true;const b=e.target.closest('[data-pick]');if(b)pilih(b.dataset.pick)};
@@ -382,9 +389,10 @@ $('#pkq').oninput=isiPilih;
 $('#pkf').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mine=b.dataset.m==='1';ls.set('kj_mine',S.mine?'1':'0');isiPilih()};
 
 /* ---------- Tab ---------- */
-const TABS=[['ring','Ringkasan'],['dpp','DPP & LPSE'],['ver','Asistensi & verifikasi'],['cek','Cek RAB & spek'],['prog','Progress & PHO'],['kons','Konsultan']];
+const TABS=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi & verifikasi'],['prog','Progress & PHO']];
 function tabs(){
  const k=cur();
+ if(!TABS.some(t=>t[0]===S.tab))S.tab='ring';
  $('#tablist').innerHTML=TABS.filter(t=>t[0]!=='prog'||!k||k.sub.fsk).map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
  const t=k?tahap(k):'';
  $('#pkname').textContent=k?k.nama:'Pilih paket pekerjaan';
@@ -398,23 +406,23 @@ function render(){
  const k=cur();
  if(S.tab==='prog'&&k&&!k.sub.fsk)S.tab='ring';
  tabs();
- $('#cekwrap').hidden=!(S.tab==='cek'&&k);$('#dppwrap').hidden=!(S.tab==='dpp'&&k);if(S.tab!=='dpp')clearInterval(S.apT);
- if(S.tab==='kons'){vKons();return}
+ $('#cekwrap').hidden=!(S.tab==='cek'&&k);
  if(!k){$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Pilih paket yang akan dikerjakan</p><p style="margin:0 0 14px">Semua isian (DPP, LPSE, asistensi, verifikasi, progress, PHO) tersimpan per paket dan langsung tampil di Monitoring.</p><button class="pri" id="pk0">Pilih paket</button></div>`;$('#pk0').onclick=bukaPilih;return}
  S.openAt=(S.DB[k.id]||{}).at||null;
- ({ring:vRing,dpp:vDpp,ver:vVer,cek:vCek,prog:vProg}[S.tab]||vRing)(k);
+ ({ring:vRing,lpse:vLpse,ver:vVer,cek:vCek,prog:vProg}[S.tab]||vRing)(k);
  const box=$('#view');if(box.querySelector('[data-sec]'))pasangDetail(k,box);
  if(S.tab==='prog')pasangProg(k);
+ if(S.tab==='lpse')pasangLpse(k);
  const svg=$('#chart');if(svg){const e=prog(k);requestAnimationFrame(()=>kurva(svg,e))}
 }
 
 /* ---------- Ringkasan ---------- */
 function langkah(k){
  const t=tahap(k);
- return {belum:k.sub.prc?['Siapkan DPP perencanaan dan upload ke LPSE','dpp']:['Siapkan DPP fisik dan upload ke LPSE','dpp'],
-  prc:['Pantau pengadaan perencanaan sampai kontrak','dpp'],
-  ver:['Lakukan asistensi RAB dan spek konsultan','cek'],
-  fsk:['Siapkan DPP fisik, upload LPSE, catat kontrak','dpp'],
+ return {belum:k.sub.prc?['Siapkan DPP perencanaan dan upload ke LPSE','lpse']:['Siapkan DPP fisik dan upload ke LPSE','lpse'],
+  prc:['Pantau pengadaan perencanaan sampai kontrak','lpse'],
+  ver:['Lakukan asistensi RAB dan spek konsultan','ver'],
+  fsk:['Siapkan DPP fisik, upload LPSE, catat kontrak','lpse'],
   lak:['Isi laporan progress mingguan','prog'],
   pho:['Paket sudah PHO','prog'],ded:['DED dan RAB sudah disetujui','ver']}[t];
 }
@@ -423,7 +431,7 @@ function vRing(k){
  const orde=['prc','ver','fsk','lak','pho'].filter(x=>(x!=='prc'&&x!=='ver')||k.sub.prc).filter(x=>(x!=='fsk'&&x!=='lak'&&x!=='pho')||k.sub.fsk);
  const ix=orde.indexOf(t==='ded'?'ver':t),v=d.ver||{},pt=v.putaran||[],l=lastProg(k),ph=(d.prg||{}).pho||{};
  const kotak=[];
- ['prc','fsk','pws'].forEach(j=>{if(!k.sub[j])return;const s=stp(k,j)||'';kotak.push([`Pengadaan ${JENIS[j].toLowerCase()}`,SPL[s]||s,penyedia(k,j)||k.sub[j].metode||'',s==='kontrak'?'#0f9d58':s?'#fcb717':'#9fb0d4','dpp'])});
+ ['prc','fsk','pws'].forEach(j=>{if(!k.sub[j])return;const s=stp(k,j)||'';kotak.push([`Pengadaan ${JENIS[j].toLowerCase()}`,SPL[s]||s,penyedia(k,j)||k.sub[j].metode||'',s==='kontrak'?'#0f9d58':s?'#fcb717':'#9fb0d4','lpse'])});
  kotak.push(['Asistensi konsultan',SVL[vs(v.status)],pt.length?pt.length+' kali asistensi · terakhir '+tgl(pt[pt.length-1].tgl):(konsultanPrc(k)||'konsultan belum dipilih'),v.status==='acc'?'#0f9d58':v.status?'#fcb717':'#9fb0d4','ver']);
  if(k.sub.fsk)kotak.push(['Progress fisik',ph.ok?'Sudah PHO':l?'Realisasi '+(+l.realisasi).toFixed(1)+'%':'Belum diisi',ph.ok?tgl(ph.tgl):l?'Minggu '+l.minggu+', deviasi '+(+l.realisasi-+l.rencana).toFixed(1)+'%':'',ph.ok?'#0f9d58':l?'#223468':'#9fb0d4','prog']);
  $('#view').innerHTML=`<div class="step">${orde.map((x,i)=>`<span class="${t==='ded'||i<ix||(t==='pho'&&x==='pho')?'done':i===ix?'now':''}">${THL[x]}</span>`).join('')}</div>
@@ -441,68 +449,94 @@ function vRing(k){
 }
 $('#view').addEventListener('click',e=>{
  const g=e.target.closest('[data-go2]');if(g){keTab(g.dataset.go2);return}
- const d=e.target.closest('[data-dpp]');if(d){$('#dppwrap').scrollIntoView({behavior:'smooth'});return}
  const o=e.target.closest('[data-open]');if(o){pilih(o.dataset.open)}
 });
 
-/* ---------- DPP & LPSE (aplikasi DPP tertanam) ---------- */
-const MD={prc:'perencanaan',fsk:'fisik',pws:'pengawasan'};
-S.dppBtn=j=>`<button type="button" class="nav" data-dpp="${j}">Ke aplikasi DPP ↓</button>`;
-function vDpp(k){
+/* ---------- LPSE (isian ala aplikasi DPP) ---------- */
+const MASA=[30,45,60,75,90,100,120,150,180];
+const PERS={prc:['Team Leader','Ahli Arsitektur','Ahli Struktur','Ahli Mekanikal Elektrikal','Drafter','Estimator Biaya'],pws:['Team Leader / Pengawas','Inspector','Tenaga Administrasi'],fsk:['Manajer Pelaksanaan / Pelaksana Lapangan','Ahli K3 / Petugas K3','Tenaga Ahli Teknik']};
+function ringL(k,j){const s=k.sub[j],d=D(k.id)[j]||{},info=D(k.id).info||{};
+ const kv=(l,v)=>`<dt>${l}</dt><dd>${v?esc(v):'<span class="kos">Belum ada</span>'}</dd>`;
+ return kv('No MDP',d.mdp)+kv('Tanggal MDP',d.tgl_mdp?tgl(d.tgl_mdp):'')+kv('Pagu',rp(s.pagu))+kv('HPS',d.hps?rp(d.hps):'')+kv('Masa pelaksanaan',d.masa?d.masa+' hari':'')+kv('Metode',s.metode)+kv('Kode RUP',d.rup)+kv('Lokasi',d.lokasi||info.lokasi)+kv('MAK',d.mak)+kv(j!=='fsk'?'SBU':'Kualifikasi / SBU',d.sbu)+kv('Perusahaan',d.penyedia||s.penyedia)+(s.pejabat?kv('Pejabat pengadaan',s.pejabat):'')}
+function vLpse(k){
  const js=['prc','fsk','pws'].filter(j=>k.sub[j]);
- if(!js.length){$('#view').innerHTML='<div class="card empty">Paket ini tidak punya sub pengadaan di PROGRESS.</div>';$('#dppwrap').hidden=true;return}
- if(!js.includes(S.dj)){S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0]}
- const j=S.dj;
+ if(!js.length){$('#view').innerHTML='<div class="card empty">Paket ini tidak punya sub pengadaan di PROGRESS.</div>';return}
+ if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
+ const j=S.dj,s=k.sub[j],d=D(k.id)[j]||{},st=stp(k,j)||'',dp=d.dpp||{},info=D(k.id).info||{};
+ const val=(f,def)=>d[f]!=null&&d[f]!==''?d[f]:(def??'');
+ const pers=(d.personil&&d.personil.length?d.personil:PERS[j].map(x=>({jab:x,nama:''})));
+ const per=[...new Set(S.K.map(x=>penyedia(x,j)).filter(Boolean))].sort();const pv=val('penyedia',s.penyedia);if(pv&&!per.includes(pv))per.unshift(pv);
+ const kv=(l,v)=>`<dt>${l}</dt><dd>${v?esc(v):'<span class="kos">Belum ada</span>'}</dd>`;
+ const nd=Object.values(dp).filter(Boolean).length;
  $('#view').innerHTML=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>
- ${kartuPengadaan(k,j)}
- <div class="ifh" style="margin-bottom:80px"><div><b>Aplikasi DPP · ${JENIS[j]}</b><small id="dppst">Paket dipilih otomatis. Setelah ekspor PDF berhasil, checklist dokumen di atas tercentang sendiri.</small></div><button type="button" id="dppCopy">Salin nama paket</button></div>`;
- $('#view').querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
- $('#dppCopy').onclick=async()=>{try{await navigator.clipboard.writeText(k.nama);toast('Nama paket disalin')}catch(e){toast('Tidak bisa menyalin',1)}};
- muatDpp(k,j);
+ <fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc">
+ <section class="card"><h2>Ringkasan paket<span class="r svs" data-sv></span></h2><dl class="kv2" id="lRing">${ringL(k,j)}</dl></section>
+ ${j==='fsk'?`<section class="card"><h2>Uraian pekerjaan &amp; peralatan</h2><p class="note" style="margin:0 0 6px">Uraian singkat pekerjaan</p><ol class="ur" id="lUr">${(d.uraian&&d.uraian.length?d.uraian:['']).map((x,i)=>`<li><input class="in" data-ur value="${esc(x)}" placeholder="Uraian pekerjaan ${i+1}"><button type="button" class="x" data-urx aria-label="Hapus">✕</button></li>`).join('')}</ol><button type="button" class="tamb" id="lUrAdd">+ Tambah uraian</button>
+  <p class="note" style="margin:12px 0 6px">Peralatan</p><div class="grid">${[0,1,2].map(i=>`<input class="in" data-alat="${i}" value="${esc((d.alat||[])[i]||'')}" placeholder="Peralatan ${i+1}">`).join('')}</div></section>`:''}
+ <section class="card"><h2>Status LPSE</h2>
+  <div class="f"><span>Status pengadaan</span><select class="in" data-f="status">${opt(SP,st)}</select>${s.auto&&!d.status?'<small class="muted">Otomatis dari PROGRESS: sudah kontrak</small>':''}</div>
+  <div class="grid" style="margin-top:10px"><label class="f"><span>Tanggal tayang / upload LPSE</span><input type="date" data-f="tgl_lpse" value="${esc(d.tgl_lpse||'')}"></label><label class="f"><span>Kode paket LPSE</span><input data-f="kode" value="${esc(d.kode||'')}"></label></div></section>
+ </div><div class="lpc">
+ <section class="card"><h2>Isian Data</h2><div class="grid">
+  <label class="f"><span>No MDP</span><input data-f="mdp" value="${esc(d.mdp||'')}"></label>
+  <label class="f"><span>Tanggal MDP</span><input type="date" data-f="tgl_mdp" value="${esc(d.tgl_mdp||'')}"></label>
+  <label class="f"><span>Masa pelaksanaan</span><select data-f="masa"><option value="">— pilih —</option>${[...new Set([...(d.masa?[+d.masa]:[]),...MASA])].map(m=>`<option value="${m}" ${+d.masa===m?'selected':''}>${m} hari</option>`).join('')}</select></label>
+  <label class="f"><span>HPS (Rp)</span><input inputmode="numeric" data-f="hps" data-rp value="${d.hps?Number(d.hps).toLocaleString('id-ID'):''}" placeholder="contoh 165.400.000"></label>
+  <label class="f"><span>Kode RUP</span><input inputmode="numeric" data-f="rup" value="${esc(d.rup||'')}"></label>
+  <label class="f"><span>Lokasi</span><input data-f="lokasi" value="${esc(val('lokasi',info.lokasi))}"></label>
+  <label class="f w"><span>MAK</span><input data-f="mak" value="${esc(d.mak||'')}"></label>
+  <label class="f w"><span>${j==='fsk'?'Kualifikasi / SBU':'SBU'}</span><input data-f="sbu" value="${esc(d.sbu||'')}"></label></div></section>
+ <section class="card"><h2>Data kontrak &amp; personil</h2><div class="grid">
+  <label class="f w"><span>Perusahaan</span><select data-f="penyedia"><option value="">— pilih perusahaan —</option>${per.map(n=>`<option ${n===pv?'selected':''}>${esc(n)}</option>`).join('')}<option value="__baru">＋ Perusahaan lain…</option></select></label>
+  <label class="f w" id="lPb" hidden><span>Nama perusahaan</span><input id="lPbN" placeholder="mis. CV. Contoh Karya"></label>
+  <label class="f"><span>NPWP</span><input inputmode="numeric" data-f="npwp" value="${esc(d.npwp||'')}"></label>
+  <label class="f"><span>Nilai kontrak (Rp)</span><input inputmode="numeric" data-f="nilai" data-rp value="${val('nilai',s.nilai)?Number(val('nilai',s.nilai)).toLocaleString('id-ID'):''}" placeholder="contoh 17.205.000"></label>
+  <label class="f"><span>No. kontrak / SPK</span><input data-f="no_kontrak" value="${esc(d.no_kontrak||'')}"></label>
+  <label class="f"><span>Tanggal kontrak</span><input type="date" data-f="tgl_kontrak" value="${esc(d.tgl_kontrak||'')}"></label></div>
+  <p class="note" style="margin:12px 0 6px">Personil</p><div class="prs" id="lPrs">${pers.map(p=>`<div class="pr"><input class="in" data-pj value="${esc(p.jab)}" placeholder="Jabatan"><input class="in" data-pn value="${esc(p.nama)}" placeholder="Nama personil"><button type="button" class="x" data-prx aria-label="Hapus">✕</button></div>`).join('')}</div><button type="button" class="tamb" id="lPrAdd">+ Tambah personil</button></section>
+ <section class="card"><h2>Dokumen persiapan pengadaan<span class="r mini2">${ro()?'':'<button type="button" id="lAll">Semua</button><button type="button" id="lNone">Kosongkan</button>'}</span></h2>
+  <div class="docs">${DOCS[j].map((x,i)=>`<label><input type="checkbox" data-doc="${i}" ${dp[i]?'checked':''}>${x}</label>`).join('')}</div>
+  <p class="note"><span id="lNd">${nd}/${DOCS[j].length}</span> dokumen siap. Catatan: <input class="in" data-f="ket" value="${esc(d.ket||'')}" placeholder="opsional" style="margin-top:6px"></p></section>
+ </div></div></fieldset>`;
 }
-function muatDpp(k,j){
- const f=$('#dfr'),m=MD[j],base=(S.cfg.dpp_url||'../').replace(/\?.*$/,''),src=base+'?m='+m;
- if(f.dataset.m!==m){f.dataset.m=m;f.src=src}
- clearInterval(S.apT);let n=0;const target=norm(k.nama),key=k.id+'|'+j;
- S.apT=setInterval(()=>{if(++n>240||S.tab!=='dpp'){clearInterval(S.apT);return}
-  let w,d;try{w=f.contentWindow;d=f.contentDocument}catch(e){return}
-  if(!d||!d.body)return;
-  cekEkspor(k,j,d);
-  if(S.apDone===key)return;
-  let st=null;try{st=JSON.parse(w.localStorage.getItem('dpp_'+m)||'null')}catch(e){}
-  const pk=st&&st.D&&st.D.paket;if(!pk)return;
-  const p=pk.find(x=>norm(x.n)===target)||pk.find(x=>{const q=norm(x.n);return q&&(q.includes(target)||target.includes(q))});
-  const ds=$('#dppst');
-  if(!p){S.apDone=key;ds&&(ds.textContent='Paket ini belum ada di spreadsheet DPP '+JENIS[j]+'. Pilih manual di aplikasi DPP bila namanya berbeda.');return}
-  const app=d.querySelector('#app'),btn=d.querySelector('#pkbtn');if(!app||app.hidden||!btn)return;
-  const nb=d.querySelector('#pkbtn b');if(nb&&norm(nb.textContent)===norm(p.n)){S.apDone=key;return}
-  const ov=d.querySelector('#pkov');if(ov&&ov.hidden)btn.click();
-  const b=[...d.querySelectorAll('#pklist [data-pick]')].find(x=>x.dataset.pick===p.n);
-  if(!b){const cb=d.querySelector('#pkdonecb');if(cb&&!cb.checked)cb.click();return}
-  b.click();S.apDone=key;
- },700);
-}
-function cekEkspor(k,j,d){
- const ok=d.querySelector('#hasil .note.ok');if(!ok||ok.dataset.mon)return;ok.dataset.mon='1';
- if(!/PDF tersimpan/i.test(ok.textContent)||ro())return;
- const dk=[...ok.querySelectorAll('li a')].map(a=>norm(a.textContent));if(!dk.length)return;
- const v=Object.assign({},D(k.id)[j]||{}),dp=Object.assign({},v.dpp||{});let n=0;
- DOCS[j].forEach((lb,i)=>{const t=norm(lb.split('/')[0]);if(dk.some(x=>x.includes(t))&&!dp[i]){dp[i]=1;n++}});
- if(!n)return;v.dpp=dp;if(!v.tgl_dpp)v.tgl_dpp=today();if(!stp(k,j))v.status='dpp';
- simpan(k,j,v,n+' dokumen DPP diekspor').then(()=>toast(n+' dokumen DPP tercentang otomatis'));
+function pasangLpse(k){
+ const v=$('#view'),j=S.dj;
+ v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
+ if(ro())return;
+ let t;const sv=v.querySelector('[data-sv]');
+ const kumpulL=()=>{const o=Object.assign({},D(k.id)[j]||{});
+  v.querySelectorAll('[data-f]').forEach(i=>{let x=i.value.trim();if(i.hasAttribute('data-rp'))x=num(x)||'';if(i.dataset.f==='masa')x=x?+x:'';if(i.dataset.f==='penyedia'&&x==='__baru')x=($('#lPbN').value.trim()||o.penyedia||'');o[i.dataset.f]=x});
+  o.dpp={};v.querySelectorAll('[data-doc]').forEach(i=>{if(i.checked)o.dpp[i.dataset.doc]=1});
+  o.personil=[...v.querySelectorAll('#lPrs .pr')].map(r=>({jab:r.querySelector('[data-pj]').value.trim(),nama:r.querySelector('[data-pn]').value.trim()})).filter(p=>p.jab||p.nama);
+  if(j==='fsk'){o.uraian=[...v.querySelectorAll('[data-ur]')].map(i=>i.value.trim()).filter(Boolean);o.alat=[...v.querySelectorAll('[data-alat]')].map(i=>i.value.trim())}
+  if(!o.tgl_dpp&&Object.keys(o.dpp).length===DOCS[j].length)o.tgl_dpp=today();
+  return o};
+ const simpanL=(segera)=>{clearTimeout(t);sv.textContent='Belum tersimpan…';t=setTimeout(async()=>{const o=kumpulL();sv.textContent='Menyimpan…';
+  try{const nd=Object.assign({},D(k.id),{[j]:o});const prev=S.DB[k.id];S.DB[k.id]={...(prev||{}),data:nd};const th=tahap(k);
+   const r=await rpc('mon_simpan',{p_token:S.tok,p_id:k.id,p_bagian:j,p_nilai:o,p_tahap:th,p_info:SPL[o.status||'']||null});
+   S.DB[k.id]={data:nd,tahap:th,at:r.at,oleh:S.me.nama};S.openAt=r.at;sv.textContent='Tersimpan '+wkt(r.at);tabs();$('#lRing').innerHTML=ringL(k,j);$('#lNd').textContent=Object.keys(o.dpp).length+'/'+DOCS[j].length;
+   const b=v.querySelector(`[data-dj="${j}"] small`);if(b)b.textContent=(SPL[stp(k,j)||'']||'')+(k.sub[j].metode?' · '+k.sub[j].metode:'');
+  }catch(x){sv.textContent='Gagal menyimpan';toast(x.message,1)}},segera?50:900)};
+ v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}if(i.closest('.lp'))simpanL()};
+ v.onchange=e=>{const i=e.target;if(i.dataset.f==='penyedia'){$('#lPb').hidden=i.value!=='__baru';if(i.value==='__baru'){$('#lPbN').focus();return}}if(i.closest('.lp'))simpanL(true)};
+ const addRow=(box,html)=>{box.insertAdjacentHTML('beforeend',html);const a=box.querySelectorAll('input');a[a.length-1].focus()};
+ $('#lPrAdd').onclick=()=>addRow($('#lPrs'),'<div class="pr"><input class="in" data-pj placeholder="Jabatan"><input class="in" data-pn placeholder="Nama personil"><button type="button" class="x" data-prx aria-label="Hapus">✕</button></div>');
+ const ua=$('#lUrAdd');ua&&(ua.onclick=()=>addRow($('#lUr'),`<li><input class="in" data-ur placeholder="Uraian pekerjaan"><button type="button" class="x" data-urx aria-label="Hapus">✕</button></li>`));
+ v.onclick=e=>{const x=e.target.closest('[data-prx],[data-urx]');if(x&&x.closest('.lp')){x.parentElement.remove();simpanL(true)}};
+ $('#lAll').onclick=()=>{v.querySelectorAll('[data-doc]').forEach(i=>i.checked=true);simpanL(true)};
+ $('#lNone').onclick=()=>{v.querySelectorAll('[data-doc]').forEach(i=>i.checked=false);simpanL(true)};
 }
 
 /* ---------- Asistensi & verifikasi ---------- */
 function vVer(k){
  $('#view').innerHTML=`${k.sub.prc?'':'<p class="note" style="margin:0 0 10px">Paket ini tidak punya perencanaan di DPA (mis. lanjutan). Asistensi/verifikasi tetap bisa dicatat.</p>'}
- ${kartuVer(k)}
- ${ro()?'':`<div class="card cekbar"><p>Periksa file RAB dan spek konsultan di tab Cek RAB & spek, lalu ketuk "Catat hasil" agar temuannya otomatis tercentang di formulir di atas.</p><button class="nav" data-go2="cek">Buka Cek RAB & spek</button></div>`}`;
+ ${kartuVer(k)}`;
  if(S.prefill&&S.prefill.id===k.id){const f=$('#vC');f&&setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60)}
 }
 
 /* ---------- Cek RAB & spek (aplikasi Koreksi Spek dan RAB) ---------- */
 function vCek(k){
- $('#view').innerHTML=`<div class="card cekbar" style="margin-bottom:0"><p><b style="color:var(--ink)">${esc(k.nama)}</b><br>Unggah spek (.docx), RAB dan HPS konsultan di bawah. Setelah diperiksa, ketuk "Catat hasil" agar temuannya masuk ke catatan asistensi paket ini.</p>${ro()?'':'<button class="pri" id="ambil">Catat hasil ke asistensi</button>'}</div>`;
+ $('#view').innerHTML=`<div class="card cekbar" style="margin-bottom:80px"><p><b style="color:var(--ink)">${esc(k.nama)}</b><br>Unggah spek (.docx), RAB dan HPS konsultan di bawah. Setelah diperiksa, ketuk "Catat hasil" agar temuannya masuk ke catatan asistensi paket ini.</p>${ro()?'':'<button class="pri" id="ambil">Catat hasil ke asistensi</button>'}</div>`;
  const w=$('#cekwrap');if(!w.firstChild){w.innerHTML='<iframe id="kfr" title="Koreksi Spek dan RAB" src="../koreksi/"></iframe>'}
  $('#ambil')&&($('#ambil').onclick=ambilHasil);
 }
@@ -659,23 +693,24 @@ function kartuPengadaan(k,j){
 }
 const MASALAH=['Harga satuan di atas SSH/HSPK (indikasi markup)','Analisa belum memakai AHSP terbaru','Volume RAB tidak sesuai gambar','Backup perhitungan volume belum ada','Salah rumus / hitungan jumlah harga','Item pekerjaan RAB tidak ada di gambar (atau sebaliknya)','Spesifikasi teknis tidak sesuai RAB/gambar','Gambar kerja belum lengkap (detail, potongan, struktur)','Perhitungan struktur belum dilampirkan','Nilai RAB melebihi pagu DPA','Nama paket / lokasi tidak sesuai DPA','Biaya SMKK belum dihitung / tidak sesuai','Overhead & keuntungan tidak sesuai ketentuan','Nilai TKDN belum dihitung','Time schedule / kurva S belum ada','Menyebut merek / tipe material tertentu','Harga quarry / HSD tidak sesuai lokasi'];
 const vs=s=>s==='masuk'||s==='revisi'?'proses':(s||'');
+function daftarOrang(){const s=new Set();Object.values(S.DB).forEach(o=>{const n=((o.data||{}).ver||{}).orang;if(n)s.add(n)});Object.values(S.KONS).forEach(o=>{if((o.data||{}).jenis==='orang'&&o.data.nama)s.add(o.data.nama)});return [...s].sort((a,b)=>a.localeCompare(b))}
 function teksPutaran(p){const a=(p.masalah||[]).map(x=>'• '+x);if(p.catatan)a.push(p.catatan);if(!a.length&&(p.rab||p.koreksi))a.push('RAB '+rp(p.rab)+' → '+rp(p.koreksi));return a.join('\n')}
 function kartuVer(k){
  const v=D(k.id).ver||{},pt=v.putaran||[],pf=(S.prefill&&S.prefill.id===k.id&&S.prefill)||{},st=vs(v.status),ks=konsultanPrc(k);
- const kl=daftarKonsultan().map(c=>c.nama);if(ks&&!kl.includes(ks))kl.unshift(ks);
- const pm=new Set(pf.masalah||[]);
+ const ol=daftarOrang();if(v.orang&&!ol.includes(v.orang))ol.unshift(v.orang);
+ const pm=pf.masalah||[];
  return `<section class="card" data-sec="ver"><h2>Asistensi konsultan perencana<span class="r badge ${st==='acc'?'b-ok':st?'b-warn':''}">${esc(SVL[st])}</span></h2>
  <fieldset ${ro()?'disabled':''}><div class="grid">
-  <label class="f"><span>Konsultan perencana${!v.konsultan&&penyedia(k,'prc')?'<span class="auto">dari kontrak</span>':''}</span><select data-k="konsultan" id="vKons"><option value="">— pilih konsultan —</option>${kl.map(n=>`<option ${n===ks?'selected':''}>${esc(n)}</option>`).join('')}<option value="__baru">＋ Tambah konsultan baru…</option></select></label>
+  <label class="f"><span>Konsultan perencana (nama orang)</span><select data-k="orang" id="vKons"><option value="">— pilih nama —</option>${ol.map(n=>`<option ${n===v.orang?'selected':''}>${esc(n)}</option>`).join('')}<option value="__baru">＋ Tambah nama baru…</option></select>${ks?`<small class="muted">Perusahaan: ${esc(ks)}</small>`:''}</label>
   <label class="f"><span>Status</span><select data-k="status">${opt(SV,st)}</select></label>
-  <div class="f w" id="vBaru" hidden><span>Nama konsultan baru</span><div style="display:flex;gap:8px"><input id="vBaruN" placeholder="mis. CV. Contoh Konsultan" style="flex:1"><button type="button" class="nav" id="vBaruOk">Tambah</button></div></div>
+  <div class="f w" id="vBaru" hidden><span>Nama konsultan perencana</span><div style="display:flex;gap:8px"><input id="vBaruN" placeholder="mis. Andi Saputra, ST" style="flex:1"><button type="button" class="nav" id="vBaruOk">Tambah</button></div></div>
  </div></fieldset>
  <h3 style="font-size:15px;margin:16px 0 6px">Riwayat asistensi</h3>
- ${pt.length?`<ul class="lst">${pt.map((p,i)=>`<li style="--c:${i===pt.length-1&&st==='acc'?'#0f9d58':'#fcb717'}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>Asistensi ke-${i+1} · ${tgl(p.tgl)}</b><div style="white-space:pre-line;font-size:14px;margin-top:4px">${esc(teksPutaran(p))||'<span class="muted">Tanpa catatan</span>'}</div><small>${esc(p.oleh||'')}</small></div>${ro()?'':`<button class="del" data-delp="${i}">Hapus</button>`}</div></li>`).join('')}</ul>`:'<p class="muted">Belum ada asistensi.</p>'}
+ ${pt.length?`<ul class="lst asl">${pt.map((p,i)=>`<li style="--c:${i===pt.length-1&&st==='acc'?'#0f9d58':'#fcb717'}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>Asistensi ke-${i+1} · ${tgl(p.tgl)}</b><div style="white-space:pre-line;font-size:14px;margin-top:4px">${esc(teksPutaran(p))||'<span class="muted">Tanpa catatan</span>'}</div><small>${esc(p.oleh||'')}</small></div>${ro()?'':`<button class="del" data-delp="${i}">Hapus</button>`}</div></li>`).join('')}</ul>`:'<p class="muted">Belum ada asistensi.</p>'}
  <fieldset class="addrow" ${ro()?'disabled':''}><div style="margin-top:12px;padding:12px;border:2px dashed var(--line);border-radius:12px;display:grid;gap:10px">
   <b style="font-size:14px">Tambah asistensi ke-${pt.length+1}${pf.sumber?` <span class="auto">${esc(pf.sumber)}</span>`:''}</b>
   <div class="f"><span>Tanggal asistensi</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b id="vTt" style="font-size:15px">${hariTgl(today())}</b><button type="button" id="vTe" style="min-height:36px;font-size:13px">Ubah</button><input type="date" id="vT" value="${today()}" hidden style="max-width:200px"></div></div>
-  <div class="f"><span>Catatan revisi — ketuk masalah yang ditemukan</span><div class="mslh">${MASALAH.map(x=>`<button type="button" aria-pressed="${pm.has(x)}" data-ms="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+  <div class="f"><span>Catatan revisi</span><select id="vMs" class="in"><option value="">— pilih masalah revisi —</option>${MASALAH.map(x=>`<option ${pm.includes(x)?'disabled':''}>${esc(x)}</option>`).join('')}</select><ol class="msl" id="vMl">${pm.map(x=>`<li data-m="${esc(x)}"><span>${esc(x)}</span><button type="button" aria-label="Hapus">✕</button></li>`).join('')}</ol></div>
   <label class="f"><span>Catatan lain (opsional)</span><textarea id="vC" rows="${pf.catatan?6:2}" placeholder="Tulis jika ada masalah lain">${esc(pf.catatan||'')}</textarea></label>
   <button type="button" id="vAdd" class="nav">Tambahkan asistensi</button></div></fieldset>
  <div class="acts"><button class="pri sv" data-save="ver">Simpan</button><span class="msg"></span></div></section>`;
@@ -731,16 +766,18 @@ function pasangDetail(k,box){
   if(j==='prg'){v.pho={};sec.querySelectorAll('[data-pho]').forEach(i=>v.pho[i.dataset.pho]=i.type==='checkbox'?i.checked:i.value.trim())}
   return v};
  const vAdd=$('#vAdd');if(vAdd){
-  box.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+  const ml=$('#vMl'),ms=$('#vMs'),syncMs=()=>{const ch=new Set([...ml.children].map(li=>li.dataset.m));[...ms.options].forEach(o=>{if(o.value)o.disabled=ch.has(o.value)})};
+  ml.onclick=e=>{const b=e.target.closest('button');if(b){b.parentElement.remove();syncMs()}};
+  ms.onchange=()=>{const x=ms.value;if(!x)return;const li=document.createElement('li');li.dataset.m=x;li.innerHTML=`<span>${esc(x)}</span><button type="button" aria-label="Hapus">✕</button>`;ml.appendChild(li);ms.value='';syncMs()};
   $('#vTe').onclick=()=>{const i=$('#vT');i.hidden=false;$('#vTe').hidden=true;$('#vTt').hidden=true;try{i.showPicker&&i.showPicker()}catch(e){}i.focus()};
   $('#vKons').onchange=e=>{const b=$('#vBaru');b.hidden=e.target.value!=='__baru';if(!b.hidden)$('#vBaruN').focus()};
   $('#vBaruOk').onclick=async()=>{const n=$('#vBaruN').value.trim();if(!n){toast('Isi nama konsultan',1);return}
-   const id=kslug(n);try{if(!S.KONS[id]){const data={nama:n};const r=await rpc('mon_konsultan_simpan',{p_token:S.tok,p_id:id,p_data:data});S.KONS[id]={data,at:r.at}}
-    const s=$('#vKons'),o=document.createElement('option');o.textContent=n;o.selected=true;s.insertBefore(o,s.lastElementChild);$('#vBaru').hidden=true;$('#vBaruN').value='';toast('Konsultan ditambahkan ke daftar')}catch(x){toast(x.message,1)}};
-  vAdd.onclick=()=>{const p={tgl:$('#vT').value||today(),masalah:[...box.querySelectorAll('[data-ms][aria-pressed=true]')].map(b=>b.dataset.ms),catatan:$('#vC').value.trim(),oleh:S.me.nama};
+   const id='o-'+kslug(n);try{if(!S.KONS[id]){const data={nama:n,jenis:'orang',cv:konsultanPrc(k)||''};const r=await rpc('mon_konsultan_simpan',{p_token:S.tok,p_id:id,p_data:data});S.KONS[id]={data,at:r.at}}
+    const s=$('#vKons'),o=document.createElement('option');o.textContent=n;o.selected=true;s.insertBefore(o,s.lastElementChild);$('#vBaru').hidden=true;$('#vBaruN').value='';toast('Nama ditambahkan ke daftar')}catch(x){toast(x.message,1)}};
+  vAdd.onclick=()=>{const p={tgl:$('#vT').value||today(),masalah:[...$('#vMl').children].map(li=>li.dataset.m),catatan:$('#vC').value.trim(),oleh:S.me.nama};
   if(!p.masalah.length&&!p.catatan){toast('Pilih masalah revisi atau tulis catatan',1);return}
   dVer.putaran.push(p);const sec=box.querySelector('[data-sec=ver]'),ss=sec.querySelector('[data-k=status]');if(!ss.value)ss.value='proses';
-  kumpul('ver',dVer);if(dVer.konsultan==='__baru')dVer.konsultan='';S.prefill=null;simpan(k,'ver',dVer,'asistensi ke-'+dVer.putaran.length+' ('+p.masalah.length+' masalah)')}}
+  kumpul('ver',dVer);if(dVer.orang==='__baru')dVer.orang='';S.prefill=null;simpan(k,'ver',dVer,'asistensi ke-'+dVer.putaran.length+' ('+p.masalah.length+' masalah)')}}
  box.querySelectorAll('[data-delp]').forEach(b=>b.onclick=()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}dVer.putaran.splice(+b.dataset.delp,1);simpan(k,'ver',dVer,'hapus asistensi')});
  const eAdd=$('#eAdd');eAdd&&(eAdd.onclick=()=>{const x={id:Date.now().toString(36),minggu:num($('#eM').value),tgl:$('#eT').value,tahap:$('#eH').value,rencana:parseFloat(String($('#eR').value).replace(',','.')),realisasi:parseFloat(String($('#eA').value).replace(',','.')),catatan:$('#eC').value.trim(),oleh:S.me.nama};
   if(!x.minggu||isNaN(x.rencana)||isNaN(x.realisasi)){toast('Isi minggu, rencana dan realisasi (%)',1);return}
@@ -749,7 +786,7 @@ function pasangDetail(k,box){
  box.querySelectorAll('[data-dele]').forEach(b=>b.onclick=()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}dPrg.entri=dPrg.entri.filter(x=>x.id!==b.dataset.dele);simpan(k,'prg',dPrg,'hapus laporan')});
  box.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
   const j=b.dataset.save;
-  const v=kumpul(j,j==='ver'?dVer:j==='prg'?dPrg:Object.assign({},D(k.id)[j]||{}));if(j==='ver'&&v.konsultan==='__baru')v.konsultan=(D(k.id).ver||{}).konsultan||'';
+  const v=kumpul(j,j==='ver'?dVer:j==='prg'?dPrg:Object.assign({},D(k.id)[j]||{}));if(j==='ver'&&v.orang==='__baru')v.orang=(D(k.id).ver||{}).orang||'';
   if(j==='prg'&&v.pho.ok&&!v.pho.tgl){toast('Isi tanggal PHO',1);return}
   simpan(k,j,v,j==='info'?(v.pj?'PJ: '+v.pj:''):v.status!=null?(j==='ver'?SVL[v.status]:SPL[v.status]||''):'',b);
  });
