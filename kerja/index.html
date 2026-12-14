@@ -3,7 +3,7 @@
 <meta name="claude:search" content="Aplikasi kerja tim teknis bidang Cipta Karya dalam satu tempat: pilih paket, siapkan dokumen pengadaan dan status LPSE, catat asistensi dan verifikasi konsultan, periksa RAB dan spesifikasi teknis, isi progress mingguan sampai PHO. Data langsung tampil di aplikasi monitoring atasan. Tampilan biru tua dengan pita kuning, nyaman di HP.">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#223468">
 <script src="https://accounts.google.com/gsi/client" async></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 
 /* Senada aplikasi Dokumen Kontrak & SPJ: biru #223468, kuning #fcb717, latar #f5f8fd, Inter */
@@ -158,14 +158,23 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .ippr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}.ippn{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:22px}
 .tp .sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--zone);border-radius:12px;padding:4px}.tp .sg3 button{border:0;background:transparent;color:var(--mute);font-size:13.5px;line-height:1.2;padding:6px}.tp .sg3 button[aria-pressed=true]{background:var(--navy);color:#fff}
 .rk1[aria-pressed=true]{outline:2px solid var(--navy);outline-offset:-2px}
-.pcm .savebar button:not(.pri){min-height:50px;padding:0 12px;flex:none}@media(max-width:640px){.pcm .savebar .dv{display:none}}
+.pcm .savebar button:not(.pri){min-height:50px;padding:0 12px;flex:none}@media(max-width:640px){.tp.pcm .savebar .dv{display:none}}
 .pcml .rr{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none}.pcml .rchip{white-space:nowrap}
-#cetak{display:none}
-@media print{@page{size:A4;margin:15mm 18mm 15mm 22mm}body.mencetak>*:not(#cetak){display:none!important}body.mencetak{background:#fff;margin:0!important;padding:0!important;min-width:0!important;width:auto!important}#cetak *{box-sizing:border-box}#cetak{width:100%}body.mencetak #cetak{display:block}
-#cetak{font:11.5pt/1.45 'Times New Roman',Times,serif;color:#000}#cetak .kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #000;padding-bottom:6px;margin-bottom:12px}#cetak .kop img{width:64px;height:auto}#cetak .kop div{flex:1;text-align:center}#cetak .kop p{margin:0}#cetak .k1{font-size:13pt;font-weight:700}#cetak .k2{font-size:15pt;font-weight:700}#cetak .k3{font-size:9.5pt}
-#cetak h1{font-size:12.5pt;text-align:center;margin:6px 0 2px;line-height:1.35}#cetak .no{text-align:center;margin:0 0 12px}#cetak .j{text-align:justify;margin:6px 0}#cetak table{border-collapse:collapse;width:100%;background:#fff!important;color:#000!important}#cetak td,#cetak th,#cetak tr{background:#fff;color:#000}#cetak .kv td{vertical-align:top;padding:1px 4px}#cetak .kv .a{width:36%}#cetak .kv .c{width:2%}
-#cetak .bt{margin:4px 0 6px;padding-left:22px}#cetak .bt li{margin-bottom:5px;text-align:justify;break-inside:avoid}#cetak .cxt th,#cetak .cxt td{border:1px solid #000;padding:5px 6px;vertical-align:top}#cetak .cxt th{background:#eee}#cetak .cxt .ce{text-align:center}#cetak .cxt td.cxr{text-align:right;padding-right:14px}#cetak .cxt{table-layout:fixed;max-width:100%}#cetak .cxt tbody td{height:28px}#cetak .cxt tr{break-inside:avoid}
-#cetak .tt2{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:16px;break-inside:avoid}#cetak .tt3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;break-inside:avoid}#cetak .ttd{text-align:center}#cetak .ttd p{margin:0}#cetak .ttd .sp{height:62px}#cetak .ttd .nm{font-weight:700;text-decoration:underline}#cetak .pb{break-before:page}}
+#pghost{position:fixed;left:-20000px;top:0;visibility:hidden}
+.pg{width:816px;height:1248px;background:#fff;color:#000;font:15px/1.42 Arimo,Arial,sans-serif;padding:56px 64px 52px 84px;overflow:hidden;text-align:left;box-sizing:border-box}
+.pg *{box-sizing:border-box}.pg .pb{height:100%;overflow:hidden}.pg .blk{display:flow-root}.pg p{margin:0 0 8px;text-align:justify}.pg table{border-collapse:collapse}
+.pg .kv{width:100%;margin:2px 0 8px}.pg .kv td{vertical-align:top;padding:1px 0;background:none;color:#000;border:0}.pg .kv .l{width:170px;padding-right:6px}.pg .kv .c{width:16px}
+.pg .kop{display:flex;align-items:center;gap:14px;text-align:center}.pg .kop img{width:74px;height:auto}.pg .kop .kt{flex:1}.pg .k1{font-size:17px;font-weight:700}.pg .k2{font-size:20px;font-weight:700}.pg .k3{font-size:13px}.pg .k4{font-size:15px;font-weight:700;letter-spacing:3px}
+.pg .kopl{border-top:3px solid #000;border-bottom:1px solid #000;height:5px;margin:8px 0 14px}
+.pg .ttl{text-align:center;font-weight:700;font-size:16px;margin:4px 0 12px}.pg .ctr{text-align:center}.pg .r{text-align:right}.pg .u{text-decoration:underline;font-weight:700}
+.pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pg .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pg .ttd{text-align:center;display:flex;flex-direction:column}.pg .ttd .sp{min-height:72px}
+.pg .t{width:100%}.pg .t td,.pg .t th{border:1px solid #000;padding:5px 7px;vertical-align:top;background:#fff;color:#000;font-size:14px}.pg .t th{background:#eee;text-align:center}.pg .dhd td{height:34px}.pg .dhd td.r{text-align:right;padding-right:16px}
+.pg .bt{display:grid;grid-template-columns:24px 1fr;margin:0 0 6px;text-align:justify}
+#pvo{position:fixed;inset:0;z-index:2147483000;background:#0d1222;display:none;flex-direction:column}#pvo.on{display:flex}
+#pvo .pvb{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#18203a;color:#fff;border-bottom:3px solid var(--acc)}#pvo .pvb b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pvo .pvb button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font:inherit;font-weight:600;flex:none}#pvo .pvb button.pri{background:var(--acc);color:var(--navy);border-color:var(--acc)}
+#pvo .pvs{flex:1;overflow:auto;padding:16px 12px 40px;-webkit-overflow-scrolling:touch}#pvo .pvw{width:min(100%,816px);margin:0 auto;overflow:hidden;box-shadow:0 4px 18px #0008;background:#fff}#pvo .pvw .pg{transform-origin:0 0}#pvo .pvn{text-align:center;color:#9fb0d4;font-size:12px;margin:6px 0 16px}
+.ippbar{display:flex;justify-content:space-between;gap:8px}.lnk2.del{color:var(--bad)}
 .rhalo{margin:0 0 12px;color:var(--mute);font-size:15px}.rhalo b{color:var(--navy)}
 .rgrid{display:grid;gap:14px}@media(min-width:980px){.rgrid{grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:start}}
 .rbox{margin:0}.rbox h2 .r{font-weight:500}.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:12px}
@@ -237,7 +246,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797242067';</script>
+<script>window.MON_BUILD='1797251232';</script>
 
 <script>
 {
@@ -826,7 +835,7 @@ function pasangProg(k){
 /* ---------- PCM & IPP (paket fisik tender) ---------- */
 const PCM_PPK={nama:'Ir. Muhamad Syaukani, ST., M.Si',nip:'19750928 200604 1 008'};
 const PCM_PPTK={nama:'Ir. Ikhsan Fitrian Noor, ST',nip:'19800820 200804 1 002'};
-const PCM_KOP={l1:'PEMERINTAH KABUPATEN PASER',l2:'DINAS PEKERJAAN UMUM DAN TATA RUANG',l3:'Jalan Kesuma Bangsa KM.05 Komplek Perkantoran Gedung A Kav. II Lantai I, Tana Paser'};
+const PCM_KOP={l1:'PEMERINTAH KABUPATEN PASER',l2:'DINAS PEKERJAAN UMUM DAN TATA RUANG',l3:'Jalan Kesuma Bangsa KM.05 Komplek Perkantoran Gedung. A Kav. II Lantai I'};
 const BLNP=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const tglP=s=>{if(!s)return '……………';const[y,m,d]=String(s).slice(0,10).split('-').map(Number);if(!y)return esc(s);return d+' '+BLNP[m-1]+' '+y};
 const hariP=s=>{if(!s)return '……………';const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return HARI[new Date(y,m-1,d).getDay()]};
@@ -884,9 +893,9 @@ function vPcmDaftar(){
  let R=L.filter(k=>{const s=st(k);return(!f||(f==='belum'&&!s.pcm)||(f==='pcm'&&s.pcm)||(f==='ipp'&&s.ipp))&&(!q||k.nama.toLowerCase().includes(q))});
  const kp=(v,l,c,fv)=>`<button type="button" class="rk1" data-pf2="${fv}" style="--c:${c}" aria-pressed="${f===fv}"><b>${v}</b><span>${l}</span></button>`;
  $('#view').innerHTML=`<section class="card rbox"><h2>PCM &amp; Izin Pelaksanaan<span class="r muted">${L.length} paket fisik tender</span></h2>
- <div class="rkpi" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kp(L.length,'Semua','#223468','')}${kp(L.length-n1,'Belum PCM','#9fb0d4','belum')}${kp(n1,'Sudah PCM','#fcb717','pcm')}${kp(n2,'Ada IPP','#0f9d58','ipp')}</div>
+ <div class="rkpi" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kp(L.length,'Semua','#223468','')}${kp(L.length-n1,'Belum PCM','#9fb0d4','belum')}${kp(n1,'Sudah PCM','#fcb717','pcm')}${kp(n2,'Sudah IPP','#0f9d58','ipp')}</div>
  <input class="in" id="pcmQ" placeholder="Cari nama paket…" value="${esc(S.pcmQ||'')}" style="margin:10px 0">
- <div class="rlist pcml">${R.map(k=>{const P=PCMD(k),I=P.ipp||[],li=I[I.length-1];return `<button type="button" class="rrow" data-pk="${k.id}"><span class="rnm"><b>${esc(k.nama)}</b><small>${esc(penyedia(k,'fsk')||'Belum kontrak')}${P.pcm?' · PCM '+tglP(P.pcm.tgl):''}${li?' · IPP terakhir '+tglP(li.tgl):''}</small></span><span class="rr">${P.pcm?'<span class="rchip" style="--c:#fcb717">PCM ✓</span>':'<span class="rchip" style="--c:#9fb0d4">Belum PCM</span>'}${I.length?`<span class="rchip" style="--c:#0f9d58">IPP ${I.length}</span>`:''}</span></button>`}).join('')||'<p class="muted">Tidak ada paket.</p>'}</div></section>`;
+ <div class="rlist pcml">${R.map(k=>{const P=PCMD(k),I=P.ipp||[],li=I[I.length-1];return `<button type="button" class="rrow" data-pk="${k.id}"><span class="rnm"><b>${esc(k.nama)}</b><small>${esc(penyedia(k,'fsk')||'Belum kontrak')}${P.pcm?' · PCM '+tglP(P.pcm.tgl):''}${li?' · IPP terakhir '+tglP(li.tgl):''}</small></span><span class="rr">${P.pcm?'<span class="rchip" style="--c:#fcb717">PCM ✓</span>':'<span class="rchip" style="--c:#9fb0d4">Belum PCM</span>'}${I.length?`<span class="rchip" style="--c:#0f9d58">IPP ✓${I.length>1?' ('+I.length+')':''}</span>`:'<span class="rchip" style="--c:#9fb0d4">Belum IPP</span>'}</span></button>`}).join('')||'<p class="muted">Tidak ada paket.</p>'}</div></section>`;
  $('#view').querySelectorAll('[data-pf2]').forEach(b=>b.onclick=()=>{S.pcmF=b.dataset.pf2;vPcmDaftar()});
  const qi=$('#pcmQ');qi.oninput=()=>{S.pcmQ=qi.value;const p=qi.selectionStart;vPcmDaftar();const z=$('#pcmQ');z.focus();z.setSelectionRange(p,p)};
  $('#view').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{S.pcmId=b.dataset.pk;S.pcmSub='pcm';S.pcmD=null;S.ippD=null;S.ippI=null;vPcm();scrollTo(0,0)});
@@ -901,20 +910,20 @@ function formPcm(k){
  <div class="card"><h2>Para pihak</h2><div class="grid">${fi('Penyedia','penyedia',d.penyedia,'CV./PT. …',1)}${fi('Nama pimpinan penyedia','pimpinan',d.pimpinan)}${fi('Jabatan','jabPimpinan',d.jabPimpinan,'Direktur')}${fi('Konsultan pengawas','pengawas',d.pengawas,'CV. …',1)}${fi('Wakil konsultan pengawas','pengawasNama',d.pengawasNama)}<span></span>${fi('PPK','ppk.nama',d.ppk.nama)}${fi('NIP PPK','ppk.nip',d.ppk.nip)}${fi('PPTK','pptk.nama',d.pptk.nama)}${fi('NIP PPTK','pptk.nip',d.pptk.nip)}</div></div>
  <div class="card"><h2>Hasil pembahasan &amp; kesepakatan<span class="r muted">${d.butir.length} butir</span></h2><ol class="pcmb">${d.butir.map((b,i)=>`<li><div class="pcmbh"><input class="in" data-bj="${i}" value="${esc(b.j)}"><button type="button" class="x" data-bx="${i}" aria-label="Hapus butir">×</button></div><textarea class="in" rows="3" data-bi="${i}">${esc(b.i)}</textarea></li>`).join('')}</ol><button type="button" class="tamb" id="bAdd">+ Tambah butir</button></div>
  <div class="card"><h2>Daftar hadir<span class="r muted">${d.peserta.length} orang</span></h2><div class="pst">${d.peserta.map((p,i)=>`<div class="pstr"><input class="in" data-pn="${i}" value="${esc(p.nama)}" placeholder="Nama"><input class="in" data-pj="${i}" value="${esc(p.jab)}" placeholder="Jabatan / instansi"><button type="button" class="x" data-px="${i}" aria-label="Hapus">×</button></div>`).join('')}</div><button type="button" class="tamb" id="pAdd">+ Tambah peserta</button></div>
- <div class="savebar"><span class="dv">BA PCM<b>${sv?'Tersimpan':'Belum disimpan'}</b></span><button type="button" id="pcCetak">Cetak / PDF</button><button class="pri" id="pcSave" type="button">${sv?'Perbarui':'Simpan'}</button></div>`;
+ <div class="savebar"><span class="dv">BA PCM<b>${sv?'Tersimpan':'Belum disimpan'}</b></span><button type="button" id="pcPv">Pratinjau</button><button type="button" id="pcPdf">PDF</button><button class="pri" id="pcSave" type="button">${sv?'Perbarui':'Simpan'}</button></div>`;
 }
 function formIppWrap(k){
  const L=PCMD(k).ipp||[];
  if(S.ippI==null)return `<div class="card"><h2>Izin Pelaksanaan Pekerjaan</h2>${L.length?`<div class="rlist">${L.map((x,i)=>`<button type="button" class="rrow" data-ii="${i}"><span class="rnm"><b>${esc((x.pekerjaan||[]).map(p=>p.uraian).filter(Boolean).join(', ')||'Tanpa uraian')}</b><small>${esc(x.no||'Tanpa nomor')} · ${tglP(x.tgl)}</small></span><span class="rr"><span class="rchip" style="--c:${x.keputusan==='tolak'?'#d93025':x.keputusan==='catatan'?'#fcb717':'#0f9d58'}">${KPT[x.keputusan]||'-'}</span></span></button>`).join('')}</div>`:'<p class="muted">Belum ada izin pelaksanaan untuk paket ini.</p>'}<button type="button" class="pri" id="iNew" style="margin-top:10px">+ Buat izin pelaksanaan baru</button></div>`;
  if(!S.ippD||S.ippD._k!==k.id){S.ippD=draftIpp(k,S.ippI>=0?S.ippI:null);S.ippD._k=k.id}
  const d=S.ippD,lama=S.ippI>=0;
- return `<button type="button" class="lnk2" id="iBack">‹ Daftar izin pelaksanaan</button>
+ return `<div class="ippbar"><button type="button" class="lnk2" id="iBack">‹ Daftar izin pelaksanaan</button>${lama?'<button type="button" class="lnk2 del" id="iDel">Hapus IPP ini</button>':''}</div>
  <div class="card"><h2>${lama?'Ubah':'Buat'} izin pelaksanaan</h2><div class="grid">${fi('Nomor','no',d.no,'mis. …/IPP/DPUTR-CK/XII/2026',1,0)}${fi('Tanggal permohonan penyedia','tgl',d.tgl,'',0,'date')}${fi('Tanggal persetujuan','tglSetuju',d.tglSetuju,'',0,'date')}</div></div>
  <div class="card"><h2>Pekerjaan yang dimohonkan</h2><datalist id="dlThp">${TAHAP.flatMap(([,a])=>a).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${d.pekerjaan.map((p,i)=>`<div class="ippr"><div class="ippn">${i+1}</div><div class="grid">${`<label class="f w"><span>Uraian pekerjaan</span><input list="dlThp" data-iu="${i}" value="${esc(p.uraian)}" placeholder="mis. Pengecoran sloof"></label><label class="f"><span>Lokasi / bagian</span><input data-il="${i}" value="${esc(p.lokasi)}" placeholder="mis. As A–D"></label><label class="f"><span>Volume</span><input data-iv="${i}" value="${esc(p.volume)}" placeholder="mis. 4,5 m³"></label><label class="f"><span>Rencana mulai</span><input type="date" data-im="${i}" value="${esc(p.mulai)}"></label>`}</div>${d.pekerjaan.length>1?`<button type="button" class="x" data-ix="${i}" aria-label="Hapus">×</button>`:''}</div>`).join('')}<button type="button" class="tamb" id="iAdd">+ Tambah pekerjaan</button></div>
  <div class="card"><h2>Pemeriksaan kesiapan</h2><div class="docs">${CEK_IPP.map(([a,b])=>`<label><input type="checkbox" data-ic="${a}" ${d.cek[a]?'checked':''}>${b}</label>`).join('')}</div></div>
  <div class="card"><h2>Keputusan</h2><div class="sg3">${Object.entries(KPT).map(([a,b])=>`<button type="button" data-ik="${a}" aria-pressed="${d.keputusan===a}">${b.charAt(0)+b.slice(1).toLowerCase()}</button>`).join('')}</div><label class="f" style="margin-top:10px"><span>Catatan</span><textarea class="in" rows="3" data-pc="catatan" placeholder="Catatan untuk penyedia">${esc(d.catatan)}</textarea></label>
  <div class="grid" style="margin-top:10px">${fi('Pimpinan penyedia (pemohon)','pimpinan',d.pimpinan)}${fi('Konsultan pengawas (pemeriksa)','pengawasNama',d.pengawasNama)}${fi('PPK','ppk.nama',d.ppk.nama)}${fi('NIP PPK','ppk.nip',d.ppk.nip)}</div></div>
- <div class="savebar"><span class="dv">IPP<b>${lama?'Tersimpan':'Baru'}</b></span>${lama?'<button type="button" id="iDel">Hapus</button>':''}<button type="button" id="iCetak">Cetak / PDF</button><button class="pri" id="iSave" type="button">${lama?'Perbarui':'Simpan'}</button></div>`;
+ <div class="savebar"><span class="dv">IPP<b>${lama?'Tersimpan':'Baru'}</b></span><button type="button" id="iPv">Pratinjau</button><button type="button" id="iPdf">PDF</button><button class="pri" id="iSave" type="button">${lama?'Perbarui':'Simpan'}</button></div>`;
 }
 function setPath(o,p,v){const a=p.split('.');let x=o;for(let i=0;i<a.length-1;i++){x[a[i]]=x[a[i]]||{};x=x[a[i]]}x[a[a.length-1]]=v}
 function pasangPcm(k){
@@ -932,7 +941,7 @@ function pasangPcm(k){
   v.querySelectorAll('[data-pj]').forEach(i=>i.oninput=()=>d.peserta[+i.dataset.pj].jab=i.value);
   v.querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{d.peserta.splice(+b.dataset.px,1);re()});
   $('#pAdd').onclick=()=>{d.peserta.push({nama:'',jab:''});re()};
-  $('#pcCetak').onclick=()=>cetak(docPcm(k,d));
+  $('#pcPv').onclick=()=>pratinjau(docPcm(k,d));$('#pcPdf').onclick=e=>unduhPdf(docPcm(k,d),e.currentTarget);
   $('#pcSave').onclick=async()=>{if(!d.tgl){toast('Isi tanggal rapat',1);return}const b=$('#pcSave');b.disabled=true;
    const val=JSON.parse(JSON.stringify(PCMD(k)));const x={...d};delete x._k;x.oleh=S.me.nama;val.pcm=x;
    const ok=await simpan(k,'pcm',val,'BA PCM '+tglP(d.tgl));if(ok){S.pcmD=null;re()}else b.disabled=false};
@@ -944,46 +953,78 @@ function pasangPcm(k){
  $('#iAdd').onclick=()=>{d.pekerjaan.push({uraian:'',lokasi:'',volume:'',mulai:d.pekerjaan.length?d.pekerjaan[d.pekerjaan.length-1].mulai:today()});re()};
  v.querySelectorAll('[data-ic]').forEach(c=>c.onchange=()=>d.cek[c.dataset.ic]=c.checked);
  v.querySelectorAll('[data-ik]').forEach(b=>b.onclick=()=>{d.keputusan=b.dataset.ik;re()});
- $('#iCetak').onclick=()=>cetak(docIpp(k,d));
+ $('#iPv').onclick=()=>pratinjau(docIpp(k,d));$('#iPdf').onclick=e=>unduhPdf(docIpp(k,d),e.currentTarget);
  const del=$('#iDel');del&&(del.onclick=async()=>{if(!confirm('Hapus izin pelaksanaan ini?'))return;const val=JSON.parse(JSON.stringify(PCMD(k)));val.ipp=(val.ipp||[]).filter(x=>x.id!==d.id);if(await simpan(k,'pcm',val,'IPP dihapus')){S.ippI=null;S.ippD=null;re()}});
  $('#iSave').onclick=async()=>{if(!d.pekerjaan.some(p=>p.uraian.trim())){toast('Isi uraian pekerjaan',1);return}const b=$('#iSave');b.disabled=true;
   const val=JSON.parse(JSON.stringify(PCMD(k)));const x={...d};delete x._k;x.oleh=S.me.nama;x.pekerjaan=x.pekerjaan.filter(p=>p.uraian.trim());
   val.ipp=val.ipp||[];const i=val.ipp.findIndex(y=>y.id===x.id);if(i>=0)val.ipp[i]=x;else val.ipp.push(x);
   const ok=await simpan(k,'pcm',val,'IPP '+tglP(x.tgl)+': '+(KPT[x.keputusan]||''));if(ok){S.ippI=val.ipp.findIndex(y=>y.id===x.id);S.ippD=null;re()}else b.disabled=false};
 }
-/* ---- dokumen cetak ---- */
-const kop=()=>`<div class="kop"><img src="logo-pu.png" alt=""><div><p class="k1">${PCM_KOP.l1}</p><p class="k2">${PCM_KOP.l2}</p><p class="k3">${PCM_KOP.l3}</p></div></div>`;
-const ttd=(at,nama,sub)=>`<div class="ttd"><p>${at}</p><div class="sp"></div><p class="nm">${esc(nama||'……………………………')}</p>${sub?`<p>${sub}</p>`:''}</div>`;
-function docPcm(k,d){const nk=k.sub.fsk.nilai;
- const row=(a,b)=>`<tr><td class="a">${a}</td><td class="c">:</td><td>${b}</td></tr>`;
- const p1=`${kop()}<h1>BERITA ACARA<br>RAPAT PERSIAPAN PELAKSANAAN KONTRAK<br><i>(PRE CONSTRUCTION MEETING)</i></h1><p class="no">Nomor : ${esc(d.no||'……………………………………')}</p>
- <p class="j">Pada hari ini <b>${hariP(d.tgl)}</b> tanggal <b>${tglP(d.tgl)}</b>, pukul ${esc(d.jam||'……')} WITA, bertempat di ${esc(d.tempat||'……………')}, telah dilaksanakan Rapat Persiapan Pelaksanaan Kontrak <i>(Pre Construction Meeting)</i> sebagaimana diatur dalam Peraturan LKPP Nomor 12 Tahun 2021 tentang Pedoman Pelaksanaan Pengadaan Barang/Jasa Pemerintah melalui Penyedia sebagaimana telah diubah dengan Peraturan LKPP Nomor 4 Tahun 2024, untuk pekerjaan:</p>
- <table class="kv">${row('Nama pekerjaan','<b>'+esc(k.nama)+'</b>')}${row('Lokasi',esc(d.lokasi||'……………'))}${row('Sumber dana',esc(d.sumber))}${row('Nilai kontrak',nk?rp(nk)+' <i>('+terbilang(nk)+')</i>':'……………')}${row('Nomor / tanggal kontrak',esc(d.noKontrak||'……………')+' / '+tglP(d.tglKontrak))}${row('Nomor / tanggal SPMK',esc(d.noSpmk||'……………')+' / '+tglP(d.tglSpmk))}${row('Waktu pelaksanaan',d.masa?esc(d.masa)+' hari kalender':'……………')}${row('Penyedia',esc(d.penyedia||'……………'))}${row('Konsultan pengawas',esc(d.pengawas||'……………'))}</table>
- <p class="j">Rapat dihadiri oleh pihak-pihak sebagaimana tercantum dalam daftar hadir terlampir. Hasil pembahasan dan kesepakatan rapat adalah sebagai berikut:</p>
- <ol class="bt">${d.butir.filter(b=>b.j||b.i).map(b=>`<li><b>${esc(b.j)}</b><br>${esc(b.i)}</li>`).join('')}</ol>
- <p class="j">Hal-hal yang belum diatur dalam Berita Acara ini tetap mengacu pada ketentuan Kontrak. Demikian Berita Acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p>
- <div class="tt2">${ttd('Penyedia<br>'+esc(d.penyedia||''),d.pimpinan,esc(d.jabPimpinan||''))}${ttd('Konsultan Pengawas<br>'+esc(d.pengawas||''),d.pengawasNama,'')}${ttd('Pejabat Pelaksana Teknis Kegiatan',d.pptk.nama,'NIP. '+esc(d.pptk.nip||''))}${ttd('Pejabat Pembuat Komitmen',d.ppk.nama,'NIP. '+esc(d.ppk.nip||''))}</div>`;
- const p2=`<div class="pb"></div>${kop()}<h1>DAFTAR HADIR<br>RAPAT PERSIAPAN PELAKSANAAN KONTRAK (PCM)</h1>
- <table class="kv">${row('Pekerjaan',esc(k.nama))}${row('Hari / tanggal',hariP(d.tgl)+', '+tglP(d.tgl))}${row('Tempat',esc(d.tempat))}</table>
- <table class="cxt"><thead><tr><th style="width:8%">No</th><th style="width:34%">Nama</th><th style="width:30%">Jabatan / Instansi</th><th>Tanda Tangan</th></tr></thead><tbody>${[...d.peserta,...Array(Math.max(0,12-d.peserta.length)).fill({nama:'',jab:''})].map((p,i)=>`<tr><td class="ce">${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.jab)}</td><td class="${i%2?'cxr':''}">${i+1}. ……………</td></tr>`).join('')}</tbody></table>`;
- return {judul:'BA PCM '+k.nama,html:p1+p2}}
-function docIpp(k,d){const pc=PCMD(k).pcm||{},sp=spjOf(k,'fsk');
- const row=(a,b)=>`<tr><td class="a">${a}</td><td class="c">:</td><td>${b}</td></tr>`;
- const h=`${kop()}<h1>IZIN PELAKSANAAN PEKERJAAN</h1><p class="no">Nomor : ${esc(d.no||'……………………………………')}</p>
- <table class="kv">${row('Nama pekerjaan','<b>'+esc(k.nama)+'</b>')}${row('Lokasi',esc(pc.lokasi||sp.lokasi||'……………'))}${row('Penyedia',esc(pc.penyedia||penyedia(k,'fsk')||'……………'))}${row('Nomor kontrak',esc(pc.noKontrak||sp.noSPK||'……………'))}${row('Konsultan pengawas',esc(pc.pengawas||penyedia(k,'pws')||'……………'))}</table>
- <p class="j">Berdasarkan permohonan izin kerja dari penyedia tanggal ${tglP(d.tgl)} dan hasil pemeriksaan kesiapan di lapangan, pekerjaan berikut:</p>
- <table class="cxt"><thead><tr><th style="width:7%">No</th><th>Uraian Pekerjaan</th><th style="width:22%">Lokasi / Bagian</th><th style="width:14%">Volume</th><th style="width:18%">Rencana Mulai</th></tr></thead><tbody>${d.pekerjaan.filter(p=>p.uraian).map((p,i)=>`<tr><td class="ce">${i+1}</td><td>${esc(p.uraian)}</td><td>${esc(p.lokasi)}</td><td>${esc(p.volume)}</td><td>${tglP(p.mulai)}</td></tr>`).join('')}</tbody></table>
- <p class="j" style="margin-top:10px"><b>Hasil pemeriksaan kesiapan:</b></p>
- <table class="cxt"><tbody>${CEK_IPP.map(([a,b],i)=>`<tr><td class="ce" style="width:7%">${i+1}</td><td>${b}</td><td class="ce" style="width:16%">${d.cek[a]?'✓ Ya':'Tidak / belum'}</td></tr>`).join('')}</tbody></table>
- <p class="j">dinyatakan <b>${KPT[d.keputusan]||''}</b> untuk dilaksanakan${d.keputusan==='tolak'?'':' dengan ketentuan penyedia melaksanakan pekerjaan sesuai gambar kerja, spesifikasi teknis, Rencana Mutu Pekerjaan Konstruksi, dan Rencana Keselamatan Konstruksi, serta memberitahukan konsultan pengawas sebelum pekerjaan yang akan tertutup atau pengecoran dilaksanakan'}.</p>
- ${d.catatan?`<p class="j"><b>Catatan:</b> ${esc(d.catatan)}</p>`:''}
- <p class="j" style="text-align:right">Tana Paser, ${tglP(d.tglSetuju)}</p>
- <div class="tt3">${ttd('Diajukan oleh<br>Penyedia',d.pimpinan,esc(pc.penyedia||penyedia(k,'fsk')||''))}${ttd('Diperiksa oleh<br>Konsultan Pengawas',d.pengawasNama,esc(pc.pengawas||penyedia(k,'pws')||''))}${ttd('Disetujui oleh<br>Pejabat Pembuat Komitmen',d.ppk.nama,'NIP. '+esc(d.ppk.nip||''))}</div>`;
- return {judul:'IPP '+k.nama,html:h}}
-function cetak(doc){let c=$('#cetak');if(!c){c=document.createElement('div');c.id='cetak';document.body.appendChild(c)}
- c.innerHTML=doc.html;const t=document.title;document.title=doc.judul.slice(0,120);document.body.classList.add('mencetak');
- const done=()=>{document.body.classList.remove('mencetak');document.title=t;removeEventListener('afterprint',done)};addEventListener('afterprint',done);
- const img=c.querySelector('img');const go=()=>setTimeout(()=>window.print(),60);if(img&&!img.complete){img.onload=img.onerror=go}else go()}
+/* ---- dokumen: lembar F4 seperti aplikasi Kontrak & SPJ ---- */
+const PGW=816,PGH=1248,PGP=[56,64,52,84],PGIN=PGH-PGP[0]-PGP[2];
+const kop=()=>`<div class="kop"><img src="logo-paser.png" alt=""><div class="kt"><div class="k1">${PCM_KOP.l1}</div><div class="k2">${PCM_KOP.l2}</div><div class="k3">${PCM_KOP.l3}</div><div class="k4">TANA PASER</div></div><div style="width:74px"></div></div><div class="kopl"></div>`;
+const ttd=(at,nama,sub)=>`<div class="ttd"><div>${at}</div><div class="sp"></div><div class="u">${esc(nama||'……………………………')}</div>${sub?`<div>${sub}</div>`:''}</div>`;
+const kvt=rows=>`<table class="kv">${rows.map(([a,b])=>`<tr><td class="l">${a}</td><td class="c">:</td><td>${b}</td></tr>`).join('')}</table>`;
+/* blok-blok dipecah ke halaman; {p:1} = mulai halaman baru */
+function docPcm(k,d){const nk=k.sub.fsk.nilai,B=[];
+ B.push(kop()+`<div class="ttl">BERITA ACARA<br>RAPAT PERSIAPAN PELAKSANAAN KONTRAK<br><i>(PRE CONSTRUCTION MEETING)</i></div><div class="ctr" style="margin:-6px 0 12px">Nomor : ${esc(d.no||'……………………………………')}</div>`);
+ B.push(`<p>Pada hari ini <b>${hariP(d.tgl)}</b> tanggal <b>${tglP(d.tgl)}</b>, pukul ${esc(d.jam||'……')} WITA, bertempat di ${esc(d.tempat||'……………')}, telah dilaksanakan Rapat Persiapan Pelaksanaan Kontrak <i>(Pre Construction Meeting)</i> sebagaimana diatur dalam Peraturan LKPP Nomor 12 Tahun 2021 tentang Pedoman Pelaksanaan Pengadaan Barang/Jasa Pemerintah melalui Penyedia sebagaimana telah diubah dengan Peraturan LKPP Nomor 4 Tahun 2024, untuk pekerjaan:</p>`);
+ B.push(kvt([['Nama pekerjaan','<b>'+esc(k.nama)+'</b>'],['Lokasi',esc(d.lokasi||'……………')],['Sumber dana',esc(d.sumber)],['Nilai kontrak',nk?rp(nk)+'<br><i>('+terbilang(nk)+')</i>':'……………'],['Nomor kontrak',esc(d.noKontrak||'……………')],['Tanggal kontrak',tglP(d.tglKontrak)],['Nomor SPMK',esc(d.noSpmk||'……………')],['Tanggal SPMK',tglP(d.tglSpmk)],['Waktu pelaksanaan',d.masa?esc(d.masa)+' hari kalender':'……………'],['Penyedia',esc(d.penyedia||'……………')],['Konsultan pengawas',esc(d.pengawas||'……………')]]));
+ B.push(`<p>Rapat dihadiri oleh pihak-pihak sebagaimana tercantum dalam daftar hadir terlampir. Hasil pembahasan dan kesepakatan rapat adalah sebagai berikut:</p>`);
+ d.butir.filter(b=>b.j||b.i).forEach((b,i)=>B.push(`<div class="bt"><span>${i+1}.</span><div><b>${esc(b.j)}</b><div>${esc(b.i)}</div></div></div>`));
+ B.push(`<p style="margin-top:8px">Hal-hal yang belum diatur dalam Berita Acara ini tetap mengacu pada ketentuan Kontrak. Demikian Berita Acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p>`);
+ B.push(`<div class="g2" style="margin-top:10px">${ttd('Penyedia<br>'+esc(d.penyedia||''),d.pimpinan,esc(d.jabPimpinan||''))}${ttd('Konsultan Pengawas<br>'+esc(d.pengawas||''),d.pengawasNama,'')}</div>`);
+ B.push(`<div class="ctr" style="margin:14px 0 4px">Mengetahui / Menyetujui:</div><div class="g2">${ttd('Pejabat Pelaksana Teknis Kegiatan',d.pptk.nama,'NIP. '+esc(d.pptk.nip||''))}${ttd('Pejabat Pembuat Komitmen',d.ppk.nama,'NIP. '+esc(d.ppk.nip||''))}</div>`);
+ const ps=[...d.peserta,...Array(Math.max(0,14-d.peserta.length)).fill({nama:'',jab:''})];
+ B.push({p:1,h:kop()+`<div class="ttl">DAFTAR HADIR<br>RAPAT PERSIAPAN PELAKSANAAN KONTRAK (PCM)</div>`+kvt([['Pekerjaan',esc(k.nama)],['Hari / tanggal',hariP(d.tgl)+', '+tglP(d.tgl)],['Tempat',esc(d.tempat)]])});
+ B.push(`<table class="t dhd"><tr><th style="width:7%">No</th><th style="width:35%">Nama</th><th style="width:30%">Jabatan / Instansi</th><th>Tanda Tangan</th></tr>${ps.map((p,i)=>`<tr><td class="ctr">${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.jab)}</td><td class="${i%2?'r':''}">${i+1}. ……………</td></tr>`).join('')}</table>`);
+ return {judul:'BA PCM '+k.nama,B}}
+function docIpp(k,d){const pc=PCMD(k).pcm||{},sp=spjOf(k,'fsk'),B=[];
+ B.push(kop()+`<div class="ttl">IZIN PELAKSANAAN PEKERJAAN</div><div class="ctr" style="margin:-6px 0 12px">Nomor : ${esc(d.no||'……………………………………')}</div>`);
+ B.push(kvt([['Nama pekerjaan','<b>'+esc(k.nama)+'</b>'],['Lokasi',esc(pc.lokasi||sp.lokasi||'……………')],['Penyedia',esc(pc.penyedia||penyedia(k,'fsk')||'……………')],['Nomor kontrak',esc(pc.noKontrak||sp.noSPK||'……………')],['Konsultan pengawas',esc(pc.pengawas||penyedia(k,'pws')||'……………')]]));
+ B.push(`<p>Berdasarkan permohonan izin kerja dari penyedia tanggal ${tglP(d.tgl)} dan hasil pemeriksaan kesiapan di lapangan, pekerjaan berikut:</p>`);
+ B.push(`<table class="t"><tr><th style="width:7%">No</th><th>Uraian Pekerjaan</th><th style="width:22%">Lokasi / Bagian</th><th style="width:14%">Volume</th><th style="width:19%">Rencana Mulai</th></tr>${d.pekerjaan.filter(p=>p.uraian).map((p,i)=>`<tr><td class="ctr">${i+1}</td><td>${esc(p.uraian)}</td><td>${esc(p.lokasi)}</td><td>${esc(p.volume)}</td><td>${tglP(p.mulai)}</td></tr>`).join('')}</table>`);
+ B.push(`<p style="margin-top:10px"><b>Hasil pemeriksaan kesiapan:</b></p><table class="t"><tr><th style="width:7%">No</th><th>Uraian</th><th style="width:18%">Hasil</th></tr>${CEK_IPP.map(([a,b],i)=>`<tr><td class="ctr">${i+1}</td><td>${b}</td><td class="ctr">${d.cek[a]?'Ya':'Tidak / belum'}</td></tr>`).join('')}</table>`);
+ B.push(`<p style="margin-top:10px">dinyatakan <b>${KPT[d.keputusan]||''}</b> untuk dilaksanakan${d.keputusan==='tolak'?'':' dengan ketentuan penyedia melaksanakan pekerjaan sesuai gambar kerja, spesifikasi teknis, Rencana Mutu Pekerjaan Konstruksi, dan Rencana Keselamatan Konstruksi, serta memberitahukan konsultan pengawas sebelum pekerjaan yang akan tertutup atau pengecoran dilaksanakan'}.</p>${d.catatan?`<p><b>Catatan:</b> ${esc(d.catatan)}</p>`:''}`);
+ B.push(`<div class="r" style="margin:6px 0 6px">Tana Paser, ${tglP(d.tglSetuju)}</div><div class="g3">${ttd('Diajukan oleh<br>Penyedia',d.pimpinan,esc(pc.penyedia||penyedia(k,'fsk')||''))}${ttd('Diperiksa oleh<br>Konsultan Pengawas',d.pengawasNama,esc(pc.pengawas||penyedia(k,'pws')||''))}${ttd('Disetujui oleh<br>Pejabat Pembuat Komitmen',d.ppk.nama,'NIP. '+esc(d.ppk.nip||''))}</div>`);
+ return {judul:'IPP '+k.nama,B}}
+async function susunHalaman(doc){
+ let host=$('#pghost');if(!host){host=document.createElement('div');host.id='pghost';document.body.appendChild(host)}
+ try{await document.fonts.load('15px Arimo');await document.fonts.load('bold 15px Arimo')}catch(e){}
+ const baru=()=>{const g=document.createElement('div');g.className='pg';const b=document.createElement('div');b.className='pb';g.appendChild(b);host.appendChild(g);return b};
+ const pages=[];let cur=baru();pages.push(cur.parentNode);
+ for(const x of doc.B){const h=typeof x==='string'?x:x.h;
+  if(x.p&&cur.childNodes.length){cur=baru();pages.push(cur.parentNode)}
+  const w=document.createElement('div');w.className='blk';w.innerHTML=h;cur.appendChild(w);
+  const imgs=[...w.querySelectorAll('img')].filter(i=>!i.complete);if(imgs.length)await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  if(cur.scrollHeight>PGIN+1&&cur.childNodes.length>1){cur.removeChild(w);
+   if(w.querySelector('table.t')&&!w.querySelector('.kop')){/* pecah tabel per baris */
+    const t=w.querySelector('table.t'),rows=[...t.rows],head=rows[0].querySelector('th')?rows.shift():null;
+    let tb=t.cloneNode(false);if(head)tb.appendChild(head.cloneNode(true));const w2=document.createElement('div');w2.className='blk';w2.appendChild(tb);cur.appendChild(w2);
+    for(const r of rows){tb.appendChild(r);if(cur.scrollHeight>PGIN+1){tb.removeChild(r);if(tb.rows.length<=(head?1:0))cur.removeChild(w2);cur=baru();pages.push(cur.parentNode);tb=t.cloneNode(false);if(head)tb.appendChild(head.cloneNode(true));const w3=document.createElement('div');w3.className='blk';w3.appendChild(tb);cur.appendChild(w3);tb.appendChild(r)}}
+    continue}
+   cur=baru();pages.push(cur.parentNode);cur.appendChild(w)}}
+ pages.forEach(p=>host.removeChild(p));return pages}
+function fitPv(){document.querySelectorAll('#pvo .pvw').forEach(w=>{const g=w.firstChild;if(!g)return;const z=w.clientWidth/PGW;w.style.height=PGH*z+'px';g.style.transform=`scale(${z})`})}
+addEventListener('resize',()=>{if($('#pvo.on'))fitPv()});
+async function pratinjau(doc){
+ let o=$('#pvo');if(!o){o=document.createElement('div');o.id='pvo';document.body.appendChild(o)}
+ o.innerHTML=`<div class="pvb"><button type="button" class="pvx" data-pv="x">✕ Tutup</button><b>${esc(doc.judul)}</b><button type="button" class="pri" data-pv="pdf">Unduh PDF</button></div><div class="pvs"><p class="muted" style="color:#cfd8f5;text-align:center">Menyusun halaman…</p></div>`;
+ o.classList.add('on');document.body.style.overflow='hidden';
+ o.onclick=e=>{const b=e.target.closest('[data-pv]');if(!b)return;if(b.dataset.pv==='x'){o.classList.remove('on');document.body.style.overflow=''}else unduhPdf(doc,b)};
+ const pages=await susunHalaman(doc);const s=o.querySelector('.pvs');s.innerHTML='';
+ pages.forEach((g,i)=>{const w=document.createElement('div');w.className='pvw';w.appendChild(g);s.appendChild(w);const n=document.createElement('div');n.className='pvn';n.textContent=`Halaman ${i+1} dari ${pages.length}`;s.appendChild(n)});fitPv()}
+let pdfLib=null;function muatPdfLib(){if(pdfLib)return pdfLib;const L=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>j(new Error('Pustaka PDF gagal dimuat — periksa koneksi.'));document.head.appendChild(s)});
+ pdfLib=Promise.all([window.html2canvas||L('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf||L('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{pdfLib=null;throw e});return pdfLib}
+async function unduhPdf(doc,btn){const t0=btn.textContent;btn.disabled=true;
+ try{btn.textContent='Menyiapkan…';await muatPdfLib();const pages=await susunHalaman(doc);
+  let host=$('#pghost');const{jsPDF}=window.jspdf,W=215.9,H=330.2,pdf=new jsPDF({unit:'mm',format:[W,H],orientation:'p',compress:true});
+  for(let i=0;i<pages.length;i++){btn.textContent=`Halaman ${i+1}/${pages.length}…`;host.appendChild(pages[i]);const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});host.removeChild(pages[i]);if(i)pdf.addPage([W,H],'p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,H)}
+  const nm=doc.judul.replace(/[^\w\- ]+/g,'').replace(/\s+/g,'_').slice(0,90)+'.pdf',blob=pdf.output('blob'),f=new File([blob],nm,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:nm});toast('PDF siap: '+nm);return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('PDF diunduh: '+nm)}
+ catch(e){toast('Gagal membuat PDF: '+(e.message||e),1)}finally{btn.disabled=false;btn.textContent=t0}}
+
 
 /* ---------- Konsultan ---------- */
 function vKons(){
