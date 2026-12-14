@@ -142,7 +142,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797285560';</script>
+<script>window.MON_BUILD='1797285858';</script>
 
 <script>
 {
@@ -308,7 +308,8 @@ async function mulai(){
 }
 const TABS=[['dash','Dashboard'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
 function tabs(){
- const T=TABS.filter(t=>t[0]!=='user'||S.me.peran==='pengelola');
+ const emb=document.body.classList.contains('embed');
+ const T=TABS.filter(t=>(t[0]!=='user'||S.me.peran==='pengelola')&&!(emb&&(t[0]==='kons'||t[0]==='user')));
  if(!T.find(t=>t[0]===S.tab))S.tab='dash';
  $('#tablist').innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
 }
