@@ -106,6 +106,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .del{min-height:34px;padding:0 10px;font-size:12.5px;color:var(--bad);border-color:#f3c4bd;background:#fff}
 .chart{width:100%;height:190px;display:block}
 .ro .acts .sv,.ro .addrow{display:none}
+.mslh{display:flex;flex-wrap:wrap;gap:6px}.mslh button{min-height:40px;font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:20px;text-align:left;line-height:1.3}.mslh button[aria-pressed=true]{background:#fff8e6;border-color:var(--acc);color:var(--navy);font-weight:700}.mslh button[aria-pressed=true]::before{content:'✓ '}
 
 #mod{position:fixed;inset:0;z-index:60;background:#0f1e3d88;display:grid;place-items:center;padding:14px}
 #modbox{width:min(460px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 50px #0005}
@@ -133,13 +134,35 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .go button:focus-visible{outline:2px solid var(--navy)}.go b{font-size:14.5px}.go small{font-size:12.5px;color:var(--mute)}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .jump a{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--navy);text-decoration:none}
-#cekwrap{max-width:1320px;margin:-66px auto 0;padding:0 max(4vw,14px) 40px}
-#kfr,#dfr{width:100%;border:0;display:block;background:var(--bg)}
-#kfr{height:calc(100vh - 120px);min-height:640px;border:1px solid var(--line);border-radius:16px}
+.ifw{max-width:1320px;margin:-66px auto 0;padding:0 max(4vw,14px) 40px}
+#kfr,#dfr{width:100%;display:block;background:var(--bg);height:calc(100vh - 110px);min-height:620px;border:1px solid var(--line);border-radius:16px}
+.ifh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:16px 16px 0 0;padding:12px 16px;margin-top:14px}
+.ifh b{font-size:15.5px}.ifh small{display:block;color:#cfd8f5;font-size:12.5px}.ifh button{min-height:38px;font-size:13.5px;background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.jseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.jseg button{flex:1 1 140px;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}
+/* progress ala aplikasi Tim Teknis */
+.tp .cols{display:grid;gap:14px}@media(min-width:900px){.tp .cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.tp .cols>div{display:grid;gap:14px;align-content:start}.tp .card{margin:0}
+.tp .sub2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--zone);border-radius:12px;padding:4px;margin-bottom:14px}.tp .sub2 button{border:0;background:transparent;color:var(--mute)}.tp .sub2 button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tp .wstep{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
+.tp .wsb{min-height:64px;padding:0;font-size:30px;line-height:1;background:var(--zone);border:0;color:var(--navy);border-radius:14px}
+.tp .wsm{display:grid;place-items:center;min-height:64px;padding:4px 8px;background:var(--navy);border:0;color:#fff;border-radius:14px;cursor:default}.tp .wsm b{font:700 28px/1 Inter,sans-serif}.tp .wsm small{font-size:12px;font-weight:500;color:#dbe3ff}
+.tp .wk{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}.tp .wk::-webkit-scrollbar{display:none}.tp .wk button{flex:none;min-width:48px;padding:0 10px;background:var(--field)}.tp .wk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.tp .wk button.has{box-shadow:inset 0 -3px 0 var(--acc)}
+.tp .wq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tp .lnk2{min-height:36px;padding:0 12px;font-size:13px;background:var(--zone);border:0;color:var(--navy)}
+.tp .dbtn{position:relative;width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-weight:500}.tp .dbtn svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}.tp .dbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.tp .bar{height:12px;border-radius:7px;background:var(--zone);overflow:hidden;margin:10px 0 2px;position:relative}.tp .bar i{display:block;height:100%;background:var(--acc)}.tp .bar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--navy);border-radius:2px}
+.tp .dev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;background:var(--zone);border-radius:12px;padding:10px 14px;font-size:14px}.tp .dev b{font:600 20px Inter,sans-serif}.tp .neg{color:var(--bad)}.tp .pos{color:var(--ok)}
+.tp .tgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tp .tgr button{min-height:44px;padding:4px;font-size:12.5px;line-height:1.15;background:var(--field);position:relative}.tp .tgr button.sel{border-color:var(--acc);background:#fff8e6;color:var(--navy)}.tp .tgr button.sel::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.tp .tgr button[aria-expanded=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tp .thp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;padding:8px;background:var(--zone);border-radius:12px}.tp .thp button{background:#fff;font-size:14px}.tp .thp button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--navy)}
+.tp .sg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--zone);border-radius:12px;padding:4px}.tp .sg2 button{border:0;background:transparent;color:var(--mute)}.tp .sg2 button[aria-pressed=true]{background:var(--navy);color:#fff}.tp .sg2 button.pho[aria-pressed=true]{background:var(--ok)}
+.tp .phobox{margin-top:12px;background:#e9f7ef;border:1px solid #a8dcbd;border-left:6px solid var(--ok);border-radius:12px;padding:10px 14px;font-size:14px}
+.tp .savebar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 20px #22346822;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin-top:14px}
+.tp .savebar .pri{flex:1;min-height:50px;font-size:16px}.tp .savebar .dv{display:grid;line-height:1.15;font-size:12px;color:var(--mute);min-width:64px}.tp .savebar .dv b{font:600 17px Inter,sans-serif;color:var(--ink)}
+.tp .ch{display:flex;align-items:flex-end;gap:6px;height:150px;padding:8px 4px 0;border-bottom:2px solid var(--line);overflow-x:auto}.tp .ch div{flex:1 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.tp .ch i{display:block;width:100%;max-width:34px;background:var(--acc);border-radius:6px 6px 0 0;min-height:2px}.tp .ch small{font-size:11px;color:var(--mute)}.tp .ch em{font:600 11px Inter;font-style:normal;color:var(--navy)}
+.tp .hs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tp .hs button{width:100%;text-align:left;display:grid;gap:4px;padding:10px 12px;min-height:56px;background:var(--field);font-weight:400}.tp .hs .h1{display:flex;justify-content:space-between;gap:8px;font-weight:600}.tp .hs .h2{font-size:13px;color:var(--mute)}
 .cekbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .cekbar p{margin:0;flex:1 1 300px;font-size:14px;color:var(--mute)}
 #dppov{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
-#dppov .dh{position:static;flex-wrap:wrap;align-items:center}#dppov .dh>div{flex:1 1 100%}#dppov .dh small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dppov .dh button{min-height:38px;font-size:13.5px}#dppX{background:var(--acc)!important;color:var(--navy)!important;border-color:var(--acc)!important}@media(min-width:700px){#dppov .dh>div{flex:1 1 0}}#dfr{flex:1}
+#dppov .dh{position:static}#dfr{flex:1}
 .empty{padding:28px 18px;text-align:center;color:var(--mute)}
 </style></head><body>
 
@@ -156,7 +179,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <main id="view">
  <div class="login"><div class="card"><h1>Memuat…</h1><p class="muted">Menyiapkan aplikasi.</p></div></div>
 </main>
-<div id="cekwrap" hidden></div>
+<div id="dppwrap" class="ifw" hidden><iframe id="dfr" title="Aplikasi Dokumen Persiapan Pengadaan"></iframe></div>
+<div id="cekwrap" class="ifw" hidden></div>
 
 <div id="pkov" hidden><div id="pkbox" role="dialog" aria-modal="true" aria-label="Pilih paket">
  <div class="hd"><b>Pilih paket</b><button id="pkX" aria-label="Tutup">✕</button></div>
@@ -165,7 +189,6 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
  <div id="pklist"></div>
 </div></div>
 
-<div id="dppov" hidden><div class="dh"><div style="flex:1;min-width:0"><b>Aplikasi DPP</b><small id="dppinfo"></small></div><button id="dppCopy">Salin nama paket</button><button id="dppX">Selesai, kembali</button></div><iframe id="dfr" title="Aplikasi Dokumen Persiapan Pengadaan"></iframe></div>
 <div id="det" hidden><div id="detbox" role="dialog" aria-modal="true" aria-labelledby="detT"></div></div>
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
@@ -192,14 +215,14 @@ const kslug=s=>String(s||'').toLowerCase().replace(/\b(cv|pt)\b\.?/g,'').replace
 const JENIS={prc:'Perencanaan',fsk:'Fisik',pws:'Pengawasan'};
 const SP=[['','Belum'],['dpp','Penyusunan DPP'],['lpse','Proses di LPSE'],['kontrak','Kontrak'],['gagal','Gagal / ulang']];
 const SPL=Object.fromEntries(SP);
-const SV=[['','Belum masuk'],['masuk','RAB diterima'],['proses','Asistensi / verifikasi'],['revisi','Revisi konsultan'],['acc','Selesai (ACC)']];
+const SV=[['','Belum maju'],['proses','Lagi asistensi'],['acc','Sudah ACC']];
 const SVL=Object.fromEntries(SV);
 const DOCS={prc:['Uraian Singkat','Rancangan Kontrak','Nota Dinas','KAK','HPS','BOQ','MDP','BA Reviu'],pws:['Uraian Singkat','Rancangan Kontrak','Nota Dinas','KAK','HPS','BOQ','MDP','BA Reviu'],fsk:['Uraian Singkat','Rancangan Kontrak','Nota Dinas','Spesifikasi Teknis','Gambar','HPS','BOQ / RAB','MDP','BA Reviu']};
 const TAHAPK=['Persiapan & mobilisasi','Pekerjaan tanah & pondasi','Struktur bawah','Struktur atas','Pasangan dinding','Rangka atap & penutup','Plesteran & acian','Kusen, pintu & jendela','Plafon','Lantai & keramik','Instalasi listrik & air','Pengecatan','Finishing & pembersihan'];
 const TH=[
  ['belum','Belum mulai','#9fb0d4'],
  ['prc','Pengadaan perencanaan','#7c93d8'],
- ['ver','Asistensi / verifikasi RAB','#fcb717'],
+ ['ver','Asistensi RAB','#fcb717'],
  ['fsk','Pengadaan fisik','#e07a1f'],
  ['lak','Pelaksanaan','#223468'],
  ['pho','Sudah PHO','#0f9d58'],
@@ -280,7 +303,7 @@ function daftarKonsultan(){
 
 /* ---------- Login ---------- */
 async function layarLogin(err){
- $('#who').hidden=true;$('#tabs').hidden=true;$('#cekwrap').hidden=true;
+ $('#who').hidden=true;$('#tabs').hidden=true;$('#cekwrap').hidden=true;$('#dppwrap').hidden=true;
  let names=[];try{names=await rpc('mon_daftar_nama')}catch(e){err=e.message}
  const pr={atasan:'Atasan',pengelola:'Pengelola',anggota:'Anggota tim'};
  $('#view').innerHTML=`<div class="login"><form class="card" id="fLogin">
@@ -351,7 +374,7 @@ function itemPaket(k){
  const t=tahap(k);
  return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>Pagu ${jt(k.pagu)}${k.sub.fsk&&k.sub.fsk.metode?' · Fisik '+esc(k.sub.fsk.metode):''}${pj(k)?' · '+esc(pj(k)):''}</small></div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
 }
-function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;$('#pkov').hidden=true;if(S.tab==='kons')S.tab='ring';tabs();render();scrollTo(0,0)}
+function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;S.pd=null;S.pt='in';S.apDone=null;$('#pkov').hidden=true;if(S.tab==='kons')S.tab='ring';tabs();render();scrollTo(0,0)}
 function bukaDetail(id){tutupDet();pilih(id)}
 $('#pkbtn').onclick=bukaPilih;$('#pkX').onclick=()=>$('#pkov').hidden=true;
 $('#pkov').onclick=e=>{if(e.target.id==='pkov')$('#pkov').hidden=true;const b=e.target.closest('[data-pick]');if(b)pilih(b.dataset.pick)};
@@ -375,12 +398,13 @@ function render(){
  const k=cur();
  if(S.tab==='prog'&&k&&!k.sub.fsk)S.tab='ring';
  tabs();
- $('#cekwrap').hidden=!(S.tab==='cek'&&k);
+ $('#cekwrap').hidden=!(S.tab==='cek'&&k);$('#dppwrap').hidden=!(S.tab==='dpp'&&k);if(S.tab!=='dpp')clearInterval(S.apT);
  if(S.tab==='kons'){vKons();return}
  if(!k){$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Pilih paket yang akan dikerjakan</p><p style="margin:0 0 14px">Semua isian (DPP, LPSE, asistensi, verifikasi, progress, PHO) tersimpan per paket dan langsung tampil di Monitoring.</p><button class="pri" id="pk0">Pilih paket</button></div>`;$('#pk0').onclick=bukaPilih;return}
  S.openAt=(S.DB[k.id]||{}).at||null;
  ({ring:vRing,dpp:vDpp,ver:vVer,cek:vCek,prog:vProg}[S.tab]||vRing)(k);
  const box=$('#view');if(box.querySelector('[data-sec]'))pasangDetail(k,box);
+ if(S.tab==='prog')pasangProg(k);
  const svg=$('#chart');if(svg){const e=prog(k);requestAnimationFrame(()=>kurva(svg,e))}
 }
 
@@ -389,7 +413,7 @@ function langkah(k){
  const t=tahap(k);
  return {belum:k.sub.prc?['Siapkan DPP perencanaan dan upload ke LPSE','dpp']:['Siapkan DPP fisik dan upload ke LPSE','dpp'],
   prc:['Pantau pengadaan perencanaan sampai kontrak','dpp'],
-  ver:['Lakukan asistensi / verifikasi RAB dan spek konsultan','cek'],
+  ver:['Lakukan asistensi RAB dan spek konsultan','cek'],
   fsk:['Siapkan DPP fisik, upload LPSE, catat kontrak','dpp'],
   lak:['Isi laporan progress mingguan','prog'],
   pho:['Paket sudah PHO','prog'],ded:['DED dan RAB sudah disetujui','ver']}[t];
@@ -400,7 +424,7 @@ function vRing(k){
  const ix=orde.indexOf(t==='ded'?'ver':t),v=d.ver||{},pt=v.putaran||[],l=lastProg(k),ph=(d.prg||{}).pho||{};
  const kotak=[];
  ['prc','fsk','pws'].forEach(j=>{if(!k.sub[j])return;const s=stp(k,j)||'';kotak.push([`Pengadaan ${JENIS[j].toLowerCase()}`,SPL[s]||s,penyedia(k,j)||k.sub[j].metode||'',s==='kontrak'?'#0f9d58':s?'#fcb717':'#9fb0d4','dpp'])});
- kotak.push(['Asistensi & verifikasi',SVL[v.status||''],pt.length?pt.length+' kali · terakhir '+tgl(pt[pt.length-1].tgl):(konsultanPrc(k)||'belum ada'),v.status==='acc'?'#0f9d58':v.status?'#fcb717':'#9fb0d4','ver']);
+ kotak.push(['Asistensi konsultan',SVL[vs(v.status)],pt.length?pt.length+' kali asistensi · terakhir '+tgl(pt[pt.length-1].tgl):(konsultanPrc(k)||'konsultan belum dipilih'),v.status==='acc'?'#0f9d58':v.status?'#fcb717':'#9fb0d4','ver']);
  if(k.sub.fsk)kotak.push(['Progress fisik',ph.ok?'Sudah PHO':l?'Realisasi '+(+l.realisasi).toFixed(1)+'%':'Belum diisi',ph.ok?tgl(ph.tgl):l?'Minggu '+l.minggu+', deviasi '+(+l.realisasi-+l.rencana).toFixed(1)+'%':'',ph.ok?'#0f9d58':l?'#223468':'#9fb0d4','prog']);
  $('#view').innerHTML=`<div class="step">${orde.map((x,i)=>`<span class="${t==='ded'||i<ix||(t==='pho'&&x==='pho')?'done':i===ix?'now':''}">${THL[x]}</span>`).join('')}</div>
  <div class="next"><div><small>Langkah berikutnya</small><b>${esc(ln)}</b></div>${ro()?'':`<button class="pri" data-go2="${lt}">Kerjakan</button>`}</div>
@@ -412,43 +436,73 @@ function vRing(k){
   <p class="note">Admin SPJ di PROGRESS: ${esc(k.admin||'–')}${info.pj?'':' · Tunjuk PJ agar paket ini muncul di "Paket saya".'}</p>
   <div class="acts"><button class="pri sv" data-save="info">Simpan</button><span class="msg"></span></div></section>
  <section class="card"><h2>Riwayat perubahan</h2><ul class="hist" id="hist"><li class="muted">Memuat…</li></ul></section>`;
- rpc('mon_riwayat',{p_token:S.tok,p_id:k.id}).then(r=>{const h=$('#hist');if(!h)return;const nm={simpan_prc:'Pengadaan perencanaan',simpan_fsk:'Pengadaan fisik',simpan_pws:'Pengadaan pengawasan',simpan_ver:'Asistensi / verifikasi',simpan_prg:'Progress / PHO',simpan_info:'Penanggung jawab'};
+ rpc('mon_riwayat',{p_token:S.tok,p_id:k.id}).then(r=>{const h=$('#hist');if(!h)return;const nm={simpan_prc:'Pengadaan perencanaan',simpan_fsk:'Pengadaan fisik',simpan_pws:'Pengadaan pengawasan',simpan_ver:'Asistensi',simpan_prg:'Progress / PHO',simpan_info:'Penanggung jawab'};
   h.innerHTML=(r||[]).map(x=>`<li>${wkt(x.at)} · <b>${esc(x.nama||'')}</b> · ${esc(nm[x.aksi]||x.aksi)}${x.info?' — '+esc(x.info):''}</li>`).join('')||'<li class="muted">Belum ada perubahan.</li>'}).catch(()=>{});
 }
 $('#view').addEventListener('click',e=>{
  const g=e.target.closest('[data-go2]');if(g){keTab(g.dataset.go2);return}
- const d=e.target.closest('[data-dpp]');if(d){bukaDpp();return}
+ const d=e.target.closest('[data-dpp]');if(d){$('#dppwrap').scrollIntoView({behavior:'smooth'});return}
  const o=e.target.closest('[data-open]');if(o){pilih(o.dataset.open)}
 });
 
-/* ---------- DPP & LPSE ---------- */
-S.dppBtn=j=>`<button type="button" class="nav" data-dpp="${j}">Buat dokumen DPP</button>`;
+/* ---------- DPP & LPSE (aplikasi DPP tertanam) ---------- */
+const MD={prc:'perencanaan',fsk:'fisik',pws:'pengawasan'};
+S.dppBtn=j=>`<button type="button" class="nav" data-dpp="${j}">Ke aplikasi DPP ↓</button>`;
 function vDpp(k){
  const js=['prc','fsk','pws'].filter(j=>k.sub[j]);
- $('#view').innerHTML=`${js.length>1?`<div class="jump">${js.map(j=>`<a href="#" data-jmp="${j}">${JENIS[j]}: ${esc(SPL[stp(k,j)||''])}</a>`).join('')}</div>`:''}
- ${js.map(j=>kartuPengadaan(k,j)).join('')||'<div class="card empty">Paket ini tidak punya sub pengadaan di PROGRESS.</div>'}
- <p class="note">"Buat dokumen DPP" membuka aplikasi DPP di dalam aplikasi ini untuk mencetak Uraian Singkat, Rancangan Kontrak, Nota Dinas, KAK, HPS, BOQ, MDP dan BA Reviu. Setelah selesai, centang dokumennya di sini lalu Simpan.</p>`;
- $('#view').querySelectorAll('[data-jmp]').forEach(a=>a.onclick=e=>{e.preventDefault();$(`[data-sec="${a.dataset.jmp}"]`).scrollIntoView({behavior:'smooth'})});
+ if(!js.length){$('#view').innerHTML='<div class="card empty">Paket ini tidak punya sub pengadaan di PROGRESS.</div>';$('#dppwrap').hidden=true;return}
+ if(!js.includes(S.dj)){S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0]}
+ const j=S.dj;
+ $('#view').innerHTML=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>
+ ${kartuPengadaan(k,j)}
+ <div class="ifh" style="margin-bottom:80px"><div><b>Aplikasi DPP · ${JENIS[j]}</b><small id="dppst">Paket dipilih otomatis. Setelah ekspor PDF berhasil, checklist dokumen di atas tercentang sendiri.</small></div><button type="button" id="dppCopy">Salin nama paket</button></div>`;
+ $('#view').querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
+ $('#dppCopy').onclick=async()=>{try{await navigator.clipboard.writeText(k.nama);toast('Nama paket disalin')}catch(e){toast('Tidak bisa menyalin',1)}};
+ muatDpp(k,j);
 }
-function bukaDpp(){
- const k=cur(),f=$('#dfr');
- if(!f.src)f.src=S.cfg.dpp_url||'../';
- $('#dppinfo').textContent='Paket: '+(k?k.nama:'');$('#dppov').hidden=false;document.body.style.overflow='hidden';
+function muatDpp(k,j){
+ const f=$('#dfr'),m=MD[j],base=(S.cfg.dpp_url||'../').replace(/\?.*$/,''),src=base+'?m='+m;
+ if(f.dataset.m!==m){f.dataset.m=m;f.src=src}
+ clearInterval(S.apT);let n=0;const target=norm(k.nama),key=k.id+'|'+j;
+ S.apT=setInterval(()=>{if(++n>240||S.tab!=='dpp'){clearInterval(S.apT);return}
+  let w,d;try{w=f.contentWindow;d=f.contentDocument}catch(e){return}
+  if(!d||!d.body)return;
+  cekEkspor(k,j,d);
+  if(S.apDone===key)return;
+  let st=null;try{st=JSON.parse(w.localStorage.getItem('dpp_'+m)||'null')}catch(e){}
+  const pk=st&&st.D&&st.D.paket;if(!pk)return;
+  const p=pk.find(x=>norm(x.n)===target)||pk.find(x=>{const q=norm(x.n);return q&&(q.includes(target)||target.includes(q))});
+  const ds=$('#dppst');
+  if(!p){S.apDone=key;ds&&(ds.textContent='Paket ini belum ada di spreadsheet DPP '+JENIS[j]+'. Pilih manual di aplikasi DPP bila namanya berbeda.');return}
+  const app=d.querySelector('#app'),btn=d.querySelector('#pkbtn');if(!app||app.hidden||!btn)return;
+  const nb=d.querySelector('#pkbtn b');if(nb&&norm(nb.textContent)===norm(p.n)){S.apDone=key;return}
+  const ov=d.querySelector('#pkov');if(ov&&ov.hidden)btn.click();
+  const b=[...d.querySelectorAll('#pklist [data-pick]')].find(x=>x.dataset.pick===p.n);
+  if(!b){const cb=d.querySelector('#pkdonecb');if(cb&&!cb.checked)cb.click();return}
+  b.click();S.apDone=key;
+ },700);
 }
-$('#dppX').onclick=()=>{$('#dppov').hidden=true;document.body.style.overflow='';if(S.tab==='dpp')toast('Centang dokumen DPP yang sudah dibuat, lalu Simpan')};
-$('#dppCopy').onclick=async()=>{const k=cur();try{await navigator.clipboard.writeText(k?k.nama:'');toast('Nama paket disalin')}catch(e){toast('Tidak bisa menyalin',1)}};
+function cekEkspor(k,j,d){
+ const ok=d.querySelector('#hasil .note.ok');if(!ok||ok.dataset.mon)return;ok.dataset.mon='1';
+ if(!/PDF tersimpan/i.test(ok.textContent)||ro())return;
+ const dk=[...ok.querySelectorAll('li a')].map(a=>norm(a.textContent));if(!dk.length)return;
+ const v=Object.assign({},D(k.id)[j]||{}),dp=Object.assign({},v.dpp||{});let n=0;
+ DOCS[j].forEach((lb,i)=>{const t=norm(lb.split('/')[0]);if(dk.some(x=>x.includes(t))&&!dp[i]){dp[i]=1;n++}});
+ if(!n)return;v.dpp=dp;if(!v.tgl_dpp)v.tgl_dpp=today();if(!stp(k,j))v.status='dpp';
+ simpan(k,j,v,n+' dokumen DPP diekspor').then(()=>toast(n+' dokumen DPP tercentang otomatis'));
+}
 
 /* ---------- Asistensi & verifikasi ---------- */
 function vVer(k){
  $('#view').innerHTML=`${k.sub.prc?'':'<p class="note" style="margin:0 0 10px">Paket ini tidak punya perencanaan di DPA (mis. lanjutan). Asistensi/verifikasi tetap bisa dicatat.</p>'}
  ${kartuVer(k)}
- ${ro()?'':`<div class="card cekbar"><p>Periksa file RAB dan spek konsultan di tab Cek RAB & spek, lalu ketuk "Catat hasil" agar ringkasan temuannya masuk ke formulir di atas.</p><button class="nav" data-go2="cek">Buka Cek RAB & spek</button></div>`}`;
+ ${ro()?'':`<div class="card cekbar"><p>Periksa file RAB dan spek konsultan di tab Cek RAB & spek, lalu ketuk "Catat hasil" agar temuannya otomatis tercentang di formulir di atas.</p><button class="nav" data-go2="cek">Buka Cek RAB & spek</button></div>`}`;
  if(S.prefill&&S.prefill.id===k.id){const f=$('#vC');f&&setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60)}
 }
 
 /* ---------- Cek RAB & spek (aplikasi Koreksi Spek dan RAB) ---------- */
 function vCek(k){
- $('#view').innerHTML=`<div class="card cekbar" style="margin-bottom:0"><p><b style="color:var(--ink)">${esc(k.nama)}</b><br>Unggah spek (.docx), RAB dan HPS konsultan di bawah. Setelah diperiksa, ketuk "Catat hasil" untuk menyimpan ringkasan temuan sebagai putaran asistensi/verifikasi paket ini.</p>${ro()?'':'<button class="pri" id="ambil">Catat hasil ke asistensi / verifikasi</button>'}</div>`;
+ $('#view').innerHTML=`<div class="card cekbar" style="margin-bottom:0"><p><b style="color:var(--ink)">${esc(k.nama)}</b><br>Unggah spek (.docx), RAB dan HPS konsultan di bawah. Setelah diperiksa, ketuk "Catat hasil" agar temuannya masuk ke catatan asistensi paket ini.</p>${ro()?'':'<button class="pri" id="ambil">Catat hasil ke asistensi</button>'}</div>`;
  const w=$('#cekwrap');if(!w.firstChild){w.innerHTML='<iframe id="kfr" title="Koreksi Spek dan RAB" src="../koreksi/"></iframe>'}
  $('#ambil')&&($('#ambil').onclick=ambilHasil);
 }
@@ -462,24 +516,99 @@ function ambilHasil(){
  const L=[],berat=x=>!/^info/i.test(x.t);
  if(rf||R.length){L.push(`Cek RAB${rf?' ('+rf+')':''}: kritis ${tx('#rnk')||0}, penting ${tx('#rnp')||0}, info ${tx('#rni')||0}`);R.filter(berat).slice(0,8).forEach(x=>L.push('- '+x.t+': '+x.m.slice(0,200)))}
  if(sf||P.length){L.push(`Cek spek${sf?' ('+sf+')':''}: kritis ${tx('#nk')||0}, penting ${tx('#np')||0}, info ${tx('#ni')||0}`);P.filter(berat).slice(0,8).forEach(x=>L.push('- '+x.t+': '+x.m.slice(0,200)))}
- const all=[...R,...P].filter(berat).map(x=>x.m).join(' ');
- const n=(+tx('#rnk')||0)+(+tx('#rnp')||0)+(+tx('#nk')||0)+(+tx('#np')||0);
- S.prefill={id:k.id,jenis:'verifikasi',catatan:L.join('\n'),hasil:n?'revisi':'acc',sumber:'dari Cek RAB & spek',
-  markup:/mark.?up|di atas (harga|ssh|hspk)|melebihi (harga|ssh|hspk)|lebih mahal/i.test(all)?'ya':R.length?'tidak':'',
-  ahsp:/ahsp[^.]{0,60}(lama|tidak|belum|bukan)|(lama|tidak|belum|bukan)[^.]{0,40}ahsp/i.test(all)?'tidak':R.length?'ya':''};
- keTab('ver');toast('Ringkasan temuan masuk ke formulir. Periksa lalu ketuk Tambahkan putaran.');
+ const all=[...R,...P].filter(berat).map(x=>x.m).join(' '),ms=[];
+ const cek=(re,i)=>{if(re.test(all))ms.push(MASALAH[i])};
+ cek(/mark.?up|di atas (harga|ssh|hspk)|melebihi (harga|ssh|hspk)|lebih mahal/i,0);cek(/ahsp[^.]{0,60}(lama|tidak|belum|bukan)|(lama|tidak|belum|bukan)[^.]{0,40}ahsp/i,1);
+ cek(/volume[^.]{0,60}(gambar|beda|tidak sesuai)/i,2);cek(/backup|back.up/i,3);cek(/rumus|hitungan|perkalian|penjumlahan|selisih jumlah/i,4);
+ cek(/spesifikasi|spek/i,6);cek(/pagu|dpa/i,9);cek(/smkk|k3/i,11);cek(/overhead|keuntungan|profit/i,12);cek(/tkdn/i,13);cek(/merek|merk/i,15);cek(/quarry|hsd/i,16);
+ S.prefill={id:k.id,masalah:ms,catatan:L.join('\n'),sumber:'dari Cek RAB & spek'};
+ keTab('ver');toast('Temuan masuk ke formulir asistensi. Periksa lalu ketuk Tambahkan asistensi.');
 }
 
 /* ---------- Progress & PHO ---------- */
-function vProg(k){$('#view').innerHTML=kartuProg(k)}
+const TAHAP=[["Persiapan",["Mobilisasi & Direksi Keet","Pembersihan Lahan","Pengukuran & Bouwplank"]],["Struktur Bawah",["Galian & Urugan Tanah","Pondasi","Sloof"]],["Struktur Atas",["Kolom","Balok & Ring Balok","Plat Lantai & Tangga"]],["Atap",["Rangka Atap","Penutup Atap","Lisplang & Talang"]],["Arsitektur",["Pasangan Dinding","Plesteran & Acian","Kusen, Pintu & Jendela","Plafon","Lantai & Keramik","Sanitair"]],["MEP",["Instalasi Listrik","Instalasi Air Bersih & Kotor"]],["Pekerjaan Luar",["Paving / Semenisasi","Pagar & Gapura","Siring & Drainase","Taman & Penerangan Luar"]],["Finishing",["Pengecatan","Pembersihan Akhir"]]];
+const thpGrup=x=>{const g=TAHAP.find(([,a])=>a.includes(x));return g?g[0]:''};
+const thpTxt=x=>{const g=thpGrup(x);return g&&g!==x?g+' · '+x:(x||'')};
+const pct=s=>{const n=parseFloat(String(s??'').replace('%','').replace(',','.'));return isNaN(n)?null:n};
+const f2=n=>n==null?'–':(Math.round(n*100)/100).toLocaleString('id-ID',{maximumFractionDigits:2});
+const CALI='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+const dbtn=(f,v)=>`<label class="dbtn">${CALI}<span>${v?hariTgl(v):'Pilih tanggal'}</span><input type="date" data-pf="${f}" value="${esc(v||'')}"></label>`;
+function draftProg(k,wk){const e=prog(k),ex=e.find(x=>+x.minggu===wk),ph=(D(k.id).prg||{}).pho||{};
+ const base={k:k.id,wk,pho:!!ph.ok,tglPho:ph.tgl||'',noBa:ph.no_ba||''};
+ if(ex)return{...base,tgl:ex.tgl||today(),ren:ex.rencana??'',real:ex.realisasi??'',tahap:ex.tahap||'',cat:ex.catatan||'',saved:true,id:ex.id};
+ const prev=e.filter(x=>+x.minggu<wk).pop();return{...base,tgl:today(),ren:'',real:prev?prev.realisasi:'',tahap:prev?prev.tahap:'',cat:'',saved:false}}
+function vProg(k){
+ const e=prog(k),ph=((D(k.id).prg||{}).pho||{}).ok;
+ if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),60)))}
+ const sub=S.pt||'in';
+ $('#view').innerHTML=`<div class="tp"><div class="sub2"><button type="button" data-pt="in" aria-pressed="${sub==='in'}">Input progress</button><button type="button" data-pt="rw" aria-pressed="${sub==='rw'}">Riwayat paket (${e.length})</button></div>${sub==='rw'?riwProg(k):formProg(k)}</div>`;
+ const w=$('.tp .wk [aria-pressed=true]');if(w){const r=w.parentElement;r.scrollLeft=w.offsetLeft-r.clientWidth/2+w.clientWidth/2}
+}
+const devTxt=dev=>dev==null?'<span class="muted">Isi rencana dan realisasi untuk melihat deviasi.</span>':`<span>Deviasi</span><b class="${dev<0?'neg':'pos'}">${dev>0?'+':''}${f2(dev)}%</b><span class="muted">${dev<-10?'Kritis — terlambat lebih dari 10%':dev<0?'Terlambat dari rencana':'Sesuai / lebih cepat dari rencana'}</span>`;
+function formProg(k){
+ const d=S.pd,e=prog(k),has=new Set(e.map(x=>+x.minggu)),maxw=Math.max(16,...e.map(x=>+x.minggu+2));
+ let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''}">${i}</button>`;
+ const ren=pct(d.ren),real=pct(d.real),dev=ren!=null&&real!=null?real-ren:null,pho=d.pho;
+ const last=e.length?+e[e.length-1].minggu:0;
+ const og=d._og!==undefined?d._og:thpGrup(d.tahap),sg=thpGrup(d.tahap),its=(TAHAP.find(([g])=>g===og)||[,[]])[1];
+ return `<fieldset ${ro()?'disabled':''}><div class="cols"><div>
+ <div class="card"><h2>Minggu &amp; tanggal laporan</h2>
+  <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm"><b>${d.wk}</b>${has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=60?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
+  <div class="wk" role="group" aria-label="Minggu ke">${wk}</div>
+  ${e.length?`<div class="wq"><button type="button" class="lnk2" data-wj="${last}">Minggu terakhir (${last})</button>${last<60&&!has.has(last+1)?`<button type="button" class="lnk2" data-wj="${last+1}">Minggu baru (${last+1})</button>`:''}</div>`:''}</div>
+  <div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal laporan</span>${dbtn('tgl',d.tgl)}</div><div class="f"><span>Petugas tim teknis</span><div class="in" style="display:flex;align-items:center;font-weight:600">${esc(S.me.nama)}</div></div></div></div>
+ <div class="card"><h2>Progress pekerjaan</h2><div class="grid" style="grid-template-columns:1fr 1fr"><label class="f"><span>Rencana kumulatif (%)</span><input inputmode="decimal" data-pf="ren" value="${esc(d.ren)}" placeholder="mis. 45"></label><label class="f"><span>Realisasi kumulatif (%)</span><input inputmode="decimal" data-pf="real" value="${esc(d.real)}" placeholder="mis. 42,5"></label></div>
+  <div class="bar" id="pbar"><i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}</div><div class="dev" id="pdev">${devTxt(dev)}</div></div>
+ <div class="card"><h2>Catatan lapangan</h2><textarea class="in" data-pf="cat" rows="4" placeholder="Kondisi cuaca, jumlah tenaga kerja, material datang, kendala, instruksi ke penyedia…">${esc(d.cat)}</textarea></div>
+ </div><div>
+ <div class="card"><h2>Tahap pekerjaan${d.tahap&&!pho?`<span class="r" style="color:var(--navy)">${esc(thpTxt(d.tahap))}</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>.</div>':`<div class="tgr">${TAHAP.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${g===sg?'sel':''}">${esc(g)}</button>`).join('')}</div>${its.length?`<div class="thp">${its.map(x=>`<button type="button" data-thp="${esc(x)}" aria-pressed="${d.tahap===x}">${esc(x)}</button>`).join('')}</div>`:`<p class="note">${d.tahap&&!sg?'Tahap lama: <b>'+esc(d.tahap)+'</b>. ':''}Ketuk kelompok, lalu pilih pekerjaannya.</p>`}`}</div>
+ <div class="card"><h2>Status serah terima</h2><div class="sg2"><button type="button" data-pho="0" aria-pressed="${!pho}">Belum PHO</button><button type="button" class="pho" data-pho="1" aria-pressed="${pho}">Sudah PHO</button></div>
+  ${pho?`<div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal PHO</span>${dbtn('tglPho',d.tglPho)}</div><label class="f"><span>No. BA serah terima</span><input data-pf="noBa" value="${esc(d.noBa)}"></label></div><div class="phobox">Setelah disimpan, paket tercatat <b>Sudah PHO</b> di Monitoring.</div>`:''}</div>
+ </div></div></fieldset>
+ ${ro()?'':`<div class="savebar"><span class="dv">Minggu ${d.wk}<b id="sbdev" class="${dev!=null&&dev<0?'neg':''}">${dev!=null?(dev>0?'+':'')+f2(dev)+'%':'–'}</b></span><button class="pri" id="psave" type="button">${d.saved?'Perbarui':'Simpan'} minggu ke-${d.wk}</button></div>`}`;
+}
+function riwProg(k){
+ const e=prog(k);if(!e.length)return '<div class="card empty">Belum ada laporan untuk paket ini.</div>';
+ const ch=e.map(r=>{const v=Math.max(0,Math.min(100,+r.realisasi||0));return `<div title="Minggu ${r.minggu}: ${f2(v)}%"><em>${f2(v)}</em><i style="height:${v}%"></i><small>M${r.minggu}</small></div>`}).join('');
+ const ph=(D(k.id).prg||{}).pho||{};
+ const li=e.slice().reverse().map(r=>{const dv=pct(r.rencana)!=null?+r.realisasi-+r.rencana:null;return `<li><button type="button" data-wo="${r.minggu}"><span class="h1"><span>Minggu ke-${r.minggu} · ${esc(tgl(r.tgl))}</span><span>${f2(+r.realisasi)}%${dv!=null?` <small style="color:${dv<0?'var(--bad)':'var(--ok)'}">(${dv>0?'+':''}${f2(dv)})</small>`:''}</span></span><span class="h2">${esc(r.tahap?thpTxt(r.tahap):'Tahap belum diisi')}${r.catatan?' · '+esc(r.catatan):''}</span><span class="h2">${esc(r.oleh||'')}</span></button></li>`}).join('');
+ return `<div class="cols"><div><div class="card"><h2>Kurva realisasi per minggu</h2><div class="ch">${ch}</div>${ph.ok?`<div class="phobox">Sudah PHO · ${esc(tgl(ph.tgl))}${ph.no_ba?' · BA '+esc(ph.no_ba):''}</div>`:''}</div></div><div><div class="card"><h2>Laporan tersimpan (${e.length})</h2><ul class="hs">${li}</ul></div></div></div>`;
+}
+function pasangProg(k){
+ const v=$('#view');
+ v.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.pt=b.dataset.pt;render()});
+ v.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{S.pd=draftProg(k,+b.dataset.wo);S.pt='in';render()});
+ const ke=w=>{S.pd=draftProg(k,Math.max(1,Math.min(60,w)));render()};
+ v.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>ke(S.pd.wk+ +b.dataset.ws));
+ v.querySelectorAll('[data-wk],[data-wj]').forEach(b=>b.onclick=()=>ke(+(b.dataset.wk||b.dataset.wj)));
+ v.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{S.pd._og=S.pd._og===b.dataset.tg?'':b.dataset.tg;render()});
+ v.querySelectorAll('[data-thp]').forEach(b=>b.onclick=()=>{S.pd.tahap=b.dataset.thp;S.pd._og=undefined;render()});
+ v.querySelectorAll('[data-pho]').forEach(b=>b.onclick=()=>{S.pd.pho=b.dataset.pho==='1';if(S.pd.pho&&!S.pd.tglPho)S.pd.tglPho=today();render()});
+ v.querySelectorAll('[data-pf]').forEach(i=>i.oninput=i.onchange=()=>{S.pd[i.dataset.pf]=i.value;
+  if(i.type==='date'){i.previousElementSibling.textContent=i.value?hariTgl(i.value):'Pilih tanggal';return}
+  if(i.dataset.pf==='ren'||i.dataset.pf==='real'){const ren=pct(S.pd.ren),real=pct(S.pd.real),dev=ren!=null&&real!=null?real-ren:null;
+   $('#pbar').innerHTML=`<i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}`;$('#pdev').innerHTML=devTxt(dev);
+   const s=$('#sbdev');if(s){s.textContent=dev!=null?(dev>0?'+':'')+f2(dev)+'%':'–';s.className=dev!=null&&dev<0?'neg':''}}});
+ const sv=$('#psave');sv&&(sv.onclick=async()=>{const d=S.pd,ren=pct(d.ren),real=pct(d.real);
+  if(!d.tgl){toast('Isi tanggal laporan',1);return}
+  if(real==null||real<0||real>100){toast('Isi realisasi kumulatif 0–100%',1);v.querySelector('[data-pf=real]').focus();return}
+  if(ren==null||ren<0||ren>100){toast('Isi rencana kumulatif 0–100%',1);v.querySelector('[data-pf=ren]').focus();return}
+  if(d.pho&&!d.tglPho){toast('Isi tanggal PHO',1);return}
+  const val=JSON.parse(JSON.stringify(D(k.id).prg||{}));val.entri=(val.entri||[]).filter(x=>+x.minggu!==d.wk);
+  val.entri.push({id:d.id||Date.now().toString(36),minggu:d.wk,tgl:d.tgl,tahap:d.pho?(d.tahap||'Sudah PHO'):d.tahap,rencana:ren,realisasi:real,catatan:d.cat.trim(),oleh:S.me.nama});
+  val.pho=d.pho?{...(val.pho||{}),ok:true,tgl:d.tglPho,no_ba:d.noBa}:{...(val.pho||{}),ok:false};
+  sv.disabled=true;const wk=d.wk;
+  const ok=await simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':''));
+  if(ok){S.pd=draftProg(k,wk);render()}else sv.disabled=false});
+}
 
 /* ---------- Konsultan ---------- */
 function vKons(){
  const L=daftarKonsultan();
  $('#view').innerHTML=`<div class="fbar"><input class="in" id="kq" type="search" placeholder="Cari konsultan…">${ro()?'':'<button class="pri" id="kAdd">Tambah konsultan</button>'}</div>
- <section class="card"><h2>Konsultan perencana & pengawas<span class="r badge">${L.length}</span></h2><div class="scroll"><table class="t" id="kt"><thead><tr><th>Konsultan</th><th>Paket perencanaan</th><th>Asistensi</th><th>Verifikasi</th><th>ACC</th><th>Berjalan</th><th>Rata-rata putaran</th><th>Pengawasan</th></tr></thead><tbody>
- ${L.map(c=>{const vs=c.prc.map(k=>D(k.id).ver||{}),acc=vs.filter(v=>v.status==='acc'),on=vs.filter(v=>['masuk','proses','revisi'].includes(v.status)),pts=vs.filter(v=>(v.putaran||[]).length);
-  return `<tr data-k="${esc(c.id)}" data-n="${esc(norm(c.nama))}" style="cursor:pointer"><td><b style="font-weight:600">${esc(c.nama)}</b>${c.info&&c.info.direktur?`<br><small class="muted">${esc(c.info.direktur)}</small>`:''}</td><td class="n">${c.prc.length}</td><td class="n">${vs.reduce((a,v)=>a+(v.putaran||[]).filter(p=>p.jenis==='asistensi').length,0)}</td><td class="n">${vs.reduce((a,v)=>a+(v.putaran||[]).filter(p=>p.jenis!=='asistensi').length,0)}</td><td class="n">${acc.length}</td><td class="n">${on.length}</td><td class="n">${pts.length?(pts.reduce((a,v)=>a+v.putaran.length,0)/pts.length).toFixed(1):'–'}</td><td class="n">${c.pws.length}</td></tr>`}).join('')}
+ <section class="card"><h2>Konsultan perencana & pengawas<span class="r badge">${L.length}</span></h2><div class="scroll"><table class="t" id="kt"><thead><tr><th>Konsultan</th><th>Paket perencanaan</th><th>Asistensi</th><th>Sudah ACC</th><th>Lagi asistensi</th><th>Rata-rata asistensi</th><th>Pengawasan</th></tr></thead><tbody>
+ ${L.map(c=>{const vs_=c.prc.map(k=>D(k.id).ver||{}),acc=vs_.filter(v=>v.status==='acc'),on=vs_.filter(v=>['masuk','proses','revisi'].includes(v.status)),pts=vs_.filter(v=>(v.putaran||[]).length);
+  return `<tr data-k="${esc(c.id)}" data-n="${esc(norm(c.nama))}" style="cursor:pointer"><td><b style="font-weight:600">${esc(c.nama)}</b>${c.info&&c.info.direktur?`<br><small class="muted">${esc(c.info.direktur)}</small>`:''}</td><td class="n">${c.prc.length}</td><td class="n">${vs_.reduce((a,v)=>a+(v.putaran||[]).length,0)}</td><td class="n">${acc.length}</td><td class="n">${on.length}</td><td class="n">${pts.length?(pts.reduce((a,v)=>a+v.putaran.length,0)/pts.length).toFixed(1):'–'}</td><td class="n">${c.pws.length}</td></tr>`}).join('')}
  </tbody></table></div><p class="note">Daftar terbentuk otomatis dari penyedia di sheet KONTRAK dan dari isian verifikasi. Ketuk nama untuk riwayat paket dan data kontak.</p></section>`;
  $('#kq').oninput=e=>{const q=norm(e.target.value);$('#kt').querySelectorAll('tbody tr').forEach(r=>r.hidden=q&&!r.dataset.n.includes(q))};
  $('#kt').onclick=e=>{const r=e.target.closest('[data-k]');r&&detKons(r.dataset.k)};
@@ -496,7 +625,7 @@ function detKons(id){
   <label class="f"><span>Penilaian kinerja</span><select id="kp">${['','Baik','Cukup','Kurang'].map(x=>`<option ${i.nilai===x?'selected':''}>${x}</option>`).join('')}</select></label>
   <label class="f w"><span>Catatan (mis. sering markup, AHSP lama, responsif revisi)</span><textarea id="kc">${esc(i.catatan||'')}</textarea></label>
  </div></fieldset><div class="acts"><button class="pri sv" id="kS">Simpan</button><span class="msg" id="kM"></span></div></section>
- ${c.prc.length?`<section class="card"><h2>Paket perencanaan & verifikasi</h2><ul class="lst">${c.prc.map(k=>{const v=D(k.id).ver||{};return `<li style="--c:${v.status==='acc'?'#0f9d58':v.status?'#fcb717':'#9fb0d4'}"><button data-op="${k.id}"><b>${esc(k.nama)}</b><small>${esc(SVL[v.status||''])}${(v.putaran||[]).length?' · '+v.putaran.length+' putaran':''} · ${esc(THL[tahap(k)])}</small></button></li>`}).join('')}</ul></section>`:''}
+ ${c.prc.length?`<section class="card"><h2>Paket perencanaan & verifikasi</h2><ul class="lst">${c.prc.map(k=>{const v=D(k.id).ver||{};return `<li style="--c:${v.status==='acc'?'#0f9d58':v.status?'#fcb717':'#9fb0d4'}"><button data-op="${k.id}"><b>${esc(k.nama)}</b><small>${esc(SVL[vs(v.status)])}${(v.putaran||[]).length?' · '+v.putaran.length+' kali asistensi':''} · ${esc(THL[tahap(k)])}</small></button></li>`}).join('')}</ul></section>`:''}
  ${c.pws.length?`<section class="card"><h2>Paket pengawasan</h2><ul class="lst">${c.pws.map(k=>`<li><button data-op="${k.id}"><b>${esc(k.nama)}</b><small>${esc(THL[tahap(k)])}</small></button></li>`).join('')}</ul></section>`:''}</div>`;
  $('#det').hidden=false;$('#dX').onclick=tutupDet;
  $('#detbox').querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>bukaDetail(b.dataset.op));
@@ -528,31 +657,31 @@ function kartuPengadaan(k,j){
  </div></fieldset>
  <div class="acts">${S.dppBtn?S.dppBtn(j):`<a class="badge b-nav" style="padding:10px 14px" href="${esc(S.cfg.dpp_url||'../')}" target="_blank" rel="noopener">Buka aplikasi DPP</a>`}<button class="pri sv" data-save="${j}">Simpan</button><span class="msg"></span></div></section>`;
 }
+const MASALAH=['Harga satuan di atas SSH/HSPK (indikasi markup)','Analisa belum memakai AHSP terbaru','Volume RAB tidak sesuai gambar','Backup perhitungan volume belum ada','Salah rumus / hitungan jumlah harga','Item pekerjaan RAB tidak ada di gambar (atau sebaliknya)','Spesifikasi teknis tidak sesuai RAB/gambar','Gambar kerja belum lengkap (detail, potongan, struktur)','Perhitungan struktur belum dilampirkan','Nilai RAB melebihi pagu DPA','Nama paket / lokasi tidak sesuai DPA','Biaya SMKK belum dihitung / tidak sesuai','Overhead & keuntungan tidak sesuai ketentuan','Nilai TKDN belum dihitung','Time schedule / kurva S belum ada','Menyebut merek / tipe material tertentu','Harga quarry / HSD tidak sesuai lokasi'];
+const vs=s=>s==='masuk'||s==='revisi'?'proses':(s||'');
+function teksPutaran(p){const a=(p.masalah||[]).map(x=>'• '+x);if(p.catatan)a.push(p.catatan);if(!a.length&&(p.rab||p.koreksi))a.push('RAB '+rp(p.rab)+' → '+rp(p.koreksi));return a.join('\n')}
 function kartuVer(k){
- const v=D(k.id).ver||{},pt=v.putaran||[],pf=(S.prefill&&S.prefill.id===k.id&&S.prefill)||{};
- return `<section class="card" data-sec="ver"><h2>Asistensi & verifikasi RAB konsultan perencana<span class="r badge ${v.status==='acc'?'b-ok':v.status?'b-warn':''}">${esc(SVL[v.status||''])}</span></h2>
+ const v=D(k.id).ver||{},pt=v.putaran||[],pf=(S.prefill&&S.prefill.id===k.id&&S.prefill)||{},st=vs(v.status),ks=konsultanPrc(k);
+ const kl=daftarKonsultan().map(c=>c.nama);if(ks&&!kl.includes(ks))kl.unshift(ks);
+ const pm=new Set(pf.masalah||[]);
+ return `<section class="card" data-sec="ver"><h2>Asistensi konsultan perencana<span class="r badge ${st==='acc'?'b-ok':st?'b-warn':''}">${esc(SVL[st])}</span></h2>
  <fieldset ${ro()?'disabled':''}><div class="grid">
-  <label class="f w"><span>Konsultan perencana${!v.konsultan&&penyedia(k,'prc')?'<span class="auto">dari kontrak</span>':''}</span><input data-k="konsultan" list="dlK" value="${esc(konsultanPrc(k))}"></label>
-  <label class="f"><span>Tanggal RAB/DED diterima</span><input type="date" data-k="tgl_masuk" value="${esc(v.tgl_masuk||'')}"></label>
-  <label class="f"><span>Tanggal disetujui (ACC)</span><input type="date" data-k="tgl_acc" value="${esc(v.tgl_acc||'')}"></label></div>
-  <div class="f" style="margin-top:10px"><span>Status verifikasi</span><div class="seg" data-seg="status">${SV.map(([a,b])=>`<button type="button" data-v="${a}" aria-pressed="${(v.status||'')===a}">${b}</button>`).join('')}</div></div>
- </fieldset>
- <h3 style="font-size:15px;margin:16px 0 6px">Riwayat asistensi / verifikasi</h3>
- ${pt.length?`<div class="scroll"><table class="t"><thead><tr><th>Ke</th><th>Jenis</th><th>Tanggal</th><th>RAB konsultan</th><th>Setelah koreksi</th><th>Koreksi</th><th>AHSP terbaru</th><th>Indikasi markup</th><th>Hasil</th><th>Catatan</th><th></th></tr></thead><tbody>
-  ${pt.map((p,i)=>{const kr=p.rab&&p.koreksi?(p.koreksi-p.rab)/p.rab*100:null;return `<tr><td class="n">${i+1}</td><td>${p.jenis==='asistensi'?'Asistensi':'Verifikasi'}</td><td>${tgl(p.tgl)}</td><td class="n">${rp(p.rab)}</td><td class="n">${rp(p.koreksi)}</td><td class="n">${kr==null?'–':kr.toFixed(2)+'%'}</td><td>${p.ahsp==='ya'?'<span class="badge b-ok">Ya</span>':p.ahsp==='tidak'?'<span class="badge b-bad">Tidak</span>':'–'}</td><td>${p.markup==='ya'?'<span class="badge b-bad">Ada</span>':p.markup==='tidak'?'<span class="badge b-ok">Tidak</span>':'–'}</td><td>${p.hasil==='acc'?'<span class="badge b-ok">ACC</span>':'<span class="badge b-warn">Revisi</span>'}</td><td style="min-width:220px;white-space:pre-line">${esc(p.catatan||'')}<br><small class="muted">${esc(p.oleh||'')}</small></td><td>${ro()?'':`<button class="del" data-delp="${i}">Hapus</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">Belum ada asistensi / verifikasi.</p>'}
- <fieldset class="addrow" ${ro()?'disabled':''}><div class="grid" style="margin-top:12px;padding:12px;border:2px dashed var(--line);border-radius:12px">
-  <b class="f w" style="font-size:14px">Tambah putaran ke-${pt.length+1}${pf.sumber?` <span class="auto">${esc(pf.sumber)}</span>`:''}</b>
-  <label class="f"><span>Jenis</span><select id="vJ">${opt([['asistensi','Asistensi (pembahasan dengan konsultan)'],['verifikasi','Verifikasi RAB / spek']],pf.jenis||(pt.length?'verifikasi':'asistensi'))}</select></label>
-  <label class="f"><span>Tanggal</span><input type="date" id="vT" value="${today()}"></label>
-  <label class="f"><span>Nilai RAB konsultan (Rp)</span><input id="vR" inputmode="numeric" value="${esc(pf.rab||'')}"></label>
-  <label class="f"><span>Nilai setelah koreksi (Rp)</span><input id="vK" inputmode="numeric"></label>
-  <label class="f"><span>Memakai AHSP terbaru?</span><select id="vA">${opt([['','–'],['ya','Ya'],['tidak','Tidak']],pf.ahsp||'')}</select></label>
-  <label class="f"><span>Indikasi markup harga?</span><select id="vM">${opt([['','–'],['tidak','Tidak'],['ya','Ada']],pf.markup||'')}</select></label>
-  <label class="f"><span>Hasil</span><select id="vH">${opt([['revisi','Perlu revisi'],['acc','ACC / disetujui']],pf.hasil||'revisi')}</select></label>
-  <label class="f w"><span>Catatan temuan</span><textarea id="vC" rows="${pf.catatan?8:3}" placeholder="mis. harga besi di atas HSPK, volume galian tidak sesuai gambar">${esc(pf.catatan||'')}</textarea></label>
-  <div class="f w"><button type="button" id="vAdd">Tambahkan putaran</button></div></div></fieldset>
- <div class="acts"><button class="pri sv" data-save="ver">Simpan verifikasi</button><span class="msg"></span></div></section>`;
+  <label class="f"><span>Konsultan perencana${!v.konsultan&&penyedia(k,'prc')?'<span class="auto">dari kontrak</span>':''}</span><select data-k="konsultan" id="vKons"><option value="">— pilih konsultan —</option>${kl.map(n=>`<option ${n===ks?'selected':''}>${esc(n)}</option>`).join('')}<option value="__baru">＋ Tambah konsultan baru…</option></select></label>
+  <label class="f"><span>Status</span><select data-k="status">${opt(SV,st)}</select></label>
+  <div class="f w" id="vBaru" hidden><span>Nama konsultan baru</span><div style="display:flex;gap:8px"><input id="vBaruN" placeholder="mis. CV. Contoh Konsultan" style="flex:1"><button type="button" class="nav" id="vBaruOk">Tambah</button></div></div>
+ </div></fieldset>
+ <h3 style="font-size:15px;margin:16px 0 6px">Riwayat asistensi</h3>
+ ${pt.length?`<ul class="lst">${pt.map((p,i)=>`<li style="--c:${i===pt.length-1&&st==='acc'?'#0f9d58':'#fcb717'}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>Asistensi ke-${i+1} · ${tgl(p.tgl)}</b><div style="white-space:pre-line;font-size:14px;margin-top:4px">${esc(teksPutaran(p))||'<span class="muted">Tanpa catatan</span>'}</div><small>${esc(p.oleh||'')}</small></div>${ro()?'':`<button class="del" data-delp="${i}">Hapus</button>`}</div></li>`).join('')}</ul>`:'<p class="muted">Belum ada asistensi.</p>'}
+ <fieldset class="addrow" ${ro()?'disabled':''}><div style="margin-top:12px;padding:12px;border:2px dashed var(--line);border-radius:12px;display:grid;gap:10px">
+  <b style="font-size:14px">Tambah asistensi ke-${pt.length+1}${pf.sumber?` <span class="auto">${esc(pf.sumber)}</span>`:''}</b>
+  <div class="f"><span>Tanggal asistensi</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b id="vTt" style="font-size:15px">${hariTgl(today())}</b><button type="button" id="vTe" style="min-height:36px;font-size:13px">Ubah</button><input type="date" id="vT" value="${today()}" hidden style="max-width:200px"></div></div>
+  <div class="f"><span>Catatan revisi — ketuk masalah yang ditemukan</span><div class="mslh">${MASALAH.map(x=>`<button type="button" aria-pressed="${pm.has(x)}" data-ms="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+  <label class="f"><span>Catatan lain (opsional)</span><textarea id="vC" rows="${pf.catatan?6:2}" placeholder="Tulis jika ada masalah lain">${esc(pf.catatan||'')}</textarea></label>
+  <button type="button" id="vAdd" class="nav">Tambahkan asistensi</button></div></fieldset>
+ <div class="acts"><button class="pri sv" data-save="ver">Simpan</button><span class="msg"></span></div></section>`;
 }
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const hariTgl=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return HARI[new Date(y,m-1,d).getDay()]+', '+tgl(s)};
 function kartuProg(k){
  const p=D(k.id).prg||{},e=prog(k),ph=p.pho||{},l=e[e.length-1];
  const sisa=p.tgl_spmk&&p.durasi?(+p.durasi-hari(p.tgl_spmk)):null;
@@ -601,13 +730,18 @@ function pasangDetail(k,box){
   if(DOCS[j]){v.dpp={};sec.querySelectorAll('[data-doc]').forEach(i=>{if(i.checked)v.dpp[i.dataset.doc]=1})}
   if(j==='prg'){v.pho={};sec.querySelectorAll('[data-pho]').forEach(i=>v.pho[i.dataset.pho]=i.type==='checkbox'?i.checked:i.value.trim())}
   return v};
- const vAdd=$('#vAdd');vAdd&&(vAdd.onclick=()=>{const p={jenis:$('#vJ').value,tgl:$('#vT').value,rab:num($('#vR').value),koreksi:num($('#vK').value),ahsp:$('#vA').value,markup:$('#vM').value,hasil:$('#vH').value,catatan:$('#vC').value.trim(),oleh:S.me.nama};
-  if(!p.tgl){toast('Isi tanggal verifikasi',1);return}
-  dVer.putaran.push(p);const sec=box.querySelector('[data-sec=ver]');
-  const st=p.hasil==='acc'?'acc':'revisi';sec.querySelectorAll('[data-seg=status] button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st));
-  if(p.hasil==='acc'&&!sec.querySelector('[data-k=tgl_acc]').value)sec.querySelector('[data-k=tgl_acc]').value=p.tgl;
-  kumpul('ver',dVer);S.prefill=null;simpan(k,'ver',dVer,(p.jenis==='asistensi'?'asistensi':'verifikasi')+' ke-'+dVer.putaran.length+' ('+(p.hasil==='acc'?'ACC':'revisi')+')')});
- box.querySelectorAll('[data-delp]').forEach(b=>b.onclick=()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}dVer.putaran.splice(+b.dataset.delp,1);simpan(k,'ver',dVer,'hapus putaran')});
+ const vAdd=$('#vAdd');if(vAdd){
+  box.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+  $('#vTe').onclick=()=>{const i=$('#vT');i.hidden=false;$('#vTe').hidden=true;$('#vTt').hidden=true;try{i.showPicker&&i.showPicker()}catch(e){}i.focus()};
+  $('#vKons').onchange=e=>{const b=$('#vBaru');b.hidden=e.target.value!=='__baru';if(!b.hidden)$('#vBaruN').focus()};
+  $('#vBaruOk').onclick=async()=>{const n=$('#vBaruN').value.trim();if(!n){toast('Isi nama konsultan',1);return}
+   const id=kslug(n);try{if(!S.KONS[id]){const data={nama:n};const r=await rpc('mon_konsultan_simpan',{p_token:S.tok,p_id:id,p_data:data});S.KONS[id]={data,at:r.at}}
+    const s=$('#vKons'),o=document.createElement('option');o.textContent=n;o.selected=true;s.insertBefore(o,s.lastElementChild);$('#vBaru').hidden=true;$('#vBaruN').value='';toast('Konsultan ditambahkan ke daftar')}catch(x){toast(x.message,1)}};
+  vAdd.onclick=()=>{const p={tgl:$('#vT').value||today(),masalah:[...box.querySelectorAll('[data-ms][aria-pressed=true]')].map(b=>b.dataset.ms),catatan:$('#vC').value.trim(),oleh:S.me.nama};
+  if(!p.masalah.length&&!p.catatan){toast('Pilih masalah revisi atau tulis catatan',1);return}
+  dVer.putaran.push(p);const sec=box.querySelector('[data-sec=ver]'),ss=sec.querySelector('[data-k=status]');if(!ss.value)ss.value='proses';
+  kumpul('ver',dVer);if(dVer.konsultan==='__baru')dVer.konsultan='';S.prefill=null;simpan(k,'ver',dVer,'asistensi ke-'+dVer.putaran.length+' ('+p.masalah.length+' masalah)')}}
+ box.querySelectorAll('[data-delp]').forEach(b=>b.onclick=()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}dVer.putaran.splice(+b.dataset.delp,1);simpan(k,'ver',dVer,'hapus asistensi')});
  const eAdd=$('#eAdd');eAdd&&(eAdd.onclick=()=>{const x={id:Date.now().toString(36),minggu:num($('#eM').value),tgl:$('#eT').value,tahap:$('#eH').value,rencana:parseFloat(String($('#eR').value).replace(',','.')),realisasi:parseFloat(String($('#eA').value).replace(',','.')),catatan:$('#eC').value.trim(),oleh:S.me.nama};
   if(!x.minggu||isNaN(x.rencana)||isNaN(x.realisasi)){toast('Isi minggu, rencana dan realisasi (%)',1);return}
   if(x.rencana>100||x.realisasi>100){toast('Persentase maksimal 100',1);return}
@@ -615,7 +749,7 @@ function pasangDetail(k,box){
  box.querySelectorAll('[data-dele]').forEach(b=>b.onclick=()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}dPrg.entri=dPrg.entri.filter(x=>x.id!==b.dataset.dele);simpan(k,'prg',dPrg,'hapus laporan')});
  box.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
   const j=b.dataset.save;
-  const v=kumpul(j,j==='ver'?dVer:j==='prg'?dPrg:Object.assign({},D(k.id)[j]||{}));
+  const v=kumpul(j,j==='ver'?dVer:j==='prg'?dPrg:Object.assign({},D(k.id)[j]||{}));if(j==='ver'&&v.konsultan==='__baru')v.konsultan=(D(k.id).ver||{}).konsultan||'';
   if(j==='prg'&&v.pho.ok&&!v.pho.tgl){toast('Isi tanggal PHO',1);return}
   simpan(k,j,v,j==='info'?(v.pj?'PJ: '+v.pj:''):v.status!=null?(j==='ver'?SVL[v.status]:SPL[v.status]||''):'',b);
  });
@@ -627,13 +761,13 @@ async function simpan(k,j,v,info,btn){
   await tarik();
   const cur=S.DB[k.id];
   if(cur&&cur.at!==S.openAt&&cur.oleh!==S.me.nama){
-   toast('Paket ini baru diubah oleh '+cur.oleh+'. Data dimuat ulang, silakan isi lagi.',1);render();return}
+   toast('Paket ini baru diubah oleh '+cur.oleh+'. Data dimuat ulang, silakan isi lagi.',1);render();return false}
   const old=D(k.id),nd=Object.assign({},old,{[j]:v});
   const tmp={...S.DB[k.id],data:nd};const prev=S.DB[k.id];S.DB[k.id]=tmp;const th=tahap(k);S.DB[k.id]=prev;
   const r=await rpc('mon_simpan',{p_token:S.tok,p_id:k.id,p_bagian:j,p_nilai:v,p_tahap:th,p_info:info||null});
   S.DB[k.id]={data:nd,tahap:th,at:r.at,oleh:S.me.nama};S.openAt=r.at;
-  toast('Tersimpan');const y=scrollY;render();scrollTo(0,y);
- }catch(x){if(btn){btn.disabled=false;msg.className='msg bad';msg.textContent=x.message}else toast(x.message,1)}
+  toast('Tersimpan');const y=scrollY;render();scrollTo(0,y);return true;
+ }catch(x){if(btn){btn.disabled=false;msg.className='msg bad';msg.textContent=x.message}else toast(x.message,1);return false}
 }
 
 
