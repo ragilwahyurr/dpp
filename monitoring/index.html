@@ -142,7 +142,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797299407';</script>
+<script>window.MON_BUILD='1797300441';</script>
 
 <script>
 {
@@ -647,8 +647,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../moni
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- cek versi baru (seperti aplikasi Kontrak & SPJ) ---------- */
 {const VER=window.MON_BUILD||'';
- const cekVersi=async()=>{if(!VER||VER.includes('{'))return;try{const t=await fetch(location.pathname+'?cek='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/MON_BUILD='([^']+)'/);if(m&&m[1]!==VER)document.getElementById('upd').hidden=false}catch(e){}};
- setInterval(cekVersi,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cekVersi()});setTimeout(cekVersi,15000);
+ const cekVersi=async()=>{if(!VER||VER.includes('{'))return;try{const t=await fetch(location.pathname+'?cek='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/MON_BUILD='([^']+)'/);if(m&&m[1]!==VER){const ae=document.activeElement,isi=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);if(!isi&&(Date.now()-T0<90000||cekVersi.dariLatar)){location.replace(location.pathname+'?v='+m[1]+location.hash);return}document.getElementById('upd').hidden=false}}catch(e){}};
+ const T0=Date.now();setInterval(cekVersi,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){cekVersi.dariLatar=true;cekVersi().finally(()=>{cekVersi.dariLatar=false})}});setTimeout(cekVersi,1200);
  document.getElementById('updBtn').onclick=()=>location.replace(location.pathname+'?v='+Date.now());}
 
 </script>
