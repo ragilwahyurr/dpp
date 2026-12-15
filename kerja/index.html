@@ -187,7 +187,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .rbox{margin:0}.rbox h2 .r{font-weight:500}.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:12px}
 .rk1{all:unset;display:grid;gap:0;padding:8px 10px;border-radius:12px;background:var(--zone);border-left:4px solid var(--c)}.rk1 b{font:800 22px/1.1 Inter,sans-serif;color:var(--navy)}.rk1 span{font-size:11.5px;color:var(--mute);line-height:1.2}.rk1{padding:7px 8px}
 .rlist{display:grid;gap:4px}.rrow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;min-height:48px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-weight:400}.rrow:hover{background:var(--field)}
-.rnm{display:grid;min-width:0}.rnm b{font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rnm small{font-size:12px;color:var(--mute)}
+.rrow{box-sizing:border-box;max-width:100%}.rnm{display:grid;min-width:0;flex:1 1 auto}.rr{flex:none;display:flex;align-items:center}.rnm b{font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rnm small{font-size:12px;color:var(--mute)}
 .rchip{flex:none;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;background:color-mix(in srgb,var(--c) 18%,white);color:#223468;border:1px solid var(--c)}
 .rh3{font-size:14px;margin:12px 0 4px;color:var(--navy)}.lnk3{min-height:30px;padding:0 10px;font-size:12.5px;font-weight:600;border-radius:16px}
 .rseg{display:flex;gap:4px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 12px}.rseg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.rseg button.on{background:#fff;color:var(--ink,#1b2a4e);box-shadow:0 1px 3px rgba(20,40,90,.15)}.rseg i{font-style:normal;font-size:11.5px;min-width:18px;padding:1px 6px;border-radius:9px;background:#fcb717;color:#1b2a4e}
@@ -225,6 +225,22 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #dppov{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
 #dppov .dh{position:static}#dfr{flex:1}
 .empty{padding:28px 18px;text-align:center;color:var(--mute)}
+
+.bks{margin-top:14px}.bks .rh3{display:flex;align-items:center;justify-content:space-between;gap:8px}.bkl{display:grid;gap:6px}
+.bk1{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:400}.bk1:hover{background:var(--field)}
+.bki{flex:none;width:34px;height:40px;border-radius:6px;background:#d93025;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.bkn{flex:1;min-width:0;display:grid}.bkn b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkn small{font-size:12px;color:var(--mute)}
+.bkp{flex:none;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--acc);border-radius:20px;padding:5px 12px}
+#pdo{position:fixed;inset:0;z-index:2147483000;background:#0d1222;display:none;flex-direction:column}#pdo.on{display:flex}
+#pdo .pvb{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#18203a;color:#fff;border-bottom:3px solid var(--acc)}#pdo .pvb b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdo .pvb button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font:inherit;font-weight:600;flex:none}#pdo .pvb button.pri{background:var(--acc);color:var(--navy);border-color:var(--acc)}
+#pdo .pdt{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#141b31;scrollbar-width:none;flex:none}#pdo .pdt::-webkit-scrollbar{display:none}
+#pdo .pdt button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff30;background:transparent;color:#cfd8f5;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}#pdo .pdt button.on{background:#fff;color:var(--navy);border-color:#fff}
+#pdo .pds{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 90px;touch-action:pan-x pan-y}#pdo .pdi{margin:0 auto}
+#pdo .pdp{width:100%;background:#fff;box-shadow:0 4px 18px #0008;cursor:zoom-in}#pdo .pdp canvas{width:100%;height:100%;display:block}
+#pdo .pdn{text-align:center;color:#9fb0d4;font-size:12px;margin:6px 0 14px}#pdo .pdm{color:#cfd8f5;text-align:center;margin-top:40px}
+#pdo .pdz{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:26px;background:#18203aee;box-shadow:0 4px 16px #0009}
+#pdo .pdz button{min-width:48px;min-height:44px;border-radius:22px;border:0;background:transparent;color:#fff;font:inherit;font-size:20px;font-weight:700}#pdo .pdz #pdZ{font-size:13px;min-width:64px}
 </style></head><body>
 
 <header class="top"><div class="row1">
@@ -254,7 +270,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797300911';</script>
+<script>window.MON_BUILD='1797308898';</script>
 
 <script>
 {
@@ -737,7 +753,7 @@ function vLpse(k){
  <section class="card"><h2>Data kontrak &amp; personil<span class="r svs" data-sv2></span></h2><div class="grid">${kon}</div></section>
  <section class="card"><h2>Dokumen yang diekspor<span class="r mini2">${ro()?'':'<button type="button" id="lAll">Semua</button><button type="button" id="lNone">Kosongkan</button>'}</span></h2>
   <div class="docs">${(D_.dokumen||[]).map((x,i)=>`<label><input type="checkbox" data-dk="${i}" checked>${esc(x)}</label>`).join('')}</div>
-  ${ro()?'':'<div class="acts" style="margin-top:14px"><button type="button" class="pri" id="gEks">Ekspor PDF</button><span class="svs" id="gSt"></span></div>'}<div id="gHasil"></div>
+  ${ro()?'':'<div class="acts" style="margin-top:14px"><button type="button" class="pri" id="gEks">Ekspor PDF</button><span class="svs" id="gSt"></span></div>'}<div id="gHasil"></div><div id="gBerkas" class="bks"></div>
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
  </div></div></fieldset>
  ${login?`<div style="margin-top:14px">${kartuHubung()}</div>`:''}`;
@@ -783,6 +799,7 @@ function pasangLpse(k){
  const v=$('#view'),j=S.dj,m=DM[j];
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
  pasangHubung();
+ if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel);s.textContent=teks||'Menyimpan…';
@@ -806,10 +823,85 @@ function pasangLpse(k){
    if(r.kurang&&r.kurang.length){hs.innerHTML=`<div class="note">Data belum lengkap: <b>${r.kurang.map(esc).join(', ')}</b>. Dokumen bisa berisi "-".</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
    if(r.pesan){hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
    const D_=dpp(m).D;hs.innerHTML=`<p class="msg ok">${r.berhasil||0} PDF tersimpan${r.gagal&&r.gagal.length?', gagal: '+esc(r.gagal.join('; ')):''}.</p><ul>${(r.file||[]).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.dokumen)}</a></li>`).join('')}</ul>${D_&&D_.folderDpp?`<p class="note">Folder: <a href="${esc(D_.folderDpp)}" target="_blank" rel="noopener">DPP</a> · <a href="${esc(D_.folderMdp)}" target="_blank" rel="noopener">MDP &amp; BA Reviu</a></p>`:''}`;
-   if(r.berhasil){const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}await syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,(r.file||[]).map(x=>x.dokumen));toast('Status: '+SPL[stp(k,j)||''])}}
+   if(r.berhasil)tampilBerkas(m,p.n,true,(r.file||[]).map(x=>x.dokumen));if(r.berhasil){const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}await syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,(r.file||[]).map(x=>x.dokumen));toast('Status: '+SPL[stp(k,j)||''])}}
   catch(e){b.disabled=false;t.textContent='';if(e.message==='belum_terhubung'){toast('Google belum terhubung',1);render()}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}};
  $('#gEks').onclick=()=>ek(false);
 }
+
+/* ---------- Pratinjau PDF hasil ekspor LPSE ---------- */
+const BK={};
+function ukr(n){return n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function wktB(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+async function tampilBerkas(m,n,paksa,buka){
+ const key=m+'|'+n,box=()=>$('#gBerkas');const c=BK[key];
+ const gambar=()=>{const b=box();if(!b)return;const x=BK[key];if(!x)return;
+  if(x.err){b.innerHTML=`<p class="note">Daftar hasil ekspor tidak bisa dimuat: ${esc(x.err)} <button type="button" class="lnk3" id="bkUlang">Coba lagi</button></p>`;$('#bkUlang').onclick=()=>tampilBerkas(m,n,true);return}
+  if(!x.list){b.innerHTML='<p class="note">Memeriksa hasil ekspor di Drive…</p>';return}
+  if(!x.list.length){b.innerHTML='<p class="note">Belum ada PDF hasil ekspor untuk paket ini.</p>';return}
+  b.innerHTML=`<h3 class="rh3">Hasil ekspor (${x.list.length}) <button type="button" class="lnk3" id="bkUlang">Muat ulang</button></h3><div class="bkl">${x.list.map((f,i)=>`<button type="button" class="bk1" data-bk="${i}"><span class="bki">PDF</span><span class="bkn"><b>${esc(f.dok)}</b><small>${wktB(f.at)}${f.size?' · '+ukr(f.size):''}</small></span><span class="bkp">Pratinjau</span></button>`).join('')}</div>`;
+  $('#bkUlang').onclick=()=>tampilBerkas(m,n,true);
+  b.querySelectorAll('[data-bk]').forEach(e=>e.onclick=()=>lihatPdf(m,n,x.list,+e.dataset.bk))};
+ if(c&&!paksa&&(c.list||c.p)&&Date.now()-c.t<120000){gambar();if(c.p)c.p.then(gambar);return}
+ BK[key]={t:Date.now(),list:c&&c.list};gambar();
+ const pr=gapi(m,'berkasDaftar',[n]).then(l=>{BK[key]={t:Date.now(),list:l||[]}},e=>{BK[key]={t:0,err:e.message==='belum_terhubung'?'Google belum terhubung':e.message}});
+ BK[key].p=pr;await pr;gambar();
+ if(buka&&buka.length){const L=BK[key].list||[],i=L.findIndex(f=>buka.some(d=>norm(d)===norm(f.dok)));if(i>=0)lihatPdf(m,n,L,i)}}
+let pdfjsP=null;function muatPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
+ const V='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+ pdfjsP=new Promise((r,j)=>{const s=document.createElement('script');s.src=V+'pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js';r(window.pdfjsLib)};s.onerror=()=>{pdfjsP=null;j(new Error('Penampil PDF gagal dimuat — periksa koneksi.'))};document.head.appendChild(s)});return pdfjsP}
+const PDFC=new Map();
+async function ambilPdf(m,n,id){
+ if(PDFC.has(id))return PDFC.get(id);
+ const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn:'berkasUnduh',args:[n,id]})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
+ if(!r.ok||!/pdf/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(j.error==='sesi_habis')keluar(true);throw new Error(j.error||('Gagal ('+r.status+')'))}
+ const b=await r.arrayBuffer();if(PDFC.size>6)PDFC.delete(PDFC.keys().next().value);PDFC.set(id,b);return b}
+function lihatPdf(m,n,L,i0){
+ let o=$('#pdo');if(!o){o=document.createElement('div');o.id='pdo';document.body.appendChild(o)}
+ const V={i:i0,z:1,doc:null,tok:0,buf:null};
+ o.innerHTML=`<div class="pvb"><button type="button" data-pd="x">✕ Tutup</button><b id="pdJ"></b><button type="button" class="pri" data-pd="dl">Unduh</button></div>
+ <div class="pdt">${L.map((f,i)=>`<button type="button" data-pi="${i}">${esc(f.dok)}</button>`).join('')}</div>
+ <div class="pds" id="pdS"><div class="pdi" id="pdI"></div></div>
+ <div class="pdz"><button type="button" data-pd="-" aria-label="Perkecil">−</button><button type="button" data-pd="0" id="pdZ">100%</button><button type="button" data-pd="+" aria-label="Perbesar">+</button></div>`;
+ o.classList.add('on');document.body.style.overflow='hidden';
+ const sc=$('#pdS'),inn=$('#pdI');
+ const lebar=()=>Math.min(sc.clientWidth-24,900);
+ const tutup=()=>{o.classList.remove('on');document.body.style.overflow='';V.tok++;removeEventListener('resize',rs);if(V.doc)V.doc.destroy()};
+ let tRen=0;const nanti=()=>{clearTimeout(tRen);tRen=setTimeout(gambar,220)};
+ const setZ=(z,cx,cy)=>{z=Math.max(1,Math.min(4,z));const r=sc.getBoundingClientRect();cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;
+  const fx=(sc.scrollLeft+cx)/Math.max(1,inn.offsetWidth),fy=(sc.scrollTop+cy)/Math.max(1,inn.offsetHeight);
+  V.z=z;inn.style.width=lebar()*z+'px';$('#pdZ').textContent=Math.round(z*100)+'%';
+  sc.scrollLeft=fx*inn.offsetWidth-cx;sc.scrollTop=fy*inn.offsetHeight-cy;nanti()};
+ const rs=()=>{inn.style.width=lebar()*V.z+'px';nanti()};addEventListener('resize',rs);
+ async function gambar(){const d=V.doc;if(!d)return;const tk=V.tok,W=lebar()*V.z,dpr=Math.min(window.devicePixelRatio||1,2);
+  for(let p=1;p<=d.numPages;p++){if(tk!==V.tok)return;const cv=inn.querySelector(`canvas[data-p="${p}"]`);if(!cv)continue;
+   const pg=await d.getPage(p),v0=pg.getViewport({scale:1}),sk=Math.min(W*dpr/v0.width,4096/v0.width,4096/v0.height);
+   if(+cv.dataset.sk===sk)continue;const vp=pg.getViewport({scale:sk});const tmp=document.createElement('canvas');tmp.width=Math.floor(vp.width);tmp.height=Math.floor(vp.height);
+   await pg.render({canvasContext:tmp.getContext('2d'),viewport:vp}).promise;if(tk!==V.tok)return;
+   cv.width=tmp.width;cv.height=tmp.height;cv.getContext('2d').drawImage(tmp,0,0);cv.dataset.sk=sk}}
+ async function buka(i){V.i=i;V.tok++;const tk=V.tok,f=L[i];$('#pdJ').textContent=f.dok;
+  o.querySelectorAll('[data-pi]').forEach(b=>b.classList.toggle('on',+b.dataset.pi===i));const ab=o.querySelector(`[data-pi="${i}"]`);ab&&ab.scrollIntoView({block:'nearest',inline:'center'});
+  if(V.doc){V.doc.destroy();V.doc=null}V.z=1;inn.style.width=lebar()+'px';$('#pdZ').textContent='100%';sc.scrollTop=0;sc.scrollLeft=0;
+  inn.innerHTML='<p class="pdm">Memuat dokumen…</p>';
+  try{const [lib,buf]=await Promise.all([muatPdfjs(),ambilPdf(m,n,f.id)]);if(tk!==V.tok)return;V.buf=buf;
+   const d=await lib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;if(tk!==V.tok){d.destroy();return}V.doc=d;
+   let h='';for(let p=1;p<=d.numPages;p++){const pg=await d.getPage(p),v=pg.getViewport({scale:1});h+=`<div class="pdp" style="aspect-ratio:${v.width}/${v.height}"><canvas data-p="${p}"></canvas></div><div class="pdn">Halaman ${p} dari ${d.numPages}</div>`}
+   inn.innerHTML=h;gambar()}
+  catch(e){if(tk===V.tok)inn.innerHTML=`<p class="pdm">${esc(e.message)}</p>`}}
+ // ketuk halaman = perbesar di titik itu / kembali pas layar
+ let gerak=false;
+ inn.onclick=e=>{if(gerak)return;const pg=e.target.closest('.pdp');if(!pg)return;setZ(V.z>1.05?1:2.5,e.clientX,e.clientY)};
+ // cubit dua jari
+ let pin=null;
+ sc.addEventListener('touchstart',e=>{if(e.touches.length===2){const [a,b]=e.touches;pin={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:V.z,x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};gerak=true}else gerak=false},{passive:true});
+ sc.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const [a,b]=e.touches;setZ(pin.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pin.d,pin.x,pin.y)}else gerak=true},{passive:false});
+ sc.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null;if(!e.touches.length)setTimeout(()=>{gerak=false},60)},{passive:true});
+ o.onclick=e=>{const t=e.target.closest('[data-pi]');if(t){buka(+t.dataset.pi);return}
+  const b=e.target.closest('[data-pd]');if(!b)return;const a=b.dataset.pd;
+  if(a==='x')tutup();else if(a==='+')setZ(V.z+0.5);else if(a==='-')setZ(V.z-0.5);else if(a==='0')setZ(1);
+  else if(a==='dl'&&V.buf){const nm=L[V.i].nama,f=new File([V.buf],nm,{type:'application/pdf'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({files:[f],title:nm}).catch(()=>{});return}
+   const u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=nm;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+ buka(i0)}
 
 /* ---------- Asistensi & verifikasi ---------- */
 function vVer(k){
