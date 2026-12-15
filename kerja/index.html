@@ -253,7 +253,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797298156';</script>
+<script>window.MON_BUILD='1797299407';</script>
 
 <script>
 {
@@ -733,10 +733,22 @@ function vLpse(k){
  if(!login&&!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
 }
 S.lpSeg={};
-async function segarL(k,j,paksa){const m=DM[j];try{const st=dpp(m);
- if(!st.D||paksa||Date.now()-(S['lpM'+m]||0)>300000){st.D=await gapi(m,'murniMuat',[]);S['lpM'+m]=Date.now();dppSimpan(m,st)}
- const p=cariPk(st.D,k);if(p){const d=await gapi(m,'murniDetail',[p.n]);st.DC[nm2(p.n)]=d;dppSimpan(m,st)}
- const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}
+const kcK=x=>String(x??'').replace(/\s+/g,' ').trim().toLowerCase();
+async function dariCache(m,st,k){try{let p=st.D?cariPk(st.D,k):null;const ks=[];if(!st.D)ks.push(m+'|murniMuat|');if(p&&!st.DC[nm2(p.n)])ks.push(m+'|murniDetail|'+kcK(p.n));if(!ks.length)return false;
+ let c=await rpc('mon_dpp_cache_ambil',{p_token:S.tok,p_kunci:ks})||{},ada=false;
+ if(!st.D&&c[m+'|murniMuat|']){st.D=c[m+'|murniMuat|'].d;ada=true;p=cariPk(st.D,k);if(p&&!st.DC[nm2(p.n)]){const c2=await rpc('mon_dpp_cache_ambil',{p_token:S.tok,p_kunci:[m+'|murniDetail|'+kcK(p.n)]})||{};c={...c,...c2}}}
+ if(p&&!st.DC[nm2(p.n)]&&c[m+'|murniDetail|'+kcK(p.n)]){st.DC[nm2(p.n)]=c[m+'|murniDetail|'+kcK(p.n)].d;ada=true}
+ if(ada)dppSimpan(m,st);return ada}catch(e){return false}}
+async function segarL(k,j,paksa){const m=DM[j];
+ const tampil=()=>{const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()};
+ try{const st=dpp(m);
+ if(!paksa&&await dariCache(m,st,k))tampil();
+ const lama=Date.now()-(+(ls.get('lpM_'+m)||0))>300000;let p=st.D?cariPk(st.D,k):null;const T=[];
+ if(!st.D||paksa||lama)T.push(gapi(m,'murniMuat',[]).then(D=>{st.D=D;ls.set('lpM_'+m,String(Date.now()));dppSimpan(m,st)}));
+ if(p)T.push(gapi(m,'murniDetail',[p.n]).then(d=>{st.DC[nm2(p.n)]=d;dppSimpan(m,st)}));
+ await Promise.all(T);
+ if(!p){p=st.D?cariPk(st.D,k):null;if(p){const d=await gapi(m,'murniDetail',[p.n]);st.DC[nm2(p.n)]=d;dppSimpan(m,st)}}
+ tampil()}
  catch(e){if(e.message==='belum_terhubung'){if(S.tab==='lpse')render()}else toast('Gagal memuat data DPP: '+e.message,1)}}
 function statusOf(r,p,o,D_){const f=r.kontrak||{};const nk=(D_.kontrak||[]).find(x=>x.tipe==='nilai');
  if(nk&&num(f[nk.k]))return 'kontrak';if(r.tanggal)return 'tayang';if((p&&p.ada)||o.ekspor)return 'upload';return ''}
