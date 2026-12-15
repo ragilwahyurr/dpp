@@ -270,7 +270,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797308898';</script>
+<script>window.MON_BUILD='1797318274';</script>
 
 <script>
 {
@@ -1063,7 +1063,7 @@ function draftPcm(k){const P=PCMD(k),x=P.pcm,sp=spjOf(k,'fsk'),sw=spjOf(k,'pws')
   butir:BUTIR.map(([j,i])=>({j,i})),
   peserta:[{nama:PCM_PPK.nama,jab:'Pejabat Pembuat Komitmen'},{nama:PCM_PPTK.nama,jab:'PPTK'},{nama:pj(k)||'',jab:'Tim Teknis'},{nama:prg.pengawas||'',jab:'Konsultan Pengawas'+(pw?' ('+pw+')':'')},{nama:sp.pimpinan||'',jab:(sp.jabatan||'Direktur')+(penyedia(k,'fsk')?' '+penyedia(k,'fsk'):'')}]}}
 function draftIpp(k,i){const L=PCMD(k).ipp||[];if(i!=null&&L[i])return JSON.parse(JSON.stringify(L[i]));
- const pc=PCMD(k).pcm||{};return{id:Date.now().toString(36),no:'',tgl:today(),tglSetuju:today(),pekerjaan:[{uraian:'',lokasi:'',volume:'',mulai:today()}],cek:{},keputusan:'setuju',catatan:'',
+ const pc=PCMD(k).pcm||{};return{id:Date.now().toString(36),no:'',tgl:today(),tglSetuju:today(),cek:{},keputusan:'setuju',catatan:'',
   pimpinan:pc.pimpinan||spjOf(k,'fsk').pimpinan||'',pengawasNama:pc.pengawasNama||(D(k.id).prg||{}).pengawas||'',ppk:{...(pc.ppk||PCM_PPK)}}}
 function vPcm(){
  if(!bolehPcm()){$('#view').innerHTML='<div class="card empty">Menu ini tidak tersedia untuk akun Anda.</div>';return}
@@ -1104,12 +1104,11 @@ function formPcm(k){
 }
 function formIppWrap(k){
  const L=PCMD(k).ipp||[];
- if(S.ippI==null)return `<div class="card"><h2>Izin Pelaksanaan Pekerjaan</h2>${L.length?`<div class="rlist">${L.map((x,i)=>`<button type="button" class="rrow" data-ii="${i}"><span class="rnm"><b>${esc((x.pekerjaan||[]).map(p=>p.uraian).filter(Boolean).join(', ')||'Tanpa uraian')}</b><small>${esc(x.no||'Tanpa nomor')} · ${tglP(x.tgl)}</small></span><span class="rr"><span class="rchip" style="--c:${x.keputusan==='tolak'?'#d93025':x.keputusan==='catatan'?'#fcb717':'#0f9d58'}">${KPT[x.keputusan]||'-'}</span></span></button>`).join('')}</div>`:'<p class="muted">Belum ada izin pelaksanaan untuk paket ini.</p>'}<button type="button" class="pri" id="iNew" style="margin-top:10px">+ Buat izin pelaksanaan baru</button></div>`;
+ if(S.ippI==null)return `<div class="card"><h2>Izin Pelaksanaan Pekerjaan</h2>${L.length?`<div class="rlist">${L.map((x,i)=>`<button type="button" class="rrow" data-ii="${i}"><span class="rnm"><b>${esc(x.no||'IPP tanpa nomor')}</b><small>Permohonan ${tglP(x.tgl)} · disetujui ${tglP(x.tglSetuju)}</small></span><span class="rr"><span class="rchip" style="--c:${x.keputusan==='tolak'?'#d93025':x.keputusan==='catatan'?'#fcb717':'#0f9d58'}">${KPT[x.keputusan]||'-'}</span></span></button>`).join('')}</div>`:'<p class="muted">Belum ada izin pelaksanaan untuk paket ini.</p>'}<button type="button" class="pri" id="iNew" style="margin-top:10px">+ Buat izin pelaksanaan baru</button></div>`;
  if(!S.ippD||S.ippD._k!==k.id){S.ippD=draftIpp(k,S.ippI>=0?S.ippI:null);S.ippD._k=k.id}
  const d=S.ippD,lama=S.ippI>=0;
  return `<div class="ippbar"><button type="button" class="lnk2" id="iBack"><span style="font-size:22px;line-height:1">‹</span> Daftar IPP</button>${lama?'<button type="button" class="lnk2 del" id="iDel">Hapus IPP ini</button>':''}</div>
  <div class="card"><h2>${lama?'Ubah':'Buat'} izin pelaksanaan</h2><div class="grid">${fi('Nomor','no',d.no,'mis. …/IPP/DPUTR-CK/XII/2026',1,0)}${fi('Tanggal permohonan penyedia','tgl',d.tgl,'',0,'date')}${fi('Tanggal persetujuan','tglSetuju',d.tglSetuju,'',0,'date')}</div></div>
- <div class="card"><h2>Pekerjaan yang dimohonkan</h2><datalist id="dlThp">${TAHAP.flatMap(([,a])=>a).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${d.pekerjaan.map((p,i)=>`<div class="ippr"><div class="ippn">${i+1}</div><div class="grid">${`<label class="f w"><span>Uraian pekerjaan</span><input list="dlThp" data-iu="${i}" value="${esc(p.uraian)}" placeholder="mis. Pengecoran sloof"></label><label class="f"><span>Lokasi / bagian</span><input data-il="${i}" value="${esc(p.lokasi)}" placeholder="mis. As A–D"></label><label class="f"><span>Volume</span><input data-iv="${i}" value="${esc(p.volume)}" placeholder="mis. 4,5 m³"></label><label class="f"><span>Rencana mulai</span><input type="date" data-im="${i}" value="${esc(p.mulai)}"></label>`}</div>${d.pekerjaan.length>1?`<button type="button" class="x" data-ix="${i}" aria-label="Hapus">×</button>`:''}</div>`).join('')}<button type="button" class="tamb" id="iAdd">+ Tambah pekerjaan</button></div>
  <div class="card"><h2>Pemeriksaan kesiapan</h2><div class="docs">${CEK_IPP.map(([a,b])=>`<label><input type="checkbox" data-ic="${a}" ${d.cek[a]?'checked':''}>${b}</label>`).join('')}</div></div>
  <div class="card"><h2>Keputusan</h2><div class="sg3">${Object.entries(KPT).map(([a,b])=>`<button type="button" data-ik="${a}" aria-pressed="${d.keputusan===a}">${b.charAt(0)+b.slice(1).toLowerCase()}</button>`).join('')}</div><label class="f" style="margin-top:10px"><span>Catatan</span><textarea class="in" rows="3" data-pc="catatan" placeholder="Catatan untuk penyedia">${esc(d.catatan)}</textarea></label>
  <div class="grid" style="margin-top:10px">${fi('Pimpinan penyedia (pemohon)','pimpinan',d.pimpinan)}${fi('Konsultan pengawas (pemeriksa)','pengawasNama',d.pengawasNama)}${fi('PPK','ppk.nama',d.ppk.nama)}${fi('NIP PPK','ppk.nip',d.ppk.nip)}</div></div>
@@ -1138,15 +1137,12 @@ function pasangPcm(k){
   return}
  const iNew=$('#iNew');if(iNew){iNew.onclick=()=>{S.ippI=-1;S.ippD=null;re()};v.querySelectorAll('[data-ii]').forEach(b=>b.onclick=()=>{S.ippI=+b.dataset.ii;S.ippD=null;re()});return}
  $('#iBack').onclick=()=>{S.ippI=null;S.ippD=null;re()};
- [['iu','uraian'],['il','lokasi'],['iv','volume'],['im','mulai']].forEach(([a,f])=>v.querySelectorAll(`[data-${a}]`).forEach(i=>i.oninput=i.onchange=()=>d.pekerjaan[+i.dataset[a]][f]=i.value));
- v.querySelectorAll('[data-ix]').forEach(b=>b.onclick=()=>{d.pekerjaan.splice(+b.dataset.ix,1);re()});
- $('#iAdd').onclick=()=>{d.pekerjaan.push({uraian:'',lokasi:'',volume:'',mulai:d.pekerjaan.length?d.pekerjaan[d.pekerjaan.length-1].mulai:today()});re()};
  v.querySelectorAll('[data-ic]').forEach(c=>c.onchange=()=>d.cek[c.dataset.ic]=c.checked);
  v.querySelectorAll('[data-ik]').forEach(b=>b.onclick=()=>{d.keputusan=b.dataset.ik;re()});
  $('#iPv').onclick=()=>pratinjau(docIpp(k,d));$('#iPdf').onclick=e=>unduhPdf(docIpp(k,d),e.currentTarget);
  const del=$('#iDel');del&&(del.onclick=async()=>{if(!confirm('Hapus izin pelaksanaan ini?'))return;const val=JSON.parse(JSON.stringify(PCMD(k)));val.ipp=(val.ipp||[]).filter(x=>x.id!==d.id);if(await simpan(k,'pcm',val,'IPP dihapus')){S.ippI=null;S.ippD=null;re()}});
- $('#iSave').onclick=async()=>{if(!d.pekerjaan.some(p=>p.uraian.trim())){toast('Isi uraian pekerjaan',1);return}const b=$('#iSave');b.disabled=true;
-  const val=JSON.parse(JSON.stringify(PCMD(k)));const x={...d};delete x._k;x.oleh=S.me.nama;x.pekerjaan=x.pekerjaan.filter(p=>p.uraian.trim());
+ $('#iSave').onclick=async()=>{const b=$('#iSave');b.disabled=true;
+  const val=JSON.parse(JSON.stringify(PCMD(k)));const x={...d};delete x._k;x.oleh=S.me.nama;delete x.pekerjaan;
   val.ipp=val.ipp||[];const i=val.ipp.findIndex(y=>y.id===x.id);if(i>=0)val.ipp[i]=x;else val.ipp.push(x);
   const ok=await simpan(k,'pcm',val,'IPP '+tglP(x.tgl)+': '+(KPT[x.keputusan]||''));if(ok){S.ippI=val.ipp.findIndex(y=>y.id===x.id);S.ippD=null;re()}else b.disabled=false};
 }
@@ -1172,10 +1168,9 @@ function docPcm(k,d){const nk=k.sub.fsk.nilai,B=[];
 function docIpp(k,d){const pc=PCMD(k).pcm||{},sp=spjOf(k,'fsk'),B=[];
  B.push(kop()+`<div class="ttl">IZIN PELAKSANAAN PEKERJAAN</div><div class="ctr" style="margin:-6px 0 12px">Nomor : ${esc(d.no||'……………………………………')}</div>`);
  B.push(kvt([['Nama pekerjaan','<b>'+esc(k.nama)+'</b>'],['Lokasi',esc(pc.lokasi||sp.lokasi||'……………')],['Penyedia',esc(pc.penyedia||penyedia(k,'fsk')||'……………')],['Nomor kontrak',esc(pc.noKontrak||sp.noSPK||'……………')],['Konsultan pengawas',esc(pc.pengawas||penyedia(k,'pws')||'……………')]]));
- B.push(`<p>Berdasarkan permohonan izin kerja dari penyedia tanggal ${tglP(d.tgl)} dan hasil pemeriksaan kesiapan di lapangan, pekerjaan berikut:</p>`);
- B.push(`<table class="t"><tr><th style="width:7%">No</th><th>Uraian Pekerjaan</th><th style="width:22%">Lokasi / Bagian</th><th style="width:14%">Volume</th><th style="width:19%">Rencana Mulai</th></tr>${d.pekerjaan.filter(p=>p.uraian).map((p,i)=>`<tr><td class="ctr">${i+1}</td><td>${esc(p.uraian)}</td><td>${esc(p.lokasi)}</td><td>${esc(p.volume)}</td><td>${tglP(p.mulai)}</td></tr>`).join('')}</table>`);
- B.push(`<p style="margin-top:10px"><b>Hasil pemeriksaan kesiapan:</b></p><table class="t"><tr><th style="width:7%">No</th><th>Uraian</th><th style="width:18%">Hasil</th></tr>${CEK_IPP.map(([a,b],i)=>`<tr><td class="ctr">${i+1}</td><td>${b}</td><td class="ctr">${d.cek[a]?'Ya':'Tidak / belum'}</td></tr>`).join('')}</table>`);
- B.push(`<p style="margin-top:10px">dinyatakan <b>${KPT[d.keputusan]||''}</b> untuk dilaksanakan${d.keputusan==='tolak'?'':' dengan ketentuan penyedia melaksanakan pekerjaan sesuai gambar kerja, spesifikasi teknis, Rencana Mutu Pekerjaan Konstruksi, dan Rencana Keselamatan Konstruksi, serta memberitahukan konsultan pengawas sebelum pekerjaan yang akan tertutup atau pengecoran dilaksanakan'}.</p>${d.catatan?`<p><b>Catatan:</b> ${esc(d.catatan)}</p>`:''}`);
+ B.push(`<p>Berdasarkan permohonan izin kerja dari penyedia tanggal ${tglP(d.tgl)}, telah dilakukan pemeriksaan kesiapan di lapangan dengan hasil sebagai berikut:</p>`);
+ B.push(`<table class="t"><tr><th style="width:7%">No</th><th>Uraian</th><th style="width:18%">Hasil</th></tr>${CEK_IPP.map(([a,b],i)=>`<tr><td class="ctr">${i+1}</td><td>${b}</td><td class="ctr">${d.cek[a]?'Ya':'Tidak / belum'}</td></tr>`).join('')}</table>`);
+ B.push(`<p style="margin-top:10px">Dengan demikian, pekerjaan tersebut di atas dinyatakan <b>${KPT[d.keputusan]||''}</b> untuk dilaksanakan${d.keputusan==='tolak'?'':' dengan ketentuan penyedia melaksanakan pekerjaan sesuai gambar kerja, spesifikasi teknis, Rencana Mutu Pekerjaan Konstruksi, dan Rencana Keselamatan Konstruksi, serta memberitahukan konsultan pengawas sebelum pekerjaan yang akan tertutup atau pengecoran dilaksanakan'}.</p>${d.catatan?`<p><b>Catatan:</b> ${esc(d.catatan)}</p>`:''}`);
  B.push(`<div class="r" style="margin:6px 0 6px">Tana Paser, ${tglP(d.tglSetuju)}</div><div class="g3">${ttd('Diajukan oleh<br>Penyedia',d.pimpinan,esc(pc.penyedia||penyedia(k,'fsk')||''))}${ttd('Diperiksa oleh<br>Konsultan Pengawas',d.pengawasNama,esc(pc.pengawas||penyedia(k,'pws')||''))}${ttd('Disetujui oleh<br>Pejabat Pembuat Komitmen',d.ppk.nama,'NIP. '+esc(d.ppk.nip||''))}</div>`);
  return {judul:'IPP '+k.nama,B}}
 async function susunHalaman(doc){
