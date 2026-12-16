@@ -1,8 +1,12 @@
 /* Sambungan ke aplikasi Nomor Surat (dpp/surat).
-   Tombol "Ambil nomor" di samping isian No. BA. Nomor dibagikan database (spj_nomor_ambil) dan langsung tercatat di buku nomor.
+   Tombol "Ambil nomor" di samping isian No. BA dan nomor kontrak (SPPBJ, SPK, SPL, SPMK, rapat persiapan, MC-0). Nomor dibagikan database (spj_nomor_ambil) dan langsung tercatat di buku nomor.
    Dipakai oleh index.html lewat: window.NOMOR.tombol(k), window.SPJNO (rpc), window.SPJ.P/setVal/view. */
 {
-const J={noUnd:['UND','Undangan pemeriksaan'],noBAV:['BAV','BA Verifikasi'],noBAPP:['BAPP','BA Pemeriksaan'],noBAST:['BAST','BA Serah Terima'],noBAP:['BAP','BA Pembayaran']};
+const J={noUnd:['UND','Undangan pemeriksaan'],noBAV:['BAV','BA Verifikasi'],noBAPP:['BAPP','BA Pemeriksaan'],noBAST:['BAST','BA Serah Terima'],noBAP:['BAP','BA Pembayaran'],
+ /* bagian Kontrak; unsur ke-3 = awalan uraian untuk surat yang tidak punya jenis sendiri */
+ noSPPBJ:['SPPBJ','SPPBJ'],noSPK:['SPK','SPK'],noSPL:['SPL','Penyerahan Lapangan'],noSPMK:['SPMK','SPMK'],noPCM:['LAIN','BA Rapat Persiapan','BA Rapat Persiapan Pelaksanaan'],noMC0:['LAIN','BA Pemeriksaan Bersama (MC-0)','BA Pemeriksaan Bersama (MC-0)']};
+/* buku nomor di database dimulai tanggal ini; sebelumnya masih di Excel */
+const AWAL='2026-12-01';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)},tg=(s,h=1)=>{const d=dt(s);return(h?HR[d.getDay()]+', ':'')+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()};
@@ -23,12 +27,15 @@ let C=null;
 const isi=h=>{d.innerHTML=`<div class="h"><h2 id="nbT">Nomor ${esc(C.l)}</h2><button type="button" data-x>Tutup</button></div>${C.tgl?`<p class="m">${esc(C.nama)}<br>${esc(C.t||'Penyedia belum diisi')}<br>${tg(C.tgl)}</p>`:''}${h}`;if(!d.open)d.showModal()};
 const salah=e=>{const m=e?.message||'',k=m.match(/^kode_dipakai (\d{4}-\d\d-\d\d)/);return k?`Kode hari ini sudah dipakai untuk ${tg(k[1])}. Minta pengelola memeriksa hari libur di aplikasi Nomor Surat.`:({bukan_hari_kerja:'Tanggal ini hari libur, atau kode harinya belum diatur di aplikasi Nomor Surat.',hanya_lihat:'Akun atasan hanya bisa melihat.',data_salah:'Nama paket atau penyedia belum lengkap.'}[m]||(e?.code==='unavailable'&&/koneksi/i.test(m)?'Tidak ada sambungan internet. Coba lagi.':'Belum bisa terhubung ke buku nomor. Coba lagi.'))};
 function tulis(n,tgl){const A=window.SPJ;if(A.P().key!==C.key){d.close();return false}const y=scrollY;if(tgl&&tgl!==C.tgl)A.setVal('pk','tgl'+C.k.slice(2),tgl);A.setVal('pk',C.k,n);A.view();scrollTo(0,y);return true}
-async function buka(k){const A=window.SPJ,p=A.P(),[j,l]=J[k];C={k,j,l,key:p.key,nama:String(p.nama||'').trim(),t:String(p.penyedia||'').trim(),tgl:p['tgl'+k.slice(2)]||'',kini:String(p[k]||'').trim(),mode:A.M(),req:uuid()};const c=C;
+async function buka(k){const A=window.SPJ,p=A.P();let[j,l,pre='']=J[k];if(k==='noSPK'&&/Surat Perjanjian/.test(document.querySelector('label[for=f-pk-noSPK] span')?.textContent||'')){j='SP';l='Surat Perjanjian'}
+ C={k,j,l,pre,key:p.key,nama:String(p.nama||'').trim(),t:String(p.penyedia||'').trim(),tgl:p['tgl'+k.slice(2)]||'',kini:String(p[k+'U']||p[k]||'').trim(),mode:A.M(),req:uuid()};const c=C;
  if(!C.tgl)return isi('<p class="w">Isi tanggal dokumennya dulu. Nomor mengikuti tanggal itu.</p>');
+ if(C.tgl<AWAL)return isi(`<p class="w">Surat sebelum ${tg(AWAL,0)} masih dicatat di buku Excel, jadi nomornya belum bisa diambil dari sini. Ketik nomor dari buku Excel di isiannya.</p>`);
+ C.u=(pre?pre+' ':'')+C.nama;
  isi('<p class="m">Memeriksa buku nomor…</p>');
  let r;try{r=await window.SPJNO.cek({p_tgl:C.tgl,p_j:j,p_no:C.kini||null})}catch(e){if(C===c&&d.open)isi(`<p class="w e">${esc(salah(e))}</p><button type="button" class="big" data-ul>Coba lagi</button>`);return}
  if(C!==c||!d.open)return;
- const L=r.calon.map(([kd,n,tgl,u,t])=>({no:no(kd,n),tgl,u,t,s:mirip(C.nama,u)})).filter(x=>x.s>=.72).sort((a,b)=>(b.s-a.s)||(a.tgl<b.tgl?1:-1)).slice(0,4);C.L=L;
+ const L=r.calon.map(([kd,n,tgl,u,t])=>({no:no(kd,n),tgl,u,t,s:mirip(C.u,u)})).filter(x=>x.s>=.72&&(!C.pre||x.u.startsWith(C.pre))).sort((a,b)=>(b.s-a.s)||(a.tgl<b.tgl?1:-1)).slice(0,4);C.L=L;
  const nrm=v=>{const m=v.match(/^(\d+)(?:\.0*(\d+))?$/);return m?no(+m[1],+(m[2]||0)):v},kini=nrm(C.kini),cocok=L.find(x=>x.no===kini);let s='';
  if(C.kini){const z=r.isi&&r.isi[0];s=cocok?(cocok.tgl===C.tgl?`<p class="w o">Nomor ${esc(C.kini)} sudah tercatat di buku nomor untuk paket ini.</p>`:`<p class="w">Nomor ${esc(C.kini)} di buku nomor bertanggal ${tg(cocok.tgl)}, berbeda dengan tanggal di sini.</p>`):z?`<p class="w e">Nomor ${esc(C.kini)} di buku nomor dipakai untuk: ${esc(z.j)} ${esc(z.u)}${z.t?' ('+esc(z.t)+')':''}${z.x?', sudah dibatalkan':''}. Periksa lagi.</p>`:`<p class="w">Nomor ${esc(C.kini)} belum ada di buku nomor.</p>`}
  const R=L.filter(x=>x.no!==kini||x.tgl!==C.tgl);
@@ -40,7 +47,7 @@ async function buka(k){const A=window.SPJ,p=A.P(),[j,l]=J[k];C={k,j,l,key:p.key,
 d.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if('ul'in b.dataset)return buka(C.k);
  if(b.dataset.pk!==undefined){const x=C.L[b.dataset.pk];if(tulis(x.no,x.tgl))isi(`<p class="w o">Nomor ${x.no} sudah dipasang.</p>`);return}
- if('br'in b.dataset){b.disabled=true;b.textContent='Mengambil nomor…';const c=C,a={p_tgl:c.tgl,p_j:c.j,p_k:c.mode,p_u:c.nama,p_t:c.t,p_paket:c.mode+'|'+c.key,p_req:c.req};let r,er;
+ if('br'in b.dataset){b.disabled=true;b.textContent='Mengambil nomor…';const c=C,a={p_tgl:c.tgl,p_j:c.j,p_k:c.mode,p_u:c.u,p_t:c.t,p_paket:c.mode+'|'+c.key,p_req:c.req};let r,er;
   for(let i=0;i<3&&!r;i++){try{r=await window.SPJNO.ambil(a)}catch(x){er=x;if(!/koneksi/i.test(x.message||''))break;await new Promise(z=>setTimeout(z,900*(i+1)))}}
   if(C!==c)return;if(!r){b.disabled=false;b.textContent='Coba ambil lagi';let w=d.querySelector('.gg');if(!w){w=document.createElement('p');w.className='w e gg';b.before(w)}w.textContent=salah(er);return}
   if(tulis(r.no))isi(`<p class="w o">Nomor <strong>${r.no}</strong> sudah dipasang dan tercatat di aplikasi Nomor Surat atas nama ${esc(r.oleh)}.</p>`)}});
