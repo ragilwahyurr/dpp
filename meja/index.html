@@ -82,14 +82,15 @@ async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
  <form id="fM"><input type="text" name="username" id="mU" autocomplete="username" hidden>
  <label class="f">Nama<select id="mN" required><option value="">Memuat nama…</option></select></label>
  <label class="f">PIN 6 angka<input id="mP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+ <label class="ck"><input type="checkbox" id="mI" ${ls.g('mj_ingat_off')?'':'checked'}><span>Simpan nama di perangkat ini</span></label>
  <p class="err" id="mE" role="alert" ${err?'':'hidden'}>${esc(err)}</p><button class="pri">Masuk</button></form>
  <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN Kontrak & SPJ. Kalau tidak punya, pakai PIN Tim Teknis, lalu PIN Nomor Surat.</p></section>`;
  $('#mN').onchange=()=>{$('#mU').value=$('#mN').value};
  const E=m=>{const e=$('#mE');e.textContent=m;e.hidden=!m};
  $('#fM').onsubmit=async e=>{e.preventDefault();const b=$('#fM button'),n=$('#mN').value,p=$('#mP').value;if(!n)return E('Pilih nama dulu.');b.disabled=true;E('');
   try{const r=await rpc('mj_login',{p_nama:n,p_pin:p});if(r.error){E(salah(r));$('#mP').select();return}
-   tok=r.token;ls.s('mj_tok',tok);ls.s('mj_nama',r.nama);if(r.wajib_ganti)formPin(true,p);else await buka()}catch(x){E(x.message)}finally{b.disabled=false}};
- try{const N=(await rpc('mj_daftar_nama')).map(x=>x.nama),l=ls.g('mj_nama');if(hal!=='masuk')return;$('#mN').innerHTML='<option value="">Pilih nama</option>'+N.map(n=>`<option ${n===l?'selected':''}>${esc(n)}</option>`).join('');$('#mU').value=$('#mN').value}
+   tok=r.token;ls.s('mj_tok',tok);{const i=$('#mI').checked;ls.s('mj_nama',i?r.nama:null);ls.s('mj_ingat_off',i?null:'1')}if(r.wajib_ganti)formPin(true,p);else await buka()}catch(x){E(x.message)}finally{b.disabled=false}};
+ try{const N=(await rpc('mj_daftar_nama')).map(x=>x.nama),l=ls.g('mj_nama');if(hal!=='masuk')return;$('#mN').innerHTML='<option value="">Pilih nama</option>'+N.map(n=>`<option ${n===l?'selected':''}>${esc(n)}</option>`).join('');$('#mU').value=$('#mN').value;if($('#mN').value&&!$('#mP').value)$('#mP').focus()}
  catch(x){if(hal==='masuk'){$('#mN').innerHTML='<option value="">Nama belum termuat</option>';E(x.message)}}}
 
 /* ---- PIN ---- */
