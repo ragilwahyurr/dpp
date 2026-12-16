@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Kerja Tim Teknis</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tim Teknis</title>
 <meta name="claude:search" content="Aplikasi kerja tim teknis bidang Cipta Karya dalam satu tempat: pilih paket, siapkan dokumen pengadaan dan status LPSE, catat asistensi dan verifikasi konsultan, periksa RAB dan spesifikasi teknis, isi progress mingguan sampai PHO. Data langsung tampil di aplikasi monitoring atasan. Tampilan biru tua dengan pita kuning, nyaman di HP.">
 <link rel="icon" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="manifest.json?v=2"><meta name="theme-color" content="#223468">
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -119,7 +119,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #toast.bad{background:var(--bad)}
 #upd{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100;background:#fcb717;color:#223468;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:94vw}#upd[hidden]{display:none}#upd button{min-height:40px;background:#223468;color:#fff;border-color:#223468}
 
-/* --- Ruang Kerja --- */
+/* --- Tim Teknis --- */
 .mark{width:48px;height:48px;flex:none;border-radius:8px;box-shadow:0 0 0 2px #fff3;display:block;background:#fff}
 .who .kj{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none;font-size:13.5px}
 .pkbar{background:var(--navy);padding:0 max(4vw,14px) 12px}
@@ -245,7 +245,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
-  <div><b>Ruang Kerja Tim Teknis</b><small>Bidang Cipta Karya · Dinas PU</small></div></div>
+  <div><b>Tim Teknis</b><small>Bidang Cipta Karya · Dinas PU</small></div></div>
  <div class="who" id="who" hidden><span class="chip" id="me"></span><label id="asWrap" class="asw" hidden><span>Lihat akun</span><select id="asSel"></select></label><span id="sync"></span><a class="kj" href="../monitoring/">Monitoring</a><button id="bPin">Ganti PIN</button><button id="bOut">Keluar</button></div>
 </div></header>
 <div id="asBar" class="asbar" hidden></div>
@@ -457,7 +457,7 @@ function pasangAs(){const w=$('#asWrap');if(!S.asliPeng()){w&&(w.hidden=true);re
 function setelahAs(){const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=(S.me.menu||[]).includes('dash'));
  if(!S.K.some(milikSaya))S.mine=false;else S.mine=true;
- if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p></div>`;return}
+ if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0">Tim Teknis tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p></div>`;return}
  $('#tabs').hidden=false;if(!bolehTab(S.tab))S.tab=tabOk()[0][0];tabs();render();scrollTo(0,0)}
 async function mulai(){
  try{await muat()}catch(e){if(S.tok)layarLogin(e.message);return}
@@ -469,7 +469,7 @@ async function mulai(){
  $('#sync').textContent='Tersinkron '+wkt(S.last);
  if(!cur())S.cur=null;
  if(!S.K.some(milikSaya))S.mine=false;
- if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
+ if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Tim Teknis tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
  if(!bolehTab(S.tab))S.tab=tabOk()[0][0];
  tabs();render();
  if(S.me.wajib_ganti)formPin(true);else if(!cur()&&S.tab!=='ring'&&S.tab!=='pcm')bukaPilih();

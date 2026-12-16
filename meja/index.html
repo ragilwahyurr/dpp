@@ -54,7 +54,7 @@ const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const APP=[
  ['spj','Kontrak & SPJ','Kontrak, kuitansi, MC, dan berita acara','../spj/','../spj/icon-192.png','spj'],
- ['kerja','Ruang Kerja Tim Teknis','','../kerja/','../kerja/icon-192.png','mon'],
+ ['kerja','Tim Teknis','','../kerja/','../timteknis/icon-192.png','mon'],
  ['monitoring','Monitoring Paket','Pantau paket dari LPSE sampai PHO','../monitoring/','../monitoring/icon-192.png','mon'],
  ['surat','Nomor Surat','Ambil dan catat nomor surat bidang','../surat/','../surat/icon-192.png','sn'],
  ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
@@ -83,7 +83,7 @@ async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
  <label class="f">Nama<select id="mN" required><option value="">Memuat nama…</option></select></label>
  <label class="f">PIN 6 angka<input id="mP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
  <p class="err" id="mE" role="alert" ${err?'':'hidden'}>${esc(err)}</p><button class="pri">Masuk</button></form>
- <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN Kontrak & SPJ. Kalau tidak punya, pakai PIN Ruang Kerja, lalu PIN Nomor Surat.</p></section>`;
+ <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN Kontrak & SPJ. Kalau tidak punya, pakai PIN Tim Teknis, lalu PIN Nomor Surat.</p></section>`;
  $('#mN').onchange=()=>{$('#mU').value=$('#mN').value};
  const E=m=>{const e=$('#mE');e.textContent=m;e.hidden=!m};
  $('#fM').onsubmit=async e=>{e.preventDefault();const b=$('#fM button'),n=$('#mN').value,p=$('#mP').value;if(!n)return E('Pilih nama dulu.');b.disabled=true;E('');
@@ -110,10 +110,10 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;
 async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);if(!diam||hal==='meja')meja(info)}
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
   else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
-function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Ruang Kerja Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
+function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
  const n=[['lpse','LPSE'],['ver','asistensi'],['prog','progress pekerjaan'],['pcm','PCM & izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
  if(m.includes('lpse')&&!m.includes('prog')&&!m.includes('ver'))return['LPSE','Paket pengadaan Anda'];
- const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Ruang Kerja Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
+ const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
 function meja(info){hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
  const L=APP.filter(a=>aku.app.includes(a[0]));
  $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div>
@@ -127,7 +127,7 @@ function meja(info){hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?
 async function keluar(){const t=tok;lepas();masuk();if(t)rpc('mj_logout',{p_token:t}).catch(()=>{})}
 
 /* ---- pengelola ---- */
-let D=null;const nmApp=k=>k==='kerja'?'Ruang Kerja':APP.find(a=>a[0]===k)[1];
+let D=null;const nmApp=k=>k==='kerja'?'Tim Teknis':APP.find(a=>a[0]===k)[1];
 async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memuat pengguna…</p>';
  try{D=await rpc('mj_akun',{p_token:tok})}catch(x){if(x.k==='sesi_habis'){lepas();return masuk(x.message)}return meja(x.message)}
  if(hal!=='kelola')return;
@@ -144,7 +144,7 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
  <label class="ck"><input type="checkbox" id="aA" ${a.aktif?'checked':''}><span>Boleh masuk Meja Kerja</span></label>
  <label class="ck"><input type="checkbox" id="aP" ${a.peran==='pengelola'?'checked':''}><span>Pengelola, bisa mengatur pengguna</span></label>
  <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
- <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Ruang Kerja & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
+ <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Tim Teknis & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
  <div><button type="button" id="aR">Buat PIN sementara</button><p id="aQ" hidden style="margin-top:8px"></p></div>
  <p class="err" id="aE" role="alert" hidden></p><button class="pri">Simpan</button><button type="button" id="aB">Batal</button></form>`;
  $('#d').showModal();$('#aB').onclick=()=>$('#d').close();
