@@ -3,7 +3,7 @@
 <title>Nomor Surat Cipta Karya</title>
 <meta name="claude:search" content="Aplikasi buku nomor surat bidang Cipta Karya. Pengguna masuk dengan nama dan PIN, memilih tanggal dan jenis surat, mengambil nomor berikutnya secara otomatis, menyalin nomor lengkap, mencari surat lama, dan mengunduh rekap Excel per bulan. Tampilan biru tua dengan pita kuning. Nama lain: agenda surat keluar, register nomor surat, buku agenda.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Nomor Surat"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex"><script>window.SN_BUILD='20261216102325'</script>
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Nomor Surat"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex"><script>window.SN_BUILD='20261216102642'</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Senada aplikasi Kontrak & SPJ: biru #223468, pita kuning #fcb717, Inter. Gambarnya: lembar nomor besar + deret hari kerja. */
@@ -84,7 +84,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{display:block;padding:0;
  <div class="fld"><label class="lab" for="u">Nama paket atau uraian</label><textarea id="u" rows="2" placeholder="Ketik beberapa huruf, paket lama akan muncul"></textarea><div class="sug" id="uS" hidden></div></div>
  <div class="fld"><label class="lab" for="t">Tujuan</label><input id="t" placeholder="Nama penyedia, kepala desa, atau instansi"><div class="sug" id="tS" hidden></div></div>
  <fieldset><legend>Kategori</legend><div class="seg" id="kat"></div></fieldset>
- <div class="fld"><label class="lab" for="o">Diambil oleh</label><select id="o"><option value="">Pilih nama</option></select></div>
+ <div class="fld"><span class="lab">Diambil oleh</span><p id="o" style="background:var(--zone);border-radius:10px;padding:10px 12px;font-weight:600"></p></div>
  <div id="dup" class="warn" style="margin-bottom:12px" hidden></div><div id="ferr" class="err" style="margin-bottom:12px" role="alert" hidden></div>
  <button class="pri" id="go" disabled>Ambil nomor</button>
 </form>
@@ -116,7 +116,7 @@ dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:12
  <div class="card"><h2>Format nomor</h2><p class="mute">Tulis {no} untuk kode hari dan nomor urut, {bln} untuk bulan romawi, {tahun} untuk tahun.</p><div id="fmt"></div></div>
  <div class="card"><h2>Kode hari dan hari libur</h2><p class="mute">Kode hari naik satu setiap hari kerja. Sabtu, Minggu, dan tanggal libur di bawah dilewati. Hari yang sudah punya surat tetap memakai kodenya.</p>
  <label for="sA">Kode hari acuan, satu per baris<textarea id="sA" rows="3"></textarea></label><label for="sL">Hari libur dan cuti bersama, satu per baris<textarea id="sL" rows="9"></textarea></label></div>
- <div class="card"><h2>Nama pengambil nomor</h2><p class="mute">Menjadi daftar pilihan di isian Diambil oleh dan nama untuk masuk. Satu nama per baris. Nama yang dihapus tidak bisa masuk lagi.</p><label for="sP">Daftar nama<textarea id="sP" rows="8"></textarea></label></div>
+ <div class="card"><h2>Nama pengambil nomor</h2><p class="mute">Setiap nama menjadi akun untuk masuk, dan tercatat otomatis di Diambil oleh. Satu nama per baris. Nama yang dihapus tidak bisa masuk lagi.</p><label for="sP">Daftar nama<textarea id="sP" rows="8"></textarea></label></div>
  <div class="card"><h2>Akun dan PIN</h2><p>Setiap nama di daftar punya akun sendiri. PIN sementara diganti sendiri oleh pemiliknya saat pertama masuk.</p><button type="button" class="navy" id="pAll" style="width:100%;margin-bottom:12px">Buat PIN sementara</button><ul class="akun" id="akL"></ul></div>
  <div class="card"><h2>Simpan pengaturan</h2><p class="mute">Berlaku untuk semua pengguna aplikasi ini.</p><div id="sErr" class="err" style="margin-bottom:10px" role="alert" hidden></div><button class="pri" id="sGo">Simpan pengaturan</button></div>
 </section>
@@ -177,8 +177,7 @@ const sama=(j,u,kcuali)=>{const a=nk(u);return a.length<8?[]:semua().filter(x=>x
 let tgl=now(),mgg=tgl,F={j:[],k:'fsk',isi:null},sibuk=false,gantung=null;
 $('#jenis').innerHTML=Object.keys(J).map(j=>`<button type="button" data-j="${j}" aria-pressed="false" title="${J[j]}">${js(j)}</button>`).join('');
 $('#kat').innerHTML=Object.keys(K).map(k=>`<button type="button" data-k="${k}">${K[k]}</button>`).join('');
-let kN=null;
-function isiNama(){const k=JSON.stringify(cfg.nama);if(k===kN)return;const s=$('#o'),v=kN===null||!s.value?(cfg.nama.includes(ls.g('oleh'))?ls.g('oleh'):aku):s.value;kN=k;s.innerHTML='<option value="">Pilih nama</option>'+cfg.nama.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');s.value=cfg.nama.includes(v)?v:''}
+function isiNama(){$('#o').textContent=aku}
 const senin=s=>add(s,-((dt(s).getDay()+6)%7));
 function pilih(s){tgl=s;mgg=s;F.isi=null;langgan(+s.slice(0,4));lihat()}
 function nomor(){const S=hari[tgl]?.s||[];if(F.isi!=null)return F.j.length>1?[F.isi,...F.j.slice(1).map((_,i)=>bebas(S)+i)]:[F.isi];const a=bebas(S);return(F.j.length?F.j:['']).map((_,i)=>a+i)}
@@ -257,9 +256,9 @@ $('#kat').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){F.k=
 $('#gap').onclick=e=>{const g=e.target.closest('[data-g]');if(g){F.isi=+g.dataset.g;kartu();$('#form').scrollIntoView({block:'start'})}};
 for(const q of['#dayL','#bukuL'])$(q).onclick=e=>{const b=e.target.closest('[data-i]');if(b)rinci(b.dataset.h,b.dataset.i)};
 for(const q of['#q','#fB','#fJ','#fC'])$(q).addEventListener('input',()=>{maks=10;buku()});$('#more').onclick=()=>{maks+=15;buku()};
-$('#form').onsubmit=async e=>{e.preventDefault();if(sibuk)return;const u=$('#u').value.trim().replace(/\s+/g,' '),t=$('#t').value.trim(),o=$('#o').value.trim(),er=!F.j.length?'Pilih jenis surat dulu.':!u?'Isi nama paket atau uraian.':!t?'Isi tujuan surat.':!o?'Pilih nama pengambil nomor.':'';
+$('#form').onsubmit=async e=>{e.preventDefault();if(sibuk)return;const u=$('#u').value.trim().replace(/\s+/g,' '),t=$('#t').value.trim(),o=aku,er=!F.j.length?'Pilih jenis surat dulu.':!u?'Isi nama paket atau uraian.':!t?'Isi tujuan surat.':'';
  $('#ferr').hidden=!er;$('#ferr').textContent=er;if(er)return;
- const h=tgl,kd=kode(h),j=[...F.j],k=F.k,isi=F.isi;if(kd==null)return;ls.s('oleh',o);sibuk=true;kartu();
+ const h=tgl,kd=kode(h),j=[...F.j],k=F.k,isi=F.isi;if(kd==null)return;sibuk=true;kartu();
  const isian=JSON.stringify([h,j,k,isi,u,t,o]);if(gantung?.isian!==isian)gantung={isian,req:crypto.randomUUID()};
  try{const x=await rpc('sn_ambil',{p_token:tok,p_tgl:h,p_kode:kd,p_isi:isi,p_surat:j.map(y=>({j:y,k,u,t})),p_oleh:o,p_req:gantung.req},2);gantung=null;pasang(x.hari);const r={kode:x.hari.kode,baru:x.baru.map(i=>x.hari.s.find(e=>e.i===i))};
 F={j:[],k,isi:null};$('#u').value='';$('#t').value='';
@@ -294,7 +293,7 @@ $('#xl').onclick=async()=>{const b=$('#fB').value,f=xlsx(b);if(!f)return toast('
 /* ---- masuk, PIN, akun ---- */
 function layar(on){$('#masuk').hidden=on;$('#who').hidden=!on;$('nav').hidden=!on;if(!on)for(const i of['ambil','buku','atur'])$('#'+i).hidden=true}
 async function formMasuk(m){layar(false);net('');$('#mE').hidden=!m;$('#mE').textContent=m||'';try{const N=await rpc('sn_daftar_nama',{},2),s=$('#mN');s.innerHTML='<option value="">Pilih nama</option>'+N.map(n=>`<option>${esc(n)}</option>`).join('');const v=ls.g('nama');if(N.includes(v))s.value=v}catch(e){$('#mE').hidden=false;$('#mE').textContent=pesan(e)}}
-function keluar(m){const t=tok;tok='';ls.s('tok','');gen++;tahun=0;hari={};siap=cfgOk=false;sejak=null;peran=aku='';cfg=dup(DEF);kN=null;gantung=null;$('#q').value='';if(dlg.open)dlg.close();if(!m&&t)rpc('sn_logout',{p_token:t}).catch(()=>{});formMasuk(m)}
+function keluar(m){const t=tok;tok='';ls.s('tok','');gen++;tahun=0;hari={};siap=cfgOk=false;sejak=null;peran=aku='';cfg=dup(DEF);gantung=null;$('#q').value='';if(dlg.open)dlg.close();if(!m&&t)rpc('sn_logout',{p_token:t}).catch(()=>{});formMasuk(m)}
 function buka2(u){aku=u.nama;peran=u.peran;ls.s('nama',aku);ls.s('peran',peran);$('#aku').textContent=aku;$('#tab-atur').hidden=peran!=='pengelola';layar(true);ke('ambil');if(u.wajib_ganti)formPin(true);else{tahun=0;langgan(+tgl.slice(0,4))}}
 $('#fM').onsubmit=async e=>{e.preventDefault();const b=$('#fM button'),er=$('#mE'),n=$('#mN').value,p=$('#mP').value;if(!n)return;b.disabled=true;er.hidden=true;try{const u=await rpc('sn_login',{p_nama:n,p_pin:p});if(u.error){er.textContent={pin_salah:'PIN salah. Setelah 5 kali salah, akun terkunci 15 menit.',terkunci:`Akun terkunci. Coba lagi ${u.menit} menit lagi.`,belum_pin:'Akun ini belum punya PIN. Minta PIN sementara ke pengelola.'}[u.error]||'Nama tidak ditemukan.';er.hidden=false;return}tok=u.token;ls.s('tok',tok);$('#mP').value='';buka2(u)}catch(x){er.textContent=pesan(x);er.hidden=false}finally{b.disabled=false}};
 $('#out').onclick=()=>keluar();$('#gPin').onclick=()=>formPin(false);let wajib=false;
