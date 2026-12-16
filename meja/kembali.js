@@ -1,5 +1,6 @@
 /* Jalan kembali ke Meja Kerja dari tiap aplikasi. Hanya aktif bila pengguna masuk lewat Meja Kerja.
    - Aplikasi yang punya tombol Keluar: tombol itu menjadi "Kembali ke Meja Kerja"; bilah hanya tampil di layar masuk.
+     Tombol Ganti PIN disembunyikan, karena PIN diatur dari Meja Kerja.
    - Aplikasi lain: bilah tipis di paling atas. */
 (function(){
  var t=null;try{t=localStorage.getItem('mj_tok')}catch(e){}
@@ -9,7 +10,7 @@
  s.textContent='.bilah-meja{position:relative;background:#182650;padding:0 max(16px,calc(50vw - 552px))}'+
  '.ke-meja{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 0;color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;letter-spacing:0;text-transform:none}'+
  '.ke-meja:hover{text-decoration:underline}.ke-meja:focus-visible{outline:3px solid #fcb717;outline-offset:-3px}.ke-meja svg{flex:none}'+
- '@media(max-width:520px){.punya-keluar .who>#aku{flex-basis:100%}}.punya-keluar .bilah-meja{display:none}body.punya-keluar:has(#fLogin,#masuk:not([hidden]),#login:not([hidden])) .bilah-meja{display:block;z-index:2147483000}@media print{.bilah-meja{display:none!important}}';
+ '@media(max-width:520px){.punya-keluar .who>#aku{flex-basis:100%}}.punya-keluar :is(#ubPin,#bPin,#gPin){display:none!important}.punya-keluar .bilah-meja{display:none}body.punya-keluar:has(#fLogin,#masuk:not([hidden]),#login:not([hidden])) .bilah-meja{display:block;z-index:2147483000}@media print{.bilah-meja{display:none!important}}';
  document.head.appendChild(s);
  var n=document.createElement('div');n.className='bilah-meja';n.setAttribute('role','navigation');n.setAttribute('aria-label','Meja Kerja');
  n.innerHTML='<a class="ke-meja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fcb717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kembali ke Meja Kerja</a>';
