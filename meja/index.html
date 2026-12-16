@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Meja Kerja Cipta Karya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Meja Kerja"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#b3261b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=checkbox]),select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fbff;font-size:16px}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.25}
+.pri{background:var(--sun);border-color:#e9a40c;color:var(--navy)}
+.mute{color:var(--mute);font-size:14px}
+.err,.info{border-radius:10px;padding:10px 12px;font-size:14px}.err{background:#fde8e6;color:#8f1b12}.info{background:#e8eefa;color:var(--navy)}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--sun);padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 14px}
+.in{max-width:1040px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:44px;height:44px;border-radius:8px}
+h1{font-size:20px;line-height:1.2;font-weight:800}.brand p{font-size:14px;color:#dbe3ff}
+main{padding:22px max(16px,4vw,calc(50vw - 520px)) 40px}
+.kotak{max-width:440px;margin:12px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kotak form,dialog form{display:grid;gap:14px;margin-top:16px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+.sapa{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}
+.meja{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.meja a{display:flex;gap:14px;align-items:center;min-height:92px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
+.meja a:hover{border-color:var(--navy)}.meja a:active{background:#eef3fc}
+.meja img{width:66px;height:66px;border-radius:15px;flex:none}
+.meja b{display:block;font-size:16px;line-height:1.3}.meja span span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.meja .mati{opacity:.65}
+#pada{margin-top:22px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink)}dialog::backdrop{background:#0f1e3d88}
+.akun{list-style:none;margin:14px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.akun button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);padding:12px 14px;font-weight:400}.akun li:first-child button{border-top:0}
+.akun button>span:first-child{flex:1}.akun b{display:block;font-size:15px}.akun small{display:block;color:var(--mute);font-size:13px}
+.st{font-size:13px;font-weight:700;white-space:nowrap;color:var(--mute)}.st.on{color:var(--ok)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin:0}legend{font-weight:600;font-size:14px;padding:0 4px}
+.ck{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.pinb{font-size:26px;font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.aksi{width:100%}.aksi button{flex:1 1 auto}}
+</style></head><body>
+<header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
+<main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
+<dialog id="d"></dialog>
+<script>
+const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const APP=[
+ ['spj','Kontrak & SPJ','Kontrak, kuitansi, MC, dan berita acara','../spj/','../spj/icon-192.png','spj'],
+ ['kerja','Ruang Kerja Tim Teknis','','../kerja/','../kerja/icon-192.png','mon'],
+ ['monitoring','Monitoring Paket','Pantau paket dari LPSE sampai PHO','../monitoring/','../monitoring/icon-192.png','mon'],
+ ['surat','Nomor Surat','Ambil dan catat nomor surat bidang','../surat/','../surat/icon-192.png','sn'],
+ ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
+ ['koreksi','Koreksi Spek & RAB','Periksa spek teknis, RAB, dan HPS','../koreksi/','koreksi.png'],
+ ['sppd','Surat Tugas & SPPD','Perjalanan dinas ke PDF','../sppd/','../sppd/icon-192.png'],
+ ['kelayakan','Kelayakan Bangunan','Periksa kerusakan bangunan sekolah','../kelayakan/','../kelayakan/icon-192.png']];
+let tok=ls.g('mj_tok'),aku=null,hal='',akhir=0;
+async function rpc(fn,a){let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})})}catch(e){throw Error('Tidak ada koneksi internet. Coba lagi.')}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=j&&j.message;const e=Error({sesi_habis:'Sesi berakhir. Silakan masuk lagi.',bukan_pengelola:'Hanya pengelola yang bisa membuka bagian ini.'}[m]||'Server tidak menjawab. Coba lagi.');e.k=m;throw e}return j}
+const PS={nama_salah:'Nama tidak ditemukan.',pin_salah:'PIN salah. Setelah 5 kali salah, akun terkunci 15 menit.',belum_pin:'Akun ini belum punya PIN. Minta PIN sementara ke pengelola.',pin_lama_salah:'PIN lama salah.',pin_6_angka:'PIN harus 6 angka.',pin_sama:'PIN baru harus berbeda dari PIN lama.',nama_kosong:'Nama belum diisi.',diri_sendiri:'Akun sendiri tidak bisa ditutup.',pin_sendiri:'Untuk akun sendiri, pakai tombol Ganti PIN.',belum_tertaut:'Pilih dulu akun di aplikasi yang dicentang.',pin_wajib:'Orang baru perlu PIN sementara.',sudah_dipakai:'Nama atau akun aplikasi itu sudah dipakai orang lain.'};
+const salah=r=>r.error==='terkunci'?`Akun terkunci. Coba lagi ${r.menit} menit lagi.`:PS[r.error]||'Gagal menyimpan. Coba lagi.';
+
+/* ---- sesi tiap aplikasi: ditaruh di tempat yang dibaca aplikasi itu ---- */
+const K_SPJ='spj-sesi-v1',C_SPJ=['spj-konsultan-v1','spj-konsultan-v1-src'],C_MON=['kj_as','kj_cur','kj_tab','mon_tab'];
+function pasang(s){s=s||{};
+ if(s.spj){if(ls.g(K_SPJ+'-nama')!==s.spj.nama)C_SPJ.forEach(k=>ls.s(k,null));ls.s(K_SPJ,JSON.stringify(s.spj));ls.s(K_SPJ+'-nama',s.spj.nama);ls.s(K_SPJ+'-ingat',null)}
+ if(s.mon){if(ls.g('mon_nama')!==s.mon.nama)C_MON.forEach(k=>ls.s(k,null));ls.s('mon_tok',s.mon.token);ls.s('mon_nama',s.mon.nama);ls.s('mon_ingat',null)}
+ if(s.sn){ls.s('nosurat-tok',s.sn.token);ls.s('nosurat-nama',s.sn.nama);ls.s('nosurat-peran',s.sn.peran)}}
+function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null}
+
+/* ---- masuk ---- */
+async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
+ $('#v').innerHTML=`<section class="kotak"><h2>Masuk</h2><p class="mute">Satu akun untuk semua aplikasi Anda.</p>
+ <form id="fM"><input type="text" name="username" id="mU" autocomplete="username" hidden>
+ <label class="f">Nama<select id="mN" required><option value="">Memuat nama…</option></select></label>
+ <label class="f">PIN 6 angka<input id="mP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+ <p class="err" id="mE" role="alert" ${err?'':'hidden'}>${esc(err)}</p><button class="pri">Masuk</button></form>
+ <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN Kontrak & SPJ. Kalau tidak punya, pakai PIN Ruang Kerja, lalu PIN Nomor Surat.</p></section>`;
+ $('#mN').onchange=()=>{$('#mU').value=$('#mN').value};
+ const E=m=>{const e=$('#mE');e.textContent=m;e.hidden=!m};
+ $('#fM').onsubmit=async e=>{e.preventDefault();const b=$('#fM button'),n=$('#mN').value,p=$('#mP').value;if(!n)return E('Pilih nama dulu.');b.disabled=true;E('');
+  try{const r=await rpc('mj_login',{p_nama:n,p_pin:p});if(r.error){E(salah(r));$('#mP').select();return}
+   tok=r.token;ls.s('mj_tok',tok);ls.s('mj_nama',r.nama);if(r.wajib_ganti)formPin(true,p);else await buka()}catch(x){E(x.message)}finally{b.disabled=false}};
+ try{const N=(await rpc('mj_daftar_nama')).map(x=>x.nama),l=ls.g('mj_nama');if(hal!=='masuk')return;$('#mN').innerHTML='<option value="">Pilih nama</option>'+N.map(n=>`<option ${n===l?'selected':''}>${esc(n)}</option>`).join('');$('#mU').value=$('#mN').value}
+ catch(x){if(hal==='masuk'){$('#mN').innerHTML='<option value="">Nama belum termuat</option>';E(x.message)}}}
+
+/* ---- PIN ---- */
+function formPin(wajib,lama){hal=wajib?'pin':hal;
+ const isi=`<h2>${wajib?'Buat PIN baru':'Ganti PIN'}</h2><p class="mute">PIN ini berlaku untuk Meja Kerja dan semua aplikasi di dalamnya.</p><form id="fP">
+ ${lama?'':'<label class="f">PIN lama<input id="p0" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>'}
+ <label class="f">PIN baru, 6 angka<input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+ <label class="f">Ulangi PIN baru<input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+ <p class="err" id="pE" role="alert" hidden></p><button class="pri">Simpan PIN</button><button type="button" id="pB">${wajib?'Keluar':'Batal'}</button></form>`;
+ if(wajib)$('#v').innerHTML=`<section class="kotak">${isi}</section>`;else{$('#d').innerHTML=isi;$('#d').showModal()}
+ const E=m=>{$('#pE').textContent=m;$('#pE').hidden=!m};
+ $('#pB').onclick=()=>wajib?keluar():$('#d').close();
+ $('#fP').onsubmit=async e=>{e.preventDefault();const a=$('#p1').value;if(!/^\d{6}$/.test(a))return E(PS.pin_6_angka);if(a!==$('#p2').value)return E('Kedua PIN baru tidak sama.');
+  const b=$('#fP .pri');b.disabled=true;E('');try{const r=await rpc('mj_ganti_pin',{p_token:tok,p_lama:lama||$('#p0').value,p_baru:a});if(r.error)return E(salah(r));
+   if(!wajib)$('#d').close();await buka(wajib?'PIN baru tersimpan. Pakai PIN ini di semua aplikasi.':'PIN berhasil diganti.')}catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else E(x.message)}finally{b.disabled=false}}}
+
+/* ---- meja ---- */
+async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);if(!diam||hal==='meja')meja(info)}
+ catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
+  else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
+function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Ruang Kerja Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
+ const n=[['lpse','LPSE'],['ver','asistensi'],['prog','progress pekerjaan'],['pcm','PCM & izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
+ if(m.includes('lpse')&&!m.includes('prog')&&!m.includes('ver'))return['LPSE','Paket pengadaan Anda'];
+ const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Ruang Kerja Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
+function meja(info){hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
+ const L=APP.filter(a=>aku.app.includes(a[0]));
+ $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div>
+ <div class="aksi">${aku.peran==='pengelola'?'<button id="bK">Kelola pengguna</button>':''}<button id="bP">Ganti PIN</button><button id="bO">Keluar</button></div></div>
+ ${info?`<p class="info" role="status" style="margin-bottom:16px">${esc(info)}</p>`:''}
+ <ul class="meja">${L.map(a=>{let[k,n,t,u,i,q]=a;if(k==='kerja')[n,t]=ketKerja();const ok=!q||aku.sesi[q];
+  return`<li><a ${ok?`href="${u}"`:'class="mati" aria-disabled="true"'}><img src="${i}" alt=""><span><b>${esc(n)}</b><span>${ok?esc(t):'Akun aplikasi ini sedang tidak aktif'}</span></span></a></li>`}).join('')||'<li class="mute">Belum ada aplikasi di meja ini. Hubungi pengelola.</li>'}</ul>
+ <p class="mute" id="pada">Di komputer bersama, tekan Keluar setelah selesai supaya semua aplikasi ikut tertutup.</p>`;
+ $('#bP').onclick=()=>formPin(false);$('#bO').onclick=keluar;if($('#bK'))$('#bK').onclick=()=>kelola();
+ $('.meja').onclick=e=>{if(e.target.closest('a[href]'))pasang(aku.sesi)}}
+async function keluar(){const t=tok;lepas();masuk();if(t)rpc('mj_logout',{p_token:t}).catch(()=>{})}
+
+/* ---- pengelola ---- */
+let D=null;const nmApp=k=>k==='kerja'?'Ruang Kerja':APP.find(a=>a[0]===k)[1];
+async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memuat pengguna…</p>';
+ try{D=await rpc('mj_akun',{p_token:tok})}catch(x){if(x.k==='sesi_habis'){lepas();return masuk(x.message)}return meja(x.message)}
+ if(hal!=='kelola')return;
+ $('#v').innerHTML=`<div class="sapa"><div><h2>Kelola pengguna</h2><p class="mute">${D.akun.filter(a=>a.aktif).length} dari ${D.akun.length} orang sudah bisa masuk.</p></div><div class="aksi"><button id="kB">Kembali ke meja</button><button class="pri" id="kT">Tambah orang</button></div></div>
+ ${info?`<p class="info" role="status">${esc(info)}</p>`:''}
+ <ul class="akun">${D.akun.map(a=>`<li><button data-i="${a.id}"><span><b>${esc(a.nama)}</b><small>${esc(a.app.map(nmApp).join(', ')||'Belum ada aplikasi')}</small></span><span class="st ${a.aktif?'on':''}">${a.aktif?(a.masuk?'Aktif':'Belum masuk'):'Ditutup'}</span></button></li>`).join('')}</ul>
+ <p class="mute" style="margin-top:14px">Mengubah aplikasi di sini hanya mengatur isi meja. Akun lama di tiap aplikasi tetap berlaku lewat link aplikasinya.</p>`;
+ $('#kB').onclick=()=>buka();$('#kT').onclick=()=>ubah(null);
+ $('.akun').onclick=e=>{const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
+function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'anggota'};let pin='';
+ const sel=(q,f,l)=>`<label class="f">${l}<select id="${f}"><option value="">Tidak ada</option>${(D[q]||[]).filter(x=>x.id===a[f]||!D.akun.some(y=>y[f]===x.id)).map(x=>`<option value="${x.id}" ${x.id===a[f]?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>`;
+ $('#d').innerHTML=`<h2>${baru?'Tambah orang':esc(a.nama)}</h2><form id="fA">
+ <label class="f">Nama<input id="aN" maxlength="80" required value="${esc(a.nama)}"></label><label class="f">Jabatan<input id="aJ" maxlength="80" value="${esc(a.jabatan)}"></label>
+ <label class="ck"><input type="checkbox" id="aA" ${a.aktif?'checked':''}><span>Boleh masuk Meja Kerja</span></label>
+ <label class="ck"><input type="checkbox" id="aP" ${a.peran==='pengelola'?'checked':''}><span>Pengelola, bisa mengatur pengguna</span></label>
+ <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
+ <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Ruang Kerja & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
+ <div><button type="button" id="aR">Buat PIN sementara</button><p id="aQ" hidden style="margin-top:8px"></p></div>
+ <p class="err" id="aE" role="alert" hidden></p><button class="pri">Simpan</button><button type="button" id="aB">Batal</button></form>`;
+ $('#d').showModal();$('#aB').onclick=()=>$('#d').close();
+ $('#aR').onclick=()=>{const n=new Uint32Array(1);crypto.getRandomValues(n);pin=String(n[0]%1000000).padStart(6,'0');$('#aQ').hidden=false;$('#aQ').innerHTML=`<span class="pinb">${pin}</span><br><span class="mute">Berlaku setelah Simpan. Catat sekarang, karena tidak ditampilkan lagi.</span>`};
+ $('#fA').onsubmit=async e=>{e.preventDefault();const b=$('#fA .pri'),E=m=>{$('#aE').textContent=m;$('#aE').hidden=!m};b.disabled=true;E('');
+  const p={nama:$('#aN').value,jabatan:$('#aJ').value,aktif:$('#aA').checked,peran:$('#aP').checked?'pengelola':'anggota',app:[...document.querySelectorAll('[name=app]:checked')].map(x=>x.value),spj_id:$('#spj_id').value,mon_id:$('#mon_id').value,sn_id:$('#sn_id').value,pin};
+  try{const r=await rpc('mj_kelola',{p_token:tok,p_id:a.id||null,p_data:p});if(r.error)return E(salah(r));$('#d').close();kelola(p.nama+' tersimpan.'+(pin?' PIN sementara: '+pin:''))}catch(x){E(x.message)}finally{b.disabled=false}}}
+
+/* kembali dari aplikasi: pastikan sesi masih berlaku */
+const segar=()=>{if(tok&&hal==='meja'&&!$('#d').open&&Date.now()-akhir>3000)buka('',true)};
+addEventListener('pageshow',e=>{if(e.persisted)segar()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)segar()});
+tok?buka():masuk();
+</script></body></html>
