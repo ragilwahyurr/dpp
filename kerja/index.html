@@ -226,6 +226,11 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #dppov .dh{position:static}#dfr{flex:1}
 .empty{padding:28px 18px;text-align:center;color:var(--mute)}
 
+.pvk{margin-top:14px!important;margin-bottom:0}@media(max-width:640px){.pvk h2 small{display:none}}.pvk h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.pvg{display:grid;gap:14px 12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));align-items:start;margin-top:12px}@media(max-width:640px){.pvg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}}
+.pvg figure{margin:0;min-width:0}.pvg figcaption{font-size:12.5px;line-height:1.35;color:var(--mute);margin-bottom:5px;overflow-wrap:anywhere}.pvg figcaption b{color:var(--navy);font-weight:600}
+.pvg figure>button{display:block;width:100%;padding:0;min-height:0;border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px #0f1e3d1f}.pvg img{display:block;width:100%;height:auto}
+.pvt{display:grid;place-items:center;aspect-ratio:210/297;border:1px dashed var(--line);border-radius:4px;background:var(--field);color:var(--mute);font-size:13.5px;text-align:center;padding:12px}
 .bks{margin-top:14px}.bks .rh3{display:flex;align-items:center;justify-content:space-between;gap:8px}.bkl{display:grid;gap:6px}
 .bk1{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:400}.bk1:hover{background:var(--field)}
 .bki{flex:none;width:34px;height:40px;border-radius:6px;background:#d93025;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
@@ -756,6 +761,7 @@ function vLpse(k){
   ${ro()?'':'<div class="acts" style="margin-top:14px"><button type="button" class="pri" id="gEks">Ekspor PDF</button><span class="svs" id="gSt"></span></div>'}<div id="gHasil"></div><div id="gBerkas" class="bks"></div>
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
  </div></div></fieldset>
+ ${login?'':'<section class="card pvk" id="pvk"></section>'}
  ${login?`<div style="margin-top:14px">${kartuHubung()}</div>`:''}`;
  syncMon(k,j,r,p);
  if(!login&&!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
@@ -799,11 +805,11 @@ function pasangLpse(k){
  const v=$('#view'),j=S.dj,m=DM[j];
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
  pasangHubung();
- if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
+ if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0){tampilBerkas(m,p0.n);pvPasang(m,p0.n)}}
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel);s.textContent=teks||'Menyimpan…';
-  try{const r=await gapi(m,'murniSimpan',[p.n,d]);const st2=dpp(m);if(r&&r.nama){st2.DC[nm2(p.n)]=r;dppSimpan(m,st2)}s.textContent='✓ Tersimpan';
+  try{const r=await gapi(m,'murniSimpan',[p.n,d]);const st2=dpp(m);if(r&&r.nama){st2.DC[nm2(p.n)]=r;dppSimpan(m,st2)}s.textContent='✓ Tersimpan';pvUsang(m,p.n);
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
   catch(e){s.textContent=e.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+e.message}};
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
@@ -855,7 +861,7 @@ async function ambilPdf(m,n,id){
  const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn:'berkasUnduh',args:[n,id]})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
  if(!r.ok||!/pdf/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(j.error==='sesi_habis')keluar(true);throw new Error(j.error||('Gagal ('+r.status+')'))}
  const b=await r.arrayBuffer();if(PDFC.size>6)PDFC.delete(PDFC.keys().next().value);PDFC.set(id,b);return b}
-function lihatPdf(m,n,L,i0){
+function lihatPdf(m,n,L,i0,hal0){
  let o=$('#pdo');if(!o){o=document.createElement('div');o.id='pdo';document.body.appendChild(o)}
  const V={i:i0,z:1,doc:null,tok:0,buf:null};
  o.innerHTML=`<div class="pvb"><button type="button" data-pd="x">✕ Tutup</button><b id="pdJ"></b><button type="button" class="pri" data-pd="dl">Unduh</button></div>
@@ -882,10 +888,10 @@ function lihatPdf(m,n,L,i0){
   o.querySelectorAll('[data-pi]').forEach(b=>b.classList.toggle('on',+b.dataset.pi===i));const ab=o.querySelector(`[data-pi="${i}"]`);ab&&ab.scrollIntoView({block:'nearest',inline:'center'});
   if(V.doc){V.doc.destroy();V.doc=null}V.z=1;inn.style.width=lebar()+'px';$('#pdZ').textContent='100%';sc.scrollTop=0;sc.scrollLeft=0;
   inn.innerHTML='<p class="pdm">Memuat dokumen…</p>';
-  try{const [lib,buf]=await Promise.all([muatPdfjs(),ambilPdf(m,n,f.id)]);if(tk!==V.tok)return;V.buf=buf;
+  try{const [lib,buf]=await Promise.all([muatPdfjs(),f.buf||ambilPdf(m,n,f.id)]);if(tk!==V.tok)return;V.buf=buf;
    const d=await lib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;if(tk!==V.tok){d.destroy();return}V.doc=d;
    let h='';for(let p=1;p<=d.numPages;p++){const pg=await d.getPage(p),v=pg.getViewport({scale:1});h+=`<div class="pdp" style="aspect-ratio:${v.width}/${v.height}"><canvas data-p="${p}"></canvas></div><div class="pdn">Halaman ${p} dari ${d.numPages}</div>`}
-   inn.innerHTML=h;gambar()}
+   inn.innerHTML=h;if(hal0>1){const c=inn.querySelector(`canvas[data-p="${hal0}"]`);if(c)sc.scrollTop=c.parentElement.offsetTop-inn.offsetTop}hal0=0;gambar()}
   catch(e){if(tk===V.tok)inn.innerHTML=`<p class="pdm">${esc(e.message)}</p>`}}
  // ketuk halaman = perbesar di titik itu / kembali pas layar
  let gerak=false;
@@ -902,6 +908,56 @@ function lihatPdf(m,n,L,i0){
    if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({files:[f],title:nm}).catch(()=>{});return}
    const u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=nm;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  buka(i0)}
+
+/* ---------- Pratinjau dokumen sebelum ekspor (seperti Kontrak & SPJ) ----------
+   Tiap dokumen dibuat Google dari data terbaru spreadsheet, tidak disimpan ke Drive. */
+let PV=null;
+function pvKosong(){if(PV)Object.values(PV.d).forEach(x=>(x.hal||[]).forEach(u=>URL.revokeObjectURL(u)))}
+function pvAda(m,n){const k=m+'|'+n;if(!PV||PV.k!==k){pvKosong();PV={k,m,n,d:{},buka:false,usang:false,jalan:false,ulang:0}}return PV}
+function pvUsang(m,n){if(PV&&PV.k===m+'|'+n&&PV.buka){PV.usang=true;pvGambar()}}
+const pvPilih=()=>[...document.querySelectorAll('#view [data-dk]:checked')].map(x=>+x.dataset.dk);
+function pvPasang(m,n){pvAda(m,n);pvGambar();
+ document.querySelectorAll('#view [data-dk]').forEach(c=>c.addEventListener('change',pvUbah));
+ ['#lAll','#lNone'].forEach(s=>{const b=$(s);b&&b.addEventListener('click',()=>setTimeout(pvUbah,0))});if(PV.buka)pvMuat()}
+function pvUbah(){if(!PV)return;pvGambar();if(PV.buka)pvMuat()}
+function pvGambar(){
+ const b=$('#pvk'),S0=PV;if(!b||!S0)return;const D_=dpp(S0.m).D||{},dok=D_.dokumen||[],P=pvPilih(),siap=P.filter(i=>S0.d[i]&&S0.d[i].hal);
+ const kep=`<h2>Pratinjau${S0.buka&&siap.length?' <small>· ketuk halaman untuk memperbesar</small>':''}<span class="r mini2">${S0.buka?`<button type="button" data-pvu ${S0.jalan?'disabled':''}>Perbarui</button><button type="button" data-pvt>Tutup</button>`:''}</span></h2>`;
+ if(!S0.buka){b.innerHTML=kep+`<p class="note" style="margin:0 0 12px">Lihat isi dokumen yang dicentang dari data terbaru sebelum diekspor. Tidak disimpan ke Drive dan tidak mengubah status paket.</p><div class="acts"><button type="button" class="pri" data-pvb>Tampilkan pratinjau</button></div>`}
+ else b.innerHTML=kep+(S0.usang?'<p class="note" style="margin:0" role="status"><b>Data paket baru saja diubah.</b> Ketuk Perbarui untuk melihat dokumen terbaru.</p>':'')
+  +(P.length?`<div class="pvg">${P.map(i=>{const x=S0.d[i]||{},nm=esc(dok[i]||'Dokumen'),N=(x.hal||[]).length;
+   return x.hal?x.hal.map((s,h)=>`<figure><figcaption><b>${nm}</b>${N>1?` · ${h+1}/${N}`:''}</figcaption><button type="button" data-pvh="${i}|${h+1}" aria-label="Perbesar ${nm} halaman ${h+1}"><img src="${s}" alt="" width="${x.uk[h][0]}" height="${x.uk[h][1]}"></button></figure>`).join('')
+    :`<figure><figcaption><b>${nm}</b></figcaption><div class="pvt">${x.err?`<div>${esc(x.err)}<br><button type="button" class="lnk3" style="margin-top:8px" data-pve="${i}">Coba lagi</button></div>`:x.muat?'Menyiapkan dokumen… (sekitar 5–20 detik)':'Menunggu giliran…'}</div></figure>`}).join('')}</div>`:'<p class="muted">Pilih minimal satu dokumen.</p>');
+ b.onclick=e=>{const q=s=>e.target.closest(s);let t;
+  if(q('[data-pvb]')){S0.buka=true;pvGambar();pvMuat()}
+  else if(q('[data-pvt]')){S0.buka=false;S0.ulang++;S0.jalan=false;pvGambar()}
+  else if(q('[data-pvu]')){pvKosong();S0.d={};S0.usang=false;pvGambar();pvMuat()}
+  else if(t=q('[data-pve]')){delete S0.d[t.dataset.pve];pvGambar();pvMuat()}
+  else if(t=q('[data-pvh]')){const [i,h]=t.dataset.pvh.split('|').map(Number),L=pvPilih().filter(j=>S0.d[j]&&S0.d[j].buf).map(j=>({j,dok:dok[j],buf:S0.d[j].buf,nama:`${dok[j]} ${S0.n}.pdf`.replace(/[\/\\?%*:|"<>]/g,'-')}));
+   lihatPdf(S0.m,S0.n,L,L.findIndex(x=>x.j===i),h)}}}
+async function pvMuat(){
+ const S0=PV;if(!S0||!S0.buka||S0.jalan)return;S0.jalan=true;const tk=++S0.ulang,hidup=()=>PV===S0&&S0.ulang===tk&&S0.buka;
+ try{for(;;){
+  if(!hidup()||!$('#pvk'))break;
+  const i=pvPilih().find(j=>!S0.d[j]);if(i==null)break;
+  const x=S0.d[i]={muat:true};pvGambar();
+  try{const [lib,buf]=await Promise.all([muatPdfjs(),pvAmbil(S0.m,S0.n,i)]);
+   const h=await pvHalaman(lib,buf);
+   if(PV!==S0||S0.d[i]!==x){h.hal.forEach(u=>URL.revokeObjectURL(u));if(PV!==S0)return;continue}
+   x.buf=buf;x.hal=h.hal;x.uk=h.uk}
+  catch(e){x.err=e.message==='belum_terhubung'?'Google belum terhubung':e.message}
+  x.muat=false;if(PV===S0)pvGambar()}}
+ finally{if(S0.ulang===tk){S0.jalan=false;if(PV===S0)pvGambar()}}}
+async function pvAmbil(m,n,i){
+ const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn:'pratinjau',args:[n,i]})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
+ if(!r.ok||!/pdf/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(j.error==='sesi_habis')keluar(true);throw new Error(j.error||('Gagal ('+r.status+')'))}
+ return r.arrayBuffer()}
+async function pvHalaman(lib,buf){const d=await lib.getDocument({data:new Uint8Array(buf.slice(0))}).promise,hal=[],uk=[];
+ try{for(let p=1;p<=d.numPages;p++){const pg=await d.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:900/v0.width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;
+   const bl=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));hal.push(URL.createObjectURL(bl));uk.push([c.width,c.height]);c.width=c.height=0}}
+ finally{d.destroy()}
+ return {hal,uk}}
 
 /* ---------- Asistensi & verifikasi ---------- */
 function vVer(k){
