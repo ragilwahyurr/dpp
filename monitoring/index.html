@@ -205,7 +205,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797583516';</script>
+<script>window.MON_BUILD='1797585207';</script>
 
 <script>
 {
@@ -383,7 +383,7 @@ async function mulai(){
 const TABS=[['dash','Dashboard'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
 function tabs(){
  const emb=document.body.classList.contains('embed');
- const T=TABS.filter(t=>(t[0]!=='user'||S.me.peran==='pengelola')&&!(emb&&(t[0]==='kons'||t[0]==='user')));
+ const T=TABS.filter(t=>t[0]!=='kons'&&t[0]!=='user');
  if(!T.find(t=>t[0]===S.tab))S.tab='dash';
  $('#tablist').innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
 }
@@ -392,7 +392,7 @@ $('#bOut').onclick=()=>keluar();$('#bPin').onclick=()=>formPin(false);
 $('#bRef').onclick=async()=>{try{await muat();render();toast('Data dimuat ulang')}catch(e){toast(e.message,1)}};
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
 
-function render(){({dash:vDash,paket:vPaket,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
+function render(){({dash:vDash,paket:vPaketSC,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
 function bukaFilter(th){S.tab='paket';S.f={q:'',th,pj:'',met:''};tabs();render();scrollTo(0,0)}
 
 /* ---------- Dashboard ---------- */
@@ -448,7 +448,7 @@ function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  <div class="scrr"><span>Rencana: <b>${i.ren!=null?scF(i.ren)+'%':'–'}</b></span><span class="rl">Realisasi: <b>${i.real!=null?scF(i.real)+'%':'–'}</b></span></div>
  <div class="scbar"><u style="width:${ren??0}%"></u><i style="width:${real}%;background:${s[1]}"></i></div>
  <div class="scft"><span class="muted">${i.l?'Minggu ke-'+i.l.minggu+' · '+esc(tgl(i.l.tgl)):i.pho?'PHO '+esc(tgl((D(i.k.id).prg||{}).pho.tgl||'')):'Progress belum diisi'}</span><button type="button" class="scgo" data-scd="${i.k.id}">Detail &amp; Kontrol</button></div></article>`}
-function vDashSC(){
+function vDashSC(bag){
  if(!S.spjR)scMuatSpj();
  const L=S.K.filter(k=>k.sub.fsk&&['lak','pho'].includes(tahap(k))).map(scInfo);
  const jalan=L.filter(i=>!i.pho),cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
@@ -460,7 +460,7 @@ function vDashSC(){
  const att=L.filter(i=>i.dev!=null&&i.dev<0&&!i.pho).sort((a,b)=>a.dev-b.dev);
  const tem=[];L.forEach(i=>i.temuan.forEach(t=>{if(!t.selesai)tem.push([i,t])}));tem.sort((a,b)=>String(b[1].tgl).localeCompare(a[1].tgl));
  const f=S.scf||(S.scf={q:'',st:''});
- return `<div class="schd"><div><h1>Ringkasan Eksekutif</h1><p>Monitoring progres fisik, keuangan &amp; peringatan SCM TA ${new Date().getFullYear()}</p></div><div class="scact"><button type="button" id="scCsv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Export CSV</button><button type="button" class="scdk" id="scPrint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Cetak Laporan</button></div></div>
+ const H=`<div class="schd"><div><h1>Ringkasan Eksekutif</h1><p>Monitoring progres fisik, keuangan &amp; peringatan SCM TA ${new Date().getFullYear()}</p></div><div class="scact"><button type="button" id="scCsv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Export CSV</button><button type="button" class="scdk" id="scPrint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Cetak Laporan</button></div></div>
  <div class="sckpi">
   <div><small>Total paket</small><b>${L.length}</b><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
   <div><small>Nilai kontrak</small><b>Rp ${jt(nil)}</b><i>${rp(nil)}</i></div>
@@ -474,32 +474,28 @@ function vDashSC(){
   <section class="card scc"><h2 class="sch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M12 8v5 M12 16v.5" fill="none" stroke="#d93025" stroke-width="2" stroke-linecap="round"/></svg>Perlu Perhatian (Deviasi −)</h2>
    ${att.length?att.slice(0,8).map(i=>`<button type="button" class="scat" data-scd="${i.k.id}"><span>${scBadge(i)}<b>${esc(i.k.nama)}</b><small>${esc(i.peny||'Penyedia belum tercatat')}</small></span><em>›</em></button>`).join(''):'<p class="muted">Tidak ada paket dengan deviasi negatif.</p>'}</section>
  </div>
- <div class="schd" style="margin-top:22px"><div><h1>Daftar Paket Konstruksi</h1><p id="scN"></p></div></div>
+`;
+ const P=`<div class="schd"><div><h1>Daftar Paket Konstruksi</h1><p id="scN"></p></div></div>
  <div class="card scfb"><label class="scq"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="scQ" placeholder="Cari nama paket, lokasi, penyedia…" value="${esc(f.q)}"></label>
   <div class="scch">${[['','Semua'],['aman','Aman'],['warn','Peringatan'],['scm','Kritis SCM']].map(([a,b])=>`<button type="button" data-scf="${a}" aria-pressed="${f.st===a}">${b}</button>`).join('')}</div></div>
  <div class="scgrid" id="scGrid"></div>
- <div class="schd" style="margin-top:22px"><div><h1>Pendamping Lapangan &amp; SCM</h1><p>Akses cepat checklist administrasi dan semua temuan lapangan yang masih Open</p></div></div>
- <div class="sc2 sc2b">
-  <section class="card scc"><h2 class="sch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8V6M9 11h6" fill="none" stroke="#c76a00" stroke-width="2" stroke-linecap="round"/></svg>Temuan Lapangan Aktif (Open)<span class="r muted">${tem.length}</span></h2>
-   ${tem.length?tem.slice(0,20).map(([i,t])=>`<div class="sctm"><div class="sctm1"><span class="sctk">${esc(SC_KATL[t.kat]||'Lainnya')}</span>${scBoleh()?`<button type="button" class="scdone" data-tdone="${i.k.id}|${t.id}">Tandai Selesai</button>`:''}</div><button type="button" class="sctn" data-scd="${i.k.id}">${esc(i.k.nama)}</button><p>${esc(t.uraian)}</p>${t.rek?`<div class="screk"><b>Rekomendasi:</b> ${esc(t.rek)}</div>`:''}<small class="muted">${esc(tgl(t.tgl))}${t.oleh?' · '+esc(t.oleh):''}</small></div>`).join(''):'<p class="muted">Tidak ada temuan lapangan yang masih open. Temuan dicatat tim teknis di tab Progress → Temuan &amp; administrasi.</p>'}</section>
-  <section class="card scc"><h2 class="sch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v15h14V5h-2M9 13l2 2 4-4" fill="none" stroke="#1a56db" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Kelengkapan Administrasi (SPMK – FHO)</h2>
-   ${L.length?L.map(i=>{const n=i.adm.filter(a=>a.ok).length;return `<button type="button" class="scad" data-scd="${i.k.id}" title="${esc(i.adm.map(a=>(a.ok?'✓ ':'✗ ')+a.l).join('\n'))}"><span><b>${esc(i.k.nama)}</b><em>${n}/${SC_ADM.length}</em></span><span class="scab"><i style="width:${n/SC_ADM.length*100}%"></i></span></button>`}).join(''):'<p class="muted">Belum ada paket fisik yang berkontrak.</p>'}</section>
- </div>`;
+`;
+ return bag==='daftar'?P:H;
 }
 function pasangSC(){
  const L=S.K.filter(k=>k.sub.fsk&&['lak','pho'].includes(tahap(k))).map(scInfo),f=S.scf;
- const gambar=()=>{const q=norm(f.q),R=L.filter(i=>(!f.st||(f.st==='aman'?['aman','pho'].includes(i.st):i.st===f.st))&&(!q||norm([i.k.nama,i.peny,i.lok].join(' ')).includes(q)));
+ const gambar=()=>{if(!$('#scGrid'))return;const q=norm(f.q),R=L.filter(i=>(!f.st||(f.st==='aman'?['aman','pho'].includes(i.st):i.st===f.st))&&(!q||norm([i.k.nama,i.peny,i.lok].join(' ')).includes(q)));
   const o={scm:0,warn:1,nol:2,aman:3,pho:4};R.sort((a,b)=>(o[a.st]-o[b.st])||((a.dev??0)-(b.dev??0)));
   $('#scN').textContent=`Menampilkan ${R.length} dari ${L.length} paket`;$('#scGrid').innerHTML=R.map(scKartu).join('')||'<div class="card muted">Tidak ada paket yang cocok.</div>';
   document.querySelectorAll('[data-scf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scf===f.st))};
  gambar();
- $('#scQ').oninput=e=>{f.q=e.target.value;gambar()};
+ const sq=$('#scQ');sq&&(sq.oninput=e=>{f.q=e.target.value;gambar()});
  document.querySelectorAll('[data-scf]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scf;gambar()});
- document.querySelectorAll('[data-scst]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scst;gambar();$('#scGrid').scrollIntoView({behavior:'smooth',block:'start'})});
+ document.querySelectorAll('[data-scst]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scst;f.q='';S.tab='paket';ls.set('mon_tab','paket');tabs();render();scrollTo(0,0)});
  const sel=$('#scSel'),dr=()=>{const i=L.find(x=>x.k.id===S.scK);const sv=$('#scSvg');if(i&&sv)scKurva(sv,i.e)};
  S.scDr=dr;if(sel){sel.onchange=()=>{S.scK=sel.value;dr()};dr();clearTimeout(S.scRT);if(!S.scRz){S.scRz=1;addEventListener('resize',()=>{clearTimeout(S.scRT);S.scRT=setTimeout(()=>{if(S.tab!=='dash')return;if(S.scDet&&S.scRF)S.scRF();else if($('#scSvg'))S.scDr&&S.scDr()},200)})}}
- $('#view').querySelectorAll('[data-scd]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.scDet=b.dataset.scd;S.scTab='kurva';render();scrollTo(0,0)});
- $('#scCsv').onclick=()=>scCsv(L);$('#scPrint').onclick=()=>print();
+ $('#view').querySelectorAll('[data-scd]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.scY=scrollY;S.scDet=b.dataset.scd;S.scTab='kurva';render();scrollTo(0,0)});
+ const cv=$('#scCsv');cv&&(cv.onclick=()=>scCsv(L));const pr=$('#scPrint');pr&&(pr.onclick=()=>print());
  document.querySelectorAll('[data-tdone]').forEach(b=>b.onclick=async()=>{const [id,tid]=b.dataset.tdone.split('|'),k=S.byId[id];if(!k)return;
   if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin selesai?';return}b.disabled=true;
   const v=JSON.parse(JSON.stringify(D(id).prg||{}));v.temuan=(v.temuan||[]).map(t=>t.id===tid?{...t,selesai:true,tglSelesai:today(),olehSelesai:S.me.nama}:t);
@@ -535,7 +531,7 @@ function vScDet(id){
  const k=S.byId[id];if(!k){S.scDet=null;return vDashSC()}
  const i=scInfo(k),sj=scSpj(k)||{},p=D(id).prg||{},t=S.scTab||'kurva',w=scBoleh();
  const mulai=p.tgl_spmk||sj.tglSPMK||'',ad=(p.addendum||[]).slice(-1)[0];
- const head=`<button type="button" class="scback" id="scBack"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kembali ke Daftar Paket</button>
+ const head=`<button type="button" class="scback" id="scBack"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.tab==='paket'?'Kembali ke Daftar Paket':'Kembali ke Dashboard'}</button>
  <section class="card scdh"><div class="scdh1"><div class="scdhL"><div class="sck1" style="justify-content:flex-start"><span class="sctag b">${(k.sub.fsk||{}).metode?'Fisik '+esc(k.sub.fsk.metode):'Fisik'}</span>${scBadge(i)}${i.kl&&i.kl.per?`<span class="sctag r">SCM periode ${i.kl.per}</span>`:''}</div>
   <h1>${esc(k.nama)}</h1>
   <p>No. Kontrak: <b>${esc(sj.noSPK||'belum tercatat')}</b>${sj.tglSPK?` (${esc(scTgl(sj.tglSPK))})`:''}${ad?` · <b>${(p.addendum||[]).length} addendum</b>`:''}</p>
@@ -598,7 +594,7 @@ function vScDet(id){
 }
 function pasangScDet(id){
  const k=S.byId[id];if(!k)return;const i=scInfo(k),v=$('#view');
- $('#scBack').onclick=()=>{S.scDet=null;render();setTimeout(()=>{const g=$('#scGrid');g&&g.scrollIntoView({block:'start'})},30)};
+ $('#scBack').onclick=()=>{S.scDet=null;render();scrollTo(0,S.scY||0)};
  v.querySelectorAll('[data-sct]').forEach(b=>b.onclick=()=>{S.scTab=b.dataset.sct;render()});
  const sv=$('#scSvg2');if(sv){const dr=()=>scKurva(sv,i.e);dr();clearTimeout(S.scRT2);S.scRF=dr}
  const fR=$('#fR'),fA=$('#fA'),dev=$('#fDev');
@@ -631,7 +627,11 @@ function pasangScDet(id){
 
 function vDash(){
  if(S.scDet&&S.byId[S.scDet]){if(!S.spjR)scMuatSpj();$('#view').innerHTML=vScDet(S.scDet);pasangScDet(S.scDet);return}S.scDet=null;S.scRF=null;
- $('#view').innerHTML=vDashSC()+`<div class="sclama"><div class="schd"><div><h1>Pengadaan, asistensi &amp; posisi kegiatan</h1><p>Semua kegiatan di DPA dari LPSE sampai PHO</p></div></div>${dashLama()}</div>`;pasangSC();
+ $('#view').innerHTML=vDashSC();pasangSC();
+}
+function vPaketSC(){
+ if(S.scDet&&S.byId[S.scDet]){if(!S.spjR)scMuatSpj();$('#view').innerHTML=vScDet(S.scDet);pasangScDet(S.scDet);return}S.scDet=null;S.scRF=null;
+ $('#view').innerHTML=vDashSC('daftar');pasangSC();
 }
 function dashLama(){
  const K=S.K,cnt={};K.forEach(k=>{const t=tahap(k);cnt[t]=(cnt[t]||0)+1});
