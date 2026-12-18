@@ -90,6 +90,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .scfk2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
 .scpri.dk{background:#0f1729;border-color:#0f1729}
 @media(max-width:600px){.scsl{width:100%}.scsl select{flex:1;max-width:none}.scfk2,.scg2{grid-template-columns:1fr}}
+.sckpi i.scpho{display:block;margin-top:3px;color:var(--ok)}
 </style></head><body>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -218,7 +219,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797588547';</script>
+<script>window.MON_BUILD='1797588857';</script>
 
 <script>
 {
@@ -517,7 +518,7 @@ function vDashSC(bag){
  const H=`<div class="sckpi">
   <div><small>Total paket</small><b>${L.length}</b><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
   <div><small>Nilai kontrak</small><b>Rp ${jt(nil)}</b><i>${rp(nil)}</i></div>
-  <div><small>Progres fisik</small><b style="color:#1a56db">${avgR!=null?scF(avgR)+'%':'–'}</b><i>Rencana: ${avgP!=null?scF(avgP)+'%':'–'}</i></div>
+  <div><small>Progres fisik</small><b style="color:#1a56db">${avgR!=null?scF(avgR)+'%':'–'}</b><i>Rencana: ${avgP!=null?scF(avgP)+'%':'–'}</i><i class="scpho">${cnt.pho} dari ${L.length} paket sudah PHO</i></div>
   <div><small>Keuangan (SPJ)</small><b style="color:var(--ok)">${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b><i>${kon?'Rp '+jt(cair)+' cair'+(proses?' · Rp '+jt(proses)+' diproses':''):'Belum ada SPJ fisik'}</i></div>
  </div>
  <div class="scst">${[['aman','Aman (deviasi ≥ 0%)',cnt.aman+cnt.pho],['warn','Peringatan (terlambat, belum kritis)',cnt.warn],['scm','Kritis / SCM (Perlem LKPP 12/2021)',cnt.scm]].map(([s,l,n])=>`<button type="button" data-scst="${s}" style="--c:${SC_ST[s][1]};--b:${SC_ST[s][2]}"><small>${l}</small><b>${n}</b> pkt</button>`).join('')}</div>
