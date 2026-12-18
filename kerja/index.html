@@ -81,6 +81,19 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .sctm.done{opacity:.65;background:#fff}
 @media(max-width:800px){.scdh1{flex-direction:column}.scnk{text-align:left;width:100%;box-sizing:border-box}.scd2{grid-template-columns:1fr}.scchk,.sckv{grid-template-columns:1fr}.scdh h1{font-size:20px}}
 
+.scsl{display:flex;gap:8px}.scsl select{min-height:44px;font-size:14px;max-width:210px}
+.scws{display:flex;align-items:center;gap:10px;margin-top:6px}.scws>button{width:48px;height:48px;font-size:24px;padding:0;flex:none}.scws>div{flex:1;text-align:center;background:#f7f9fd;border:1px solid #e3e9f5;border-radius:12px;padding:4px}.scws b{display:block;font-size:22px}.scws small{color:var(--mute);font-size:12px;font-weight:500}
+.scwq{display:flex;gap:12px;margin-top:6px}.scg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sctg,.scti{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sctg button,.scti button{min-height:38px;font-size:13.5px;padding:0 12px;border-radius:20px}
+.sctg button.sel{border-color:#1a56db;color:#1a56db}.sctg button[aria-expanded=true]{background:#0f1729;border-color:#0f1729;color:#fff}.scti{background:#f7f9fd;border-radius:12px;padding:8px}.scti button[aria-pressed=true]{background:#1a56db;border-color:#1a56db;color:#fff}
+.sctc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sctc span{display:inline-flex;align-items:center;gap:4px;background:#e5edff;color:#1a56db;border-radius:16px;padding:2px 4px 2px 10px;font-size:12.5px;font-weight:600}.sctc button{border:0;background:none;min-height:28px;width:28px;padding:0;color:#1a56db;font-size:16px}
+.scsg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.scsg button{min-height:44px}.scsg button[aria-pressed=true]{background:#0f1729;border-color:#0f1729;color:#fff}.scsg button[data-pho="1"][aria-pressed=true]{background:#0f9d58;border-color:#0f9d58}
+.sctb tr[data-wkr]{cursor:pointer}.sctb tr[data-wkr]:hover td{background:#f7f9fd}.sctb tr.on td{background:#e5edff}.sctb .scwrap{white-space:normal;min-width:160px;font-size:12.5px}
+.sctt th{text-transform:uppercase;letter-spacing:.04em;background:#f7f9fd;padding:12px}.sctt td{padding:14px 12px;font-size:14.5px}.sctt .r{text-align:right}.sctt .c{text-align:center}.sctt tfoot td{font-weight:800;border-bottom:0}
+.scfk2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.scpri.dk{background:#0f1729;border-color:#0f1729}
+@media(max-width:600px){.scsl{width:100%}.scsl select{flex:1;max-width:none}.scfk2,.scg2{grid-template-columns:1fr}}
+
 .top{background:var(--navy);color:#fff;padding:14px max(4vw,14px) 12px}
 .row1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;max-width:1320px;margin:auto}
 .brand{display:flex;gap:12px;align-items:center}
@@ -339,7 +352,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797585207';</script>
+<script>window.MON_BUILD='1797586298';</script>
 
 <script>
 {
@@ -1055,9 +1068,9 @@ function pasangProg(k){
 /* ---------- Temuan lapangan & kelengkapan administrasi (SCM) ---------- */
 const TM_KAT=[['waktu','Waktu'],['mutu','Mutu'],['k3','K3'],['adm','Administrasi'],['lain','Lainnya']];
 const TM_KATL=Object.fromEntries(TM_KAT);
-const ADM_L=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['pho','BA PHO'],['fho','BA FHO']];
+const ADM_L=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['add','Addendum / CCO'],['pho','BA PHO'],['fho','BA FHO']];
 function admOto(k){const d=D(k.id),p=d.prg||{},pc=(d.pcm||{}).pcm||{},sp=(typeof spjOf==='function'?spjOf(k,'fsk'):{})||{};
- return {spmk:!!(p.tgl_spmk||sp.tglSPMK),pcm:!!(pc.no||pc.tgl),pho:!!(p.pho||{}).ok}}
+ return {spmk:!!(p.tgl_spmk||sp.tglSPMK),pcm:!!(pc.no||pc.tgl),pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length}}
 function scmProg(k){
  const p=D(k.id).prg||{},T=(p.temuan||[]).slice().sort((a,b)=>(!!a.selesai-!!b.selesai)||String(b.tgl).localeCompare(a.tgl)),a=p.adm||{},oto=admOto(k);
  const t=S.tmD||(S.tmD={kat:'waktu',uraian:'',rek:''}),open=T.filter(x=>!x.selesai).length;
@@ -1077,7 +1090,7 @@ function scmProg(k){
  <div class="card"><h2>Kelengkapan administrasi (SPMK – FHO)<span class="r muted">${ok}/${ADM_L.length}</span></h2>
   <div class="scab" style="margin:0 0 12px"><i style="width:${ok/ADM_L.length*100}%"></i></div>
   <div class="docs">${ADM_L.map(([id,l])=>{const v=a[id]!=null?!!a[id]:!!oto[id];return `<label><input type="checkbox" data-ad="${id}" ${v?'checked':''}>${l}${a[id]==null&&oto[id]?' <small class="muted">(otomatis)</small>':''}</label>`}).join('')}</div>
-  <p class="note" style="margin-top:10px">SPMK, BA PCM, dan PHO tercentang otomatis bila datanya sudah ada (Kontrak &amp; SPJ, PCM &amp; IPP, status PHO). Centang/hapus centang untuk mengubah.</p>
+  <p class="note" style="margin-top:10px">SPMK, BA PCM, Addendum/CCO, dan PHO tercentang otomatis bila datanya sudah ada (Kontrak &amp; SPJ, PCM &amp; IPP, addendum di Monitoring, status PHO). Centang/hapus centang untuk mengubah.</p>
  </div></div></div></fieldset>`;
 }
 function pasangScm(k){
