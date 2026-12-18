@@ -221,7 +221,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797613001';</script>
+<script>window.MON_BUILD='1797634992';</script>
 
 <script>
 {
@@ -403,7 +403,7 @@ function tabs(){
  if(!T.find(t=>t[0]===S.tab))S.tab='dash';
  $('#tablist').innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
 }
-$('#tablist').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;ls.set('mon_tab',S.tab);tabs();render();scrollTo(0,0)};
+$('#tablist').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.scDet=null;S.scPd=null;ls.set('mon_tab',S.tab);tabs();render();scrollTo(0,0)};
 $('#bOut').onclick=()=>keluar();$('#bPin').onclick=()=>formPin(false);
 $('#bRef').onclick=async()=>{try{await muat();render();toast('Data dimuat ulang')}catch(e){toast(e.message,1)}};
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
@@ -553,7 +553,7 @@ function pasangSC(){
  const sq=$('#scQ');sq&&(sq.oninput=e=>{f.q=e.target.value;gambar()});
  const sm=$('#scM');sm&&(sm.onchange=()=>{f.m=sm.value;gambar()});const sk=$('#scK');sk&&(sk.onchange=()=>{f.kec=sk.value;gambar()});
  document.querySelectorAll('[data-scf]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scf;gambar()});
- document.querySelectorAll('[data-scst]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scst;f.q='';S.tab='paket';ls.set('mon_tab','paket');tabs();render();scrollTo(0,0)});
+ document.querySelectorAll('[data-scst]').forEach(b=>b.onclick=()=>{f.st=b.dataset.scst;f.q='';S.tab='paket';S.scDet=null;ls.set('mon_tab','paket');tabs();render();scrollTo(0,0)});
  const sel=$('#scSel'),dr=()=>{const i=L.find(x=>x.k.id===S.scK);const sv=$('#scSvg');if(i&&sv)scKurva(sv,i.e)};
  S.scDr=dr;if(sel){sel.onchange=()=>{S.scK=sel.value;dr()};dr();clearTimeout(S.scRT);if(!S.scRz){S.scRz=1;addEventListener('resize',()=>{clearTimeout(S.scRT);S.scRT=setTimeout(()=>{if(S.tab!=='dash')return;if(S.scDet&&S.scRF)S.scRF();else if($('#scSvg'))S.scDr&&S.scDr()},200)})}}
  if(!S.scDel){S.scDel=1;$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-scd]');if(!b)return;e.stopPropagation();S.scY=scrollY;S.scDet=b.dataset.scd;S.scTab='kurva';S.scPd=null;render();scrollTo(0,0)},true)}
