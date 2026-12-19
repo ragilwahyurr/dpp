@@ -289,7 +289,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tp .wstep{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
 .tp .wsb{min-height:64px;padding:0;font-size:30px;line-height:1;background:var(--zone);border:0;color:var(--navy);border-radius:14px}
 .tp .wsm{display:grid;place-items:center;min-height:64px;padding:4px 8px;background:var(--navy);border:0;color:#fff;border-radius:14px;cursor:default}.tp .wsm b{font:700 28px/1 Inter,sans-serif}.tp .wsm small{font-size:12px;font-weight:500;color:#dbe3ff}
-.tp .wk{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}.tp .wk::-webkit-scrollbar{display:none}.tp .wk button{flex:none;min-width:48px;padding:0 10px;background:var(--field)}.tp .wk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.tp .wk button.has{box-shadow:inset 0 -3px 0 var(--acc)}
+.tp .wk{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}.tp .wk::-webkit-scrollbar{display:none}.tp .wk button{flex:none;min-width:48px;padding:0 10px;background:var(--field)}.tp .wk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.tp .wk button.has{box-shadow:inset 0 -3px 0 var(--acc)}.tp .wk button.pho{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}.tp .wk button.pho[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}.tp .wsm.pho{background:var(--ok)}
 .tp .wq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tp .lnk2{min-height:36px;padding:0 12px;font-size:13px;background:var(--zone);border:0;color:var(--navy)}
 .tp .dbtn{position:relative;width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-weight:500}.tp .dbtn svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}.tp .dbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .tp .bar{height:12px;border-radius:7px;background:var(--zone);overflow:hidden;margin:10px 0 2px;position:relative}.tp .bar i{display:block;height:100%;background:var(--acc)}.tp .bar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--navy);border-radius:2px}
@@ -995,10 +995,11 @@ const pct=s=>{const n=parseFloat(String(s??'').replace('%','').replace(',','.'))
 const f2=n=>n==null?'–':(Math.round(n*100)/100).toLocaleString('id-ID',{maximumFractionDigits:2});
 const CALI='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const dbtn=(f,v)=>`<label class="dbtn">${CALI}<span>${v?hariTgl(v):'Pilih tanggal'}</span><input type="date" data-pf="${f}" value="${esc(v||'')}"></label>`;
+const phoWk=(k,d)=>{const ph=(D(k.id).prg||{}).pho||{};if(ph.ok){if(ph.minggu)return +ph.minggu;const e=prog(k),t=e.find(x=>/sudah pho/i.test(x.tahap||''));return t?+t.minggu:(e.length?+e[e.length-1].minggu:0)}return d&&d.pho?d.wk:0};
 function draftProg(k,wk){const e=prog(k),ex=e.find(x=>+x.minggu===wk),ph=(D(k.id).prg||{}).pho||{};
  const base={k:k.id,wk,pho:!!ph.ok,tglPho:ph.tgl||'',noBa:ph.no_ba||''};
  if(ex)return{...base,tgl:ex.tgl||today(),ren:ex.rencana??'',real:ex.realisasi??'',tahap:thpArr(ex.tahap),cat:ex.catatan||'',saved:true,id:ex.id,ex};
- const prev=e.filter(x=>+x.minggu<wk).pop();return{...base,tgl:today(),ren:'',real:prev?prev.realisasi:'',tahap:prev?thpArr(prev.tahap):[],cat:'',saved:false}}
+ const prev=e.filter(x=>+x.minggu<wk).pop();return{...base,tgl:today(),ren:'',real:prev?prev.realisasi:'',tahap:[],cat:'',saved:false}}
 function vProg(k){
  const e=prog(k),ph=((D(k.id).prg||{}).pho||{}).ok;
  if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),60)))}
@@ -1012,15 +1013,17 @@ function vProg(k){
 const devTxt=dev=>dev==null?'<span class="muted">Isi rencana dan realisasi untuk melihat deviasi.</span>':`<span>Deviasi</span><b class="${dev<0?'neg':'pos'}">${dev>0?'+':''}${f2(dev)}%</b><span class="muted">${dev<-10?'Kritis — terlambat lebih dari 10%':dev<0?'Terlambat dari rencana':'Sesuai / lebih cepat dari rencana'}</span>`;
 function formProg(k){
  const d=S.pd,e=prog(k),has=new Set(e.map(x=>+x.minggu)),maxw=Math.max(16,...e.map(x=>+x.minggu+2));
- let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''}">${i}</button>`;
+ const pw=phoWk(k,d);
+ let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''} ${i===pw?'pho':''}" title="${i===pw?'Minggu PHO':''}">${i}</button>`;
  const ren=pct(d.ren),real=pct(d.real),dev=ren!=null&&real!=null?real-ren:null,pho=d.pho;
  const last=e.length?+e[e.length-1].minggu:0;
- const TA=thpArr(d.tahap),SG=new Set(TA.map(thpGrup)),og=d._og!==undefined?d._og:thpGrup(TA[TA.length-1]||''),its=(TAHAP.find(([g])=>g===og)||[,[]])[1],lama=TA.filter(x=>!thpGrup(x));
+ const TA=thpArr(d.tahap),SG=new Set(TA.map(thpGrup)),og=d._og!==undefined?d._og:thpGrup(TA[TA.length-1]||''),lama=TA.filter(x=>!thpGrup(x));
+ const done=new Set(e.filter(x=>+x.minggu<d.wk).flatMap(x=>thpArr(x.tahap)).filter(x=>!TA.includes(x))),TV=TAHAP.map(([g,a])=>[g,a.filter(x=>!done.has(x))]).filter(([,a])=>a.length),its=(TV.find(([g])=>g===og)||[,[]])[1],nd=TAHAP.reduce((n,[,a])=>n+a.filter(x=>done.has(x)).length,0);
  const ex=d.ex,exDv=ex&&pct(ex.rencana)!=null?+ex.realisasi-+ex.rencana:null;
  const rwk=ex?`<div class="card rwk"><h2>Tersimpan · minggu ke-${d.wk}<span class="r muted">${esc(tgl(ex.tgl))}</span></h2><div class="rwn"><div><small>Rencana</small><b>${f2(+ex.rencana)}%</b></div><div><small>Realisasi</small><b>${f2(+ex.realisasi)}%</b></div><div><small>Deviasi</small><b class="${exDv!=null&&exDv<0?'neg':''}">${exDv!=null?(exDv>0?'+':'')+f2(exDv)+'%':'–'}</b></div></div>${thpArr(ex.tahap).length?`<p><small>Tahap</small>${thpArr(ex.tahap).map(x=>`<span class="thc">${esc(x)}</span>`).join('')}</p>`:''}${ex.catatan?`<p><small>Catatan</small>${esc(ex.catatan)}</p>`:''}<p class="note" style="margin:6px 0 0">Diisi ${esc(ex.oleh||'-')}. Data minggu ini sudah dimuat ke formulir di bawah; ubah lalu tekan <b>Perbarui</b> bila perlu.</p></div>`:'';
  return `${rwk}<fieldset ${ro()?'disabled':''}><div class="cols"><div>
  <div class="card"><h2>Minggu &amp; tanggal laporan</h2>
-  <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm"><b>${d.wk}</b>${has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=60?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
+  <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm ${d.wk===pw?'pho':''}"><b>${d.wk}</b>${d.wk===pw?'<small>Minggu PHO</small>':has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=60?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
   <div class="wk" role="group" aria-label="Minggu ke">${wk}</div>
   ${e.length?`<div class="wq"><button type="button" class="lnk2" data-wj="${last}">Minggu terakhir (${last})</button>${last<60&&!has.has(last+1)?`<button type="button" class="lnk2" data-wj="${last+1}">Minggu baru (${last+1})</button>`:''}</div>`:''}</div>
   <div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal laporan</span>${dbtn('tgl',d.tgl)}</div><div class="f"><span>Petugas tim teknis</span><div class="in" style="display:flex;align-items:center;font-weight:600">${esc(S.me.nama)}</div></div></div></div>
@@ -1028,7 +1031,7 @@ function formProg(k){
   <div class="bar" id="pbar"><i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}</div><div class="dev" id="pdev">${devTxt(dev)}</div></div>
  <div class="card"><h2>Catatan lapangan</h2><textarea class="in" data-pf="cat" rows="4" placeholder="Kondisi cuaca, jumlah tenaga kerja, material datang, kendala, instruksi ke penyedia…">${esc(d.cat)}</textarea></div>
  </div><div>
- <div class="card"><h2>Tahap pekerjaan${TA.length&&!pho?`<span class="r muted">${TA.length} dipilih</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>.</div>':`<div class="tgr">${TAHAP.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${SG.has(g)?'sel':''}">${esc(g)}</button>`).join('')}</div>${its.length?`<div class="thp">${its.map(x=>`<button type="button" data-thp="${esc(x)}" aria-pressed="${TA.includes(x)}">${TA.includes(x)?'✓ ':''}${esc(x)}</button>`).join('')}</div>`:`<p class="note">Ketuk kelompok, lalu pilih satu atau beberapa pekerjaan.</p>`}${TA.length?`<div class="thsel">${TA.map(x=>`<button type="button" class="thc" data-thx="${esc(x)}" title="Hapus">${esc(x)}<i>×</i></button>`).join('')}</div>`:''}`}</div>
+ <div class="card"><h2>Tahap pekerjaan${TA.length&&!pho?`<span class="r muted">${TA.length} dipilih</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>.</div>':`${nd?`<p class="note" style="margin:0 0 8px">${nd} tahap yang sudah dipilih di minggu sebelumnya disembunyikan.</p>`:''}<div class="tgr">${TV.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${SG.has(g)?'sel':''}">${esc(g)}</button>`).join('')}</div>${its.length?`<div class="thp">${its.map(x=>`<button type="button" data-thp="${esc(x)}" aria-pressed="${TA.includes(x)}">${TA.includes(x)?'✓ ':''}${esc(x)}</button>`).join('')}</div>`:`<p class="note">Ketuk kelompok, lalu pilih satu atau beberapa pekerjaan.</p>`}${TA.length?`<div class="thsel">${TA.map(x=>`<button type="button" class="thc" data-thx="${esc(x)}" title="Hapus">${esc(x)}<i>×</i></button>`).join('')}</div>`:''}`}</div>
  <div class="card"><h2>Status serah terima</h2><div class="sg2"><button type="button" data-pho="0" aria-pressed="${!pho}">Belum PHO</button><button type="button" class="pho" data-pho="1" aria-pressed="${pho}">Sudah PHO</button></div>
   ${pho?`<div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal PHO</span>${dbtn('tglPho',d.tglPho)}</div><label class="f"><span>No. BA serah terima</span><input data-pf="noBa" value="${esc(d.noBa)}"></label></div><div class="phobox">Setelah disimpan, paket tercatat <b>Sudah PHO</b> di Monitoring.</div>`:''}</div>
  </div></div></fieldset>
@@ -1067,7 +1070,7 @@ function pasangProg(k){
   const val=JSON.parse(JSON.stringify(D(k.id).prg||{}));val.entri=(val.entri||[]).filter(x=>+x.minggu!==d.wk);
   val.entri.push({id:d.id||Date.now().toString(36),minggu:d.wk,tgl:d.tgl,tahap:(t=>d.pho?(t||'Sudah PHO'):t)(thpArr(d.tahap).join('; ')),rencana:ren,realisasi:real,catatan:d.cat.trim(),oleh:S.me.nama});
   val.pwBeda=!!d.pwBeda;val.pengawas=(d.pwBeda?(d.pengawas||''):((D(k.id).ver||{}).orang||'')).trim();
-  val.pho=d.pho?{...(val.pho||{}),ok:true,tgl:d.tglPho,no_ba:d.noBa}:{...(val.pho||{}),ok:false};
+  val.pho=d.pho?{...(val.pho||{}),ok:true,tgl:d.tglPho,no_ba:d.noBa,minggu:(val.pho&&val.pho.ok&&val.pho.minggu)||d.wk}:{...(val.pho||{}),ok:false};
   sv.disabled=true;const wk=d.wk;
   const ok=await simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':''));
   if(ok){S.pd=draftProg(k,wk);render()}else sv.disabled=false});

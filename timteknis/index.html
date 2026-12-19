@@ -47,7 +47,7 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 60px}
 .dbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font:500 16px Inter,sans-serif}
 .dbtn svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}.dbtn.empty span{color:var(--mute)}
 .wk{display:flex;flex-wrap:wrap;gap:6px}.wk button{min-width:48px;padding:0 10px;background:var(--field)}
-.wk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.wk button.has{box-shadow:inset 0 -3px 0 var(--acc)}
+.wk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.wk button.has{box-shadow:inset 0 -3px 0 var(--acc)}.wk button.pho{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}.wk button.pho[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}.wsm.pho{background:var(--ok)}.wg button.pho{background:var(--ok);border-color:var(--ok);color:#fff}.wg button.pho small{color:#e6f6ec}.wg button.pho.sel{box-shadow:0 0 0 3px var(--navy)}.thd{display:block;margin-bottom:8px}
 .dev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;background:var(--zone);border-radius:12px;padding:10px 14px}
 .dev b{font:600 20px Inter,system-ui,sans-serif}.dev .neg{color:var(--bad)}.dev .pos{color:var(--ok)}
 .bar{height:12px;border-radius:7px;background:var(--zone);overflow:hidden;margin:6px 0 2px;position:relative}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}.bar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--navy);border-radius:2px}
@@ -212,12 +212,13 @@ try{const o=JSON.parse(localStorage.getItem(LS)||'{}');if(o.v!==LSV){delete o.pa
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify({v:LSV,paket:S.paket,kontrak:S.kontrak,rows:S.rows,cur:S.cur,at:S.at,petugas:S.petugas}))}catch(e){}};
 
 /* ---------- data ---------- */
+const phoWks=(k,d)=>{const w=new Set(S.rows.filter(r=>r.k===k&&/sudah/i.test(r.status)).map(r=>r.wk));if(d){if(d.status==='Sudah PHO')w.add(d.wk);else w.delete(d.wk)}return w};
 const rowsOf=k=>S.rows.filter(r=>r.k===k).sort((a,b)=>a.wk-b.wk);
 const isPho=k=>S.rows.some(r=>r.k===k&&/sudah/i.test(r.status));
 const phoRow=k=>S.rows.find(r=>r.k===k&&/sudah/i.test(r.status));
 const P=()=>S.paket.find(p=>p.k===S.cur);
 function blank(k,wk){const rs=rowsOf(k),ex=rs.find(r=>r.wk===wk);if(ex)return{...ex,saved:true};
- const prev=rs.filter(r=>r.wk<wk).pop();return{k,wk,tgl:iso(new Date()),ren:'',real:prev?prev.real:'',tahap:prev?prev.tahap:'',cat:'',status:'Berjalan',tglPho:'',saved:false}}
+ const prev=rs.filter(r=>r.wk<wk).pop();return{k,wk,tgl:iso(new Date()),ren:'',real:prev?prev.real:'',tahap:'',cat:'',status:'Berjalan',tglPho:'',saved:false}}
 function setCur(k){S.cur=k;const rs=rowsOf(k);S.wk=rs.length?Math.min(rs[rs.length-1].wk+(isPho(k)?0:1),60):1;S.draft=k?blank(k,S.wk):null;persist();render()}
 
 function unwrap(r){let p=r&&r.payload!==undefined?r.payload:r;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return{text:p}}}if(p&&Array.isArray(p.content)&&!p.values){const tx=p.content.map(c=>c.text||'').join('');try{p=JSON.parse(tx)}catch(e){p={text:tx}}}if(p&&p.content&&typeof p.content==='object'&&!Array.isArray(p.content))p=p.content;return p||{}}
@@ -268,21 +269,23 @@ function render(){head();sums();stat();$$('.tabs button').forEach(b=>b.setAttrib
  if(!P()){m.innerHTML=`<div class="card empty">${S.paket.length?'Pilih paket pekerjaan di atas untuk mulai mengisi progress.':tokOk()?'Memuat daftar paket dari DPA Perubahan…':'Masuk dengan Google dulu untuk memuat daftar paket.'}<div class="acts" style="justify-content:center"><button class="pri" type="button" data-a="pick">Pilih paket</button></div></div>`;return}
  m.innerHTML=TAB==='rw'?riwayat():form();const w=$('.wk [aria-pressed=true]');if(w){const r=w.parentElement;r.scrollLeft=w.offsetLeft-r.clientWidth/2+w.clientWidth/2}}
 function form(){const d=S.draft,p=P(),rs=rowsOf(p.k),has=new Set(rs.map(r=>r.wk)),maxw=Math.max(16,...rs.map(r=>r.wk+2));
- let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''}" title="${has.has(i)?'Sudah ada laporan':''}">${i}</button>`;
+ const pw=phoWks(p.k,d),done=new Set(rs.filter(r=>r.wk<d.wk).map(r=>r.tahap).filter(t=>t&&t!==d.tahap)),TV=TAHAP.map(([g,a])=>[g,a.filter(x=>!done.has(x))]).filter(([,a])=>a.length);
+ let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''} ${pw.has(i)?'pho':''}" title="${pw.has(i)?'Minggu PHO':has.has(i)?'Sudah ada laporan':''}">${i}</button>`;
  const ren=pct(d.ren),real=pct(d.real),dev=ren!=null&&real!=null?real-ren:null;
  const pho=d.status==='Sudah PHO';
  return `<div class="cols"><div><div class="card o1"><h2>Minggu &amp; tanggal laporan</h2>
  <div class="f w"><span>Minggu ke-</span>
- <div class="wstep"><button type="button" class="wsb" data-wstep="-1" aria-label="Minggu sebelumnya" ${d.wk<=1?'disabled':''}>‹</button><button type="button" class="wsm" data-wgrid aria-haspopup="dialog"><b>${d.wk}</b>${has.has(d.wk)?'<small>Sudah ada laporan</small>':''}</button><button type="button" class="wsb" data-wstep="1" aria-label="Minggu berikutnya" ${d.wk>=60?'disabled':''}>›</button></div>
- <div class="wk" role="group" aria-label="Minggu ke">${wk}</div><small class="hint wkh">Garis kuning = minggu yang sudah ada laporannya. Pilih untuk mengubah.</small>
+ <div class="wstep"><button type="button" class="wsb" data-wstep="-1" aria-label="Minggu sebelumnya" ${d.wk<=1?'disabled':''}>‹</button><button type="button" class="wsm ${pw.has(d.wk)?'pho':''}" data-wgrid aria-haspopup="dialog"><b>${d.wk}</b>${pw.has(d.wk)?'<small>Minggu PHO</small>':has.has(d.wk)?'<small>Sudah ada laporan</small>':''}</button><button type="button" class="wsb" data-wstep="1" aria-label="Minggu berikutnya" ${d.wk>=60?'disabled':''}>›</button></div>
+ <div class="wk" role="group" aria-label="Minggu ke">${wk}</div><small class="hint wkh">Garis kuning = minggu yang sudah ada laporannya. Hijau = minggu PHO.</small>
  ${rs.length?`<div class="wq">${nextBtn(rs,has)}</div>`:''}</div>
  <div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal laporan</span>${dbtn('tgl',d.tgl)}</div><div class="f"><span>Nama petugas tim teknis</span><select id="petugas">${(()=>{const t=timOf(p);const o=t.org.map(n=>`<option ${S.petugas===n?'selected':''}>${esc(n)}</option>`).join('');return`<option value="" ${t.org.includes(S.petugas)?'':'selected'}>— Pilih nama —</option>`+o})()}</select></div></div></div>
  <div class="card o2"><h2>Progress pekerjaan</h2><div class="grid g2"><div class="f"><span>Rencana kumulatif (%)</span><input inputmode="decimal" data-f="ren" value="${esc(d.ren)}" placeholder="mis. 45"></div><div class="f"><span>Realisasi kumulatif (%)</span><input inputmode="decimal" data-f="real" value="${esc(d.real)}" placeholder="mis. 42,5"></div></div>
  <div class="bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}</div>
  <div class="dev" id="dev">${devTxt(dev)}</div></div>
  <div class="card o4"><h2>Catatan lapangan</h2><div class="f w"><textarea data-f="cat" placeholder="Kondisi cuaca, jumlah tenaga kerja, material datang, kendala, instruksi ke penyedia…">${esc(d.cat)}</textarea></div></div></div>
- <div><div class="card o3"><h2>Tahap pekerjaan${d.tahap&&!pho?`<span class="hint" style="margin-left:auto;font-weight:600;color:var(--navy)">${esc(thpTxt(d.tahap))}</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>: di sheet PHO kolom Tahap Pekerjaan ditulis “Sudah PHO”.</div>':`${(()=>{const og=d._og!==undefined?d._og:thpGrup(d.tahap),sg=thpGrup(d.tahap),its=(TAHAP.find(([g])=>g===og)||[,[]])[1];
- return `<div class="tgr" role="group" aria-label="Kelompok pekerjaan">${TAHAP.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${g===sg?'sel':''}">${esc(g)}</button>`).join('')}</div>`+
+ <div><div class="card o3"><h2>Tahap pekerjaan${d.tahap&&!pho?`<span class="hint" style="margin-left:auto;font-weight:600;color:var(--navy)">${esc(thpTxt(d.tahap))}</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>: di sheet PHO kolom Tahap Pekerjaan ditulis “Sudah PHO”.</div>':`${(()=>{const og=d._og!==undefined?d._og:thpGrup(d.tahap),sg=thpGrup(d.tahap),its=(TV.find(([g])=>g===og)||[,[]])[1];
+ if(!TV.length)return '<small class="hint">Semua tahap sudah dipilih di minggu sebelumnya.</small>';
+ return (done.size?`<small class="hint thd">${done.size} tahap yang sudah dipilih di minggu sebelumnya disembunyikan.</small>`:'')+`<div class="tgr" role="group" aria-label="Kelompok pekerjaan">${TV.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${g===sg?'sel':''}">${esc(g)}</button>`).join('')}</div>`+
  (its.length?`<div class="thp" role="group" aria-label="${esc(og)}">${its.map(x=>`<button type="button" data-thp="${esc(x)}" aria-pressed="${d.tahap===x}">${esc(x)}</button>`).join('')}</div>`:`<small class="hint">${d.tahap?(sg?'':'Tahap lama: <b>'+esc(d.tahap)+'</b>. '):''}Ketuk kelompok, lalu pilih pekerjaannya.</small>`)})()}`}</div>
  <div class="card o5"><h2>Status serah terima</h2><div class="seg" role="group" aria-label="Status PHO"><button type="button" data-st="Berjalan" aria-pressed="${!pho}">Belum PHO</button><button type="button" class="pho" data-st="Sudah PHO" aria-pressed="${pho}">Sudah PHO</button></div>
  ${pho?`<div class="f" style="margin-top:12px"><span>Tanggal PHO</span>${dbtn('tglPho',d.tglPho)}</div><div class="phobox">Setelah disimpan, paket ini hilang dari daftar pencarian paket. Bisa dimunculkan lagi lewat “Tampilkan juga paket yang sudah PHO”.</div>`:''}
@@ -313,8 +316,8 @@ function drawF(){const all=$('#pkpho').checked,base=S.paket.filter(p=>all||!isPh
 function drawPk(){drawF();const q=key($('#pkq').value),all=$('#pkpho').checked;const L=S.paket.filter(p=>(all||!isPho(p.k))&&(!q||p.k.includes(q))&&(!FM||p.metode===FM)&&(!FK||p.kec===FK));
  $('#pklist').innerHTML=L.length?L.map(p=>{const rs=rowsOf(p.k),l=rs[rs.length-1],ph=isPho(p.k);return`<button type="button" class="pki ${p.k===S.cur?'cur':''} ${ph?'done':''}" data-pk="${esc(p.k)}"><span class="pno">${esc(p.no||'•')}</span><span class="ptx"><b>${esc(p.nama)}</b><small>${ph?'Sudah PHO':l?`Minggu ke-${l.wk} · realisasi ${f2(pct(l.real))}%`:'Belum ada laporan'} · ${esc(p.metode)} · ${esc(p.kec)}</small></span></button>`}).join(''):`<p class="hint" style="padding:12px">${S.paket.length?'Tidak ada paket yang cocok dengan pencarian/pilihan.':'Daftar paket belum dimuat.'}</p>`}
 
-function openWk(){const rs=rowsOf(S.cur),has=new Map(rs.map(r=>[r.wk,r])),mx=Math.min(60,Math.max(24,...rs.map(r=>r.wk+4)));let g='';
- for(let i=1;i<=mx;i++){const r=has.get(i);g+=`<button type="button" data-wk="${i}" class="${i===S.wk?'sel':''} ${r?'has':''}" aria-label="Minggu ${i}${r?', sudah ada laporan':''}"><b>${i}</b>${r?`<small>${f2(pct(r.real))}%</small>`:''}</button>`}
+function openWk(){const rs=rowsOf(S.cur),has=new Map(rs.map(r=>[r.wk,r])),pw=phoWks(S.cur,S.draft),mx=Math.min(60,Math.max(24,...rs.map(r=>r.wk+4)));let g='';
+ for(let i=1;i<=mx;i++){const r=has.get(i);g+=`<button type="button" data-wk="${i}" class="${i===S.wk?'sel':''} ${r?'has':''} ${pw.has(i)?'pho':''}" aria-label="Minggu ${i}${pw.has(i)?', minggu PHO':r?', sudah ada laporan':''}"><b>${i}</b>${r?`<small>${f2(pct(r.real))}%</small>`:''}</button>`}
  $('#wkbox').innerHTML=`<div class="chd"><b>Pilih minggu ke-</b><button class="x" type="button" data-wx aria-label="Tutup">✕</button></div><p class="hint" style="margin:0">Kotak kuning = sudah ada laporan (angka di bawahnya realisasi).</p><div class="wg">${g}</div>`;$('#wkov').hidden=false;setTimeout(()=>{const s=$('#wkbox .sel');s&&s.scrollIntoView({block:'center'});s&&s.focus()},0)}
 /* ---------- kalender ---------- */
 let CAL=null;
