@@ -268,7 +268,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .ippbar{display:flex;justify-content:space-between;gap:8px}.lnk2.del{color:var(--bad)}
 .rhalo{margin:0 0 12px;color:var(--mute);font-size:15px}.rhalo b{color:var(--navy)}
 .rgrid{display:grid;gap:14px}@media(min-width:980px){.rgrid{grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:start}}
-.rtot{font-size:.62em;font-weight:600;opacity:.75}.rbox{margin:0}.rbox h2 .r{font-weight:500}.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:12px}
+.pkw{display:block;margin-top:2px}.rtot{font-size:.62em;font-weight:600;opacity:.75}.rbox{margin:0}.rbox h2 .r{font-weight:500}.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:12px}
 .rk1{all:unset;display:grid;gap:0;padding:8px 10px;border-radius:12px;background:var(--zone);border-left:4px solid var(--c)}.rk1 b{font:800 22px/1.1 Inter,sans-serif;color:var(--navy)}.rk1 span{font-size:11.5px;color:var(--mute);line-height:1.2}.rk1{padding:7px 8px}
 .rlist{display:grid;gap:4px}.rrow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;min-height:48px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-weight:400}.rrow:hover{background:var(--field)}
 .rrow{box-sizing:border-box;max-width:100%}.rnm{display:grid;min-width:0;flex:1 1 auto}.rr{flex:none;display:flex;align-items:center}.rnm b{font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rnm small{font-size:12px;color:var(--mute)}
@@ -603,7 +603,7 @@ function isiPilih(){
 }
 function itemPaket(k){
  const t=tahap(k);
- return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>${esc(metOf(k)||'-')} · ${esc(kecK(k)||'Lokasi belum diketahui')} · Pagu ${jt(k.pagu)}${pj(k)?' · PJ '+esc(pj(k)):''}</small></div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
+ return `<button class="pki" data-pick="${k.id}" style="--c:${THC[t]}"><div><b>${esc(k.nama)}</b><small>${esc(metOf(k)||'-')} · ${esc(kecK(k)||'Lokasi belum diketahui')} · Pagu ${jt(k.pagu)}${pj(k)?' · PJ '+esc(pj(k)):''}</small>${k.sub.fsk&&waktuTxt(k)?`<small class="pkw">${waktuHtml(k)}</small>`:''}</div><div class="rt"><span class="badge" style="background:${THC[t]};color:${['ver','belum','fsk'].includes(t)?'#223468':'#fff'}">${THL[t]}</span></div></button>`;
 }
 function pilih(id){S.cur=id;ls.set('kj_cur',id);S.prefill=null;S.pd=null;S.pt='in';$('#pkov').hidden=true;tabs();render();scrollTo(0,0)}
 function bukaDetail(id){tutupDet();pilih(id)}
