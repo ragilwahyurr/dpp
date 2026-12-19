@@ -96,6 +96,12 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .sckpi i.scpho{display:block;margin-top:3px;color:var(--ok)}
 .scauto{border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin:12px 0}.scauto small{display:block;color:var(--mute);font-size:12px;font-weight:600}.scauto b{font-size:17px;color:var(--c)}.scauto p{margin:4px 0 0;font-size:13.5px}
 .sccat{margin-top:12px;border-top:1px solid #e3e9f5;padding-top:10px}.sccat p{margin:8px 0 0;font-size:14px;background:#f7f9fd;border-radius:8px;padding:8px 10px}
+.scdd{display:inline-flex;align-items:center;gap:6px}.scdd em{font-style:normal;font-size:12px;font-weight:700;background:#ffffff33;border-radius:10px;padding:0 6px}
+.scch .scdd[aria-pressed=true]{background:#0f1729;border-color:#0f1729;color:#fff}.scsep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+#scMenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0f172933;padding:6px;min-width:200px;max-height:60vh;overflow:auto}
+#scMenu button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;background:none;min-height:42px;padding:0 12px;border-radius:8px;font-size:14px;text-align:left}
+#scMenu button:hover{background:#f7f9fd}#scMenu button[aria-selected=true]{background:#0f1729;color:#fff}#scMenu em{font-style:normal;color:var(--mute);font-weight:700}#scMenu [aria-selected=true] em{color:#fff}#scMenu .clr{color:var(--bad);border-top:1px solid #eef2f9;border-radius:0 0 8px 8px}
+.scch{flex-wrap:wrap;overflow:visible}@media(max-width:600px){.scsep{display:none}.scch button{padding:0 12px}}
 
 .top{background:var(--navy);color:#fff;padding:14px max(4vw,14px) 12px}
 .row1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;max-width:1320px;margin:auto}
@@ -355,7 +361,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797634992';</script>
+<script>window.MON_BUILD='1797643148';</script>
 
 <script>
 {
