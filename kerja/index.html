@@ -1004,7 +1004,7 @@ function masaPaket(k){const sp=spjOf(k,'fsk')||{},h=hariMasa(masaHari(sp.tglSPK,
 function waktuPaket(k){const sp=spjOf(k,'fsk')||{},p=D(k.id).prg||{},adS=[...(p.addendum||[])].reverse().find(a=>a.selesai),akhir=(adS&&adS.selesai)||sp.tglSelesai||'',mp=masaPaket(k);
  const masa=(sp.tglSPK&&akhir?hariMasa(masaHari(sp.tglSPK,akhir)):0)||(mp?mp.h:0),sisa=akhir?Math.round((new Date(akhir+'T00:00')-new Date(today()+'T00:00'))/864e5):null;return{masa,akhir,sisa,pho:!!(p.pho||{}).ok}}
 function waktuTxt(k){const w=waktuPaket(k),a=[];if(w.masa)a.push('Masa '+w.masa+' hari');if(w.pho)a.push('Selesai (PHO)');else if(w.sisa!=null)a.push(w.sisa<0?'Lewat '+(-w.sisa)+' hari':'Sisa '+w.sisa+' hari');return a.join(' · ')}
-function waktuHtml(k){const w=waktuPaket(k),a=[];if(w.masa)a.push('Masa '+w.masa+' hari');if(w.pho)a.push('<b style="color:var(--ok)">Selesai (PHO)</b>');else if(w.sisa!=null)a.push(`<b style="color:${w.sisa<=14?'var(--bad)':'inherit'}">${w.sisa<0?'Lewat '+(-w.sisa)+' hari':'Sisa '+w.sisa+' hari'}</b>`);return a.join(' · ')}
+function waktuHtml(k){const w=waktuPaket(k),a=[];if(w.masa)a.push('Masa '+w.masa+' hari');if(w.pho)a.push('<span style="font-weight:700;color:var(--ok)">Selesai (PHO)</span>');else if(w.sisa!=null)a.push(`<span style="font-weight:700;color:${w.sisa<=14?'var(--bad)':'inherit'}">${w.sisa<0?'Lewat '+(-w.sisa)+' hari':'Sisa '+w.sisa+' hari'}</span>`);return a.join(' · ')}
 function batasMinggu(k){const e=prog(k),mx=e.reduce((a,x)=>Math.max(a,+x.minggu||0),0),mp=masaPaket(k);return Math.min(60,mp?Math.max(mp.w,mx):Math.max(16,mx+2))}
 function draftProg(k,wk){const e=prog(k),ex=e.find(x=>+x.minggu===wk),ph=(D(k.id).prg||{}).pho||{};
  const base={k:k.id,wk,pho:!!ph.ok,tglPho:ph.tgl||'',noBa:ph.no_ba||''};
