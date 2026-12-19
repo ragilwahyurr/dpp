@@ -316,10 +316,12 @@ function penyedia(k,j){return (D(k.id)[j]||{}).penyedia||(k.sub[j]&&k.sub[j].pen
 function konsultanPrc(k){return (D(k.id).ver||{}).konsultan||penyedia(k,'prc')}
 function prog(k){const e=((D(k.id).prg||{}).entri||[]).slice().sort((a,b)=>(a.minggu-b.minggu)||String(a.tgl).localeCompare(b.tgl));return e}
 function lastProg(k){const e=prog(k);return e[e.length-1]||null}
+// Paket tender: kontraknya tercatat di aplikasi Kontrak & SPJ, bukan di daftar paket PL
+function kontrakSpj(k){if(!S.spjR){if(S.tok&&!S.spjRL)scMuatSpj();return false}const x=scSpj(k);return !!(x&&(x.noSPK||x.tglSPK))}
 function tahap(k){
  const d=D(k.id),pho=((d.prg||{}).pho||{}).ok,sf=stp(k,'fsk'),sp=stp(k,'prc'),v=(d.ver||{}).status||'';
  if(pho)return 'pho';
- if(k.sub.fsk&&sf==='kontrak')return 'lak';
+ if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)||((d.prg||{}).entri||[]).length))return 'lak';
  if(k.sub.fsk&&diLpse(sf))return 'fsk';
  if(k.sub.prc&&sp!=='kontrak')return sp?'prc':'belum';
  if(k.sub.prc&&v!=='acc')return 'ver';
@@ -482,7 +484,7 @@ function scInfo(k){
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
-async function scMuatSpj(){if(S.spjR||S.spjRL)return;S.spjRL=1;try{const r=await rpc('mon_spj_ringkas',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[norm(x.nama)]=x});S.spjR=o}catch(e){S.spjR={}}S.spjRL=0;if(S.tab==='dash')render()}
+async function scMuatSpj(){if(S.spjR||S.spjRL)return;S.spjRL=1;try{const r=await rpc('mon_spj_ringkas',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[norm(x.nama)]=x});S.spjR=o}catch(e){S.spjR={}}S.spjRL=0;const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
 function scBadge(i){const s=SC_ST[i.st];return `<span class="scb" style="--c:${s[1]};--b:${s[2]}"><i></i>${s[0]}${i.dev!=null&&!i.pho?` (${i.dev>0?'+':''}${scF(i.dev)}%)`:''}</span>`}
 function scKurva(svg,e){
  const W=Math.max(300,svg.clientWidth||600),H=250,pl=34,pr=14,pt=12,pb=28,n=e.length;

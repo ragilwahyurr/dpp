@@ -451,10 +451,12 @@ function penyedia(k,j){return (D(k.id)[j]||{}).penyedia||(k.sub[j]&&k.sub[j].pen
 function konsultanPrc(k){return (D(k.id).ver||{}).konsultan||penyedia(k,'prc')}
 function prog(k){const e=((D(k.id).prg||{}).entri||[]).slice().sort((a,b)=>(a.minggu-b.minggu)||String(a.tgl).localeCompare(b.tgl));return e}
 function lastProg(k){const e=prog(k);return e[e.length-1]||null}
+// Paket tender: kontraknya tercatat di aplikasi Kontrak & SPJ, bukan di daftar paket PL
+function kontrakSpj(k){if(!S.spjK){if(S.tok&&!S.spjL)muatSpj();return false}const x=spjOf(k,'fsk');return !!(x&&(x.noSPK||x.tglSPK))}
 function tahap(k){
  const d=D(k.id),pho=((d.prg||{}).pho||{}).ok,sf=stp(k,'fsk'),sp=stp(k,'prc'),v=(d.ver||{}).status||'';
  if(pho)return 'pho';
- if(k.sub.fsk&&sf==='kontrak')return 'lak';
+ if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)||((d.prg||{}).entri||[]).length))return 'lak';
  if(k.sub.fsk&&diLpse(sf))return 'fsk';
  if(k.sub.prc&&sp!=='kontrak')return sp?'prc':'belum';
  if(k.sub.prc&&v!=='acc')return 'ver';
@@ -996,13 +998,17 @@ const f2=n=>n==null?'–':(Math.round(n*100)/100).toLocaleString('id-ID',{maximu
 const CALI='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const dbtn=(f,v)=>`<label class="dbtn">${CALI}<span>${v?hariTgl(v):'Pilih tanggal'}</span><input type="date" data-pf="${f}" value="${esc(v||'')}"></label>`;
 const phoWk=(k,d)=>{const ph=(D(k.id).prg||{}).pho||{};if(ph.ok){if(ph.minggu)return +ph.minggu;const e=prog(k),t=e.find(x=>/sudah pho/i.test(x.tahap||''));return t?+t.minggu:(e.length?+e[e.length-1].minggu:0)}return d&&d.pho?d.wk:0};
+const hariMasa=v=>{const m=String(v??'').match(/\d+/);return m?+m[0]:0};
+// Masa pelaksanaan paket fisik (hari): kontrak di Kontrak & SPJ → PCM → DPP Fisik
+function masaPaket(k){const sp=spjOf(k,'fsk')||{},h=hariMasa(masaHari(sp.tglSPK,sp.tglSelesai))||hariMasa((PCMD(k).pcm||{}).masa)||hariMasa((D(k.id).fsk||{}).masa);return h?{h,w:Math.min(60,Math.ceil(h/7))}:null}
+function batasMinggu(k){const e=prog(k),mx=e.reduce((a,x)=>Math.max(a,+x.minggu||0),0),mp=masaPaket(k);return Math.min(60,mp?Math.max(mp.w,mx):Math.max(16,mx+2))}
 function draftProg(k,wk){const e=prog(k),ex=e.find(x=>+x.minggu===wk),ph=(D(k.id).prg||{}).pho||{};
  const base={k:k.id,wk,pho:!!ph.ok,tglPho:ph.tgl||'',noBa:ph.no_ba||''};
  if(ex)return{...base,tgl:ex.tgl||today(),ren:ex.rencana??'',real:ex.realisasi??'',tahap:thpArr(ex.tahap),cat:ex.catatan||'',saved:true,id:ex.id,ex};
  const prev=e.filter(x=>+x.minggu<wk).pop();return{...base,tgl:today(),ren:'',real:prev?prev.realisasi:'',tahap:[],cat:'',saved:false}}
 function vProg(k){
  const e=prog(k),ph=((D(k.id).prg||{}).pho||{}).ok;
- if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),60)))}
+ if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),batasMinggu(k))))}
  const sub=S.pt||'in',dv=D(k.id),vr=dv.ver||{},pw=dv.pws||{};
  const pgS=(dv.prg||{}).pengawas||'';if(S.pd.pengawas==null){S.pd.pengawas=pgS;S.pd.pwBeda=(dv.prg||{}).pwBeda!=null?!!(dv.prg||{}).pwBeda:!!(pgS&&pgS!==(vr.orang||''))}
  const pgEf=S.pd.pwBeda?S.pd.pengawas:(vr.orang||'');
@@ -1012,9 +1018,9 @@ function vProg(k){
 }
 const devTxt=dev=>dev==null?'<span class="muted">Isi rencana dan realisasi untuk melihat deviasi.</span>':`<span>Deviasi</span><b class="${dev<0?'neg':'pos'}">${dev>0?'+':''}${f2(dev)}%</b><span class="muted">${dev<-10?'Kritis — terlambat lebih dari 10%':dev<0?'Terlambat dari rencana':'Sesuai / lebih cepat dari rencana'}</span>`;
 function formProg(k){
- const d=S.pd,e=prog(k),has=new Set(e.map(x=>+x.minggu)),maxw=Math.max(16,...e.map(x=>+x.minggu+2));
+ const d=S.pd,e=prog(k),has=new Set(e.map(x=>+x.minggu)),maxw=batasMinggu(k),mp=masaPaket(k);
  const pw=phoWk(k,d);
- let wk='';for(let i=1;i<=Math.min(maxw,60);i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''} ${i===pw?'pho':''}" title="${i===pw?'Minggu PHO':''}">${i}</button>`;
+ let wk='';for(let i=1;i<=maxw;i++)wk+=`<button type="button" data-wk="${i}" aria-pressed="${i===d.wk}" class="${has.has(i)?'has':''} ${i===pw?'pho':''}" title="${i===pw?'Minggu PHO':''}">${i}</button>`;
  const ren=pct(d.ren),real=pct(d.real),dev=ren!=null&&real!=null?real-ren:null,pho=d.pho;
  const last=e.length?+e[e.length-1].minggu:0;
  const TA=thpArr(d.tahap),SG=new Set(TA.map(thpGrup)),og=d._og!==undefined?d._og:thpGrup(TA[TA.length-1]||''),lama=TA.filter(x=>!thpGrup(x));
@@ -1023,9 +1029,9 @@ function formProg(k){
  const rwk=ex?`<div class="card rwk"><h2>Tersimpan · minggu ke-${d.wk}<span class="r muted">${esc(tgl(ex.tgl))}</span></h2><div class="rwn"><div><small>Rencana</small><b>${f2(+ex.rencana)}%</b></div><div><small>Realisasi</small><b>${f2(+ex.realisasi)}%</b></div><div><small>Deviasi</small><b class="${exDv!=null&&exDv<0?'neg':''}">${exDv!=null?(exDv>0?'+':'')+f2(exDv)+'%':'–'}</b></div></div>${thpArr(ex.tahap).length?`<p><small>Tahap</small>${thpArr(ex.tahap).map(x=>`<span class="thc">${esc(x)}</span>`).join('')}</p>`:''}${ex.catatan?`<p><small>Catatan</small>${esc(ex.catatan)}</p>`:''}<p class="note" style="margin:6px 0 0">Diisi ${esc(ex.oleh||'-')}. Data minggu ini sudah dimuat ke formulir di bawah; ubah lalu tekan <b>Perbarui</b> bila perlu.</p></div>`:'';
  return `${rwk}<fieldset ${ro()?'disabled':''}><div class="cols"><div>
  <div class="card"><h2>Minggu &amp; tanggal laporan</h2>
-  <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm ${d.wk===pw?'pho':''}"><b>${d.wk}</b>${d.wk===pw?'<small>Minggu PHO</small>':has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=60?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
-  <div class="wk" role="group" aria-label="Minggu ke">${wk}</div>
-  ${e.length?`<div class="wq"><button type="button" class="lnk2" data-wj="${last}">Minggu terakhir (${last})</button>${last<60&&!has.has(last+1)?`<button type="button" class="lnk2" data-wj="${last+1}">Minggu baru (${last+1})</button>`:''}</div>`:''}</div>
+  <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm ${d.wk===pw?'pho':''}"><b>${d.wk}</b>${d.wk===pw?'<small>Minggu PHO</small>':has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=maxw?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
+  <div class="wk" role="group" aria-label="Minggu ke">${wk}</div><p class="note" style="margin:4px 0 0">${mp?`Masa pelaksanaan ${mp.h} hari kalender = ${mp.w} minggu.`:'Masa pelaksanaan belum diisi di Kontrak &amp; SPJ, PCM, atau DPP Fisik; ditampilkan 16 minggu.'}</p>
+  ${e.length?`<div class="wq"><button type="button" class="lnk2" data-wj="${last}">Minggu terakhir (${last})</button>${last<maxw&&!has.has(last+1)?`<button type="button" class="lnk2" data-wj="${last+1}">Minggu baru (${last+1})</button>`:''}</div>`:''}</div>
   <div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal laporan</span>${dbtn('tgl',d.tgl)}</div><div class="f"><span>Petugas tim teknis</span><div class="in" style="display:flex;align-items:center;font-weight:600">${esc(S.me.nama)}</div></div></div></div>
  <div class="card"><h2>Progress pekerjaan</h2><div class="grid" style="grid-template-columns:1fr 1fr"><label class="f"><span>Rencana kumulatif (%)</span><input inputmode="decimal" data-pf="ren" value="${esc(d.ren)}" placeholder="mis. 45"></label><label class="f"><span>Realisasi kumulatif (%)</span><input inputmode="decimal" data-pf="real" value="${esc(d.real)}" placeholder="mis. 42,5"></label></div>
   <div class="bar" id="pbar"><i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}</div><div class="dev" id="pdev">${devTxt(dev)}</div></div>
@@ -1049,7 +1055,7 @@ function pasangProg(k){
  v.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.pt=b.dataset.pt;render()});
  const ps=$('#pjSel');ps&&(ps.onchange=()=>simpan(k,'info',{...(D(k.id).info||{}),pj:ps.value},ps.value?'PJ: '+ps.value:'PJ dikosongkan'));
  v.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{S.pd=draftProg(k,+b.dataset.wo);S.pt='in';render()});
- const ke=w=>{const o=S.pd;S.pd=draftProg(k,Math.max(1,Math.min(60,w)));if(o){S.pd.pengawas=o.pengawas;S.pd.pwBeda=o.pwBeda}render()};
+ const ke=w=>{const o=S.pd;S.pd=draftProg(k,Math.max(1,Math.min(batasMinggu(k),w)));if(o){S.pd.pengawas=o.pengawas;S.pd.pwBeda=o.pwBeda}render()};
  v.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>ke(S.pd.wk+ +b.dataset.ws));
  v.querySelectorAll('[data-wk],[data-wj]').forEach(b=>b.onclick=()=>ke(+(b.dataset.wk||b.dataset.wj)));
  v.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{S.pd._og=S.pd._og===b.dataset.tg?'':b.dataset.tg;render()});
@@ -1135,7 +1141,7 @@ const bolehPcm=()=>S.me&&(S.me.peran==='pengelola'||(S.me.menu||[]).includes('pc
 const pcmPaket=()=>S.K.filter(k=>k.sub.fsk&&/tender|seleksi/i.test(k.sub.fsk.metode||''));
 const PCMD=k=>D(k.id).pcm||{};
 const spjOf=(k,m)=>(S.spjK||{})[m+'|'+norm(k.nama)]||{};
-async function muatSpj(){if(S.spjK||S.spjL)return;S.spjL=1;try{const r=await rpc('mon_spj_kontrak',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[x.mode+'|'+norm(x.nama)]=x});S.spjK=o}catch(e){S.spjK={}}S.spjL=0;if(S.tab==='pcm')vPcm()}
+async function muatSpj(){if(S.spjK||S.spjL)return;S.spjL=1;try{const r=await rpc('mon_spj_kontrak',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[x.mode+'|'+norm(x.nama)]=x});S.spjK=o}catch(e){S.spjK={}}S.spjL=0;if(S.tab==='pcm')vPcm();else{const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}}
 const BUTIR=[
  ['Organisasi kerja dan personel','Penyedia, konsultan pengawas, dan PPK/tim teknis menyampaikan struktur organisasi beserta personel inti; personel penyedia sesuai dengan yang ditawarkan dalam dokumen penawaran dan Kontrak.'],
  ['Tata cara pengaturan pelaksanaan pekerjaan','Komunikasi dan perintah pelaksanaan pekerjaan dilakukan secara tertulis melalui konsultan pengawas dan diketahui PPK. Setiap pekerjaan dimulai setelah ada Izin Pelaksanaan Pekerjaan (permohonan izin kerja) yang disetujui.'],
