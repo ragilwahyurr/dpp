@@ -41,7 +41,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .sck{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px #22346812;display:flex;flex-direction:column}
 .sck1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sctag{font-size:12px;font-weight:600;background:#eef2f9;border-radius:6px;padding:3px 8px;color:#3b4a6b}
 .sck h3{margin:10px 0 2px;font:700 17px/1.3 Inter,sans-serif}.scsub{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px;color:var(--mute);font-size:13.5px}.scsub svg{flex:none;margin-top:3px}
-.scbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f7f9fd;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px}.scbox small{display:block;font-size:12.5px;color:var(--mute)}.scbox b{font-size:14.5px}
+.scbox{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;background:#f7f9fd;border:1px solid #e3e9f5;border-radius:12px;padding:10px 12px}.scbox small{display:block;font-size:12.5px;color:var(--mute)}.scbox b{font-size:14.5px}
 .scrr{display:flex;justify-content:space-between;margin:12px 0 5px;font-size:13.5px;color:var(--mute)}.scrr b{color:var(--ink)}.scrr .rl,.scrr .rl b{color:#1a56db;font-weight:700}
 .scbar{position:relative;height:8px;border-radius:5px;background:#eef2f9;overflow:hidden}.scbar u{position:absolute;inset:0 auto 0 0;background:#c5cedd;border-radius:5px}.scbar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
 .scft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #e3e9f5;font-size:12.5px}
@@ -478,10 +478,12 @@ function scInfo(k){
  const AD=(p.addendum||[]),adN=[...AD].reverse().find(a=>num(a.nilai)),adS=[...AD].reverse().find(a=>a.selesai);
  let akhir=(adS&&adS.selesai)||sj&&sj.tglSelesai||'';if(!akhir&&p.tgl_spmk&&p.durasi){const [y,m,dd]=p.tgl_spmk.split('-').map(Number),t=new Date(y,m-1,dd+ +p.durasi-1);akhir=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
  const sisa=akhir?-hari(akhir):null;
+ const mulai=(sj&&sj.tglSPK)||p.tgl_spmk||'',dH=(a,b)=>{const x=new Date(a),y=new Date(b);return isNaN(x)||isNaN(y)?0:Math.round((y-x)/864e5)+1};
+ const masa=(mulai&&akhir&&dH(mulai,akhir)>0?dH(mulai,akhir):0)||(+p.durasi||0)||(+(String(f.masa||'').match(/\d+/)||[0])[0]);
  const kl=pho?{st:'pho'}:scKlas(ren,dev,akhir,sisa),st=kl.st;
  const tm=scTermin(sj),cair=tm?tm.cair:0,proses=tm?tm.proses:0;
  const nilai=(adN&&num(adN.nilai))||nilai0;
- return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,met:scMet(k),kec:scKec(k),akhir,sisa,cair,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
+ return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,met:scMet(k),kec:scKec(k),akhir,sisa,masa,cair,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
@@ -510,7 +512,7 @@ function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  const real=Math.max(0,Math.min(100,i.real||0)),ren=i.ren!=null?Math.max(0,Math.min(100,i.ren)):null;
  return `<article class="sck"><div class="sck1"><span class="sctag">${i.met?'Fisik '+i.met:'Fisik'}${i.kec?' · '+esc(i.kec):''}</span>${scBadge(i)}</div>
  <h3>${esc(i.k.nama)}</h3><p class="scsub"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>${esc([i.lok,i.peny].filter(Boolean).join(' • ')||'Penyedia belum tercatat')}</p>
- <div class="scbox"><div><small>Nilai kontrak</small><b>${i.nilai?'Rp '+jt(i.nilai):'–'}</b></div><div><small>Sisa waktu</small>${scSisa(i)}</div></div>
+ <div class="scbox"><div><small>Nilai kontrak</small><b>${i.nilai?'Rp '+jt(i.nilai):'–'}</b></div><div><small>Masa pelaksanaan</small><b>${i.masa?i.masa+' hari':'–'}</b></div><div><small>Sisa waktu</small>${scSisa(i)}</div></div>
  <div class="scrr"><span>Rencana: <b>${i.ren!=null?scF(i.ren)+'%':'–'}</b></span><span class="rl">Realisasi: <b>${i.real!=null?scF(i.real)+'%':'–'}</b></span></div>
  <div class="scbar"><u style="width:${ren??0}%"></u><i style="width:${real}%;background:${s[1]}"></i></div>
  <div class="scft"><span class="muted">${i.l?'Minggu ke-'+i.l.minggu+' · '+esc(tgl(i.l.tgl)):i.pho?'PHO '+esc(tgl((D(i.k.id).prg||{}).pho.tgl||'')):'Progress belum diisi'}</span><button type="button" class="scgo" data-scd="${i.k.id}">Detail &amp; Kontrol</button></div></article>`}
