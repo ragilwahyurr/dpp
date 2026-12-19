@@ -679,13 +679,13 @@ function vRingAkun(){
   ${on.length?`<div class="rlist">${on.slice(0,8).map(k=>{const v=D(k.id).ver||{},pt=v.putaran||[],l=pt[pt.length-1];return baris(k,'ver',chip(pt.length+'×','#fcb717'),esc([v.orang,l?'terakhir '+tgl(l.tgl):''].filter(Boolean).join(' · ')))}).join('')}</div>`:'<p class="muted">Tidak ada paket yang sedang asistensi.</p>'}
   ${mine.length?`<p class="note">${mine.length} di antaranya pernah Anda asistensi.</p>`:''}</section>`,on.length])}
  if(bolehTab('prog')){
-  let P=S.K.filter(k=>k.sub.fsk&&stp(k,'fsk')==='kontrak');const pjSaya=P.filter(k=>pj(k)===me);const pakaiSaya=pjSaya.length&&!S.rkAll;if(pakaiSaya)P=pjSaya;
+  let P=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));const pjSaya=P.filter(k=>pj(k)===me);const pakaiSaya=pjSaya.length&&!S.rkAll;if(pakaiSaya)P=pjSaya;
   const rowP=k=>{const e=prog(k),l=e[e.length-1],ph=(D(k.id).prg||{}).pho||{},re=l?+l.realisasi:null,dv=l&&pct(l.rencana)!=null?re-+l.rencana:null;
    const tag=ph.ok?'<span class="tg ok">PHO</span>':!l?'<span class="tg">Belum isi</span>':dv!=null&&dv<-10?'<span class="tg bad">Kritis</span>':dv!=null&&dv<0?'<span class="tg bad">Terlambat</span>':'<span class="tg">Berjalan</span>';
    return `<tr data-rk="${k.id}" data-rt="prog"><td class="nm"><span>${esc(k.nama)}</span><small>${l?'Minggu '+l.minggu+(l.tahap?' · '+esc(thpTxt(l.tahap)):''):'Belum ada laporan'}</small></td><td class="n">${re!=null?f2(re)+'%':'–'}<span class="mb"><i style="width:${Math.max(0,Math.min(100,re||0))}%"></i></span></td><td class="n ${dv!=null&&dv<0?'neg':''}">${dv!=null?(dv>0?'+':'')+f2(dv):'–'}</td><td>${tag}</td></tr>`};
   const act=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),ph=P.filter(k=>((D(k.id).prg||{}).pho||{}).ok);
   const th='<thead><tr><th>Paket</th><th class="n">Real.</th><th class="n">Dev.</th><th>Status</th></tr></thead>';
-  blok.push(['prog','Progress',`<section class="card rbox"><h2>Progress<span class="r muted">${pjSaya.length?`<button type="button" class="lnk3" id="rkAll">${pakaiSaya?'Paket saya ('+pjSaya.length+') · lihat semua':'Semua paket · hanya paket saya'}</button>`:'semua paket fisik berkontrak'}</span></h2>
+  blok.push(['prog','Progress',`<section class="card rbox"><h2>Progress<span class="r muted">${pjSaya.length?`<button type="button" class="lnk3" id="rkAll">${pakaiSaya?'Paket saya ('+pjSaya.length+') · lihat semua':'Semua paket · hanya paket saya'}</button>`:(S.spjK?'paket fisik berkontrak di Kontrak &amp; SPJ':'memuat data kontrak…')}</span></h2>
   ${kotak([[act.length,'Berjalan','#223468'],[act.filter(k=>{const l=lastProg(k);return l&&pct(l.rencana)!=null&&(+l.realisasi-+l.rencana)<0}).length,'Terlambat','#d93025'],[ph.length,'Sudah PHO','#0f9d58']])}
   <h3 class="rh3">Paket berjalan (${act.length})</h3>${act.length?`<table class="rkt">${th}<tbody>${act.map(rowP).join('')}</tbody></table>`:'<p class="muted">Tidak ada.</p>'}
   <h3 class="rh3">Sudah PHO (${ph.length})</h3>${ph.length?`<table class="rkt">${th}<tbody>${ph.map(rowP).join('')}</tbody></table>`:'<p class="muted">Belum ada paket yang PHO.</p>'}</section>`,act.length])}
