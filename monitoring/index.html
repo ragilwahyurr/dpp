@@ -19,6 +19,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .schd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
 .schd h1{margin:0;font:800 22px/1.2 Inter,sans-serif;color:var(--ink)}.schd p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
 .scact{display:flex;gap:8px}.scact button{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:40px;border-radius:10px}.scact .scdk{background:#0f1729;border-color:#0f1729;color:#fff}
+.sctot{font-size:15px;font-weight:600;color:var(--mute)}.scsisa{display:block;margin-bottom:3px;color:var(--ink)!important;font-weight:600}.scsisa em{font-style:normal;color:#c76a00}
 .sckpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
 .sckpi>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px #22346812}
 .sckpi small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
@@ -321,7 +322,7 @@ function kontrakSpj(k){if(!S.spjR){if(S.tok&&!S.spjRL)scMuatSpj();return false}c
 function tahap(k){
  const d=D(k.id),pho=((d.prg||{}).pho||{}).ok,sf=stp(k,'fsk'),sp=stp(k,'prc'),v=(d.ver||{}).status||'';
  if(pho)return 'pho';
- if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)||((d.prg||{}).entri||[]).length))return 'lak';
+ if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)))return 'lak';
  if(k.sub.fsk&&diLpse(sf))return 'fsk';
  if(k.sub.prc&&sp!=='kontrak')return sp?'prc':'belum';
  if(k.sub.prc&&v!=='acc')return 'ver';
@@ -515,7 +516,7 @@ function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  <div class="scft"><span class="muted">${i.l?'Minggu ke-'+i.l.minggu+' · '+esc(tgl(i.l.tgl)):i.pho?'PHO '+esc(tgl((D(i.k.id).prg||{}).pho.tgl||'')):'Progress belum diisi'}</span><button type="button" class="scgo" data-scd="${i.k.id}">Detail &amp; Kontrol</button></div></article>`}
 function vDashSC(bag){
  if(!S.spjR)scMuatSpj();
- const L=S.K.filter(k=>k.sub.fsk&&['lak','pho'].includes(tahap(k))).map(scInfo);
+ const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),tot=S.K.filter(k=>k.sub.fsk).length;
  const jalan=L.filter(i=>!i.pho),cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
  const nil=L.reduce((a,i)=>a+i.nilai,0),wsum=L.filter(i=>i.real!=null).reduce((a,i)=>a+(i.nilai||1),0);
  const avgR=wsum?L.filter(i=>i.real!=null).reduce((a,i)=>a+i.real*(i.nilai||1),0)/wsum:null;
@@ -526,7 +527,7 @@ function vDashSC(bag){
  const tem=[];L.forEach(i=>i.temuan.forEach(t=>{if(!t.selesai)tem.push([i,t])}));tem.sort((a,b)=>String(b[1].tgl).localeCompare(a[1].tgl));
  const f=S.scf||(S.scf={q:'',st:''});
  const H=`<div class="sckpi">
-  <div><small>Total paket</small><b>${L.length}</b><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
+  <div><small>Paket berkontrak</small><b>${S.spjR?L.length:'…'}<span class="sctot"> / ${tot} paket</span></b><i class="scsisa">${S.spjR?`Sisa <em>${tot-L.length}</em> paket belum berkontrak`:'Memuat data Kontrak &amp; SPJ…'}</i><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
   <div><small>Nilai kontrak</small><b>Rp ${jt(nil)}</b><i>${rp(nil)}</i></div>
   <div><small>Progres fisik</small><b style="color:#1a56db">${avgR!=null?scF(avgR)+'%':'–'}</b><i>Rencana: ${avgP!=null?scF(avgP)+'%':'–'}</i><i class="scpho">${cnt.pho} dari ${L.length} paket sudah PHO</i></div>
   <div><small>Keuangan (SPJ)</small><b style="color:var(--ok)">${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b><i>${kon?'Rp '+jt(cair)+' cair'+(proses?' · Rp '+jt(proses)+' diproses':''):'Belum ada SPJ fisik'}</i></div>
@@ -547,7 +548,7 @@ function vDashSC(bag){
  return bag==='daftar'?P:H;
 }
 function pasangSC(){
- const L=S.K.filter(k=>k.sub.fsk&&['lak','pho'].includes(tahap(k))).map(scInfo),f=S.scf;f.m=f.m||'';f.kec=f.kec||'';
+ const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),f=S.scf;f.m=f.m||'';f.kec=f.kec||'';
  const gambar=()=>{if(!$('#scGrid'))return;const q=norm(f.q);
   const bM=L.filter(i=>!f.m||i.met===f.m),ks={};bM.forEach(i=>{const c=i.kec||'Belum diketahui';ks[c]=(ks[c]||0)+1});if(f.kec&&!ks[f.kec])f.kec='';
   const nM=v=>L.filter(i=>i.met===v).length,ksOrd=[...SC_KEC,'Tersebar','Luar Kab. Paser','Belum diketahui'].filter(c=>ks[c]);

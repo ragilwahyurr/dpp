@@ -456,7 +456,7 @@ function kontrakSpj(k){if(!S.spjK){if(S.tok&&!S.spjL)muatSpj();return false}cons
 function tahap(k){
  const d=D(k.id),pho=((d.prg||{}).pho||{}).ok,sf=stp(k,'fsk'),sp=stp(k,'prc'),v=(d.ver||{}).status||'';
  if(pho)return 'pho';
- if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)||((d.prg||{}).entri||[]).length))return 'lak';
+ if(k.sub.fsk&&(sf==='kontrak'||kontrakSpj(k)))return 'lak';
  if(k.sub.fsk&&diLpse(sf))return 'fsk';
  if(k.sub.prc&&sp!=='kontrak')return sp?'prc':'belum';
  if(k.sub.prc&&v!=='acc')return 'ver';
@@ -586,12 +586,12 @@ let FM='',FK='';
 
 function bukaPilih(){$('#pkov').hidden=false;$('#pkq').value='';isiPilih();setTimeout(()=>$('#pkq').focus(),50)}
 function isiPilih(){
- const mode=S.tab==='lpse'?'lpse':S.tab==='ver'?'semua':'pj',f=$('#pkf');
+ const mode=S.tab==='lpse'?'lpse':S.tab==='ver'?'semua':'pj',prg=S.tab==='prog',f=$('#pkf');if(prg&&!S.spjK&&S.tok&&!S.spjL)muatSpj().then(()=>{if(!$('#pkov').hidden)isiPilih()});
  f.hidden=mode==='semua'||(mode==='lpse'&&S.me.peran!=='pengelola');$('#pkfil').classList.toggle('dua',f.hidden);
  const saya=mode==='lpse'?!S.lpAll:S.mine;
  f.innerHTML=`<option value="1" ${saya?'selected':''}>Milik saya</option><option value="0" ${saya?'':'selected'}>Semua</option>`;
- $('#pkbox .hd b').textContent=mode==='lpse'?'Pilih paket LPSE':mode==='semua'?'Pilih paket untuk asistensi':'Pilih paket';
- const base=S.K.filter(k=>mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||milikSaya(k))));
+ $('#pkbox .hd b').textContent=prg?'Pilih paket yang sudah berkontrak':mode==='lpse'?'Pilih paket LPSE':mode==='semua'?'Pilih paket untuk asistensi':'Pilih paket';
+ const base=S.K.filter(k=>(!prg||(k.sub.fsk&&kontrakSpj(k)))&&(mode==='semua'||(mode==='lpse'?subLpse(k).length:(!S.mine||milikSaya(k)))));
  const cM=m=>base.filter(k=>!m||metOf(k)===m).length;
  $('#pkm').innerHTML=[['','PL+Tender'],['PL','PL'],['Tender','Tender']].map(([v,l])=>`<option value="${v}" ${FM===v?'selected':''}>${l} (${cM(v)})</option>`).join('');
  const ks={};base.filter(k=>!FM||metOf(k)===FM).forEach(k=>{const c=kecK(k)||'Belum diketahui';ks[c]=(ks[c]||0)+1});
@@ -599,7 +599,7 @@ function isiPilih(){
  $('#pkk').innerHTML=`<option value="">Semua lokasi (${Object.values(ks).reduce((a,b)=>a+b,0)})</option>`+ord.map(c=>`<option value="${esc(c)}" ${FK===c?'selected':''}>${esc(c)} (${ks[c]})</option>`).join('');
  const q=norm($('#pkq').value),L=base.filter(k=>(!FM||metOf(k)===FM)&&(!FK||(kecK(k)||'Belum diketahui')===FK)&&(!q||norm(k.nama).includes(q)));
  L.sort((a,b)=>TH.findIndex(t=>t[0]===tahap(a))-TH.findIndex(t=>t[0]===tahap(b)));
- $('#pklist').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="empty">${mode==='lpse'&&!lpSemua()?'Tidak ada paket dengan pejabat pengadaan atas nama Anda di sheet paket pl.':mode==='pj'&&S.mine?'Belum ada paket atas nama Anda (sebagai PJ tim teknis atau pejabat pengadaan). Pilih "Semua paket".':'Tidak ada paket yang cocok.'}</p>`;
+ $('#pklist').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="empty">${prg?(!S.spjK?'Memuat data kontrak dari Kontrak &amp; SPJ…':S.mine?'Belum ada paket berkontrak atas nama Anda. Pilih "Semua".':'Belum ada paket fisik yang berkontrak di Kontrak &amp; SPJ.'):mode==='lpse'&&!lpSemua()?'Tidak ada paket dengan pejabat pengadaan atas nama Anda di sheet paket pl.':mode==='pj'&&S.mine?'Belum ada paket atas nama Anda (sebagai PJ tim teknis atau pejabat pengadaan). Pilih "Semua paket".':'Tidak ada paket yang cocok.'}</p>`;
 }
 function itemPaket(k){
  const t=tahap(k);
@@ -1007,6 +1007,7 @@ function draftProg(k,wk){const e=prog(k),ex=e.find(x=>+x.minggu===wk),ph=(D(k.id
  if(ex)return{...base,tgl:ex.tgl||today(),ren:ex.rencana??'',real:ex.realisasi??'',tahap:thpArr(ex.tahap),cat:ex.catatan||'',saved:true,id:ex.id,ex};
  const prev=e.filter(x=>+x.minggu<wk).pop();return{...base,tgl:today(),ren:'',real:prev?prev.realisasi:'',tahap:[],cat:'',saved:false}}
 function vProg(k){
+ if(!kontrakSpj(k)){$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">${S.spjK?'Paket ini belum berkontrak':'Memuat data kontrak…'}</p><p style="margin:0 0 14px">${S.spjK?'Progress hanya bisa diisi untuk paket fisik yang kontraknya sudah tercatat (nomor atau tanggal SPK) di aplikasi Kontrak &amp; SPJ.':'Mengambil data dari Kontrak &amp; SPJ.'}</p>${S.spjK?'<button class="pri" id="pk1">Pilih paket berkontrak</button>':''}</div>`;const b=$('#pk1');if(b)b.onclick=bukaPilih;return}
  const e=prog(k),ph=((D(k.id).prg||{}).pho||{}).ok;
  if(!S.pd||S.pd.k!==k.id){const last=e.length?+e[e.length-1].minggu:0;S.pd=draftProg(k,Math.max(1,Math.min(last+(ph?0:1),batasMinggu(k))))}
  const sub=S.pt||'in',dv=D(k.id),vr=dv.ver||{},pw=dv.pws||{};
