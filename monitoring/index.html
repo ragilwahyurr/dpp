@@ -237,7 +237,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797752237';</script>
+<script>window.MON_BUILD='1797752847';</script>
 
 <script>
 {
@@ -571,7 +571,7 @@ function pasangSC(){
   S.scDD={m:[['','Semua',L.length]].concat(['PL','Tender'].filter(nM).map(v=>[v,v,nM(v)])),kec:ksOrd.map(c=>[c,c,ks[c]])};
   const R=L.filter(i=>(!f.m||i.met===f.m)&&(!f.kec||(i.kec||'Belum diketahui')===f.kec)&&(!f.st||(f.st==='aman'?['aman','pho'].includes(i.st):i.st===f.st))&&(!q||norm([i.k.nama,i.peny,i.lok].join(' ')).includes(q)));
   const o={scm:0,warn:1,nol:2,aman:3,pho:4};R.sort((a,b)=>(o[a.st]-o[b.st])||((a.dev??0)-(b.dev??0)));
-  $('#scN').textContent=`Menampilkan ${R.length} dari ${L.length} paket`;$('#scGrid').innerHTML=R.map(scKartu).join('')||'<div class="card muted">Tidak ada paket yang cocok.</div>';
+  $('#scN').textContent=`Menampilkan ${R.length} dari ${S.K.filter(k=>k.sub.fsk).length} total paket`;$('#scGrid').innerHTML=R.map(scKartu).join('')||'<div class="card muted">Tidak ada paket yang cocok.</div>';
   document.querySelectorAll('[data-scf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scf===f.st))};
  gambar();
  const sq=$('#scQ');sq&&(sq.oninput=e=>{f.q=e.target.value;gambar()});
