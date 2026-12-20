@@ -109,6 +109,14 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .dcp{display:grid;gap:6px;margin-top:6px}.dcp>button,.dcp>div{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:none;padding:6px 0;min-height:0;height:auto;font-weight:400;font-size:13.5px;line-height:1.35}.dcp>button:hover{color:#1a56db}.dcp i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px}
 .scbox{grid-template-columns:1fr 1.25fr 1fr!important}.scmp{display:block;font-style:normal;font-size:12px;color:var(--mute)}@media(max-width:420px){.scbox{gap:6px!important;padding:10px!important}.scbox b{font-size:13.5px!important}}
 .dckt{display:flex;align-items:baseline;gap:6px;margin-top:6px}.dckt b{font:800 22px/1.2 Inter,sans-serif}.dckt span{font-size:13.5px;opacity:.85}.dcks{font-size:12.5px;opacity:.9;margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid #ffffff26}.dcks em{font-style:normal;font-weight:800;color:#f5b800}
+.knseg{display:flex;gap:4px;background:#e3e9f5;border-radius:12px;padding:4px;margin-bottom:14px;max-width:520px}.knseg button{flex:1;border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;color:#3b4a6b}.knseg button[aria-selected=true]{background:#223468;color:#fff}
+.knsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.knsum>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}.knsum small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.knsum b{font-size:24px}
+.kngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}.kn{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.kn1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.kn1 b{font-size:15.5px}.kn1 small{display:block;color:var(--mute);font-size:12.5px}.knpc{flex:none;font-weight:800;font-size:18px;color:var(--c);border:2px solid var(--c);border-radius:12px;padding:4px 10px}
+.knrow{display:flex;justify-content:space-between;gap:10px;font-size:14px}.knrow span{color:var(--mute)}.knact{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}.knact span{background:#f7f9fd;border:1px solid #e3e9f5;border-radius:8px;padding:3px 8px}
+.knft{font-size:12.5px;color:var(--mute);border-top:1px solid #eef2f9;padding-top:8px;margin-top:2px}.knft b{color:var(--ink)}
+.knst{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px}.knlg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mute)}.knlg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.knlg b{color:var(--ink)}
+@media(max-width:560px){.knsum{grid-template-columns:1fr}}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -237,7 +245,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797759477';</script>
+<script>window.MON_BUILD='1797775161';</script>
 
 <script>
 {
@@ -414,10 +422,10 @@ async function mulai(){
  if(S.me.wajib_ganti)formPin(true);
  clearInterval(S.timer);S.timer=setInterval(async()=>{if(document.hidden)return;try{if(await tarik()&&$('#det').hidden&&$('#mod').hidden)render()}catch(e){$('#sync').textContent='Gagal sinkron'}},20000);
 }
-const TABS=[['dash','Dashboard'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
+const TABS=[['dash','Dashboard'],['kinerja','Kinerja'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
 function tabs(){
  const emb=document.body.classList.contains('embed');
- const T=TABS.filter(t=>t[0]==='dash');
+ const T=TABS.filter(t=>t[0]==='dash'||(t[0]==='kinerja'&&!emb));
  if(!T.find(t=>t[0]===S.tab))S.tab='dash';
  const tb=$('#tabs');if(tb)tb.hidden=T.length<2;
  $('#tablist').innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
@@ -427,7 +435,7 @@ $('#bOut').onclick=()=>keluar();$('#bPin').onclick=()=>formPin(false);
 $('#bRef').onclick=async()=>{try{await muat();render();toast('Data dimuat ulang')}catch(e){toast(e.message,1)}};
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
 
-function render(){({dash:vDash,paket:vPaketSC,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
+function render(){({dash:vDash,kinerja:vKinerja,paket:vPaketSC,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
 function bukaFilter(th){S.tab='paket';S.f={q:'',th,pj:'',met:''};tabs();render();scrollTo(0,0)}
 
 /* ---------- Dashboard ---------- */
@@ -738,6 +746,48 @@ function pasangScDet(id){
 
 async function muatSpjT(){if(S.spjT||S.spjTL)return;S.spjTL=1;try{S.spjT=await rpc('mon_spj_tahap',{p_token:S.tok})||[]}catch(e){S.spjT=[]}S.spjTL=0;const a=document.activeElement;if(S.tab==='dash'&&!S.scDet&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
 const spjTh=x=>x.sp2d?'sp2d':x.spm?'spm':(x.spp||['diajukan','lanjut','cair'].includes(x.st))?'spp':['pdf','diperiksa'].includes(x.st)?'pdf':'draf';
+/* ---------- Kinerja tim teknis & admin ---------- */
+async function muatKin(paksa){if((S.kin&&!paksa)||S.kinL)return;S.kinL=1;try{S.kin=await rpc('mon_kinerja',{p_token:S.tok});S.kinAt=Date.now()}catch(e){S.kin={tim:[],admin:[],err:e.message}}S.kinL=0;if(S.tab==='kinerja')render()}
+const kinTgl=t=>{if(!t)return 'belum pernah';const h=Math.floor((Date.now()-Date.parse(t))/864e5);return h<=0?'hari ini':h===1?'kemarin':h+' hari lalu'};
+const kinNm=s=>String(s||'').toLowerCase().replace(/,.*$/,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+function vKinerja(){
+ if(!S.kin||S.kinAt&&Date.now()-S.kinAt>120000)muatKin(!!S.kin);
+ const sub=S.kinTab||'tim',K=S.kin;
+ const seg=`<div class="knseg" role="tablist"><button type="button" role="tab" data-kt="tim" aria-selected="${sub==='tim'}">Kinerja tim teknis</button><button type="button" role="tab" data-kt="admin" aria-selected="${sub==='admin'}">Kinerja admin</button></div>`;
+ let body='';
+ if(!K)body='<div class="card muted">Memuat data kinerja…</div>';
+ else if(sub==='tim'){
+  const L=S.K.filter(k=>k.sub.fsk&&(typeof kontrakSpj==='function'?kontrakSpj(k):tahap(k)==='lak'||tahap(k)==='pho'));
+  const rows=(K.tim||[]).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||(kinNm(pj(k))&&nn.startsWith(kinNm(pj(k))))||prog(k).some(x=>kinNm(x.oleh)===nn)),jalan=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),
+    lap=jalan.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length,telat=jalan.filter(k=>{const l=lastProg(k);return l&&(+l.realisasi-+l.rencana)<0}).length,pho=P.length-jalan.length;
+    return {u,P,jalan,lap,telat,pho,skor:jalan.length?lap/jalan.length:null}});
+  rows.sort((a,b)=>(b.P.length-a.P.length)||String(a.u.nama).localeCompare(b.u.nama));
+  const tj=rows.reduce((a,r)=>a+r.jalan.length,0),tl=rows.reduce((a,r)=>a+r.lap,0);
+  body=`<div class="knsum"><div><small>Paket berjalan yang ditangani</small><b>${tj}</b></div><div><small>Lapor progress ≤ 7 hari</small><b style="color:${tj&&tl/tj<.7?'var(--bad)':'var(--ok)'}">${tl} / ${tj}</b></div><div><small>Aktivitas 30 hari</small><b>${(K.tim||[]).reduce((a,u)=>a+u.prg30+u.ver30+u.lpse30+u.pcm30,0)}</b></div></div>
+  <div class="kngrid">${rows.map(r=>{const u=r.u,pc=r.skor==null?null:Math.round(r.skor*100),c=pc==null?'#9aa7c2':pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025';return `<article class="kn"><div class="kn1"><div><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></div><span class="knpc" style="--c:${c}">${pc==null?'–':pc+'%'}</span></div>
+   <div class="knrow"><span>Paket yang ditangani</span><b>${r.P.length}${r.pho?` <small class="muted">· ${r.pho} PHO</small>`:''}</b></div>
+   <div class="knrow"><span>Lapor progress minggu ini</span><b>${r.lap} / ${r.jalan.length}</b></div><div class="scab"><i style="width:${pc||0}%;background:${c}"></i></div>
+   ${r.telat?`<div class="knrow"><span>Paket terlambat</span><b style="color:var(--bad)">${r.telat}</b></div>`:''}
+   <div class="knact"><span>Progress <b>${u.prg30}</b></span><span>Asistensi <b>${u.ver30}</b></span><span>LPSE <b>${u.lpse30}</b></span><span>PCM/IPP <b>${u.pcm30}</b></span></div>
+   <div class="knft">Terakhir mengisi: <b>${kinTgl(u.akt)}</b> · masuk ${kinTgl(u.login)}</div></article>`}).join('')}</div>
+  <p class="note">Persentase = paket berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Paket yang ditangani = paket fisik berkontrak yang progress-nya pernah diisi oleh orang tersebut. Angka aktivitas = jumlah simpanan 30 hari terakhir.</p>`}
+ else{
+  const TH=[['draf','Draf','#9fb0d4'],['pdf','SPJ (PDF)','#f5b800'],['spp','SPP','#e07a1f'],['spm','SPM','#5b8def'],['sp2d','SP2D','#0f9d58']];
+  const rows=(K.admin||[]).map(a=>{const c={draf:0,pdf:0,spp:0,spm:0,sp2d:0};let macet=0;(a.paket||[]).forEach(p=>{const t=spjTh(p);c[t]++;if(t!=='sp2d'&&p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});const n=(a.paket||[]).length;return {a,c,n,macet,maju:n?(n-c.draf)/n:null}});
+  rows.sort((x,y)=>(y.n-x.n)||String(x.a.nama).localeCompare(y.a.nama));
+  const tn=rows.reduce((s,r)=>s+r.n,0),ts=rows.reduce((s,r)=>s+r.c.sp2d,0),tm=rows.reduce((s,r)=>s+r.macet,0);
+  body=`<div class="knsum"><div><small>Paket di Kontrak &amp; SPJ</small><b>${tn}</b></div><div><small>Sudah SP2D</small><b style="color:var(--ok)">${ts}</b></div><div><small>Tidak bergerak &gt; 7 hari</small><b style="color:${tm?'var(--bad)':'inherit'}">${tm}</b></div></div>
+  <div class="kngrid">${rows.map(r=>{const a=r.a,pc=r.maju==null?null:Math.round(r.maju*100),col=pc==null?'#9aa7c2':pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025';return `<article class="kn"><div class="kn1"><div><b>${esc(a.nama)}</b><small>${a.peran==='pengelola'?'Pengelola':'Admin'} Kontrak &amp; SPJ</small></div><span class="knpc" style="--c:${col}">${pc==null?'–':pc+'%'}</span></div>
+   <div class="knrow"><span>Paket dipegang</span><b>${r.n}</b></div>
+   <div class="knst">${r.n?TH.filter(t=>r.c[t[0]]).map(t=>`<i style="flex:${r.c[t[0]]};background:${t[2]}" title="${t[1]}: ${r.c[t[0]]}"></i>`).join(''):'<i style="flex:1;background:#eef2f9"></i>'}</div>
+   <div class="knlg">${TH.map(t=>`<span><i style="background:${t[2]}"></i>${t[1]} <b>${r.c[t[0]]}</b></span>`).join('')}</div>
+   ${r.macet?`<div class="knrow"><span>Tidak bergerak &gt; 7 hari</span><b style="color:var(--bad)">${r.macet}</b></div>`:''}
+   <div class="knft">Aktivitas 7 hari: <b>${a.akt7}</b> · terakhir ${kinTgl(a.akt)} · masuk ${kinTgl(a.login)}</div></article>`}).join('')}</div>
+  <p class="note">Persentase = paket yang sudah lewat tahap draf (SPJ dibuat, SPP, SPM, atau SP2D). Data dari aplikasi Kontrak &amp; SPJ sesuai admin penanggung jawab paket.</p>`}
+ $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Progres pekerjaan tim teknis dan admin${S.kinAt?' · diperbarui '+new Date(S.kinAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}</p></div><button type="button" id="knRe">Muat ulang</button></div>${seg}${body}`;
+ $('#view').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kinTab=b.dataset.kt;render()});
+ $('#knRe').onclick=()=>muatKin(true);
+}
 function vDashC(){
  if(!S.spjR)scMuatSpj();
  const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),tot=S.K.filter(k=>k.sub.fsk).length,cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
