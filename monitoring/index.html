@@ -237,7 +237,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797752847';</script>
+<script>window.MON_BUILD='1797759477';</script>
 
 <script>
 {
@@ -736,6 +736,8 @@ function pasangScDet(id){
   await scSimpan(k,nd=>{nd.scm=(nd.scm||[]).filter((_,j)=>j!==+b.dataset.mx)},'hapus SCM')});
 }
 
+async function muatSpjT(){if(S.spjT||S.spjTL)return;S.spjTL=1;try{S.spjT=await rpc('mon_spj_tahap',{p_token:S.tok})||[]}catch(e){S.spjT=[]}S.spjTL=0;const a=document.activeElement;if(S.tab==='dash'&&!S.scDet&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
+const spjTh=x=>x.sp2d?'sp2d':x.spm?'spm':(x.spp||['diajukan','lanjut','cair'].includes(x.st))?'spp':['pdf','diperiksa'].includes(x.st)?'pdf':'draf';
 function vDashC(){
  if(!S.spjR)scMuatSpj();
  const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),tot=S.K.filter(k=>k.sub.fsk).length,cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
@@ -745,6 +747,7 @@ function vDashC(){
  const lp={upload:0,tayang:0,kontrak:0,belum:0};S.K.forEach(k=>['prc','fsk','pws'].forEach(j=>{if(!k.sub[j])return;const s=stp(k,j);if(s==='upload'||s==='tayang'||s==='kontrak')lp[s]++;else lp.belum++}));
  const vs={proses:0,revisi:0,acc:0};let vt=null;S.K.forEach(k=>{const v=D(k.id).ver||{};if(vs[v.status]!=null)vs[v.status]++;const pt=v.putaran||[],t=pt.length?pt[pt.length-1].tgl:null;if(t&&(!vt||t>vt.t))vt={k,t,n:pt.length,st:v.status}});
  const SVT={proses:'lagi asistensi',revisi:'revisi',acc:'sudah ACC'};
+ if(!S.spjT)muatSpjT();const pt={draf:0,pdf:0,spp:0,spm:0,sp2d:0},pm={prc:0,pws:0,fsk:0};(S.spjT||[]).forEach(x=>{const t=spjTh(x);pt[t]++;if(t==='sp2d'&&pm[x.mode]!=null)pm[x.mode]++});const nT=(S.spjT||[]).length;
  const att=L.filter(i=>!i.pho&&(i.st==='scm'||i.st==='warn')).sort((a,b)=>a.dev-b.dev).slice(0,5);
  const telat=L.filter(i=>!i.pho&&(!i.l||hari(i.l.tgl)>7)).length;
  const bx=(n,l,c,b)=>`<div class="dcb" style="--c:${c};--b:${b}"><b>${n}</b>${l}</div>`;
@@ -755,6 +758,7 @@ function vDashC(){
   <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b></div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
  <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">${lp.belum} sub-paket belum diproses di LPSE</p></section>
  <section class="card dcs"><h2 class="sch">Asistensi</h2><div class="dc3">${bx(vs.proses,'Asistensi','#8a5200','#fff3d6')}${bx(vs.revisi,'Revisi','#b3261e','#fde8e7')}${bx(vs.acc,'ACC','#0b7a43','#e3f6ea')}</div>${vt?`<p class="muted">Terbaru: <b style="color:var(--ink)">${esc(vt.k.nama)}</b> · ${esc(SVT[vt.st]||'asistensi')} ke-${vt.n} (${esc(tgl(vt.t))})</p>`:'<p class="muted">Belum ada asistensi tercatat.</p>'}</section>
+ <section class="card dcs"><h2 class="sch">Pembayaran (Kontrak &amp; SPJ)</h2><div class="dc3">${bx(S.spjT?pt.spp:'…','SPP','#a8520e','#fdeedd')}${bx(S.spjT?pt.spm:'…','SPM','#2f5fc4','#e6eeff')}${bx(S.spjT?pt.sp2d:'…','SP2D','#0b7a43','#e3f6ea')}</div><p class="muted">${S.spjT?`${nT} paket di Kontrak &amp; SPJ · ${pt.pdf} sudah ekspor PDF, belum diajukan${pt.sp2d?` · SP2D: ${[['prc','perencanaan'],['pws','pengawasan'],['fsk','fisik']].filter(([m])=>pm[m]).map(([m,l])=>pm[m]+' '+l).join(', ')}`:''}`:'Memuat data Kontrak &amp; SPJ…'}</p></section>
  <section class="card dcs"><h2 class="sch">Perlu perhatian</h2><div class="dcp">${att.map(i=>`<button type="button" data-scd="${i.k.id}"><i style="background:${SC_ST[i.st][1]}"></i><span><b>${esc(i.k.nama)}</b> — ${i.st==='scm'?`kritis ${scF(i.dev)}%${i.kl&&i.kl.per?', periode '+i.kl.per:''}`:`terlambat ${scF(i.dev)}%`}</span></button>`).join('')}${telat?`<div><i style="background:#1a56db"></i><span><b>${telat} paket fisik</b> belum lapor progress minggu ini</span></div>`:''}${!att.length&&!telat?'<p class="muted">Tidak ada yang perlu perhatian.</p>':''}</div></section>
  </aside><section class="dcr">${vDashSC('daftar')}</section></div>`;
 }
