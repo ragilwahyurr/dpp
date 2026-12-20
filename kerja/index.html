@@ -291,6 +291,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .mb{display:block;height:5px;border-radius:3px;background:var(--zone);margin-top:4px;overflow:hidden}.mb i{display:block;height:100%;background:var(--acc)}
 .tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--zone);color:var(--navy)}.tg.ok{background:#e6f6ec;color:#0b6b3c}.tg.bad{background:#fdecea;color:#b3261e}
 .kak{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}.kak li{background:var(--bg,#f5f7fb);border-radius:10px;padding:8px 12px}
+.rmcek{margin-top:10px}.rmok{margin:0;padding:8px 12px;border-radius:10px;background:#e6f4ea;color:#14532d;font-size:13.5px;font-weight:600}.rmb{padding:10px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f3d27a;font-size:13.5px}.rmb>b{display:block;color:#6b4e00;margin-bottom:4px}.rmb p{margin:6px 0}.rmb p span{display:block;font-weight:700;color:var(--navy)}.rmb i{font-style:normal;font-weight:600}
 .sbuv{display:block;font-weight:600}.sbub{margin-top:6px;min-height:34px;padding:0 12px;font-size:13px;border-radius:9px;background:#fff;color:var(--navy);border:1px solid #c6d0e6;font-weight:700}.sbuf{display:grid;gap:8px;margin-top:2px}.sbuf textarea{width:100%;box-sizing:border-box;min-height:96px;font:inherit;font-size:14px;font-weight:500;padding:10px 12px;border:1px solid #c6d0e6;border-radius:10px;resize:vertical}.sbuf .ac{display:flex;flex-wrap:wrap;gap:6px}.sbuf .ac button{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:9px}
 .kv2 dt.sbudt{grid-column:1/-1;margin-top:4px}.kv2 dd.sbudd{grid-column:1/-1}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
 .svs{font-size:12.5px;font-weight:500;color:var(--mute)}
@@ -345,7 +346,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tmi p{margin:8px 0;font-size:14.5px}.tmr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
 .tms{display:block;color:var(--ok);font-weight:700;margin-top:6px}.tma{display:flex;gap:10px;align-items:center;margin-top:8px}.tmok{min-height:38px;font-size:13.5px;background:#e3f6ea;border-color:#9fd8b5;color:#0b7a43}
 .tp .sub2{grid-template-columns:repeat(3,1fr)}@media(max-width:520px){.tp .sub2 button{font-size:12.5px;padding:0 4px;line-height:1.2}}
-</style></head><body><script src="../meja/kembali.js?v=3"></script>
+</style></head><body><script src="../meja/kembali.js?v=3"></script><script src="rumus.js?v=1"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -784,6 +785,14 @@ const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jab
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
 function ringH(r,j){const kv=(l,v)=>`<dt>${l}</dt><dd>${kos(v)?'<span class="kos">Belum ada</span>':esc(v)}</dd>`;
  return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
+function cekRumus(k,r){const el=$('#rmCek');if(!el||!window.DppRumus)return;
+ if(!S.rmT){if(!S.rmL){S.rmL=1;rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:'fisik'}).then(x=>{S.rmT=x||{};S.rmL=0;const r2=$('#rmCek');if(r2&&S.rmR)cekRumus(S.rmR[0],S.rmR[1])}).catch(()=>{S.rmL=0})}S.rmR=[k,r];el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
+ if(!S.rmT.data){el.innerHTML='';return}
+ const h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},S.rmT.data),v=h.nilai,sb=h.sumber;
+ const sama=(a,b)=>String(a??'').replace(/\s+/g,' ').trim().toLowerCase()===String(b??'').replace(/\s+/g,' ').trim().toLowerCase();
+ const L=[['Kode RUP',v.rup,r.rup,sb.rup],['MAK',v.mak,r.mak,sb.mak],['Lokasi',v.lokasi,r.lokasi,sb.lokasi],['SBU',v.sbu,r.sbu,sb.sbu]];
+ const beda=L.filter(x=>!sama(x[1],x[2]));
+ el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(x[1]||'(kosong)')}</i> <small>(${esc(x[3])})</small><br>Sheet: <i>${esc(x[2]||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda SBU wajar bila SBU diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (RUP, MAK, lokasi, SBU). Masa pemeliharaan: ${esc(v.pemeliharaan)}</p>`}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini (sesuai sheet paket pl).':'Paket ini tidak punya sub pengadaan di PROGRESS.'}</p><button class="pri" id="pk1">Pilih paket LPSE saya</button></div>`;$('#pk1').onclick=bukaPilih;return}
@@ -813,7 +822,7 @@ function vLpse(k){
  const urH=j==='fsk'?`<section class="card"><h2>Uraian pekerjaan &amp; peralatan<span class="r svs" data-sv3></span></h2><p class="note" style="margin:0 0 6px">Uraian singkat pekerjaan (${UL.length} / ${mx})</p><ol class="ur" id="lUr">${(UL.length?UL:['']).map((x,i)=>`<li><input class="in" list="dlUr" data-ur value="${esc(x)}" placeholder="Uraian pekerjaan ${i+1}"><button type="button" class="x" data-urx aria-label="Hapus">✕</button></li>`).join('')}</ol><datalist id="dlUr">${(E.opsiUraian||[]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist>${UL.length<mx?'<button type="button" class="tamb" id="lUrAdd">+ Tambah uraian</button>':''}
   <p class="note" style="margin:12px 0 6px">Peralatan</p><div class="grid">${Array.from({length:ma},(_,i)=>{const v=(r.alat||[])[i]||'',op=(E.opsiAlat||[]).slice();if(v&&!op.includes(v))op.unshift(v);return `<label class="f"><span>Jenis alat ${i+1}</span><select data-al><option value="">—</option>${op.map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`}).join('')}</div></section>`:'';
  $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc">
- <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul></section>
+ <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl>${j==='fsk'?'<div id="rmCek" class="rmcek"></div>':''}<p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul></section>
  ${urH}</div><div class="lpc">
  <section class="card"><h2>Isian Data<span class="r svs" data-sv1></span></h2><div class="grid">${isian}</div></section>
  <section class="card"><h2>Data kontrak &amp; personil<span class="r svs" data-sv2></span></h2><div class="grid">${kon}</div></section>
@@ -866,6 +875,7 @@ function pasangLpse(k){
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
  pasangHubung();
  if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
+ {const s0=dpp(m),p1=s0.D?cariPk(s0.D,k):null,r1=p1&&s0.DC[nm2(p1.n)];if(j==='fsk'&&r1)cekRumus(k,r1)}
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel);s.textContent=teks||'Menyimpan…';
