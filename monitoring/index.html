@@ -117,6 +117,11 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .knft{font-size:12.5px;color:var(--mute);border-top:1px solid #eef2f9;padding-top:8px;margin-top:2px}.knft b{color:var(--ink)}
 .knst{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px}.knlg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mute)}.knlg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.knlg b{color:var(--ink)}
 @media(max-width:560px){.knsum{grid-template-columns:1fr}}
+.knseg{margin-bottom:0!important;min-width:260px}.knsec{padding:20px 24px!important;margin-bottom:16px}.knh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}.knbig{font-size:18px;color:var(--ink)}
+.knr{display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(120px,3fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2f9}.knr:last-of-type{border-bottom:0}
+.knn b{display:block;font-size:15px}.knn small{color:var(--mute);font-size:12.5px}.knb{height:10px;background:#eef2f9;border-radius:6px;overflow:hidden}.knb i{display:block;height:100%;border-radius:6px}.knv{text-align:right;font-size:15px}.knc{justify-self:end;text-align:right}
+.knch{display:inline-block;background:var(--b);color:var(--c);border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}.knt{font-size:12.5px}.knnote{margin:12px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.knr{grid-template-columns:1fr auto;gap:6px 12px}.knb{grid-column:1/-1;order:3}.knv{order:2}.knc{grid-column:1/-1;justify-self:start;order:4}}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -245,7 +250,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797775161';</script>
+<script>window.MON_BUILD='1797776870';</script>
 
 <script>
 {
@@ -752,41 +757,32 @@ const kinTgl=t=>{if(!t)return 'belum pernah';const h=Math.floor((Date.now()-Date
 const kinNm=s=>String(s||'').toLowerCase().replace(/,.*$/,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 function vKinerja(){
  if(!S.kin||S.kinAt&&Date.now()-S.kinAt>120000)muatKin(!!S.kin);
- const sub=S.kinTab||'tim',K=S.kin;
- const seg=`<div class="knseg" role="tablist"><button type="button" role="tab" data-kt="tim" aria-selected="${sub==='tim'}">Kinerja tim teknis</button><button type="button" role="tab" data-kt="admin" aria-selected="${sub==='admin'}">Kinerja admin</button></div>`;
+ const sub=S.kinTab||'tim',K=S.kin,now=new Date(),d0=new Date(now-6*864e5),fm=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+ const seg=`<div class="knseg" role="tablist"><button type="button" role="tab" data-kt="tim" aria-selected="${sub==='tim'}">Tim teknis</button><button type="button" role="tab" data-kt="admin" aria-selected="${sub==='admin'}">Admin</button></div>`;
+ const chip=(t,c,b)=>`<span class="knch" style="--c:${c};--b:${b}">${t}</span>`;
+ const row=(nm,sub2,pc,col,a,b,ch)=>`<div class="knr"><div class="knn"><b>${esc(nm)}</b><small>${sub2}</small></div><div class="knb"><i style="width:${Math.max(0,Math.min(100,pc))}%;background:${col}"></i></div><b class="knv">${a}/${b}</b><div class="knc">${ch}</div></div>`;
+ const warna=p=>p>=80?'#0f9d58':p>=50?'#c76a00':'#d93025';
  let body='';
  if(!K)body='<div class="card muted">Memuat data kinerja…</div>';
  else if(sub==='tim'){
-  const L=S.K.filter(k=>k.sub.fsk&&(typeof kontrakSpj==='function'?kontrakSpj(k):tahap(k)==='lak'||tahap(k)==='pho'));
-  const rows=(K.tim||[]).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||(kinNm(pj(k))&&nn.startsWith(kinNm(pj(k))))||prog(k).some(x=>kinNm(x.oleh)===nn)),jalan=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),
-    lap=jalan.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length,telat=jalan.filter(k=>{const l=lastProg(k);return l&&(+l.realisasi-+l.rencana)<0}).length,pho=P.length-jalan.length;
-    return {u,P,jalan,lap,telat,pho,skor:jalan.length?lap/jalan.length:null}});
-  rows.sort((a,b)=>(b.P.length-a.P.length)||String(a.u.nama).localeCompare(b.u.nama));
-  const tj=rows.reduce((a,r)=>a+r.jalan.length,0),tl=rows.reduce((a,r)=>a+r.lap,0);
-  body=`<div class="knsum"><div><small>Paket berjalan yang ditangani</small><b>${tj}</b></div><div><small>Lapor progress ≤ 7 hari</small><b style="color:${tj&&tl/tj<.7?'var(--bad)':'var(--ok)'}">${tl} / ${tj}</b></div><div><small>Aktivitas 30 hari</small><b>${(K.tim||[]).reduce((a,u)=>a+u.prg30+u.ver30+u.lpse30+u.pcm30,0)}</b></div></div>
-  <div class="kngrid">${rows.map(r=>{const u=r.u,pc=r.skor==null?null:Math.round(r.skor*100),c=pc==null?'#9aa7c2':pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025';return `<article class="kn"><div class="kn1"><div><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></div><span class="knpc" style="--c:${c}">${pc==null?'–':pc+'%'}</span></div>
-   <div class="knrow"><span>Paket yang ditangani</span><b>${r.P.length}${r.pho?` <small class="muted">· ${r.pho} PHO</small>`:''}</b></div>
-   <div class="knrow"><span>Lapor progress minggu ini</span><b>${r.lap} / ${r.jalan.length}</b></div><div class="scab"><i style="width:${pc||0}%;background:${c}"></i></div>
-   ${r.telat?`<div class="knrow"><span>Paket terlambat</span><b style="color:var(--bad)">${r.telat}</b></div>`:''}
-   <div class="knact"><span>Progress <b>${u.prg30}</b></span><span>Asistensi <b>${u.ver30}</b></span><span>LPSE <b>${u.lpse30}</b></span><span>PCM/IPP <b>${u.pcm30}</b></span></div>
-   <div class="knft">Terakhir mengisi: <b>${kinTgl(u.akt)}</b> · masuk ${kinTgl(u.login)}</div></article>`}).join('')}</div>
-  <p class="note">Persentase = paket berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Paket yang ditangani = paket fisik berkontrak yang progress-nya pernah diisi oleh orang tersebut. Angka aktivitas = jumlah simpanan 30 hari terakhir.</p>`}
+  const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));
+  const R=(K.tim||[]).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}}).filter(r=>r.P.length);
+  R.sort((a,b)=>(b.J.length?b.lap/b.J.length:2)-(a.J.length?a.lap/a.J.length:2)||b.J.length-a.J.length);
+  const tj=R.reduce((s,r)=>s+r.J.length,0),tl=R.reduce((s,r)=>s+r.lap,0);
+  const lain=(K.tim||[]).filter(u=>u.ver7).map(u=>esc(u.nama.split(',')[0])+' '+u.ver7),lp=(K.tim||[]).filter(u=>u.lpse7).map(u=>esc(u.nama.split(',')[0])+' '+u.lpse7);
+  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Tim teknis · laporan progress minggu ini</h2><span class="muted"><b class="knbig">${tl}</b> dari ${tj} paket dilaporkan</span></div>
+  ${R.length?R.map(r=>{const n=r.J.length,pc=n?r.lap/n*100:100,bl=n-r.lap,ph=r.P.length-n;return row(r.u.nama.split(',')[0],`${r.P.length} paket${ph?' · '+ph+' PHO':''}`,pc,n?warna(pc):'#0f9d58',r.lap,n,!n?chip('Semua PHO','#0b7a43','#e3f6ea'):bl?chip(bl+' belum',pc>=50?'#8a5200':'#b3261e',pc>=50?'#fff3d6':'#fde8e7'):chip('Tuntas','#0b7a43','#e3f6ea'))}).join(''):'<p class="muted">Belum ada progress paket berkontrak yang diisi.</p>'}
+  <p class="knnote">${lain.length?'Asistensi minggu ini: '+lain.join(' · '):'Belum ada asistensi minggu ini'}${lp.length?' &nbsp;|&nbsp; LPSE: '+lp.join(' · ')+' isian':''}</p></section>`}
  else{
-  const TH=[['draf','Draf','#9fb0d4'],['pdf','SPJ (PDF)','#f5b800'],['spp','SPP','#e07a1f'],['spm','SPM','#5b8def'],['sp2d','SP2D','#0f9d58']];
-  const rows=(K.admin||[]).map(a=>{const c={draf:0,pdf:0,spp:0,spm:0,sp2d:0};let macet=0;(a.paket||[]).forEach(p=>{const t=spjTh(p);c[t]++;if(t!=='sp2d'&&p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});const n=(a.paket||[]).length;return {a,c,n,macet,maju:n?(n-c.draf)/n:null}});
-  rows.sort((x,y)=>(y.n-x.n)||String(x.a.nama).localeCompare(y.a.nama));
-  const tn=rows.reduce((s,r)=>s+r.n,0),ts=rows.reduce((s,r)=>s+r.c.sp2d,0),tm=rows.reduce((s,r)=>s+r.macet,0);
-  body=`<div class="knsum"><div><small>Paket di Kontrak &amp; SPJ</small><b>${tn}</b></div><div><small>Sudah SP2D</small><b style="color:var(--ok)">${ts}</b></div><div><small>Tidak bergerak &gt; 7 hari</small><b style="color:${tm?'var(--bad)':'inherit'}">${tm}</b></div></div>
-  <div class="kngrid">${rows.map(r=>{const a=r.a,pc=r.maju==null?null:Math.round(r.maju*100),col=pc==null?'#9aa7c2':pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025';return `<article class="kn"><div class="kn1"><div><b>${esc(a.nama)}</b><small>${a.peran==='pengelola'?'Pengelola':'Admin'} Kontrak &amp; SPJ</small></div><span class="knpc" style="--c:${col}">${pc==null?'–':pc+'%'}</span></div>
-   <div class="knrow"><span>Paket dipegang</span><b>${r.n}</b></div>
-   <div class="knst">${r.n?TH.filter(t=>r.c[t[0]]).map(t=>`<i style="flex:${r.c[t[0]]};background:${t[2]}" title="${t[1]}: ${r.c[t[0]]}"></i>`).join(''):'<i style="flex:1;background:#eef2f9"></i>'}</div>
-   <div class="knlg">${TH.map(t=>`<span><i style="background:${t[2]}"></i>${t[1]} <b>${r.c[t[0]]}</b></span>`).join('')}</div>
-   ${r.macet?`<div class="knrow"><span>Tidak bergerak &gt; 7 hari</span><b style="color:var(--bad)">${r.macet}</b></div>`:''}
-   <div class="knft">Aktivitas 7 hari: <b>${a.akt7}</b> · terakhir ${kinTgl(a.akt)} · masuk ${kinTgl(a.login)}</div></article>`}).join('')}</div>
-  <p class="note">Persentase = paket yang sudah lewat tahap draf (SPJ dibuat, SPP, SPM, atau SP2D). Data dari aplikasi Kontrak &amp; SPJ sesuai admin penanggung jawab paket.</p>`}
- $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Progres pekerjaan tim teknis dan admin${S.kinAt?' · diperbarui '+new Date(S.kinAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}</p></div><button type="button" id="knRe">Muat ulang</button></div>${seg}${body}`;
+  const A=(K.admin||[]).filter(a=>a.peran==='admin');
+  const R=A.map(a=>{const P=a.paket||[];let maju=0,macet=0,sp2d=0;P.forEach(p=>{const t=spjTh(p);if(t!=='draf')maju++;if(t==='sp2d')sp2d++;else if(p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});return {a,n:P.length,maju,macet,sp2d}});
+  const ada=R.filter(r=>r.n).sort((x,y)=>(y.maju/y.n)-(x.maju/x.n)||y.n-x.n),kosong=R.filter(r=>!r.n);
+  const tn=ada.reduce((s,r)=>s+r.n,0),tm=ada.reduce((s,r)=>s+r.maju,0);
+  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Admin Kontrak &amp; SPJ · paket yang sudah maju</h2><span class="muted"><b class="knbig">${tm}</b> dari ${tn} paket lewat tahap draf</span></div>
+  ${ada.map(r=>{const pc=r.maju/r.n*100;return row(r.a.nama,`${r.n} paket${r.sp2d?' · '+r.sp2d+' SP2D':''}`,pc,warna(pc),r.maju,r.n,r.macet?chip(r.macet+' macet','#b3261e','#fde8e7'):`<span class="muted knt">aktif ${kinTgl(r.a.akt)}</span>`)}).join('')||'<p class="muted">Belum ada paket di Kontrak &amp; SPJ.</p>'}
+  <p class="knnote">${kosong.length?'Belum memegang paket: '+kosong.map(r=>esc(r.a.nama)).join(', ')+' · ':''}Macet = tidak ada perubahan &gt; 7 hari</p></section>`}
+ $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Minggu ini · ${fm(d0)}–${fm(now)} ${now.getFullYear()}</p></div>${seg}</div>${body}`;
  $('#view').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kinTab=b.dataset.kt;render()});
- $('#knRe').onclick=()=>muatKin(true);
 }
 function vDashC(){
  if(!S.spjR)scMuatSpj();
