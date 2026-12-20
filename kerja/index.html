@@ -586,7 +586,7 @@ let FM='',FK='';
 
 function bukaPilih(){$('#pkov').hidden=false;$('#pkq').value='';isiPilih();setTimeout(()=>$('#pkq').focus(),50)}
 function isiPilih(){
- const mode=S.tab==='lpse'?'lpse':S.tab==='ver'?'semua':'pj',prg=S.tab==='prog',f=$('#pkf');if(prg&&!S.spjK&&S.tok&&!S.spjL)muatSpj().then(()=>{if(!$('#pkov').hidden)isiPilih()});
+ const mode=S.tab==='lpse'?'lpse':S.tab==='ver'?'semua':'pj',prg=S.tab==='prog'||S.tab==='pcm',f=$('#pkf');if(prg&&!S.spjK&&S.tok&&!S.spjL)muatSpj().then(()=>{if(!$('#pkov').hidden)isiPilih()});
  f.hidden=mode==='semua'||(mode==='lpse'&&S.me.peran!=='pengelola');$('#pkfil').classList.toggle('dua',f.hidden);
  const saya=mode==='lpse'?!S.lpAll:S.mine;
  f.innerHTML=`<option value="1" ${saya?'selected':''}>Milik saya</option><option value="0" ${saya?'':'selected'}>Semua</option>`;
@@ -1143,7 +1143,7 @@ function terbilang(n){n=Math.floor(Math.abs(+n||0));const a=['','satu','dua','ti
  const f=x=>x<12?a[x]:x<20?f(x-10)+' belas':x<100?f(Math.floor(x/10))+' puluh '+f(x%10):x<200?'seratus '+f(x-100):x<1000?f(Math.floor(x/100))+' ratus '+f(x%100):x<2000?'seribu '+f(x-1000):x<1e6?f(Math.floor(x/1000))+' ribu '+f(x%1000):x<1e9?f(Math.floor(x/1e6))+' juta '+f(x%1e6):x<1e12?f(Math.floor(x/1e9))+' miliar '+f(x%1e9):f(Math.floor(x/1e12))+' triliun '+f(x%1e12);
  const t=f(n).replace(/\s+/g,' ').trim();return t?t.charAt(0).toUpperCase()+t.slice(1)+' rupiah':'Nol rupiah'}
 const bolehPcm=()=>S.me&&(S.me.peran==='pengelola'||(S.me.menu||[]).includes('pcm'));
-const pcmPaket=()=>S.K.filter(k=>k.sub.fsk&&/tender|seleksi/i.test(k.sub.fsk.metode||''));
+const pcmPaket=()=>S.K.filter(k=>k.sub.fsk&&/tender|seleksi/i.test(k.sub.fsk.metode||'')&&kontrakSpj(k));
 const PCMD=k=>D(k.id).pcm||{};
 const spjOf=(k,m)=>(S.spjK||{})[m+'|'+norm(k.nama)]||{};
 async function muatSpj(){if(S.spjK||S.spjL)return;S.spjL=1;try{const r=await rpc('mon_spj_kontrak',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[x.mode+'|'+norm(x.nama)]=x});S.spjK=o}catch(e){S.spjK={}}S.spjL=0;if(S.tab==='pcm')vPcm();else{const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}}
@@ -1179,7 +1179,7 @@ function vPcm(){
  if(!bolehPcm()){$('#view').innerHTML='<div class="card empty">Menu ini tidak tersedia untuk akun Anda.</div>';return}
  muatSpj();
  const k=S.pcmId&&S.K.find(x=>x.id===S.pcmId);
- if(!k)return vPcmDaftar();
+ if(!k||!kontrakSpj(k))return vPcmDaftar();
  const P=PCMD(k),L=P.ipp||[],sub=S.pcmSub||'pcm';
  const head=`<button type="button" class="lnk2" id="pcmBack"><span style="font-size:22px;line-height:1">‹</span> Kembali ke daftar paket tender</button><div class="card pcmh"><b>${esc(k.nama)}</b><span>${esc(penyedia(k,'fsk')||'Penyedia belum tercatat')} · Kontrak ${k.sub.fsk.nilai?rp(k.sub.fsk.nilai):'–'}</span></div>
  <div class="sub2"><button type="button" data-ps="pcm" aria-pressed="${sub==='pcm'}">BA PCM ${P.pcm?'✓':''}</button><button type="button" data-ps="ipp" aria-pressed="${sub==='ipp'}">Izin Pelaksanaan (${L.length})</button></div>`;
@@ -1192,10 +1192,10 @@ function vPcmDaftar(){
  const n1=L.filter(k=>st(k).pcm).length,n2=L.filter(k=>st(k).ipp).length;
  let R=L.filter(k=>{const s=st(k);return(!f||(f==='belum'&&!s.pcm)||(f==='pcm'&&s.pcm)||(f==='ipp'&&s.ipp))&&(!q||k.nama.toLowerCase().includes(q))});
  const kp=(v,l,c,fv)=>`<button type="button" class="rk1" data-pf2="${fv}" style="--c:${c}" aria-pressed="${f===fv}"><b>${v}</b><span>${l}</span></button>`;
- $('#view').innerHTML=`<section class="card rbox"><h2>PCM &amp; Izin Pelaksanaan<span class="r muted">${L.length} paket fisik tender</span></h2>
+ $('#view').innerHTML=`<section class="card rbox"><h2>PCM &amp; Izin Pelaksanaan<span class="r muted">${S.spjK?L.length+' paket tender berkontrak di Kontrak &amp; SPJ':'memuat data kontrak…'}</span></h2>
  <div class="rkpi" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kp(L.length,'Semua','#223468','')}${kp(L.length-n1,'Belum PCM','#9fb0d4','belum')}${kp(n1,'Sudah PCM','#fcb717','pcm')}${kp(n2,'Sudah IPP','#0f9d58','ipp')}</div>
  <input class="in" id="pcmQ" placeholder="Cari nama paket…" value="${esc(S.pcmQ||'')}" style="margin:10px 0">
- <div class="rlist pcml">${R.map(k=>{const P=PCMD(k),I=P.ipp||[],li=I[I.length-1];return `<button type="button" class="rrow" data-pk="${k.id}"><span class="rnm"><b>${esc(k.nama)}</b><small>${esc(penyedia(k,'fsk')||'Belum kontrak')}${P.pcm?' · PCM '+tglP(P.pcm.tgl):''}${li?' · IPP terakhir '+tglP(li.tgl):''}</small></span><span class="rr">${P.pcm?'<span class="rchip" style="--c:#fcb717">PCM ✓</span>':'<span class="rchip" style="--c:#9fb0d4">Belum PCM</span>'}${I.length?`<span class="rchip" style="--c:#0f9d58">IPP ✓${I.length>1?' ('+I.length+')':''}</span>`:'<span class="rchip" style="--c:#9fb0d4">Belum IPP</span>'}</span></button>`}).join('')||'<p class="muted">Tidak ada paket.</p>'}</div></section>`;
+ <div class="rlist pcml">${!R.length?`<p class="empty">${!S.spjK?'Memuat data kontrak dari Kontrak &amp; SPJ…':L.length?'Tidak ada paket yang cocok.':'Belum ada paket tender yang berkontrak di Kontrak &amp; SPJ.'}</p>`:''}${R.map(k=>{const P=PCMD(k),I=P.ipp||[],li=I[I.length-1];return `<button type="button" class="rrow" data-pk="${k.id}"><span class="rnm"><b>${esc(k.nama)}</b><small>${esc(penyedia(k,'fsk')||'Belum kontrak')}${P.pcm?' · PCM '+tglP(P.pcm.tgl):''}${li?' · IPP terakhir '+tglP(li.tgl):''}</small></span><span class="rr">${P.pcm?'<span class="rchip" style="--c:#fcb717">PCM ✓</span>':'<span class="rchip" style="--c:#9fb0d4">Belum PCM</span>'}${I.length?`<span class="rchip" style="--c:#0f9d58">IPP ✓${I.length>1?' ('+I.length+')':''}</span>`:'<span class="rchip" style="--c:#9fb0d4">Belum IPP</span>'}</span></button>`}).join('')||'<p class="muted">Tidak ada paket.</p>'}</div></section>`;
  $('#view').querySelectorAll('[data-pf2]').forEach(b=>b.onclick=()=>{S.pcmF=b.dataset.pf2;vPcmDaftar()});
  const qi=$('#pcmQ');qi.oninput=()=>{S.pcmQ=qi.value;const p=qi.selectionStart;vPcmDaftar();const z=$('#pcmQ');z.focus();z.setSelectionRange(p,p)};
  $('#view').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{S.pcmId=b.dataset.pk;S.pcmSub='pcm';S.pcmD=null;S.ippD=null;S.ippI=null;vPcm();scrollTo(0,0)});
