@@ -108,6 +108,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .dcs{padding:16px 18px;margin:0!important}.dcs p{margin:10px 0 0;font-size:13px}.dc3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.dcb{background:var(--b);color:var(--c);border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px}.dcb b{display:block;font-size:20px}
 .dcp{display:grid;gap:6px;margin-top:6px}.dcp>button,.dcp>div{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:none;padding:6px 0;min-height:0;height:auto;font-weight:400;font-size:13.5px;line-height:1.35}.dcp>button:hover{color:#1a56db}.dcp i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px}
 .scbox{grid-template-columns:1fr 1.25fr 1fr!important}.scmp{display:block;font-style:normal;font-size:12px;color:var(--mute)}@media(max-width:420px){.scbox{gap:6px!important;padding:10px!important}.scbox b{font-size:13.5px!important}}
+.dckt{display:flex;align-items:baseline;gap:6px;margin-top:6px}.dckt b{font:800 22px/1.2 Inter,sans-serif}.dckt span{font-size:13.5px;opacity:.85}.dcks{font-size:12.5px;opacity:.9;margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid #ffffff26}.dcks em{font-style:normal;font-weight:800;color:#f5b800}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -236,7 +237,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797751447';</script>
+<script>window.MON_BUILD='1797752237';</script>
 
 <script>
 {
@@ -737,7 +738,7 @@ function pasangScDet(id){
 
 function vDashC(){
  if(!S.spjR)scMuatSpj();
- const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
+ const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),tot=S.K.filter(k=>k.sub.fsk).length,cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
  const nil=L.reduce((a,i)=>a+i.nilai,0),w=L.filter(i=>i.real!=null),ws=w.reduce((a,i)=>a+(i.nilai||1),0),avgR=ws?w.reduce((a,i)=>a+i.real*(i.nilai||1),0)/ws:null;
  const wr=L.filter(i=>i.ren!=null),wrs=wr.reduce((a,i)=>a+(i.nilai||1),0),avgP=wrs?wr.reduce((a,i)=>a+i.ren*(i.nilai||1),0)/wrs:null;
  const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
@@ -749,7 +750,7 @@ function vDashC(){
  const bx=(n,l,c,b)=>`<div class="dcb" style="--c:${c};--b:${b}"><b>${n}</b>${l}</div>`;
  const pct=v=>v!=null?scF(v)+'%':'–';
  return `<div class="dcw"><aside class="dcl">
- <section class="dck"><small>KONSTRUKSI FISIK · ${L.length} PAKET</small><div class="dck1"><b>${pct(avgR)}</b><span>rencana ${pct(avgP)}</span></div>
+ <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak'):'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><b>${pct(avgR)}</b><span>rencana ${pct(avgP)}</span></div>
   <div class="dckb"><u style="width:${Math.min(100,avgP||0)}%"></u><i style="width:${Math.min(100,avgR||0)}%"></i></div>
   <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b></div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
  <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">${lp.belum} sub-paket belum diproses di LPSE</p></section>
