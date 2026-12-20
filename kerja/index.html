@@ -559,7 +559,7 @@ function pasangAs(){const w=$('#asWrap');if(!S.asliPeng()){w&&(w.hidden=true);re
  sel.onchange=()=>{ls.set('kj_as',sel.value);S.me=S.meAsli;S.pcmId=null;S.cur=null;terapkanAs();setelahAs()};
  const o=$('#asOff');o&&(o.onclick=()=>{ls.set('kj_as','');S.me=S.meAsli;S.cur=null;terapkanAs();setelahAs()})}
 function setelahAs(){const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
- $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=(S.me.menu||[]).includes('dash'));
+ $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=false);
  if(!S.K.some(milikSaya))S.mine=false;else S.mine=true;
  if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p></div>`;return}
  $('#tabs').hidden=false;if(!bolehTab(S.tab))S.tab=tabOk()[0][0];tabs();render();scrollTo(0,0)}
@@ -569,7 +569,7 @@ async function mulai(){
  await gStatus();
  $('#who').hidden=false;$('#tabs').hidden=false;
  const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
- $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=(S.me.menu||[]).includes('dash'));
+ $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=false);
  $('#sync').textContent='Tersinkron '+wkt(S.last);
  if(!cur())S.cur=null;
  if(!S.K.some(milikSaya))S.mine=false;
@@ -643,7 +643,7 @@ function render(){
  const k=cur();tabs();
  if(S.tab==='prog'&&k&&!k.sub.fsk&&tabOk().length>1)S.tab=tabOk().find(t=>t[0]!=='prog')[0];
  $('#cekwrap').hidden=!(S.tab==='cek'&&k);
- if(S.tab==='ring'){((S.me.menu||[]).includes('dash')?vMonFrame:vRingAkun)();return}
+ if(S.tab==='ring'){vRingAkun();return}
  if(S.tab==='pcm'){vPcm();return}
  if(!k){$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Pilih paket yang akan dikerjakan</p><p style="margin:0 0 14px">Semua isian (DPP, LPSE, asistensi, verifikasi, progress, PHO) tersimpan per paket dan langsung tampil di Monitoring.</p><button class="pri" id="pk0">Pilih paket</button></div>`;$('#pk0').onclick=bukaPilih;return}
  S.openAt=(S.DB[k.id]||{}).at||null;
@@ -670,18 +670,18 @@ function vMonFrame(){
  if(!S.frR){S.frR=1;addEventListener('resize',()=>{const g=$('#monFr');g&&(g.style.height=Math.max(420,innerHeight-Math.max(g.getBoundingClientRect().top,0)-4)+'px')})}
 }
 function vRingAkun(){
- const me=S.me.nama,blok=[];
+ const me=S.me.nama,blok=[],lihat=x=>bolehTab(x)||(S.me.menu||[]).includes('dash');
  const chip=(t,c)=>`<span class="rchip" style="--c:${c}">${esc(t)}</span>`;
  const kotak=(arr)=>`<div class="rkpi" style="grid-template-columns:repeat(${arr.length},minmax(0,1fr))">${arr.map(([n,l,c,f])=>`<button type="button" class="rk1" data-rf="${f||''}" style="--c:${c}"><b>${n}</b><span>${esc(l)}</span></button>`).join('')}</div>`;
  const baris=(k,tab,kanan,sub)=>`<button type="button" class="rrow" data-rk="${k.id}" data-rt="${tab}"><span class="rnm"><b>${esc(k.nama)}</b>${sub?`<small>${sub}</small>`:''}</span><span class="rr">${kanan}</span></button>`;
- if(bolehTab('lpse')){
+ if(lihat('lpse')){
   const L=[];S.K.forEach(k=>subLpse(k).forEach(j=>L.push([k,j,stp(k,j)||''])));
   const c=s=>L.filter(x=>x[2]===s).length,blm=L.filter(x=>x[2]!=='kontrak');
   const col={'':'#9fb0d4',upload:'#fcb717',tayang:'#e07a1f',kontrak:'#0f9d58',gagal:'#d93025'};
   blok.push(['lpse','LPSE',`<section class="card rbox"><h2>LPSE<span class="r muted">${L.length} paket${lpSemua()?'':' sebagai pejabat pengadaan'}</span></h2>
   ${kotak([[c(''),'Belum','#9fb0d4'],[c('upload'),'Upload paket','#fcb717'],[c('tayang'),'Tayang','#e07a1f'],[c('kontrak'),'Kontrak','#0f9d58']])}
   ${blm.length?`<div class="rlist">${blm.slice(0,8).map(([k,j,s])=>baris(k,'lpse',chip(SPL[s]||'Belum',col[s]||'#9fb0d4'),JENIS[j])).join('')}</div>${blm.length>8?`<p class="note">dan ${blm.length-8} paket lain</p>`:''}`:'<p class="muted">Semua paket sudah kontrak.</p>'}</section>`,blm.length])}
- if(bolehTab('ver')){
+ if(lihat('ver')){
   const L=S.K.filter(k=>k.sub.prc),st=k=>vs((D(k.id).ver||{}).status);
   const on=L.filter(k=>st(k)==='proses'),acc=L.filter(k=>st(k)==='acc');
   const mine=on.filter(k=>{const v=D(k.id).ver||{};return (v.putaran||[]).some(p=>p.oleh===me)});
@@ -689,7 +689,7 @@ function vRingAkun(){
   ${kotak([[L.length-on.length-acc.length,'Belum maju','#9fb0d4'],[on.length,'Lagi asistensi','#fcb717'],[acc.length,'Sudah ACC','#0f9d58']])}
   ${on.length?`<div class="rlist">${on.slice(0,8).map(k=>{const v=D(k.id).ver||{},pt=v.putaran||[],l=pt[pt.length-1];return baris(k,'ver',chip(pt.length+'×','#fcb717'),esc([v.orang,l?'terakhir '+tgl(l.tgl):''].filter(Boolean).join(' · ')))}).join('')}</div>`:'<p class="muted">Tidak ada paket yang sedang asistensi.</p>'}
   ${mine.length?`<p class="note">${mine.length} di antaranya pernah Anda asistensi.</p>`:''}</section>`,on.length])}
- if(bolehTab('prog')){
+ if(lihat('prog')){
   let P=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));const pjSaya=P.filter(k=>pj(k)===me);const pakaiSaya=pjSaya.length&&!S.rkAll;if(pakaiSaya)P=pjSaya;
   const rowP=k=>{const e=prog(k),l=e[e.length-1],ph=(D(k.id).prg||{}).pho||{},re=l?+l.realisasi:null,dv=l&&pct(l.rencana)!=null?re-+l.rencana:null;
    const tag=ph.ok?'<span class="tg ok">PHO</span>':!l?'<span class="tg">Belum isi</span>':dv!=null&&dv<-10?'<span class="tg bad">Kritis</span>':dv!=null&&dv<0?'<span class="tg bad">Terlambat</span>':'<span class="tg">Berjalan</span>';
