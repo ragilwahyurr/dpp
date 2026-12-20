@@ -1,10 +1,12 @@
-/* Jalan kembali ke Meja Kerja dari tiap aplikasi. Hanya aktif bila pengguna masuk lewat Meja Kerja.
+/* Jalan kembali ke Meja Kerja dari tiap aplikasi. Tombol Keluar selalu menjadi Kembali ke Meja Kerja; bilah atas di aplikasi lain hanya bila masuk lewat Meja Kerja.
    - Aplikasi yang punya tombol Keluar: tombol itu menjadi "Kembali ke Meja Kerja"; bilah hanya tampil di layar masuk.
      Tombol Ganti PIN disembunyikan, karena PIN diatur dari Meja Kerja.
    - Aplikasi lain: bilah tipis di paling atas. */
 (function(){
  var t=null;try{t=localStorage.getItem('mj_tok')}catch(e){}
- if(!t||document.querySelector('.ke-meja'))return;
+ var punya=/\/(spj|kerja|monitoring|surat)\/(index\.html)?$/.test(location.pathname);
+ /* aplikasi yang punya tombol Keluar selalu diarahkan ke Meja Kerja; aplikasi lain hanya bila masuk lewat Meja Kerja */
+ if((!t&&!punya)||document.querySelector('.ke-meja'))return;
  var asal=new URL('./',document.currentScript.src).href;
  var s=document.createElement('style');
  s.textContent='.bilah-meja{position:relative;background:#182650;padding:0 max(16px,calc(50vw - 552px))}'+
