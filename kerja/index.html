@@ -236,7 +236,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .ifh b{font-size:15.5px}.ifh small{display:block;color:#cfd8f5;font-size:12.5px}.ifh button{min-height:38px;font-size:13.5px;background:#ffffff1a;color:#fff;border-color:#ffffff40}
 .lp{display:grid;gap:14px}@media(min-width:900px){.lp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}.lpc{display:grid;gap:14px;align-content:start}.lp .card{margin:0}
 .kv2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}.kv2 dt{color:var(--mute)}.kv2 dd{margin:0;font-weight:600}.kv2 .kos{color:var(--bad);font-weight:500;font-size:13px}
-.ur{margin:0;padding-left:22px;display:grid;gap:6px}.ur li{display:flex;gap:6px}.ur li input{flex:1}
+.ur{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}.ur li{display:flex;gap:6px}.ur li input{flex:1;min-width:0}
 .prs{display:grid;gap:6px}.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;gap:6px}@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 40px}.pr [data-pn]{grid-column:1;grid-row:2}}
 .x{min-height:44px;min-width:40px;padding:0;color:var(--bad);border-color:#f3c4bd}.tamb{margin-top:8px;min-height:40px;font-size:14px;border-style:dashed;color:var(--navy);width:100%}
 .ks2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 18px;margin-bottom:14px!important;border-left:5px solid var(--acc)}.ks2 small{display:block;color:var(--mute);font-size:12.5px}.ks2 b{display:block;font-size:16px;line-height:1.3}.ks2 span{display:block;font-size:13px;color:var(--mute);margin-top:2px}.ks2 .in{margin:2px 0}
@@ -290,7 +290,9 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .rkt td{padding:8px 6px;border-bottom:1px solid #eef2fa;vertical-align:top}.rkt tr{cursor:pointer}.rkt tr:hover{background:var(--field)}.rkt .nm span{display:block;font-weight:600;line-height:1.3}.rkt .nm small{display:block;font-size:12px;color:var(--mute)}.rkt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rkt .neg{color:var(--bad)}
 .mb{display:block;height:5px;border-radius:3px;background:var(--zone);margin-top:4px;overflow:hidden}.mb i{display:block;height:100%;background:var(--acc)}
 .tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--zone);color:var(--navy)}.tg.ok{background:#e6f6ec;color:#0b6b3c}.tg.bad{background:#fdecea;color:#b3261e}
-.kak{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
+.kak{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}.kak li{background:var(--bg,#f5f7fb);border-radius:10px;padding:8px 12px}
+.sbuv{display:block;font-weight:600}.sbub{margin-top:6px;min-height:34px;padding:0 12px;font-size:13px;border-radius:9px;background:#fff;color:var(--navy);border:1px solid #c6d0e6;font-weight:700}.sbuf{display:grid;gap:8px;margin-top:2px}.sbuf textarea{width:100%;box-sizing:border-box;min-height:96px;font:inherit;font-size:14px;font-weight:500;padding:10px 12px;border:1px solid #c6d0e6;border-radius:10px;resize:vertical}.sbuf .ac{display:flex;flex-wrap:wrap;gap:6px}.sbuf .ac button{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:9px}
+.kv2 dt.sbudt{grid-column:1/-1;margin-top:4px}.kv2 dd.sbudd{grid-column:1/-1}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
 .svs{font-size:12.5px;font-weight:500;color:var(--mute)}
 .jseg{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:12px}.jseg button{flex:1 1 0;min-width:0;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}@media(max-width:640px){.jseg button{padding:7px 8px;min-height:52px}.jseg button b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jseg button small{font-size:11px;line-height:1.25;overflow-wrap:anywhere}}
 /* progress ala aplikasi Tim Teknis */
@@ -781,7 +783,7 @@ function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(
 const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jabatan||'')+' '+(p.keahlian||''));
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
 function ringH(r,j){const kv=(l,v)=>`<dt>${l}</dt><dd>${kos(v)?'<span class="kos">Belum ada</span>':esc(v)}</dd>`;
- return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+(j!=='fsk'?kv('SBU',r.sbu):'')}
+ return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini (sesuai sheet paket pl).':'Paket ini tidak punya sub pengadaan di PROGRESS.'}</p><button class="pri" id="pk1">Pilih paket LPSE saya</button></div>`;$('#pk1').onclick=bukaPilih;return}
@@ -877,7 +879,18 @@ function pasangLpse(k){
    kirim({kontrak:{[i.dataset.kt]:i.hasAttribute('data-rp')?String(num(i.value)||''):i.value}},'[data-sv2]');return}
   if(i.hasAttribute('data-ur'))return kirim({uraian:[...v.querySelectorAll('[data-ur]')].map(x=>x.value.trim()).filter(Boolean)},'[data-sv3]','Menyimpan uraian…');
   if(i.hasAttribute('data-al'))return kirim({alat:[...v.querySelectorAll('[data-al]')].map(x=>x.value)},'[data-sv3]','Menyimpan peralatan…')};
- v.onclick=e=>{const x=e.target.closest('[data-urx]');if(x&&x.closest('.lp')){x.parentElement.remove();kirim({uraian:[...v.querySelectorAll('[data-ur]')].map(y=>y.value.trim()).filter(Boolean)},'[data-sv3]','Menyimpan uraian…')}};
+ const sbuForm=()=>{const dd=$('#sbuDd');if(!dd)return;const r0=st.DC[nm2(p.n)]||{},cur0=kos(r0.sbu)?'':String(r0.sbu);
+  const op=[...new Set(Object.values(st.DC||{}).map(x=>x&&x.sbu).filter(x=>x&&!kos(x)).map(String))].sort();
+  dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button><button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button><button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
+  const pl=$('#sbuPil');pl&&(pl.onchange=()=>{if(pl.value)$('#sbuTx').value=pl.value});$('#sbuTx').focus()};
+ const sbuSimpan=async v0=>{const sv=v.querySelector('[data-sv0]');v.querySelectorAll('.sbuf button').forEach(b=>b.disabled=true);
+  await kirim({sbu:v0},'[data-sv0]',v0?'Menyimpan SBU…':'Mengembalikan SBU otomatis…');
+  const r1=st.DC[nm2(p.n)]||dpp(m).DC[nm2(p.n)];const kv=v.querySelector('.kv2');if(kv&&r1&&v.querySelector('.sbuf'))kv.innerHTML=ringH(r1,j);toast(v0?'SBU tersimpan':'SBU kembali otomatis')};
+ v.onclick=e=>{if(e.target.closest('#sbuUbah')){sbuForm();return}
+  if(e.target.closest('[data-sbub]')){const r0=st.DC[nm2(p.n)];if(r0)v.querySelector('.kv2').innerHTML=ringH(r0,j);return}
+  if(e.target.closest('[data-sbus]')){const t=$('#sbuTx').value.replace(/\s+/g,' ').trim();if(!t){toast('SBU masih kosong. Pakai "Kembalikan otomatis" bila ingin SBU otomatis.',1);return}sbuSimpan(t);return}
+  if(e.target.closest('[data-sbua]')){sbuSimpan('');return}
+  const x=e.target.closest('[data-urx]');if(x&&x.closest('.lp')){x.parentElement.remove();kirim({uraian:[...v.querySelectorAll('[data-ur]')].map(y=>y.value.trim()).filter(Boolean)},'[data-sv3]','Menyimpan uraian…')}};
  const ua=$('#lUrAdd');ua&&(ua.onclick=()=>{$('#lUr').insertAdjacentHTML('beforeend','<li><input class="in" list="dlUr" data-ur placeholder="Uraian pekerjaan"><button type="button" class="x" data-urx aria-label="Hapus">✕</button></li>');const a=v.querySelectorAll('[data-ur]');a[a.length-1].focus()});
  $('#lAll').onclick=()=>v.querySelectorAll('[data-dk]').forEach(i=>i.checked=true);
  $('#lNone').onclick=()=>v.querySelectorAll('[data-dk]').forEach(i=>i.checked=false);
