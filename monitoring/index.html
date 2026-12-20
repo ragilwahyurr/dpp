@@ -105,6 +105,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .dck2{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.dck2>div{background:#ffffff14;border-radius:10px;padding:8px 10px}.dck2 b{display:block;font-size:16px}
 .dcs{padding:16px 18px;margin:0!important}.dcs p{margin:10px 0 0;font-size:13px}.dc3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.dcb{background:var(--b);color:var(--c);border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px}.dcb b{display:block;font-size:20px}
 .dcp{display:grid;gap:6px;margin-top:6px}.dcp>button,.dcp>div{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:none;padding:6px 0;min-height:0;height:auto;font-weight:400;font-size:13.5px;line-height:1.35}.dcp>button:hover{color:#1a56db}.dcp i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px}
+.scbox{grid-template-columns:1fr 1.25fr 1fr!important}.scmp{display:block;font-style:normal;font-size:12px;color:var(--mute)}@media(max-width:420px){.scbox{gap:6px!important;padding:10px!important}.scbox b{font-size:13.5px!important}}
 </style></head><body>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -233,7 +234,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797744421';</script>
+<script>window.MON_BUILD='1797748997';</script>
 
 <script>
 {
@@ -485,7 +486,8 @@ function scInfo(k){
  const kl=pho?{st:'pho'}:scKlas(ren,dev,akhir,sisa),st=kl.st;
  const tm=scTermin(sj),cair=tm?tm.cair:0,proses=tm?tm.proses:0;
  const nilai=(adN&&num(adN.nilai))||nilai0;
- return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,met:scMet(k),kec:scKec(k),akhir,sisa,cair,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
+ const mulai=p.tgl_spmk||(sj&&sj.tglSPMK)||'',masa=+p.durasi||+(sj&&sj.wkt)||(mulai&&akhir?Math.round((new Date(akhir)-new Date(mulai))/864e5)+1:0);
+ return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
@@ -509,12 +511,13 @@ function scCsv(L){
  const rows=[['Paket','Metode','Penyedia','Nilai kontrak','Rencana (%)','Realisasi (%)','Deviasi (%)','Status','Tanggal selesai','Sisa waktu (hari)','Dibayarkan (SPJ)','Temuan open','Administrasi']].concat(L.map(i=>[i.k.nama,(i.k.sub.fsk||{}).metode||'',i.peny,i.nilai||'',i.ren??'',i.real??'',i.dev!=null?scF(i.dev):'',SC_ST[i.st][0],i.akhir||'',i.sisa??'',Math.round(i.cair)||'',i.temuan.filter(t=>!t.selesai).length,i.adm.filter(a=>a.ok).length+'/'+SC_ADM.length]));
  const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Monitoring konstruksi '+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const tglS=s=>{const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'2-digit'})};
 function scSisa(i){if(i.pho)return '<b style="color:var(--ok)">Selesai</b>';if(i.sisa==null)return '<b class="muted">–</b>';return i.sisa<0?`<b style="color:var(--bad)">Lewat ${-i.sisa} hari</b>`:`<b style="color:${i.sisa<=14?'var(--bad)':'inherit'}">${i.sisa} hari</b>`}
 function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  const real=Math.max(0,Math.min(100,i.real||0)),ren=i.ren!=null?Math.max(0,Math.min(100,i.ren)):null;
  return `<article class="sck"><div class="sck1"><span class="sctag">${i.met?'Fisik '+i.met:'Fisik'}${i.kec?' · '+esc(i.kec):''}</span>${scBadge(i)}</div>
  <h3>${esc(i.k.nama)}</h3><p class="scsub"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>${esc([i.lok,i.peny].filter(Boolean).join(' • ')||'Penyedia belum tercatat')}</p>
- <div class="scbox"><div><small>Nilai kontrak</small><b>${i.nilai?'Rp '+jt(i.nilai):'–'}</b></div><div><small>Sisa waktu</small>${scSisa(i)}</div></div>
+ <div class="scbox"><div><small>Nilai kontrak</small><b>${i.nilai?'Rp '+jt(i.nilai):'–'}</b></div><div><small>Masa pelaksanaan</small><b>${i.masa?i.masa+' hari':'–'}</b>${i.mulai||i.akhir?`<em class="scmp">${esc(i.mulai?tglS(i.mulai):'?')} – ${esc(i.akhir?tglS(i.akhir):'?')}</em>`:''}</div><div><small>Sisa waktu</small>${scSisa(i)}</div></div>
  <div class="scrr"><span>Rencana: <b>${i.ren!=null?scF(i.ren)+'%':'–'}</b></span><span class="rl">Realisasi: <b>${i.real!=null?scF(i.real)+'%':'–'}</b></span></div>
  <div class="scbar"><u style="width:${ren??0}%"></u><i style="width:${real}%;background:${s[1]}"></i></div>
  <div class="scft"><span class="muted">${i.l?'Minggu ke-'+i.l.minggu+' · '+esc(tgl(i.l.tgl)):i.pho?'PHO '+esc(tgl((D(i.k.id).prg||{}).pho.tgl||'')):'Progress belum diisi'}</span><button type="button" class="scgo" data-scd="${i.k.id}">Detail &amp; Kontrol</button></div></article>`}
