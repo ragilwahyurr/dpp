@@ -1415,7 +1415,7 @@ const tglS=iso=>{const d=pd(iso);return d?`${d.getDate()} ${BLN[d.getMonth()].sl
 const keuOf=k=>{const r=S.pk.find(x=>x.key===k)||{};return KEU.map(([f,l])=>[f,l,r[f]||''])};
 const keuBadge=k=>{const a=keuOf(k).filter(x=>x[2]);return a.length?`<span class="kbg">${a.map(([f,l])=>`<i class="kb-${f}">${l}</i>`).join('')}</span>`:''};
 const isoNow=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-let RKF2='all';
+let RKF2='all',RKR='all';
 function rekapHTML(){const{all}=pkItems(),rows=all.map(i=>{const r=S.pk.find(x=>x.key===i.k)||{};const st=keuOf(i.k);return{i,r,st,lv:st.filter(x=>x[2]).length}});
  const n=rows.length,c=f=>rows.filter(o=>o.r[f]).length,FL=[['all','Semua',n],['b0','Belum SPP',rows.filter(o=>!o.r.spp).length],['b1','Sudah SPP, belum SPM',rows.filter(o=>o.r.spp&&!o.r.spm).length],['b2','Sudah SPM, belum SP2D',rows.filter(o=>o.r.spm&&!o.r.sp2d).length],['b3','Selesai SP2D',c('sp2d')]];
  const ok=o=>RKF2==='all'||(RKF2==='b0'&&!o.r.spp)||(RKF2==='b1'&&o.r.spp&&!o.r.spm)||(RKF2==='b2'&&o.r.spm&&!o.r.sp2d)||(RKF2==='b3'&&o.r.sp2d);
@@ -1425,7 +1425,12 @@ function rekapHTML(){const{all}=pkItems(),rows=all.map(i=>{const r=S.pk.find(x=>
  return `<section class="card rkp"><div class="rkh"><div><h2 style="margin:0">Rekap SPP · SPM · SP2D — ${esc(ML())}</h2><p class="muted" style="margin:4px 0 0">Klik kotak untuk menandai sudah terbit (tanggal hari ini tercatat otomatis, klik lagi untuk membatalkan).${ADM?' Hanya paket admin <b>'+esc(ADM)+'</b>.':''}</p></div><button type="button" data-act="rkprint">🖨️ Cetak rekap</button></div>
  <div class="rks">${[['Paket',n,''],['Sudah SPP',c('spp'),'spp'],['Sudah SPM',c('spm'),'spm'],['Sudah SP2D',c('sp2d'),'sp2d']].map(([l,v,f])=>`<div class="${f?'kb-'+f:''}"><small>${l}</small><b>${v}${f?`<span> / ${n}</span>`:''}</b></div>`).join('')}</div>
  <div class="rkf" role="group" aria-label="Saring rekap">${FL.map(([k,l,v])=>`<button type="button" data-act="rkf" data-v="${k}" aria-pressed="${RKF2===k}">${l} <b>${v}</b></button>`).join('')}</div>
- <div class="scroll" id="rkpt"><table class="rkt"><thead><tr><th style="width:44px">No</th><th>Nama paket</th><th style="width:130px">Nilai kontrak</th>${KEU.map(([f,l])=>`<th class="kc">${l}</th>`).join('')}</tr></thead><tbody>${vis.map(o=>`<tr><td>${esc(o.i.no||'–')}</td><td><button type="button" class="rkn" data-go="${esc(o.i.k)}">${esc(o.i.l)}</button>${o.r.penyedia?`<small>${esc(o.r.penyedia)}</small>`:''}</td><td class="r">${+o.r.nilai?rp(o.r.nilai):'–'}</td>${o.st.map(([f,l,v])=>cell(o,f,l,v)).join('')}</tr>`).join('')||'<tr><td colspan="6" class="muted" style="padding:16px">Tidak ada paket.</td></tr>'}</tbody></table></div></section>`}
+ <div class="scroll" id="rkpt"><table class="rkt"><thead><tr><th style="width:44px">No</th><th>Nama paket</th><th style="width:130px">Nilai kontrak</th>${KEU.map(([f,l])=>`<th class="kc">${l}</th>`).join('')}</tr></thead><tbody>${vis.map(o=>`<tr><td>${esc(o.i.no||'–')}</td><td><button type="button" class="rkn" data-go="${esc(o.i.k)}">${esc(o.i.l)}</button>${o.r.penyedia?`<small>${esc(o.r.penyedia)}</small>`:''}</td><td class="r">${+o.r.nilai?rp(o.r.nilai):'–'}</td>${o.st.map(([f,l,v])=>cell(o,f,l,v)).join('')}</tr>`).join('')||'<tr><td colspan="6" class="muted" style="padding:16px">Tidak ada paket.</td></tr>'}</tbody></table></div></section>`+rupHTML(rows)}
+function rupHTML(rows){const kd=o=>String(((o.r.sirup||{}).kode)||'').trim(),n=rows.length,sd=rows.filter(o=>kd(o)).length,FL=[['all','Semua',n],['ya','Sudah diisi',sd],['blm','Belum diisi',n-sd]],vis=rows.filter(o=>RKR==='all'||(RKR==='ya'?!!kd(o):!kd(o))),pc=n?Math.round(sd/n*100):0;
+ return `<section class="card rkp" style="margin-top:16px"><div class="rkh"><div><h2 style="margin:0">Rekap pengisian Kode RUP — ${esc(ML())}</h2><p class="muted" style="margin:4px 0 0">Kode RUP diisi lewat pilihan <b>SIRUP</b> di Data paket. Klik nama paket untuk membuka isiannya.${ADM?' Hanya paket admin <b>'+esc(ADM)+'</b>.':''}</p></div></div>
+ <div class="rks" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><small>Paket</small><b>${n}</b></div><div class="kb-sp2d"><small>Kode RUP sudah diisi</small><b>${sd}<span> / ${n} · ${pc}%</span></b></div><div class="kb-spp"><small>Belum diisi</small><b>${n-sd}</b></div></div>
+ <div class="rkf" role="group" aria-label="Saring rekap kode RUP">${FL.map(([k,l,v])=>`<button type="button" data-act="rkr" data-v="${k}" aria-pressed="${RKR===k}">${l} <b>${v}</b></button>`).join('')}</div>
+ <div class="scroll"><table class="rkt"><thead><tr><th style="width:44px">No</th><th>Nama paket</th><th style="width:150px">Kode RUP</th><th style="width:170px">Metode</th><th style="width:120px">Status</th></tr></thead><tbody>${vis.map(o=>{const k=kd(o),m=(o.r.sirup||{}).metode||'';return `<tr><td>${esc(o.i.no||'–')}</td><td><button type="button" class="rkn" data-gosr="${esc(o.i.k)}">${esc(o.i.l)}</button>${o.r.penyedia?`<small>${esc(o.r.penyedia)}</small>`:''}</td><td>${k?`<b>${esc(k)}</b>`:'<span class="muted">–</span>'}</td><td>${esc(m)||'<span class="muted">–</span>'}</td><td><span class="srst${k?' ok':''}">${k?'✓ Sudah':'Belum'}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="muted" style="padding:16px">Tidak ada paket.</td></tr>'}</tbody></table></div></section>`}
 function keuToggle(k,f){const r=recOf(k,true),ix=KEU.findIndex(x=>x[0]===f),ch=[];if(r[f]){for(let j=ix;j<KEU.length;j++){if(r[KEU[j][0]]){r[KEU[j][0]]='';ch.push(KEU[j][0])}}}else{const t=isoNow();for(let j=0;j<=ix;j++){if(!r[KEU[j][0]]){r[KEU[j][0]]=t;ch.push(KEU[j][0])}}}
  if(ch.length&&typeof queueRec==='function')queueRec(r,ch);dirty=true;const y=scrollY;view();refreshTop();scrollTo(0,y)}
 function rkPrint(){const{all}=pkItems(),z=s();let w=$('#prt');if(!w){w=D.createElement('div');w.id='prt';D.body.appendChild(w)}
@@ -1740,6 +1745,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(b.id==='pkbtn'){openPk();return}
  if(b.dataset.cal){openCal(b);return}
  if(b.dataset.tab){tab=b.dataset.tab;view();return}  if(b.dataset.keu){keuToggle(b.dataset.k,b.dataset.keu);return}
+ if(b.dataset.gosr!==undefined){S.cur=b.dataset.gosr;tab='data';try{if(typeof SIRUPOK==='function'&&SIRUPOK()){if(typeof setFv==='function')S.fv='sirup'}}catch(e){}touch(false);view();window.scrollTo({top:0});return}
  if(b.dataset.go!==undefined){S.cur=b.dataset.go;tab='data';touch(false);view();window.scrollTo({top:0});return}
  if(b.dataset.ck!==undefined){const c=P().ck||(P().ck={}),i=b.dataset.ck;c['i'+i]=!c['i'+i];touch();const y=window.scrollY;view();window.scrollTo(0,y);return}
  const a=b.dataset.act;if(!a)return;
@@ -1748,6 +1754,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  else if(a==='pdel'){P().personil.splice(+b.dataset.i,1);touch();const y=scrollY;view();scrollTo(0,y)}
  else if(a==='fv'){setFv(b.dataset.v)}
  else if(a==='rkf'){RKF2=b.dataset.v;const y=scrollY;view();scrollTo(0,y)}
+ else if(a==='rkr'){RKR=b.dataset.v;const y=scrollY;view();scrollTo(0,y)}
  else if(a==='rkprint'){rkPrint()}
  else if(a.startsWith('kop-'))kopAct(a,b);
  else if(a==='kcovm'){s().kcovM=b.dataset.v;queueSet();touch(false);const y=scrollY;view();scrollTo(0,y)}
