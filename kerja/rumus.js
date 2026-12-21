@@ -104,6 +104,102 @@
     return { nilai: o, sumber: sumber };
   }
 
-  var api = { fisik: fisik, terbilang: terbilang, hariTeks: hariTeks, proper: proper, kunciRup: kunciRup };
+  // tanggal: "yyyy-mm-dd", Date, atau nomor seri tanggal Sheets
+  function keTanggal(x) {
+    if (x instanceof Date) return x;
+    if (typeof x === 'number' && x > 20000) { var d = new Date(Math.round((x - 25569) * 864e5)); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+    return tanggal(x);
+  }
+  function teksTanggal(x, o) {
+    var d = keTanggal(x), t = String(x == null ? '' : x).trim();
+    o.hari = d ? HARI[d.getDay()] : (t === '-' ? '-' : '');
+    o.tanggalTeks = d ? proper(terbilang(d.getDate())) : '-';
+    o.bulan = d ? BULAN[d.getMonth()] : (t === '-' ? '-' : '');
+  }
+  var angka = function (x) { if (typeof x === 'number') return x; var s = String(x == null ? '' : x).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'); return s ? +s : NaN; };
+  var vl = function (x, daftar, kol) { var v = vlookup(x, daftar, kol); return v === undefined ? '-' : v; };
+  // VLOOKUP angka persis (pagu)
+  function vlAngka(n, daftar, kol) { for (var i = 0; i < daftar.length; i++) if (typeof daftar[i][0] === 'number' && daftar[i][0] === n) return daftar[i][kol]; return undefined; }
+  function mak(nama, T, kataKey) {
+    var dasar = trim(String(nama).replace(/^\s*(Perencanaan|Pengawasan)\s+/, ''));
+    var mk = vlookup(dasar, T.makDpa, 1);
+    if (mk) return { v: '1.03.08.2.01.0021.' + mk, s: 'MAK DPA' };
+    var kw = kataPertama(nama, T.makKata ? T.makKata.map(function (r) { return [r[0]]; }) : T.makKode.slice(0, T.makKataN));
+    var kd = kw ? vlookup(kw[0], T.makKode, 1) : undefined;
+    if (kd) return { v: '1.03.08.2.01.0021.' + String(kd).replace(/^(\d\.\d\.\d\d\.\d\d)\.(\d\d)\.(\d{4})$/, '$1.0$2.0$3'), s: 'kata kunci "' + kw[0] + '"' };
+    return { v: '-', s: 'tidak ketemu' };
+  }
+
+  /* Hitung baris DATA Perencanaan. p: {nama, tanggal, pagu} */
+  function perencanaan(p, T) {
+    var nama = trim(p.nama), o = {}, sb = {}, H = angka(p.pagu);
+    teksTanggal(p.tanggal, o);
+    var r = T.rup[kunciRup(nama)]; o.rup = r || ''; sb.rup = r ? 'RUP SIRUP' : 'tidak ada di RUP SIRUP';
+    o.masa = isNaN(H) ? '-' : (H <= 35000000 ? '30 (tiga puluh)' : '45 (empat puluh lima)');
+    var bi = cariPertama(nama, T.lokasiKata || T.lokasi), lk = bi ? vlookup(bi[0], T.lokasi, 1) : undefined;
+    if (lk === undefined || !bi) { o.lokasi = T.lokasiBaku || '-'; sb.lokasi = 'lokasi baku'; } else { o.lokasi = lk; sb.lokasi = 'kata kunci "' + bi[0] + '"'; }
+    if (isNaN(H)) o.hps = '-'; else {
+      var jml = 0.3 * H + 0.15 * H + 0.3 * H + 0.015 * H + 0.13 * H, tot = jml + 0.11 * jml;
+      o.hps = Math.floor(tot / 1e4 + 1e-9) * 1e4;
+    }
+    if (!nama) o.sbu = '-'; else { var s = kataPertama(nama, T.sbu); o.sbu = s ? s[1] : T.sbuBaku; sb.sbu = s ? 'kata kunci "' + s[0] + '"' : 'SBU baku'; }
+    var m = mak(nama, T); o.mak = m.v; sb.mak = m.s;
+    // personil KAK
+    var bhE = cariPertama(nama, T.kategori), bh = bhE ? bhE[0] : '';
+    sb.kategori = bh || 'tidak ketemu';
+    var kat = function (kol) { return bh ? vl(bh, T.katTab, kol) : '-'; };
+    var pg = function (kol) { var v = vlAngka(H, T.paguTab, kol); return v === undefined ? '-' : v; };
+    var pk = function (kol) { var m = T.paguKat.k[low(bh)], i = m ? m[String(H)] : undefined; return i === undefined ? '-' : T.paguKat.v[i][kol - 1]; };
+    var pend = function (x, n) { return vl(x, T.pendidikan.slice(0, n), 1); };
+    var ahli = function (a, b) { return vl(String(a) + String(b), T.keahlian, 1); };
+    o.ta1 = kat(2); o.jenjang1 = pg(1); o.keahlian1 = bh ? vl(bh + o.jenjang1, T.keahlian1, 1) : '-'; o.pendidikan1 = kat(3);
+    o.ta2 = pk(1); o.jenjang2 = pg(2); o.keahlian2 = ahli(o.ta2, o.jenjang2); o.pendidikan2 = pend(o.ta2, 10);
+    o.ta3 = pk(2); o.jenjang3 = pg(3); o.keahlian3 = ahli(o.ta3, o.jenjang3); o.pendidikan3 = pend(o.ta3, 10);
+    o.ta4 = pk(3); o.jenjang4 = pg(4); o.keahlian4 = ahli(o.ta4, o.jenjang4); o.pendidikan4 = pend(o.ta4, 10);
+    o.pendukung1 = pk(4); o.pendidikanP1 = pend(o.pendukung1, 10);
+    o.pendukung2 = pk(5); o.pendidikanP2 = pend(o.pendukung2, 22);
+    return { nilai: o, sumber: sb };
+  }
+
+  /* Hitung baris DATA Pengawasan.
+     p: {nama, tanggal, pagu, masa (teks, ikut paket fisik), ta2 (Tenaga Ahli 2 yang diketik)} */
+  function pengawasan(p, T) {
+    var nama = trim(p.nama), o = {}, sb = {}, H = angka(p.pagu), J = trim(p.masa);
+    teksTanggal(p.tanggal, o);
+    var r = T.rup[kunciRup(nama)]; o.rup = r || ''; sb.rup = r ? 'RUP SIRUP' : 'tidak ada di RUP SIRUP';
+    var bi = cariPertama(nama, T.lokasi), lk = bi ? vlookup(bi[0], T.lokasi, 1) : undefined;
+    if (lk === undefined || !bi) { o.lokasi = T.lokasiBaku || '-'; sb.lokasi = 'lokasi baku'; } else { o.lokasi = lk; sb.lokasi = 'kata kunci "' + bi[0] + '"'; }
+    if (!nama) o.sbu = '-'; else { var s = kataPertama(nama, T.sbu); o.sbu = s ? s[1] : T.sbuBaku; sb.sbu = s ? 'kata kunci "' + s[0] + '"' : 'SBU baku'; }
+    var m = mak(nama, T); o.mak = m.v; sb.mak = m.s;
+    // personil
+    var chE = cariPertama(nama, T.kategori), ch = chE ? chE[0] : ''; sb.kategori = ch || 'tidak ketemu';
+    var kat = function (kol) { return ch ? vl(ch, T.katTab, kol) : '-'; };
+    o.ta1 = kat(1); o.keahlian1 = kat(3); o.pendidikan1 = kat(2);
+    o.keahlian2 = p.ta2 ? vl(p.ta2, T.ahliTab, 1) : '-';
+    // biaya dari tabel tarif (pagu & masa)
+    var num = function (x) { return typeof x === 'number' ? x : NaN; };
+    var bl = vlookup(J, T.bulan, 1); o.bulanMasa = bl === undefined ? '-' : bl;
+    var tr = null, kunci = low(String(H) + J);
+    for (var i = 0; i < T.tarif.length; i++) if (low(T.tarif[i][0]) === kunci) { tr = T.tarif[i]; break; }
+    var tv = function (k) { return tr ? tr[k] : '-'; };
+    o.teamLeader = tv(1); o.jumlah1 = tv(2); o.hse = tv(3); o.jumlah2 = tv(4); o.inspector = tv(5); o.jumlah3 = tv(6); o.nonLangsung = tv(7); o.jumlah = tv(8);
+    var plus = function (a, b) { return isNaN(num(a)) || isNaN(num(b)) ? '-' : a + b; };
+    o.jumlah12 = plus(o.jumlah1, o.jumlah2); o.langsung = plus(o.jumlah12, o.jumlah3);
+    if (isNaN(num(o.jumlah))) { o.ppn = '-'; o.total = '-'; o.hps = '-'; }
+    else { o.ppn = o.jumlah * 0.11; o.total = o.jumlah + o.ppn; o.hps = Math.floor(o.total / 1e4 + 1e-9) * 1e4; }
+    // rincian alat & laporan per HPS
+    var ri = typeof o.hps === 'number' ? T.rincian.k[String(o.hps)] : undefined, rc = ri === undefined ? null : T.rincian.v[ri];
+    var rv = function (k) { return rc ? rc[k - 1] : '-'; };
+    var nm = ['habisPakai', 'sepatu', 'jmlSepatu', 'rompi', 'jmlRompi', 'topi', 'jmlTopi', 'lapAwal', 'jmlLapAwal', 'lapBulanan', 'jmlLapBulanan', 'lapAkhir', 'jmlLapAkhir', 'softCopy'];
+    nm.forEach(function (n, i) { o[n] = rv(i + 1); });
+    var kali = function (a, b) { return isNaN(num(a)) || isNaN(num(b)) ? '-' : a * b; };
+    o.hrgLapAwal = kali(o.lapAwal, o.jmlLapAwal); o.hrgLapBulanan = kali(o.lapBulanan, o.jmlLapBulanan); o.hrgLapAkhir = kali(o.lapAkhir, o.jmlLapAkhir);
+    var jum = function (l) { for (var i = 0, t = 0; i < l.length; i++) { if (isNaN(num(l[i]))) return '-'; t += l[i]; } return t; };
+    o.totalB1 = jum([o.habisPakai, o.jmlSepatu, o.jmlRompi, o.jmlTopi]);
+    o.totalB2 = jum([o.hrgLapAwal, o.hrgLapBulanan, o.hrgLapAkhir, o.softCopy]);
+    return { nilai: o, sumber: sb };
+  }
+
+  var api = { fisik: fisik, perencanaan: perencanaan, pengawasan: pengawasan, terbilang: terbilang, hariTeks: hariTeks, proper: proper, kunciRup: kunciRup };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DppRumus = api;
 })(this);

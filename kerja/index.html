@@ -345,7 +345,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tmi p{margin:8px 0;font-size:14.5px}.tmr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
 .tms{display:block;color:var(--ok);font-weight:700;margin-top:6px}.tma{display:flex;gap:10px;align-items:center;margin-top:8px}.tmok{min-height:38px;font-size:13.5px;background:#e3f6ea;border-color:#9fd8b5;color:#0b7a43}
 .tp .sub2{grid-template-columns:repeat(3,1fr)}@media(max-width:520px){.tp .sub2 button{font-size:12.5px;padding:0 4px;line-height:1.2}}
-</style></head><body><script src="../meja/kembali.js?v=3"></script><script src="rumus.js?v=1"></script>
+</style></head><body><script src="../meja/kembali.js?v=3"></script><script src="rumus.js?v=2"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -782,18 +782,26 @@ function dppSimpan(m,o){const DC={};Object.keys(o.DC||{}).slice(-40).forEach(k=>
 function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(x=>norm(x.n)===t)||D.paket.find(x=>{const q=norm(x.n);return q&&(q.includes(t)||t.includes(q))})||null}
 const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jabatan||'')+' '+(p.keahlian||''));
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
-const pemHit=r=>{try{return S.rmT&&S.rmT.data&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},S.rmT.data).nilai.pemeliharaan:''}catch(e){return ''}};
+const pemHit=r=>{try{const T=S.rmT&&S.rmT.fsk;return T&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T).nilai.pemeliharaan:''}catch(e){return ''}};
 const pemOf=r=>r.pemeliharaan!==undefined&&!kos(r.pemeliharaan)?r.pemeliharaan:pemHit(r);
 function ringH(r,j){const kv=(l,v)=>`<dt>${l}</dt><dd>${kos(v)?'<span class="kos">Belum ada</span>':esc(v)}</dd>`;
  return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+(j==='fsk'?kv('Masa pemeliharaan',pemOf(r)?pemOf(r)+' hari':''):'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
-function cekRumus(k,r){const el=$('#rmCek');if(!el||!window.DppRumus)return;
- if(!S.rmT){if(!S.rmL){S.rmL=1;rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:'fisik'}).then(x=>{S.rmT=x||{};S.rmL=0;const ae=document.activeElement;if(S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render();else if($('#rmCek')&&S.rmR)cekRumus(S.rmR[0],S.rmR[1])}).catch(()=>{S.rmL=0})}S.rmR=[k,r];el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
- if(!S.rmT.data){el.innerHTML='';return}
- const h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},S.rmT.data),v=h.nilai,sb=h.sumber;
- const sama=(a,b)=>String(a??'').replace(/\s+/g,' ').trim().toLowerCase()===String(b??'').replace(/\s+/g,' ').trim().toLowerCase();
- const L=[['Kode RUP',v.rup,r.rup,sb.rup],['MAK',v.mak,r.mak,sb.mak],['Lokasi',v.lokasi,r.lokasi,sb.lokasi],['SBU',v.sbu,r.sbu,sb.sbu]];
- const beda=L.filter(x=>!sama(x[1],x[2]));
- el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(x[1]||'(kosong)')}</i> <small>(${esc(x[3])})</small><br>Sheet: <i>${esc(x[2]||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda SBU wajar bila SBU diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (RUP, MAK, lokasi, SBU). Masa pemeliharaan: ${esc(v.pemeliharaan)}</p>`}
+const RMJ={fsk:'fisik',prc:'perencanaan',pws:'pengawasan'};
+async function rmBuka(d){const b=Uint8Array.from(atob((await (await fetch(d.berkas+'?v='+encodeURIComponent(d.kunci.slice(0,8)))).text()).trim()),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(d.kunci),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
+async function rmTabel(jenis){S.rmP=S.rmP||{};if(!S.rmP[jenis])S.rmP[jenis]=(async()=>{const x=await rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:jenis});if(!x||!x.data)return null;
+  let d=x.data;if(d.kunci)d=await rmBuka(d);if(d.ikut){const a=await rmTabel(d.ikut);d=Object.assign({},a||{},d)}return d})().catch(e=>{S.rmP[jenis]=null;throw e});return S.rmP[jenis]}
+function cekRumus(k,r,j){j=j||'fsk';const el=$('#rmCek');if(!el||!window.DppRumus)return;S.rmT=S.rmT||{};
+ if(S.rmT[j]===undefined){if(!(S.rmL||{})[j]){S.rmL=S.rmL||{};S.rmL[j]=1;rmTabel(RMJ[j]).then(t=>{S.rmT[j]=t||null;S.rmL[j]=0;const ae=document.activeElement;if(S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render();else if($('#rmCek'))cekRumus(k,r,j)}).catch(()=>{S.rmL[j]=0;S.rmT[j]=null;const e2=$('#rmCek');if(e2)e2.innerHTML=''})}el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
+ const T=S.rmT[j];if(!T){el.innerHTML='';return}
+ const sama=(a,b)=>{const na=num(a),nb=num(b);if(typeof a==='number'||typeof b==='number')return na===nb;return String(a??'').replace(/\s+/g,' ').trim().toLowerCase()===String(b??'').replace(/\s+/g,' ').trim().toLowerCase()};
+ const rpN=x=>typeof x==='number'?rp(x):x;let h,L,ket;
+ if(j==='fsk'){h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu']];ket='RUP, MAK, lokasi, SBU'}
+ else if(j==='prc'){h=DppRumus.perencanaan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu)},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
+ else{h=DppRumus.pengawasan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu),masa:r.masa},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
+ const v=h.nilai,sb=h.sumber,beda=L.filter(x=>!sama(v[x[1]],r[x[2]]));
+ el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(rpN(v[x[1]])||'(kosong)')}</i>${sb[x[1]]?` <small>(${esc(sb[x[1]])})</small>`:''}<br>Sheet: <i>${esc(rpN(r[x[2]])||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda wajar bila isian diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (${ket}).${j==='fsk'?' Masa pemeliharaan: '+esc(v.pemeliharaan):''}</p>`}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini (sesuai sheet paket pl).':'Paket ini tidak punya sub pengadaan di PROGRESS.'}</p><button class="pri" id="pk1">Pilih paket LPSE saya</button></div>`;$('#pk1').onclick=bukaPilih;return}
@@ -825,7 +833,7 @@ function vLpse(k){
  const urH=j==='fsk'?`<section class="card"><h2>Uraian pekerjaan &amp; peralatan<span class="r svs" data-sv3></span></h2><p class="note" style="margin:0 0 6px">Uraian singkat pekerjaan (${UL.length} / ${mx})</p><ol class="ur" id="lUr">${(UL.length?UL:['']).map((x,i)=>`<li><input class="in" list="dlUr" data-ur value="${esc(x)}" placeholder="Uraian pekerjaan ${i+1}"><button type="button" class="x" data-urx aria-label="Hapus">✕</button></li>`).join('')}</ol><datalist id="dlUr">${(E.opsiUraian||[]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist>${UL.length<mx?'<button type="button" class="tamb" id="lUrAdd">+ Tambah uraian</button>':''}
   <p class="note" style="margin:12px 0 6px">Peralatan</p><div class="grid">${Array.from({length:ma},(_,i)=>{const v=(r.alat||[])[i]||'',op=(E.opsiAlat||[]).slice();if(v&&!op.includes(v))op.unshift(v);return `<label class="f"><span>Jenis alat ${i+1}</span><select data-al><option value="">—</option>${op.map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`}).join('')}</div></section>`:'';
  $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc">
- <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl>${j==='fsk'?'<div id="rmCek" class="rmcek"></div>':''}<p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul></section>
+ <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><div id="rmCek" class="rmcek"></div><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul></section>
  ${urH}</div><div class="lpc">
  <section class="card"><h2>Isian Data<span class="r svs" data-sv1></span></h2><div class="grid">${isian}</div></section>
  <section class="card"><h2>Data kontrak &amp; personil<span class="r svs" data-sv2></span></h2><div class="grid">${kon}</div></section>
@@ -878,7 +886,7 @@ function pasangLpse(k){
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
  pasangHubung();
  if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
- {const s0=dpp(m),p1=s0.D?cariPk(s0.D,k):null,r1=p1&&s0.DC[nm2(p1.n)];if(j==='fsk'&&r1)cekRumus(k,r1)}
+ {const s0=dpp(m),p1=s0.D?cariPk(s0.D,k):null,r1=p1&&s0.DC[nm2(p1.n)];if(r1)cekRumus(k,r1,j)}
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel);s.textContent=teks||'Menyimpan…';
