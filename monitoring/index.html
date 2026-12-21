@@ -131,6 +131,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .kat{overflow-x:auto}.kat table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.kat th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #e3e9f5;white-space:nowrap}.kat td{padding:10px;border-bottom:1px solid #eef2f9;vertical-align:middle}.kat .r{text-align:right}.kat td.z{color:#9aa7c2}
 .katb{height:5px;background:#eef2f9;border-radius:4px;margin-top:5px;max-width:180px;overflow:hidden}.katb i{display:block;height:100%;background:#0f9d58}
 .katg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.katg.ok{background:#e6f6ec;color:#0b6b3c}.katg.w{background:#fff4dc;color:#8a5a00}.katg.bad{background:#fdecea;color:#b3261e}
+.katj{display:block;font-size:12px;color:var(--mute)}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -259,7 +260,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797837396';</script>
+<script>window.MON_BUILD='1797837755';</script>
 
 <script>
 {
@@ -777,12 +778,13 @@ function vKinerja(){
  else if(sub==='tim'){
   const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));
   const R=(K.tim||[]).filter(u=>!/ikhsan|ilma/i.test(u.nama||'')).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}});
-  const sk=r=>r.J.length?r.lap/r.J.length:r.P.length?2:-1;R.sort((a,b)=>sk(b)-sk(a)||b.J.length-a.J.length||(b.u.prg7+b.u.ver7+b.u.lpse7)-(a.u.prg7+a.u.ver7+a.u.lpse7));
+  R.sort((a,b)=>b.P.length-a.P.length||(b.u.prg7+b.u.ver7+b.u.lpse7+b.u.pcm7)-(a.u.prg7+a.u.ver7+a.u.lpse7+a.u.pcm7)||String(a.u.nama).localeCompare(b.u.nama));
   const tj=R.reduce((s,r)=>s+r.J.length,0),tl=R.reduce((s,r)=>s+r.lap,0);
-  const lain=(K.tim||[]).filter(u=>u.ver7).map(u=>esc(u.nama.split(',')[0])+' '+u.ver7),lp=(K.tim||[]).filter(u=>u.lpse7).map(u=>esc(u.nama.split(',')[0])+' '+u.lpse7);
-  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Tim teknis · laporan progress minggu ini</h2><span class="muted"><b class="knbig">${tl}</b> dari ${tj} paket dilaporkan</span></div>
-  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:r.P.length?100:null,bl=n-r.lap,ph=r.P.length-n;const kj=kjc([['Lapor progress',u.prg7],['Asistensi',u.ver7],['Isian LPSE',u.lpse7],['PCM / IPP',u.pcm7],['Data konsultan',u.kons7]],'Belum ada isian minggu ini');return row(u.nama.split(',')[0],`${esc(u.jabatan||'')}${r.P.length?' · '+r.P.length+' paket fisik'+(ph?' ('+ph+' PHO)':''):''}`,pc,n?warna(pc):'#0f9d58',r.lap,n,pc==null?`<span class="muted knt">${u.akt?"aktif "+kinTgl(u.akt):"belum ada aktivitas"}</span>`:!n?chip('Semua PHO','#0b7a43','#e3f6ea'):bl?chip(bl+' belum',pc>=50?'#8a5200':'#b3261e',pc>=50?'#fff3d6':'#fde8e7'):chip('Tuntas','#0b7a43','#e3f6ea'),kj)}).join('')}
-  <p class="knnote">Bar = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Angka pekerjaan = jumlah isian 7 hari terakhir.</p></section>`}
+  const C=[['prg7','Progress'],['ver7','Asistensi'],['lpse7','LPSE'],['pcm7','PCM/IPP'],['kons7','Konsultan']];
+  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja tim teknis</h2><span class="muted"><b class="knbig">${tl}</b> dari ${tj} paket berjalan dilaporkan minggu ini</span></div>
+  <div class="kat"><table><thead><tr><th>Tim teknis</th><th class="r">Paket fisik</th><th class="r">Lapor minggu ini</th>${C.map(c=>`<th class="r">${c[1]}</th>`).join('')}<th>Terakhir aktif</th></tr></thead><tbody>
+  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:0;return `<tr><td><b>${esc(u.nama.split(',')[0])}</b><small class="katj">${esc(u.jabatan||'')}</small>${n?`<div class="katb"><i style="width:${pc}%;background:${pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025'}"></i></div>`:''}</td><td class="r${r.P.length?'':' z'}"><b>${r.P.length}</b>${r.P.length-n?` <small class="muted">(${r.P.length-n} PHO)</small>`:''}</td><td class="r">${n?`<span class="katg ${r.lap===n?'ok':r.lap?'w':'bad'}">${r.lap}/${n}</span>`:'<span class="muted">–</span>'}</td>${C.map(c=>`<td class="r${u[c[0]]?'':' z'}">${u[c[0]]||0}</td>`).join('')}<td>${u.akt?esc(tgl(String(u.akt).slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`}).join('')}
+  </tbody></table></div><p class="knnote">Lapor minggu ini = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir (bar di bawah nama). Kolom Progress s.d. Konsultan = jumlah isian 7 hari terakhir.</p></section>`}
  else{
   const KX=n=>/ikhsan|ilma/i.test(n||''),A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
   const TH=[['draf','Draf'],['pdf','SPJ'],['spp','SPP'],['spm','SPM'],['sp2d','SP2D']];
