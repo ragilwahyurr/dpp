@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <title>Meja Kerja Cipta Karya</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Meja Kerja"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#b3261b}
+:root{color-scheme:light only;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#b3261b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select{font:inherit;color:inherit}
@@ -44,6 +45,8 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 .ck{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
 .pinb{font-size:26px;font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.aksi{width:100%}.aksi button{flex:1 1 auto}}
+
+/* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 </style></head><body>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>

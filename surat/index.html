@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <title>Nomor Surat Cipta Karya</title>
 <meta name="claude:search" content="Aplikasi buku nomor surat bidang Cipta Karya. Pengguna masuk dengan nama dan PIN, memilih tanggal dan jenis surat, mengambil nomor berikutnya secara otomatis, menyalin nomor lengkap, mencari surat lama, dan mengunduh rekap Excel per bulan. Tampilan biru tua dengan pita kuning. Nama lain: agenda surat keluar, register nomor surat, buku agenda.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Senada aplikasi Kontrak & SPJ: biru #223468, pita kuning #fcb717, Inter. Gambarnya: lembar nomor besar + deret hari kerja. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--zone:#e8eefa;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#c5281c;--warn:#8a5200}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--zone:#e8eefa;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#c5281c;--warn:#8a5200}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -23,6 +24,8 @@ h2{font-size:17px;line-height:1.25;margin:0}p{margin:0}
 .mute{color:var(--mute);font-size:14px}.num{font-variant-numeric:tabular-nums}
 .warn{background:#fff4d6;color:#5c3900;border-radius:10px;padding:10px 12px;font-size:14px}.err{background:#fde8e6;color:#8f1b12;border-radius:10px;padding:10px 12px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <style>
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.who b{flex:1 1 160px}.who button{min-height:38px;padding:4px 12px;background:#ffffff14;border-color:#ffffff40;color:#fff;font-size:14px}

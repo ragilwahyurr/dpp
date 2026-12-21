@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Kerja Tim Teknis</title>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Kerja Tim Teknis</title>
 <meta name="claude:search" content="Aplikasi kerja tim teknis bidang Cipta Karya dalam satu tempat: pilih paket, siapkan dokumen pengadaan dan status LPSE, catat asistensi dan verifikasi konsultan, periksa RAB dan spesifikasi teknis, isi progress mingguan sampai PHO. Data langsung tampil di aplikasi monitoring atasan. Tampilan biru tua dengan pita kuning, nyaman di HP.">
 <link rel="icon" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="manifest.json?v=2"><meta name="theme-color" content="#223468">
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -7,7 +8,7 @@
 <style>
 
 /* Senada aplikasi Dokumen Kontrak & SPJ: biru #223468, kuning #fcb717, latar #f5f8fd, Inter */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--zone:#e8eefa;--navy:#223468;--acc:#fcb717;--ok:#0f9d58;--bad:#d93025;--warn:#b26a00;--field:#f8fbff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--zone:#e8eefa;--navy:#223468;--acc:#fcb717;--ok:#0f9d58;--bad:#d93025;--warn:#b26a00;--field:#f8fbff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -345,6 +346,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tmi p{margin:8px 0;font-size:14.5px}.tmr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
 .tms{display:block;color:var(--ok);font-weight:700;margin-top:6px}.tma{display:flex;gap:10px;align-items:center;margin-top:8px}.tmok{min-height:38px;font-size:13.5px;background:#e3f6ea;border-color:#9fd8b5;color:#0b7a43}
 .tp .sub2{grid-template-columns:repeat(3,1fr)}@media(max-width:520px){.tp .sub2 button{font-size:12.5px;padding:0 4px;line-height:1.2}}
+
+/* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 </style></head><body><script src="../meja/kembali.js?v=3"></script><script src="rumus.js?v=2"></script>
 
 <header class="top"><div class="row1">
@@ -819,8 +822,8 @@ function vLpse(k){
  const opsi=(D_.opsiMasa||[]).slice();if(r.masa&&!opsi.includes(r.masa))opsi.unshift(r.masa);
  let isian=r.tanggalEdit===false&&m!=='pengawasan'?`<div class="f"><span>Tanggal MDP</span><div class="in">${esc(tgl(r.tanggal)||'Belum ada')}</div><small class="muted">Ikut paket fisik</small></div>`:`<label class="f"><span>Tanggal MDP</span><input type="date" data-g="tanggal" value="${esc(r.tanggal||'')}"></label>`;
  isian+=r.masaEdit?`<label class="f"><span>Masa pelaksanaan</span><select data-g="masa"><option value="">${esc(r.masaOtomatis||'— pilih —')}</option>${opsi.map(o=>`<option ${o==r.masa?'selected':''} value="${esc(o)}">${esc(o)} hari</option>`).join('')}</select></label>`:`<div class="f"><span>Masa pelaksanaan</span><div class="in">${esc(r.masa?r.masa+' hari':'—')}</div></div>`;
- if(j==='fsk'){const cur=pemOf(r)||'',hit=pemHit(r),ops=[30,60,90,120,180,365].map(n=>DppRumus.hariTeks(n));if(cur&&!ops.some(o=>o.toLowerCase()===String(cur).toLowerCase()))ops.unshift(cur);
-  isian+=`<label class="f"><span>Masa pemeliharaan</span><select data-g="pemeliharaan"><option value="">Otomatis${hit?' ('+esc(hit)+' hari)':''}</option>${ops.map(o=>`<option ${String(o).toLowerCase()===String(cur).toLowerCase()?'selected':''} value="${esc(o)}">${esc(o)} hari</option>`).join('')}</select></label>`}
+ if(j==='fsk'){const cur=pemOf(r)||'',ops=['90 (Sembilan Puluh)','180 (Seratus Delapan Puluh)'];
+  isian+=`<label class="f"><span>Masa pemeliharaan</span><select data-g="pemeliharaan">${ops.some(o=>o.toLowerCase()===String(cur).toLowerCase())?'':'<option value="" selected>— pilih —</option>'}${ops.map(o=>`<option ${String(o).toLowerCase()===String(cur).toLowerCase()?'selected':''} value="${esc(o)}">${esc(o)} hari</option>`).join('')}</select></label>`}
  if(D_.hps)isian+=`<label class="f w"><span>HPS (Rp)</span><input inputmode="numeric" data-g="hps" data-rp value="${num(r.hps)?Number(num(r.hps)).toLocaleString('id-ID'):''}" placeholder="contoh 165.400.000"></label>`;
  const kt=r.kontrak||{},kak=r.personil||[],kA=kak.filter(x=>!isPend(x)),kP=kak.filter(isPend),ur={ahli:0,pendukung:0};
  const kon=(D_.kontrak||[]).map(f=>{const v=kt[f.k]??'';
