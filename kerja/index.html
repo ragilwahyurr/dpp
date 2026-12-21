@@ -1191,8 +1191,23 @@ function pasangProg(k){
 const TM_KAT=[['waktu','Waktu'],['mutu','Mutu'],['k3','K3'],['adm','Administrasi'],['lain','Lainnya']];
 const TM_KATL=Object.fromEntries(TM_KAT);
 const ADM_L=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['add','Addendum / CCO'],['pho','BA PHO'],['fho','BA FHO']];
+const AD_J=[['waktu','Perubahan Waktu'],['nilai','Perubahan Nilai'],['item','Perubahan Item / CCO'],['lingkup','Perubahan Lingkup']];
+const adJL=a=>(Array.isArray(a.jenis)?a.jenis:[a.jenis]).filter(Boolean).map(x=>(AD_J.find(y=>y[0]===x)||[,x])[1]);
 function admOto(k){const d=D(k.id),p=d.prg||{},pc=(d.pcm||{}).pcm||{},sp=(typeof spjOf==='function'?spjOf(k,'fsk'):{})||{};
  return {spmk:!!(p.tgl_spmk||sp.tglSPMK),pcm:!!(pc.no||pc.tgl),pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length}}
+function addHtml(k){const A=(D(k.id).prg||{}).addendum||[],f=S.adD||(S.adD={no:'',tgl:today(),jenis:'waktu',nilai:'',selesai:'',uraian:''});
+ return `<div class="card" id="adCard"><h2>Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
+ ${A.length?A.map((x,j)=>`<div class="tmi"><div class="tmi1"><b style="color:var(--navy)">${esc(x.no||'Addendum '+(j+1))}</b><small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${adJL(x).map(l=>`<span class="tmc">${esc(l)}</span>`).join('')}</div>
+  ${x.uraian?`<p>${esc(x.uraian)}</p>`:''}${+x.nilai?`<p class="muted" style="margin:4px 0 0">Nilai kontrak menjadi <b>${rp(+x.nilai)}</b></p>`:''}${x.selesai?`<p class="muted" style="margin:4px 0 0">Tanggal selesai menjadi <b>${esc(tgl(x.selesai))}</b></p>`:''}
+  ${ro()?'':`<div class="tma"><button type="button" class="lnk3 del" data-adx="${j}">Hapus</button></div>`}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO yang dicatat.</p>'}
+ ${ro()?'':`<div style="border-top:1px solid #e3e9f5;margin-top:12px;padding-top:12px"><b style="color:var(--navy);font-size:14px">Catat addendum / CCO baru</b>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><label class="f"><span>Nomor addendum / CCO</span><input class="in" data-af="no" value="${esc(f.no)}" placeholder="mis. 01/ADD/CK/2026"></label><label class="f"><span>Tanggal</span><input class="in" type="date" data-af="tgl" value="${esc(f.tgl)}"></label></div>
+  <div class="f" style="margin-top:10px"><span>Jenis perubahan</span><div class="tmk">${AD_J.map(([v,l])=>`<button type="button" data-aj="${v}" aria-pressed="${f.jenis===v}">${l}</button>`).join('')}</div></div>
+  ${f.jenis==='nilai'?`<label class="f" style="margin-top:10px"><span>Nilai kontrak baru (Rp)</span><input class="in" inputmode="numeric" data-af="nilai" value="${esc(f.nilai)}" placeholder="mis. 185000000"></label>`:''}
+  ${f.jenis==='waktu'?`<label class="f" style="margin-top:10px"><span>Tanggal selesai baru</span><input class="in" type="date" data-af="selesai" value="${esc(f.selesai)}"></label>`:''}
+  <label class="f" style="margin-top:10px"><span>Uraian perubahan / alasan</span><textarea class="in" rows="3" data-af="uraian" placeholder="mis. Penambahan waktu 30 hari karena cuaca / pekerjaan tambah kurang item keramik.">${esc(f.uraian)}</textarea></label>
+  <button type="button" class="pri" id="adAdd" style="margin-top:12px;width:100%">+ Simpan addendum / CCO</button></div>`}</div>`}
 function scmProg(k){
  const p=D(k.id).prg||{},T=(p.temuan||[]).slice().sort((a,b)=>(!!a.selesai-!!b.selesai)||String(b.tgl).localeCompare(a.tgl)),a=p.adm||{},oto=admOto(k);
  const t=S.tmD||(S.tmD={kat:'waktu',uraian:'',rek:''}),open=T.filter(x=>!x.selesai).length;
@@ -1212,8 +1227,10 @@ function scmProg(k){
  <div class="card"><h2>Kelengkapan administrasi (SPMK – FHO)<span class="r muted">${ok}/${ADM_L.length}</span></h2>
   <div class="scab" style="margin:0 0 12px"><i style="width:${ok/ADM_L.length*100}%"></i></div>
   <div class="docs">${ADM_L.map(([id,l])=>{const v=a[id]!=null?!!a[id]:!!oto[id];return `<label><input type="checkbox" data-ad="${id}" ${v?'checked':''}>${l}${a[id]==null&&oto[id]?' <small class="muted">(otomatis)</small>':''}</label>`}).join('')}</div>
-  <p class="note" style="margin-top:10px">SPMK, BA PCM, Addendum/CCO, dan PHO tercentang otomatis bila datanya sudah ada (Kontrak &amp; SPJ, PCM &amp; IPP, addendum di Monitoring, status PHO). Centang/hapus centang untuk mengubah.</p>
- </div></div></div></fieldset>`;
+  <p class="note" style="margin-top:10px">SPMK, BA PCM, Addendum/CCO, dan PHO tercentang otomatis bila datanya sudah ada (Kontrak &amp; SPJ, PCM &amp; IPP, riwayat addendum, status PHO). Centang/hapus centang untuk mengubah.</p>
+ </div>
+ ${(a.add!=null?!!a.add:!!oto.add)?addHtml(k):''}
+ </div></div></fieldset>`;
 }
 function pasangScm(k){
  const v=$('#view'),t=S.tmD;
@@ -1229,6 +1246,16 @@ function pasangScm(k){
   if(await kirim(val=>{val.temuan=(val.temuan||[]).filter(x=>x.id!==b.dataset.tx)},'hapus temuan'))render();else b.disabled=false});
  v.querySelectorAll('[data-ad]').forEach(c=>c.onchange=async()=>{const id=c.dataset.ad,l=(ADM_L.find(x=>x[0]===id)||[,id])[1];
   if(!await kirim(val=>{val.adm={...(val.adm||{}),[id]:c.checked}},(c.checked?'✓ ':'✗ ')+l)){c.checked=!c.checked}else render()});
+ const f=S.adD;
+ v.querySelectorAll('[data-af]').forEach(i=>i.oninput=()=>{f[i.dataset.af]=i.value});
+ v.querySelectorAll('[data-aj]').forEach(b=>b.onclick=()=>{f.jenis=b.dataset.aj;const y=scrollY;render();scrollTo(0,y)});
+ const aa=$('#adAdd');aa&&(aa.onclick=async()=>{const nl=+String(f.nilai).replace(/\D/g,'');
+  if(!f.no.trim()){toast('Isi nomor addendum / CCO',1);return}if(!f.uraian.trim()){toast('Isi uraian perubahan',1);return}
+  if(f.jenis==='nilai'&&!nl){toast('Isi nilai kontrak baru',1);return}if(f.jenis==='waktu'&&!f.selesai){toast('Isi tanggal selesai baru',1);return}aa.disabled=true;
+  const x={no:f.no.trim(),tgl:f.tgl,jenis:[f.jenis],uraian:f.uraian.trim(),nilai:f.jenis==='nilai'?String(nl):'',selesai:f.jenis==='waktu'?f.selesai:'',oleh:S.me.nama};
+  if(await kirim(val=>{val.addendum=[...(val.addendum||[]),x]},'addendum '+x.no)){S.adD=null;render()}else aa.disabled=false});
+ v.querySelectorAll('[data-adx]').forEach(b=>b.onclick=async()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin hapus?';return}b.disabled=true;
+  if(await kirim(val=>{val.addendum=(val.addendum||[]).filter((_,j)=>j!==+b.dataset.adx)},'hapus addendum'))render();else b.disabled=false});
 }
 
 /* ---------- PCM & IPP (paket fisik tender) ---------- */
