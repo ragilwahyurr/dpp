@@ -259,7 +259,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797837217';</script>
+<script>window.MON_BUILD='1797837396';</script>
 
 <script>
 {
@@ -785,7 +785,7 @@ function vKinerja(){
   <p class="knnote">Bar = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Angka pekerjaan = jumlah isian 7 hari terakhir.</p></section>`}
  else{
   const KX=n=>/ikhsan|ilma/i.test(n||''),A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
-  const TH=[['draf','Draf'],['pdf','Ekspor PDF'],['spp','SPP'],['spm','SPM'],['sp2d','SP2D']];
+  const TH=[['draf','Draf'],['pdf','SPJ'],['spp','SPP'],['spm','SPM'],['sp2d','SP2D']];
   const R=A.map(a=>{const P=a.paket||[],c={draf:0,pdf:0,spp:0,spm:0,sp2d:0};let last=0,rup=0;P.forEach(p=>{c[spjTh(p)]++;last=Math.max(last,Date.parse(p.upd)||0);if(String(p.rup||'').trim())rup++});return {a,n:P.length,c,last,rup}});
   R.sort((x,y)=>y.n-x.n||String(x.a.nama).localeCompare(y.a.nama));
   const tn=R.reduce((s,r)=>s+r.n,0),ts=R.reduce((s,r)=>s+r.c.sp2d,0);
