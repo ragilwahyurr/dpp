@@ -1199,13 +1199,13 @@ function addHtml(k){const A=(D(k.id).prg||{}).addendum||[],f=S.adD||(S.adD={no:'
  return `<div class="card" id="adCard"><h2>Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
  ${A.length?A.map((x,j)=>`<div class="tmi"><div class="tmi1"><b style="color:var(--navy)">${esc(x.no||'Addendum '+(j+1))}</b><small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${adJL(x).map(l=>`<span class="tmc">${esc(l)}</span>`).join('')}</div>
-  ${x.uraian?`<p>${esc(x.uraian)}</p>`:''}${+x.nilai?`<p class="muted" style="margin:4px 0 0">Nilai kontrak menjadi <b>${rp(+x.nilai)}</b></p>`:''}${x.selesai?`<p class="muted" style="margin:4px 0 0">Tanggal selesai menjadi <b>${esc(tgl(x.selesai))}</b></p>`:''}
+  ${x.uraian?`<p>${esc(x.uraian)}</p>`:''}${+x.nilai?`<p class="muted" style="margin:4px 0 0">Nilai kontrak menjadi <b>${rp(+x.nilai)}</b></p>`:''}${x.selesai?`<p class="muted" style="margin:4px 0 0">Tanggal akhir pelaksanaan menjadi <b>${esc(tgl(x.selesai))}</b></p>`:''}
   ${ro()?'':`<div class="tma"><button type="button" class="lnk3 del" data-adx="${j}">Hapus</button></div>`}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO yang dicatat.</p>'}
  ${ro()?'':`<div style="border-top:1px solid #e3e9f5;margin-top:12px;padding-top:12px"><b style="color:var(--navy);font-size:14px">Catat addendum / CCO baru</b>
   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><label class="f"><span>Nomor addendum / CCO</span><input class="in" data-af="no" value="${esc(f.no)}" placeholder="mis. 01/ADD/CK/2026"></label><label class="f"><span>Tanggal</span><input class="in" type="date" data-af="tgl" value="${esc(f.tgl)}"></label></div>
   <div class="f" style="margin-top:10px"><span>Jenis perubahan</span><div class="tmk">${AD_J.map(([v,l])=>`<button type="button" data-aj="${v}" aria-pressed="${f.jenis===v}">${l}</button>`).join('')}</div></div>
   ${f.jenis==='nilai'?`<label class="f" style="margin-top:10px"><span>Nilai kontrak baru (Rp)</span><input class="in" inputmode="numeric" data-af="nilai" value="${esc(f.nilai)}" placeholder="mis. 185000000"></label>`:''}
-  ${f.jenis==='waktu'?`<label class="f" style="margin-top:10px"><span>Tanggal selesai baru</span><input class="in" type="date" data-af="selesai" value="${esc(f.selesai)}"></label>`:''}
+  ${f.jenis==='waktu'?`<label class="f" style="margin-top:10px"><span>Tanggal akhir pelaksanaan (setelah addendum)</span><input class="in" type="date" data-af="selesai" value="${esc(f.selesai)}"></label>`:''}
   <label class="f" style="margin-top:10px"><span>Uraian perubahan / alasan</span><textarea class="in" rows="3" data-af="uraian" placeholder="mis. Penambahan waktu 30 hari karena cuaca / pekerjaan tambah kurang item keramik.">${esc(f.uraian)}</textarea></label>
   <button type="button" class="pri" id="adAdd" style="margin-top:12px;width:100%">+ Simpan addendum / CCO</button></div>`}</div>`}
 function scmProg(k){
@@ -1251,7 +1251,7 @@ function pasangScm(k){
  v.querySelectorAll('[data-aj]').forEach(b=>b.onclick=()=>{f.jenis=b.dataset.aj;const y=scrollY;render();scrollTo(0,y)});
  const aa=$('#adAdd');aa&&(aa.onclick=async()=>{const nl=+String(f.nilai).replace(/\D/g,'');
   if(!f.no.trim()){toast('Isi nomor addendum / CCO',1);return}if(!f.uraian.trim()){toast('Isi uraian perubahan',1);return}
-  if(f.jenis==='nilai'&&!nl){toast('Isi nilai kontrak baru',1);return}if(f.jenis==='waktu'&&!f.selesai){toast('Isi tanggal selesai baru',1);return}aa.disabled=true;
+  if(f.jenis==='nilai'&&!nl){toast('Isi nilai kontrak baru',1);return}if(f.jenis==='waktu'&&!f.selesai){toast('Isi tanggal akhir pelaksanaan',1);return}aa.disabled=true;
   const x={no:f.no.trim(),tgl:f.tgl,jenis:[f.jenis],uraian:f.uraian.trim(),nilai:f.jenis==='nilai'?String(nl):'',selesai:f.jenis==='waktu'?f.selesai:'',oleh:S.me.nama};
   if(await kirim(val=>{val.addendum=[...(val.addendum||[]),x]},'addendum '+x.no)){S.adD=null;render()}else aa.disabled=false});
  v.querySelectorAll('[data-adx]').forEach(b=>b.onclick=async()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin hapus?';return}b.disabled=true;
