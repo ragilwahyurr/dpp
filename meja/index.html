@@ -68,7 +68,7 @@ let tok=ls.g('mj_tok'),aku=null,hal='',akhir=0;
 async function rpc(fn,a){let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})})}catch(e){throw Error('Tidak ada koneksi internet. Coba lagi.')}
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const m=j&&j.message;const e=Error({sesi_habis:'Sesi berakhir. Silakan masuk lagi.',bukan_pengelola:'Hanya pengelola yang bisa membuka bagian ini.'}[m]||'Server tidak menjawab. Coba lagi.');e.k=m;throw e}return j}
-const PS={nama_salah:'Nama tidak ditemukan.',pin_salah:'PIN salah. Setelah 5 kali salah, akun terkunci 15 menit.',belum_pin:'Akun ini belum punya PIN. Minta PIN sementara ke pengelola.',pin_lama_salah:'PIN lama salah.',pin_6_angka:'PIN harus 6 angka.',pin_sama:'PIN baru harus berbeda dari PIN lama.',nama_kosong:'Nama belum diisi.',diri_sendiri:'Akun sendiri tidak bisa ditutup.',pin_sendiri:'Untuk akun sendiri, pakai tombol Ganti PIN.',belum_tertaut:'Pilih dulu akun di aplikasi yang dicentang.',pin_wajib:'Orang baru perlu PIN sementara.',sudah_dipakai:'Nama atau akun aplikasi itu sudah dipakai orang lain.'};
+const PS={nama_salah:'Nama tidak ditemukan.',pin_salah:'PIN salah. Setelah 5 kali salah, akun terkunci 15 menit.',belum_pin:'Akun ini belum punya PIN. Minta PIN sementara ke pengelola.',pin_lama_salah:'PIN lama salah.',pin_6_angka:'PIN harus 6 angka.',pin_sama:'PIN baru harus berbeda dari PIN lama.',nama_kosong:'Nama belum diisi.',diri_sendiri:'Akun sendiri tidak bisa ditutup.',pin_sendiri:'Untuk akun sendiri, pakai tombol Ganti PIN.',belum_tertaut:'Akun Kontrak & SPJ atau Nomor Surat dengan nama ini belum ada. Pilih akunnya dari daftar.',pin_wajib:'Orang baru perlu PIN sementara.',sudah_dipakai:'Nama atau akun aplikasi itu sudah dipakai orang lain.'};
 const salah=r=>r.error==='terkunci'?`Akun terkunci. Coba lagi ${r.menit} menit lagi.`:PS[r.error]||'Gagal menyimpan. Coba lagi.';
 
 /* ---- sesi tiap aplikasi: ditaruh di tempat yang dibaca aplikasi itu ---- */
@@ -142,7 +142,7 @@ async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memu
  $('#kB').onclick=()=>buka();$('#kT').onclick=()=>ubah(null);
  $('.akun').onclick=e=>{const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
 function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'anggota'};let pin='';
- const sel=(q,f,l)=>`<label class="f">${l}<select id="${f}"><option value="">Tidak ada</option>${(D[q]||[]).filter(x=>x.id===a[f]||!D.akun.some(y=>y[f]===x.id)).map(x=>`<option value="${x.id}" ${x.id===a[f]?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>`;
+ const sel=(q,f,l)=>`<label class="f">${l}<select id="${f}"><option value="">${f==='mon_id'?'Otomatis — pakai akun bernama sama, atau buat baru':'Otomatis — pakai akun bernama sama'}</option>${(D[q]||[]).filter(x=>x.id===a[f]||!D.akun.some(y=>y[f]===x.id)).map(x=>`<option value="${x.id}" ${x.id===a[f]?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>`;
  $('#d').innerHTML=`<h2>${baru?'Tambah orang':esc(a.nama)}</h2><form id="fA">
  <label class="f">Nama<input id="aN" maxlength="80" required value="${esc(a.nama)}"></label><label class="f">Jabatan<input id="aJ" maxlength="80" value="${esc(a.jabatan)}"></label>
  <label class="ck"><input type="checkbox" id="aA" ${a.aktif?'checked':''}><span>Boleh masuk Meja Kerja</span></label>
@@ -150,6 +150,7 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
  <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
  <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Tim Teknis & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
  <div><button type="button" id="aR">Buat PIN sementara</button><p id="aQ" hidden style="margin-top:8px"></p></div>
+ <p class="mute" style="margin:0">Biarkan "Otomatis" bila belum punya akun di aplikasinya. Akun Tim Teknis &amp; Monitoring dibuat dengan nama, jabatan dan PIN yang sama dengan Meja Kerja.</p>
  <p class="err" id="aE" role="alert" hidden></p><button class="pri">Simpan</button><button type="button" id="aB">Batal</button></form>`;
  $('#d').showModal();$('#aB').onclick=()=>$('#d').close();
  $('#aR').onclick=()=>{const n=new Uint32Array(1);crypto.getRandomValues(n);pin=String(n[0]%1000000).padStart(6,'0');$('#aQ').hidden=false;$('#aQ').innerHTML=`<span class="pinb">${pin}</span><br><span class="mute">Berlaku setelah Simpan. Catat sekarang, karena tidak ditampilkan lagi.</span>`};
