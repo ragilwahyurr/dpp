@@ -787,8 +787,12 @@ const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jab
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
 const pemHit=r=>{try{const T=S.rmT&&S.rmT.fsk;return T&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T).nilai.pemeliharaan:''}catch(e){return ''}};
 const pemOf=r=>r.pemeliharaan!==undefined&&!kos(r.pemeliharaan)?r.pemeliharaan:pemHit(r);
+async function muatRupSpj(){if(S.rupSpjL||(S.rupSpj&&Date.now()-(S.rupSpjAt||0)<60000))return;S.rupSpjL=1;const lama=JSON.stringify(S.rupSpj||null);
+ try{S.rupSpj=await rpc('mon_spj_rup',{p_token:S.tok})||[];S.rupSpjAt=Date.now()}catch(e){S.rupSpj=S.rupSpj||[]}S.rupSpjL=0;
+ const ae=document.activeElement;if(JSON.stringify(S.rupSpj)!==lama&&S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render()}
+const rupSpj=(nama,j)=>{if(!S.rupSpj||!window.DppRumus||!nama)return '';const t=DppRumus.kunciRup(nama),x=S.rupSpj.find(y=>y.mode===j&&DppRumus.kunciRup(y.nama)===t);return x?String(x.kode):''};
 function ringH(r,j){const kv=(l,v)=>`<dt>${l}</dt><dd>${kos(v)?'<span class="kos">Belum ada</span>':esc(v)}</dd>`;
- return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+(j==='fsk'?kv('Masa pemeliharaan',pemOf(r)?pemOf(r)+' hari':''):'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
+ return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+(j==='fsk'?kv('Masa pemeliharaan',pemOf(r)?pemOf(r)+' hari':''):'')+(()=>{const ks=rupSpj(r.nama,j);return ks?`<dt>Kode RUP</dt><dd>${esc(ks)}<small class="muted" style="display:block;font-weight:500">dari Kontrak &amp; SPJ</small></dd>`:kv('Kode RUP',r.rup)})()+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
 const RMJ={fsk:'fisik',prc:'perencanaan',pws:'pengawasan'};
 async function rmBuka(d){const b=Uint8Array.from(atob((await (await fetch(d.berkas+'?v='+encodeURIComponent(d.kunci.slice(0,8)))).text()).trim()),c=>c.charCodeAt(0));
  const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(d.kunci),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
@@ -803,6 +807,7 @@ function cekRumus(k,r,j){j=j||'fsk';const el=$('#rmCek');if(!el||!window.DppRumu
  if(j==='fsk'){h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu']];ket='RUP, MAK, lokasi, SBU'}
  else if(j==='prc'){h=DppRumus.perencanaan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu)},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
  else{h=DppRumus.pengawasan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu),masa:r.masa},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
+ {const kr=rupSpj(r.nama||k.nama,j);if(kr){h.nilai.rup=kr;h.sumber.rup='Kontrak & SPJ'}}
  const v=h.nilai,sb=h.sumber,beda=L.filter(x=>!sama(v[x[1]],r[x[2]]));
  el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(rpN(v[x[1]])||'(kosong)')}</i>${sb[x[1]]?` <small>(${esc(sb[x[1]])})</small>`:''}<br>Sheet: <i>${esc(rpN(r[x[2]])||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda wajar bila isian diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (${ket}).${j==='fsk'?' Masa pemeliharaan: '+esc(v.pemeliharaan):''}</p>`;
  if(S.asliPeng()){const dp=(S.rmD||{})[RMJ[j]];el.insertAdjacentHTML('beforeend',`<div class="rmup"><button type="button" class="sbub" data-rmup>Perbarui tabel acuan dari sheet</button><small class="muted">${dp?'Terakhir diperbarui '+new Date(dp).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`)}
@@ -888,7 +893,7 @@ async function syncMon(k,j,r,p,ekspor){if(ro())return;
   const b=$(`[data-dj="${j}"] small`);if(b)b.textContent=(SPL[stp(k,j)||'']||'')+(k.sub[j].metode?' · '+k.sub[j].metode:'');
  }catch(x){S.DB[k.id]&&(S.DB[k.id].data=Object.assign({},D(k.id),{[j]:o}))}}
 function pasangLpse(k){
- const v=$('#view'),j=S.dj,m=DM[j];
+ const v=$('#view'),j=S.dj,m=DM[j];muatRupSpj();
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.dj=b.dataset.dj;render()});
  pasangHubung();
  if(v.querySelector('.lp')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
@@ -899,6 +904,8 @@ function pasangLpse(k){
   try{const r=await gapi(m,'murniSimpan',[p.n,d]);const st2=dpp(m);if(r&&r.nama){st2.DC[nm2(p.n)]=r;dppSimpan(m,st2)}s.textContent='✓ Tersimpan';
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
   catch(e){s.textContent=e.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+e.message}};
+ {const r0=p&&st.DC[nm2(p.n)],ks=r0&&rupSpj(r0.nama||p.n,j),kk=m+'|'+nm2(p.n);S.rupKirim=S.rupKirim||{};
+  if(ks&&String(r0.rup||'').replace(/\D/g,'')!==ks&&S.rupKirim[kk]!==ks){S.rupKirim[kk]=ks;kirim({rup:ks},'[data-sv1]','Menyamakan kode RUP dari Kontrak & SPJ ke sheet…')}}
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
  v.onchange=e=>{const i=e.target;if(!i.closest('.lp'))return;
   if(i.dataset.g){kirim({[i.dataset.g]:i.value},'[data-sv1]','Menyimpan '+({tanggal:'tanggal MDP',masa:'masa pelaksanaan',hps:'HPS',pemeliharaan:'masa pemeliharaan'}[i.dataset.g])+'…');return}
