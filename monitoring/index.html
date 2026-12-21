@@ -127,6 +127,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 @media(max-width:600px){.knj{order:5}}
 
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
+.dckr{display:flex;flex-direction:column}.dckr em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85;margin-bottom:2px}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -255,7 +256,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797822436';</script>
+<script>window.MON_BUILD='1797836212';</script>
 
 <script>
 {
@@ -805,7 +806,7 @@ function vDashC(){
  const bx=(n,l,c,b)=>`<div class="dcb" style="--c:${c};--b:${b}"><b>${n}</b>${l}</div>`;
  const pct=v=>v!=null?scF(v)+'%':'–';
  return `<div class="dcw"><aside class="dcl">
- <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak'):'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><b>${pct(avgR)}</b><span>rencana ${pct(avgP)}</span></div>
+ <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak'):'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><span class="dckr"><em>Realisasi fisik total</em><b>${pct(avgR)}</b></span><span>rencana ${pct(avgP)}</span></div>
   <div class="dckb"><u style="width:${Math.min(100,avgP||0)}%"></u><i style="width:${Math.min(100,avgR||0)}%"></i></div>
   <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b></div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
  <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">${lp.belum} sub-paket belum diproses di LPSE</p></section>
