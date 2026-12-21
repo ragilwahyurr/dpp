@@ -120,8 +120,10 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .knseg{margin-bottom:0!important;min-width:260px}.knsec{padding:20px 24px!important;margin-bottom:16px}.knh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}.knbig{font-size:18px;color:var(--ink)}
 .knr{display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(120px,3fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2f9}.knr:last-of-type{border-bottom:0}
 .knn b{display:block;font-size:15px}.knn small{color:var(--mute);font-size:12.5px}.knb{height:10px;background:#eef2f9;border-radius:6px;overflow:hidden}.knb i{display:block;height:100%;border-radius:6px}.knv{text-align:right;font-size:15px}.knc{justify-self:end;text-align:right}
-.knch{display:inline-block;background:var(--b);color:var(--c);border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}.knt{font-size:12.5px}.knnote{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.knch{display:inline-block;background:var(--b);color:var(--c);border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}.knt{font-size:12.5px;white-space:nowrap}.knnote{margin:12px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.knr{grid-template-columns:1fr auto;gap:6px 12px}.knb{grid-column:1/-1;order:3}.knv{order:2}.knc{grid-column:1/-1;justify-self:start;order:4}}
+.knj{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px;font-size:12.5px}.knkg{display:contents}.knk{background:#f7f9fd;border:1px solid #e3e9f5;border-radius:8px;padding:3px 9px;color:var(--c,#3b4a6b)}.knk b{color:var(--c,#141b2d)}.kn0{background:repeating-linear-gradient(90deg,#eef2f9 0 6px,transparent 6px 10px)}
+@media(max-width:600px){.knj{order:5}}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -250,7 +252,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797776870';</script>
+<script>window.MON_BUILD='1797812465';</script>
 
 <script>
 {
@@ -760,27 +762,28 @@ function vKinerja(){
  const sub=S.kinTab||'tim',K=S.kin,now=new Date(),d0=new Date(now-6*864e5),fm=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
  const seg=`<div class="knseg" role="tablist"><button type="button" role="tab" data-kt="tim" aria-selected="${sub==='tim'}">Tim teknis</button><button type="button" role="tab" data-kt="admin" aria-selected="${sub==='admin'}">Admin</button></div>`;
  const chip=(t,c,b)=>`<span class="knch" style="--c:${c};--b:${b}">${t}</span>`;
- const row=(nm,sub2,pc,col,a,b,ch)=>`<div class="knr"><div class="knn"><b>${esc(nm)}</b><small>${sub2}</small></div><div class="knb"><i style="width:${Math.max(0,Math.min(100,pc))}%;background:${col}"></i></div><b class="knv">${a}/${b}</b><div class="knc">${ch}</div></div>`;
+ const row=(nm,sub2,pc,col,a,b,ch,kj)=>`<div class="knr"><div class="knn"><b>${esc(nm)}</b><small>${sub2}</small></div>${pc==null?'<div class="knb kn0"></div><b class="knv muted">–</b>':`<div class="knb"><i style="width:${Math.max(0,Math.min(100,pc))}%;background:${col}"></i></div><b class="knv">${a}/${b}</b>`}<div class="knc">${ch}</div>${kj?`<div class="knj">${kj}</div>`:''}</div>`;
+ const kjc=(L,kos)=>{const a=L.filter(x=>x[1]);return a.length?a.map(([l,n,c])=>`<span class="knk"${c?` style="--c:${c}"`:''}>${l} <b>${n}</b></span>`).join(''):`<span class="muted">${kos}</span>`};
  const warna=p=>p>=80?'#0f9d58':p>=50?'#c76a00':'#d93025';
  let body='';
  if(!K)body='<div class="card muted">Memuat data kinerja…</div>';
  else if(sub==='tim'){
   const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));
-  const R=(K.tim||[]).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}}).filter(r=>r.P.length);
-  R.sort((a,b)=>(b.J.length?b.lap/b.J.length:2)-(a.J.length?a.lap/a.J.length:2)||b.J.length-a.J.length);
+  const R=(K.tim||[]).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}});
+  const sk=r=>r.J.length?r.lap/r.J.length:r.P.length?2:-1;R.sort((a,b)=>sk(b)-sk(a)||b.J.length-a.J.length||(b.u.prg7+b.u.ver7+b.u.lpse7)-(a.u.prg7+a.u.ver7+a.u.lpse7));
   const tj=R.reduce((s,r)=>s+r.J.length,0),tl=R.reduce((s,r)=>s+r.lap,0);
   const lain=(K.tim||[]).filter(u=>u.ver7).map(u=>esc(u.nama.split(',')[0])+' '+u.ver7),lp=(K.tim||[]).filter(u=>u.lpse7).map(u=>esc(u.nama.split(',')[0])+' '+u.lpse7);
   body=`<section class="card knsec"><div class="knh"><h2 class="sch">Tim teknis · laporan progress minggu ini</h2><span class="muted"><b class="knbig">${tl}</b> dari ${tj} paket dilaporkan</span></div>
-  ${R.length?R.map(r=>{const n=r.J.length,pc=n?r.lap/n*100:100,bl=n-r.lap,ph=r.P.length-n;return row(r.u.nama.split(',')[0],`${r.P.length} paket${ph?' · '+ph+' PHO':''}`,pc,n?warna(pc):'#0f9d58',r.lap,n,!n?chip('Semua PHO','#0b7a43','#e3f6ea'):bl?chip(bl+' belum',pc>=50?'#8a5200':'#b3261e',pc>=50?'#fff3d6':'#fde8e7'):chip('Tuntas','#0b7a43','#e3f6ea'))}).join(''):'<p class="muted">Belum ada progress paket berkontrak yang diisi.</p>'}
-  <p class="knnote">${lain.length?'Asistensi minggu ini: '+lain.join(' · '):'Belum ada asistensi minggu ini'}${lp.length?' &nbsp;|&nbsp; LPSE: '+lp.join(' · ')+' isian':''}</p></section>`}
+  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:r.P.length?100:null,bl=n-r.lap,ph=r.P.length-n;const kj=kjc([['Lapor progress',u.prg7],['Asistensi',u.ver7],['Isian LPSE',u.lpse7],['PCM / IPP',u.pcm7],['Data konsultan',u.kons7]],'Belum ada isian minggu ini');return row(u.nama.split(',')[0],`${esc(u.jabatan||'')}${r.P.length?' · '+r.P.length+' paket fisik'+(ph?' ('+ph+' PHO)':''):''}`,pc,n?warna(pc):'#0f9d58',r.lap,n,pc==null?`<span class="muted knt">${u.akt?"aktif "+kinTgl(u.akt):"belum ada aktivitas"}</span>`:!n?chip('Semua PHO','#0b7a43','#e3f6ea'):bl?chip(bl+' belum',pc>=50?'#8a5200':'#b3261e',pc>=50?'#fff3d6':'#fde8e7'):chip('Tuntas','#0b7a43','#e3f6ea'),kj)}).join('')}
+  <p class="knnote">Bar = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Angka pekerjaan = jumlah isian 7 hari terakhir.</p></section>`}
  else{
   const A=(K.admin||[]).filter(a=>a.peran==='admin');
-  const R=A.map(a=>{const P=a.paket||[];let maju=0,macet=0,sp2d=0;P.forEach(p=>{const t=spjTh(p);if(t!=='draf')maju++;if(t==='sp2d')sp2d++;else if(p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});return {a,n:P.length,maju,macet,sp2d}});
+  const R=A.map(a=>{const P=a.paket||[],th={draf:0,pdf:0,spp:0,spm:0,sp2d:0},md={prc:0,pws:0,fsk:0};let maju=0,macet=0,sp2d=0;P.forEach(p=>{const t=spjTh(p);th[t]++;if(md[p.mode]!=null)md[p.mode]++;if(t!=='draf')maju++;if(t==='sp2d')sp2d++;else if(p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});return {a,n:P.length,maju,macet,sp2d,th,md}});
   const ada=R.filter(r=>r.n).sort((x,y)=>(y.maju/y.n)-(x.maju/x.n)||y.n-x.n),kosong=R.filter(r=>!r.n);
   const tn=ada.reduce((s,r)=>s+r.n,0),tm=ada.reduce((s,r)=>s+r.maju,0);
   body=`<section class="card knsec"><div class="knh"><h2 class="sch">Admin Kontrak &amp; SPJ · paket yang sudah maju</h2><span class="muted"><b class="knbig">${tm}</b> dari ${tn} paket lewat tahap draf</span></div>
-  ${ada.map(r=>{const pc=r.maju/r.n*100;return row(r.a.nama,`${r.n} paket${r.sp2d?' · '+r.sp2d+' SP2D':''}`,pc,warna(pc),r.maju,r.n,r.macet?chip(r.macet+' macet','#b3261e','#fde8e7'):`<span class="muted knt">aktif ${kinTgl(r.a.akt)}</span>`)}).join('')||'<p class="muted">Belum ada paket di Kontrak &amp; SPJ.</p>'}
-  <p class="knnote">${kosong.length?'Belum memegang paket: '+kosong.map(r=>esc(r.a.nama)).join(', ')+' · ':''}Macet = tidak ada perubahan &gt; 7 hari</p></section>`}
+  ${ada.concat(kosong).map(r=>{const pc=r.n?r.maju/r.n*100:null;const kj=r.n?`<span class="knkg">${kjc([['Perencanaan',r.md.prc],['Pengawasan',r.md.pws],['Fisik',r.md.fsk]],'')}</span><span class="knkg">${kjc([['Draf',r.th.draf,'#55658a'],['SPJ PDF',r.th.pdf,'#9a6b00'],['SPP',r.th.spp,'#a8520e'],['SPM',r.th.spm,'#2f5fc4'],['SP2D',r.th.sp2d,'#0b7a43']],'')}</span>${r.a.akt7?`<span class="knk">Aktivitas minggu ini <b>${r.a.akt7}</b></span>`:''}`:'<span class="muted">Belum memegang paket</span>';return row(r.a.nama,`Admin · ${r.n} paket`,pc,pc==null?'':warna(pc),r.maju,r.n,r.macet?chip(r.macet+' macet','#b3261e','#fde8e7'):`<span class="muted knt">${r.a.akt?"aktif "+kinTgl(r.a.akt):"belum ada aktivitas"}</span>`,kj)}).join('')||'<p class="muted">Belum ada admin.</p>'}
+  <p class="knnote">Bar = paket yang sudah lewat tahap draf. Macet = tidak ada perubahan &gt; 7 hari.</p></section>`}
  $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Minggu ini · ${fm(d0)}–${fm(now)} ${now.getFullYear()}</p></div>${seg}</div>${body}`;
  $('#view').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kinTab=b.dataset.kt;render()});
 }
