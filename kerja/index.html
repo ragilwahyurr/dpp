@@ -643,7 +643,7 @@ $('#pkk').onchange=e=>{FK=e.target.value;isiPilih()};
 $('#pkf').onchange=e=>{const m1=e.target.value==='1';if(S.tab==='lpse'){S.lpAll=!m1;if(cur())render()}else{S.mine=m1;ls.set('kj_mine',m1?'1':'0')}isiPilih()};
 
 /* ---------- Tab ---------- */
-const TABS=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['pcm','PCM & IPP'],['tugas','Penugasan']];
+const TABS=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Pengawasan'],['pcm','PCM & IPP'],['tugas','Penugasan']];
 function tabs(){
  const k=cur();
  if(!tabOk().some(t=>t[0]===S.tab))S.tab=(tabOk()[0]||['ring'])[0];
@@ -690,7 +690,7 @@ function vMonFrame(){
 function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p class="note">Memuat daftar paket DPA…</p></div>';muatTugas().then(()=>{if(S.tab==='tugas')render()});return}
  const boleh=!!S.tg.boleh,q=(S.tgQ||'').toLowerCase(),f=S.tgF||'',fm=S.tgM||'',ppl=S.users.filter(u=>u.aktif&&u.peran!=='atasan').map(u=>u.nama);
  const kOf=t=>S.K.find(k=>tgKunci(k.nama)===t.kunci)||null;
- const L0=S.tg.paket.map(t=>{const k=kOf(t),sb=k?Object.values(k.sub).find(x=>x&&x.pejabatP):null,dA=t.admin||(k&&k.adminP)||'',dP=t.pejabat||(sb&&sb.pejabatP)||'',dT=t.tim||(k&&(D(k.id).info||{}).pj)||'';
+ const L0=S.tg.paket.filter(t=>+t.pagu>0).map(t=>{const k=kOf(t),sb=k?Object.values(k.sub).find(x=>x&&x.pejabatP):null,dA=t.admin||(k&&k.adminP)||'',dP=t.pejabat||(sb&&sb.pejabatP)||'',dT=t.tim||(k&&(D(k.id).info||{}).pj)||'';
   return {t,k,dA,dP,dT,jn:k?metOf(k):'',lengkap:!!(t.admin&&t.pejabat&&t.tim)}});
  const LM=L0.filter(x=>!fm||x.jn===fm);
  const L=LM.filter(x=>(!q||x.t.nama.toLowerCase().includes(q))&&(!f||(f==='belum'?!x.lengkap:x.lengkap)));
@@ -742,7 +742,7 @@ function vRingAkun(){
    return `<tr data-rk="${k.id}" data-rt="prog"><td class="nm"><span>${esc(k.nama)}</span><small>${l?'Minggu '+l.minggu+(l.tahap?' · '+esc(thpTxt(l.tahap)):''):'Belum ada laporan'}</small>${waktuTxt(k)?`<small>${waktuHtml(k)}</small>`:''}</td><td class="n">${re!=null?f2(re)+'%':'–'}<span class="mb"><i style="width:${Math.max(0,Math.min(100,re||0))}%"></i></span></td><td class="n ${dv!=null&&dv<0?'neg':''}">${dv!=null?(dv>0?'+':'')+f2(dv):'–'}</td><td>${tag}</td></tr>`};
   const act=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),ph=P.filter(k=>((D(k.id).prg||{}).pho||{}).ok);
   const th='<thead><tr><th>Paket</th><th class="n">Real.</th><th class="n">Dev.</th><th>Status</th></tr></thead>';
-  blok.push(['prog','Progress',`<section class="card rbox"><h2>Progress<span class="r muted">${pjSaya.length?`<button type="button" class="lnk3" id="rkAll">${pakaiSaya?'Paket saya ('+pjSaya.length+') · lihat semua':'Semua paket · hanya paket saya'}</button>`:(S.spjK?'paket fisik berkontrak di Kontrak &amp; SPJ':'memuat data kontrak…')}</span></h2>
+  blok.push(['prog','Pengawasan',`<section class="card rbox"><h2>Pengawasan<span class="r muted">${pjSaya.length?`<button type="button" class="lnk3" id="rkAll">${pakaiSaya?'Paket saya ('+pjSaya.length+') · lihat semua':'Semua paket · hanya paket saya'}</button>`:(S.spjK?'paket fisik berkontrak di Kontrak &amp; SPJ':'memuat data kontrak…')}</span></h2>
   ${kotak([[`${act.length}<small class="rtot"> / ${S.K.filter(k=>k.sub.fsk&&(!pakaiSaya||pj(k)===me)).length}</small>`,'Berjalan / total paket','#223468'],[act.filter(k=>{const l=lastProg(k);return l&&pct(l.rencana)!=null&&(+l.realisasi-+l.rencana)<0}).length,'Terlambat','#d93025'],[ph.length,'Sudah PHO','#0f9d58']])}
   <h3 class="rh3">Paket berjalan (${act.length})</h3>${act.length?`<table class="rkt">${th}<tbody>${act.map(rowP).join('')}</tbody></table>`:'<p class="muted">Tidak ada.</p>'}
   <h3 class="rh3">Sudah PHO (${ph.length})</h3>${ph.length?`<table class="rkt">${th}<tbody>${ph.map(rowP).join('')}</tbody></table>`:'<p class="muted">Belum ada paket yang PHO.</p>'}</section>`,act.length])}

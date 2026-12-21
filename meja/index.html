@@ -115,7 +115,7 @@ async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
   else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
 function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
- const n=[['lpse','LPSE'],['ver','asistensi'],['prog','progress pekerjaan'],['pcm','PCM & izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
+ const n=[['lpse','LPSE'],['ver','asistensi'],['prog','pengawasan pekerjaan'],['pcm','PCM & izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
  if(m.includes('lpse')&&!m.includes('prog')&&!m.includes('ver'))return['LPSE','Paket pengadaan Anda'];
  const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
 function meja(info){hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';

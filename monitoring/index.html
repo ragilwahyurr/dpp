@@ -1107,7 +1107,7 @@ async function simpan(k,j,v,info,btn){
 }
 
 /* ---------- Pengguna (pengelola) ---------- */
-const MENU=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['dash','Ringkasan gaya Monitoring'],['pcm','PCM & IPP'],['tugas','Penugasan paket (atur admin, pejabat, tim teknis)']];
+const MENU=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Pengawasan'],['dash','Ringkasan gaya Monitoring'],['pcm','PCM & IPP'],['tugas','Penugasan paket (atur admin, pejabat, tim teknis)']];
 const menuTxt=m=>m==null?'Semua menu dasar':!m.length?'Tidak ada (Monitoring saja)':m.map(x=>(MENU.find(y=>y[0]===x)||[,x])[1]).join(', ');
 function vUser(){
  const pr={atasan:'Atasan (hanya lihat)',pengelola:'Pengelola',anggota:'Anggota tim'},akt=S.users.filter(u=>u.aktif).length;
