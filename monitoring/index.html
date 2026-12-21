@@ -133,6 +133,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .katg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.katg.ok{background:#e6f6ec;color:#0b6b3c}.katg.w{background:#fff4dc;color:#8a5a00}.katg.bad{background:#fdecea;color:#b3261e}
 .katj{display:block;font-size:12px;color:var(--mute)}
 .scchk.ro>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}.scchk.ro>div.on{background:#e5edff;border-color:#c6d6fb}.scck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c5cedd;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.scchk.ro>div.on .scck{background:#1a56db;border-color:#1a56db}.scchk.ro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scadm{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f7f9fd}.scadm1{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#3b4a66;margin-bottom:6px}.scadm1 b{color:#1e2f5c;font-size:14px}.scseg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.scseg i{height:7px;border-radius:4px;background:#dde3ee}.scseg i.on{background:#1e3a8a}.scadm small{display:block;margin-top:6px;font-size:12px}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -261,7 +262,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797843041';</script>
+<script>window.MON_BUILD='1797844794';</script>
 
 <script>
 {
@@ -550,6 +551,7 @@ function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  <div class="scbox"><div><small>Nilai kontrak</small><b>${i.nilai?'Rp '+jt(i.nilai):'–'}</b></div><div><small>Masa pelaksanaan</small><b>${i.masa?i.masa+' hari':'–'}</b>${i.mulai||i.akhir?`<em class="scmp">${esc(i.mulai?tglS(i.mulai):'?')} – ${esc(i.akhir?tglS(i.akhir):'?')}</em>`:''}</div><div><small>Sisa waktu</small>${scSisa(i)}</div></div>
  <div class="scrr"><span>Rencana: <b>${i.ren!=null?scF(i.ren)+'%':'–'}</b></span><span class="rl">Realisasi: <b>${i.real!=null?scF(i.real)+'%':'–'}</b></span></div>
  <div class="scbar"><u style="width:${ren??0}%"></u><i style="width:${real}%;background:${s[1]}"></i></div>
+ ${(()=>{const A=i.adm||[],n=A.filter(a=>a.ok).length,nx=A.find(a=>!a.ok);return `<div class="scadm"><div class="scadm1"><span>Kelengkapan administrasi</span><b>${n}/${A.length}</b></div><div class="scseg" role="img" aria-label="${n} dari ${A.length} dokumen administrasi lengkap">${A.map(a=>`<i class="${a.ok?'on':''}" title="${esc(a.l)}${a.ok?' ✓':''}"></i>`).join('')}</div><small class="muted">${nx?'Berikutnya: '+esc(nx.l):'Lengkap sampai FHO'}</small></div>`})()}
  <div class="scft"><span class="muted">${i.l?'Minggu ke-'+i.l.minggu+' · '+esc(tgl(i.l.tgl)):i.pho?'PHO '+esc(tgl((D(i.k.id).prg||{}).pho.tgl||'')):'Progress belum diisi'}</span><button type="button" class="scgo" data-scd="${i.k.id}">Detail &amp; Kontrol</button></div></article>`}
 function vDashSC(bag){
  if(!S.spjR)scMuatSpj();
