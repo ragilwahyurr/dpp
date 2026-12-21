@@ -782,10 +782,12 @@ function dppSimpan(m,o){const DC={};Object.keys(o.DC||{}).slice(-40).forEach(k=>
 function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(x=>norm(x.n)===t)||D.paket.find(x=>{const q=norm(x.n);return q&&(q.includes(t)||t.includes(q))})||null}
 const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jabatan||'')+' '+(p.keahlian||''));
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
+const pemHit=r=>{try{return S.rmT&&S.rmT.data&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},S.rmT.data).nilai.pemeliharaan:''}catch(e){return ''}};
+const pemOf=r=>r.pemeliharaan!==undefined&&!kos(r.pemeliharaan)?r.pemeliharaan:pemHit(r);
 function ringH(r,j){const kv=(l,v)=>`<dt>${l}</dt><dd>${kos(v)?'<span class="kos">Belum ada</span>':esc(v)}</dd>`;
- return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
+ return kv('No MDP',r.mdp)+kv('Tanggal MDP',tgl(r.tanggal))+kv('Pagu',rp(num(r.pagu)))+kv('HPS',num(r.hps)?rp(num(r.hps)):'')+kv('Masa pelaksanaan',r.masa?r.masa+' hari':'')+(j==='fsk'?kv('Masa pemeliharaan',pemOf(r)?pemOf(r)+' hari':''):'')+kv('Kode RUP',r.rup)+kv('Lokasi',r.lokasi)+kv('MAK',r.mak)+`<dt class="sbudt">SBU</dt><dd class="sbudd" id="sbuDd"><span class="sbuv">${kos(r.sbu)?'<span class="kos">Belum ada</span>':esc(r.sbu)}</span>${ro()?'':'<button type="button" class="sbub" id="sbuUbah">Ubah SBU</button>'}</dd>`}
 function cekRumus(k,r){const el=$('#rmCek');if(!el||!window.DppRumus)return;
- if(!S.rmT){if(!S.rmL){S.rmL=1;rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:'fisik'}).then(x=>{S.rmT=x||{};S.rmL=0;const r2=$('#rmCek');if(r2&&S.rmR)cekRumus(S.rmR[0],S.rmR[1])}).catch(()=>{S.rmL=0})}S.rmR=[k,r];el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
+ if(!S.rmT){if(!S.rmL){S.rmL=1;rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:'fisik'}).then(x=>{S.rmT=x||{};S.rmL=0;const ae=document.activeElement;if(S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render();else if($('#rmCek')&&S.rmR)cekRumus(S.rmR[0],S.rmR[1])}).catch(()=>{S.rmL=0})}S.rmR=[k,r];el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
  if(!S.rmT.data){el.innerHTML='';return}
  const h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},S.rmT.data),v=h.nilai,sb=h.sumber;
  const sama=(a,b)=>String(a??'').replace(/\s+/g,' ').trim().toLowerCase()===String(b??'').replace(/\s+/g,' ').trim().toLowerCase();
@@ -809,6 +811,8 @@ function vLpse(k){
  const opsi=(D_.opsiMasa||[]).slice();if(r.masa&&!opsi.includes(r.masa))opsi.unshift(r.masa);
  let isian=r.tanggalEdit===false&&m!=='pengawasan'?`<div class="f"><span>Tanggal MDP</span><div class="in">${esc(tgl(r.tanggal)||'Belum ada')}</div><small class="muted">Ikut paket fisik</small></div>`:`<label class="f"><span>Tanggal MDP</span><input type="date" data-g="tanggal" value="${esc(r.tanggal||'')}"></label>`;
  isian+=r.masaEdit?`<label class="f"><span>Masa pelaksanaan</span><select data-g="masa"><option value="">${esc(r.masaOtomatis||'— pilih —')}</option>${opsi.map(o=>`<option ${o==r.masa?'selected':''} value="${esc(o)}">${esc(o)} hari</option>`).join('')}</select></label>`:`<div class="f"><span>Masa pelaksanaan</span><div class="in">${esc(r.masa?r.masa+' hari':'—')}</div></div>`;
+ if(j==='fsk'){const cur=pemOf(r)||'',hit=pemHit(r),ops=[30,60,90,120,180,365].map(n=>DppRumus.hariTeks(n));if(cur&&!ops.some(o=>o.toLowerCase()===String(cur).toLowerCase()))ops.unshift(cur);
+  isian+=`<label class="f"><span>Masa pemeliharaan</span><select data-g="pemeliharaan"><option value="">Otomatis${hit?' ('+esc(hit)+' hari)':''}</option>${ops.map(o=>`<option ${String(o).toLowerCase()===String(cur).toLowerCase()?'selected':''} value="${esc(o)}">${esc(o)} hari</option>`).join('')}</select></label>`}
  if(D_.hps)isian+=`<label class="f w"><span>HPS (Rp)</span><input inputmode="numeric" data-g="hps" data-rp value="${num(r.hps)?Number(num(r.hps)).toLocaleString('id-ID'):''}" placeholder="contoh 165.400.000"></label>`;
  const kt=r.kontrak||{},kak=r.personil||[],kA=kak.filter(x=>!isPend(x)),kP=kak.filter(isPend),ur={ahli:0,pendukung:0};
  const kon=(D_.kontrak||[]).map(f=>{const v=kt[f.k]??'';
@@ -883,7 +887,7 @@ function pasangLpse(k){
   catch(e){s.textContent=e.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+e.message}};
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
  v.onchange=e=>{const i=e.target;if(!i.closest('.lp'))return;
-  if(i.dataset.g){kirim({[i.dataset.g]:i.value},'[data-sv1]','Menyimpan '+({tanggal:'tanggal MDP',masa:'masa pelaksanaan',hps:'HPS'}[i.dataset.g])+'…');return}
+  if(i.dataset.g){kirim({[i.dataset.g]:i.value},'[data-sv1]','Menyimpan '+({tanggal:'tanggal MDP',masa:'masa pelaksanaan',hps:'HPS',pemeliharaan:'masa pemeliharaan'}[i.dataset.g])+'…');return}
   if(i.dataset.kt){if(i.hasAttribute('data-pt')){const x=(st.D.perusahaan||[]).find(y=>y[0]===i.value),n=$('#gNpwp');if(n)n.value=x?x[1]:''}
    kirim({kontrak:{[i.dataset.kt]:i.hasAttribute('data-rp')?String(num(i.value)||''):i.value}},'[data-sv2]');return}
   if(i.hasAttribute('data-ur'))return kirim({uraian:[...v.querySelectorAll('[data-ur]')].map(x=>x.value.trim()).filter(Boolean)},'[data-sv3]','Menyimpan uraian…');
