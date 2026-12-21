@@ -712,7 +712,7 @@ function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p
  v.querySelectorAll('[data-tgf]').forEach(b=>b.onclick=()=>{S.tgF=b.dataset.tgf;vTugas()});
  v.querySelectorAll('[data-tgm]').forEach(b=>b.onclick=()=>{S.tgM=b.dataset.tgm;vTugas()});
  v.onchange=async e=>{const el=e.target.closest('[data-tg]');if(!el||!boleh)return;const kunci=el.dataset.tg,box=el.closest('.tgi'),val=c=>box.querySelector(`[data-kol="${c}"]`).value,m=box.querySelector('[data-tgms]');m.textContent=' · Menyimpan…';m.className='tgmsg';
-  try{const r=await rpc('mon_tugas_simpan',{p_token:S.tok,p_kunci:kunci,p_admin:val('admin'),p_pejabat:val('pejabat'),p_tim:val('tim')});if(r&&r.error)throw new Error(r.error==='tidak_boleh'?'Hanya Ikhsan yang dapat mengubah':r.error);
+  try{const r=await rpc('mon_tugas_simpan',{p_token:S.tok,p_kunci:kunci,p_admin:val('admin'),p_pejabat:val('pejabat'),p_tim:val('tim')});if(r&&r.error)throw new Error(r.error==='tidak_boleh'?'Hanya Ikhsan dan Ragil yang dapat mengubah':r.error);
    const t=S.tg.paket.find(x=>x.kunci===kunci);Object.assign(t,{admin:val('admin')||null,pejabat:val('pejabat')||null,tim:val('tim')||null,oleh:r.oleh,at:r.at});terapTugas();m.textContent=' · ✓ Tersimpan';m.className='tgmsg ok';setTimeout(()=>{if(S.tab==='tugas'&&!(document.activeElement&&document.activeElement.id==='tgQ')){const y=scrollY;vTugas();scrollTo(0,y)}},900)}
   catch(x){m.textContent=' · Gagal: '+x.message;m.className='tgmsg bad'}}}
 function vRingAkun(){
