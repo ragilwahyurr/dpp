@@ -805,7 +805,9 @@ function cekRumus(k,r,j){j=j||'fsk';const el=$('#rmCek');if(!el||!window.DppRumu
  else{h=DppRumus.pengawasan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu),masa:r.masa},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
  const v=h.nilai,sb=h.sumber,beda=L.filter(x=>!sama(v[x[1]],r[x[2]]));
  el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(rpN(v[x[1]])||'(kosong)')}</i>${sb[x[1]]?` <small>(${esc(sb[x[1]])})</small>`:''}<br>Sheet: <i>${esc(rpN(r[x[2]])||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda wajar bila isian diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (${ket}).${j==='fsk'?' Masa pemeliharaan: '+esc(v.pemeliharaan):''}</p>`;
- if(S.asliPeng()){const dp=(S.rmD||{})[RMJ[j]];el.insertAdjacentHTML('beforeend',`<div class="rmup"><button type="button" class="sbub" data-rmup>Perbarui tabel acuan dari sheet</button><small class="muted">${dp?'Terakhir diperbarui '+new Date(dp).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`)}}
+ if(S.asliPeng()){const dp=(S.rmD||{})[RMJ[j]];el.insertAdjacentHTML('beforeend',`<div class="rmup"><button type="button" class="sbub" data-rmup>Perbarui tabel acuan dari sheet</button><small class="muted">${dp?'Terakhir diperbarui '+new Date(dp).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`)}
+  const b=el.querySelector('[data-rmup]');b.onclick=()=>{b.disabled=true;b.textContent='Menyalin tabel dari sheet…';
+   gapi(DM[j],'rumusPerbarui',[]).then(()=>{if(S.rmP)delete S.rmP[RMJ[j]];if(S.rmT)delete S.rmT[j];toast('Tabel acuan '+RMJ[j]+' sudah diperbarui dari sheet');render()}).catch(x=>{b.disabled=false;b.textContent='Perbarui tabel acuan dari sheet';toast(x.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+x.message,1)})}}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini (sesuai sheet paket pl).':'Paket ini tidak punya sub pengadaan di PROGRESS.'}</p><button class="pri" id="pk1">Pilih paket LPSE saya</button></div>`;$('#pk1').onclick=bukaPilih;return}
@@ -911,9 +913,7 @@ function pasangLpse(k){
  const sbuSimpan=async v0=>{const sv=v.querySelector('[data-sv0]');v.querySelectorAll('.sbuf button').forEach(b=>b.disabled=true);
   await kirim({sbu:v0},'[data-sv0]',v0?'Menyimpan SBU…':'Mengembalikan SBU otomatis…');
   const r1=st.DC[nm2(p.n)]||dpp(m).DC[nm2(p.n)];const kv=v.querySelector('.kv2');if(kv&&r1&&v.querySelector('.sbuf'))kv.innerHTML=ringH(r1,j);toast(v0?'SBU tersimpan':'SBU kembali otomatis')};
- v.onclick=e=>{if(e.target.closest('[data-rmup]')){const b=e.target.closest('[data-rmup]');b.disabled=true;b.textContent='Menyalin tabel dari sheet…';
-   gapi(m,'rumusPerbarui',[]).then(()=>{if(S.rmP)delete S.rmP[RMJ[j]];if(j==='prc'&&S.rmP)delete S.rmP.pengawasan;if(S.rmT)delete S.rmT[j];if(j==='prc'&&S.rmT)delete S.rmT.pws;toast('Tabel acuan '+RMJ[j]+' sudah diperbarui dari sheet');render()}).catch(x=>{b.disabled=false;b.textContent='Perbarui tabel acuan dari sheet';toast(x.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+x.message,1)});return}
-  if(e.target.closest('#sbuUbah')){sbuForm();return}
+ v.onclick=e=>{if(e.target.closest('#sbuUbah')){sbuForm();return}
   if(e.target.closest('[data-sbub]')){const r0=st.DC[nm2(p.n)];if(r0)v.querySelector('.kv2').innerHTML=ringH(r0,j);return}
   if(e.target.closest('[data-sbus]')){const t=$('#sbuTx').value.replace(/\s+/g,' ').trim();if(!t){toast('SBU masih kosong. Pakai "Kembalikan otomatis" bila ingin SBU otomatis.',1);return}sbuSimpan(t);return}
   if(e.target.closest('[data-sbua]')){sbuSimpan('');return}
