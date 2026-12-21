@@ -347,7 +347,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .tms{display:block;color:var(--ok);font-weight:700;margin-top:6px}.tma{display:flex;gap:10px;align-items:center;margin-top:8px}.tmok{min-height:38px;font-size:13.5px;background:#e3f6ea;border-color:#9fd8b5;color:#0b7a43}
 .tp .sub2{grid-template-columns:repeat(3,1fr)}@media(max-width:520px){.tp .sub2 button{font-size:12.5px;padding:0 4px;line-height:1.2}}
 
-.tgbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.tgbar input{flex:1 1 260px;min-width:0;height:46px;box-sizing:border-box;padding:0 14px;border:1px solid #c6d0e6;border-radius:12px;background:#f8fbff;font:inherit;font-size:15px;color:var(--navy)}.tglist{display:grid;gap:10px}.tgi{padding-top:14px;padding-bottom:12px}.tgh{display:grid;gap:2px;margin-bottom:8px}.tgh b{color:var(--navy);font-size:15px}.tgg{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.tgg{grid-template-columns:1fr}}.tgmsg{margin-left:8px;font-size:12.5px}
+.tgbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.tgbar input{flex:1 1 240px;min-width:0;height:46px;box-sizing:border-box;padding:0 14px;border:1px solid #c6d0e6;border-radius:12px;background:#f8fbff;font:inherit;font-size:15px;color:var(--navy)}
+.tgring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.tgr1{border:1px solid #dbe3f2;border-radius:14px;padding:10px 12px;background:#fbfcfe}.tgr1h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.tgr1h b{font-size:13px;color:var(--navy)}.tgr1h small{font-size:12px;font-weight:700}.tgks{color:#a8520e}.tgok{color:#0b6b3c}.tgr1o{display:flex;flex-wrap:wrap;gap:6px}.tgr1o span{display:inline-flex;align-items:center;gap:6px;padding:3px 3px 3px 10px;border-radius:99px;background:#eef2f9;font-size:12.5px;font-weight:600;color:var(--navy)}.tgr1o span b{min-width:22px;text-align:center;padding:1px 6px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px}
+.tgtab{padding:0;overflow:hidden}.tgrow{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:9px 16px;border-top:1px solid #edf1f8}.tgrow:nth-child(odd){background:#fbfcfe}.tghd{background:var(--navy)!important;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;border:0}.tgn{display:grid;gap:2px;min-width:0}.tgn b{color:var(--navy);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tgn small{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}.tgj{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px}.tgj.pl{background:#e3f6ea;color:#0b6b3c}.tgj.td{background:#e6ecfb;color:var(--navy)}
+.tgc{display:block;min-width:0}.tgc span{display:none}.tgc select{width:100%;height:40px;min-height:40px;padding:0 8px;border-radius:10px;font-size:13px;border:1px solid #c6d0e6;background-color:#f8fbff}.tgc.kosong select{border-color:#f3c27a;background-color:#fff7e9;color:#a8520e}.tgc.prg select{border-style:dashed}
+@media(max-width:760px){.tgring{grid-template-columns:1fr}.tghd{display:none}.tgrow{grid-template-columns:1fr;gap:6px;padding:12px 14px}.tgn b{white-space:normal}.tgc{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px}.tgc span{display:block;font-size:12.5px;color:var(--muted,#55658a);font-weight:600}}
+.tgmsg{font-size:12px;font-weight:700;color:#55658a}.tgmsg.ok{color:#0b6b3c}.tgmsg.bad{color:#b3261e}
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 </style></head><body><script src="../meja/kembali.js?v=3"></script><script src="rumus.js?v=2"></script>
 
@@ -683,25 +688,34 @@ function vMonFrame(){
  if(!S.frR){S.frR=1;addEventListener('resize',()=>{const g=$('#monFr');g&&(g.style.height=Math.max(420,innerHeight-Math.max(g.getBoundingClientRect().top,0)-4)+'px')})}
 }
 function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p class="note">Memuat daftar paket DPA…</p></div>';muatTugas().then(()=>{if(S.tab==='tugas')render()});return}
- const boleh=!!S.tg.boleh,q=(S.tgQ||'').toLowerCase(),f=S.tgF||'',ppl=S.users.filter(u=>u.aktif&&u.peran!=='atasan').map(u=>u.nama);
+ const boleh=!!S.tg.boleh,q=(S.tgQ||'').toLowerCase(),f=S.tgF||'',fm=S.tgM||'',ppl=S.users.filter(u=>u.aktif&&u.peran!=='atasan').map(u=>u.nama);
  const kOf=t=>S.K.find(k=>tgKunci(k.nama)===t.kunci)||null;
- const L=S.tg.paket.map(t=>{const k=kOf(t),sb=k?Object.values(k.sub).find(x=>x&&x.pejabatP):null,dA=t.admin||(k&&k.adminP)||'',dP=t.pejabat||(sb&&sb.pejabatP)||'',dT=t.tim||(k&&(D(k.id).info||{}).pj)||'';
-  return {t,k,dA,dP,dT,lengkap:!!(t.admin&&t.pejabat&&t.tim)}}).filter(x=>(!q||x.t.nama.toLowerCase().includes(q))&&(!f||(f==='belum'?!x.lengkap:x.lengkap)));
- const nL=S.tg.paket.filter(t=>t.admin&&t.pejabat&&t.tim).length;
+ const L0=S.tg.paket.map(t=>{const k=kOf(t),sb=k?Object.values(k.sub).find(x=>x&&x.pejabatP):null,dA=t.admin||(k&&k.adminP)||'',dP=t.pejabat||(sb&&sb.pejabatP)||'',dT=t.tim||(k&&(D(k.id).info||{}).pj)||'';
+  return {t,k,dA,dP,dT,jn:k?metOf(k):'',lengkap:!!(t.admin&&t.pejabat&&t.tim)}});
+ const LM=L0.filter(x=>!fm||x.jn===fm);
+ const L=LM.filter(x=>(!q||x.t.nama.toLowerCase().includes(q))&&(!f||(f==='belum'?!x.lengkap:x.lengkap)));
+ const nL=LM.filter(x=>x.lengkap).length,cJ=j=>L0.filter(x=>!j||x.jn===j).length;
+ const pend=s=>String(s).split(',')[0];
+ const ring=[['admin','Admin','dA'],['pejabat','Pejabat pengadaan','dP'],['tim','Tim teknis','dT']].map(([kol,jd,d])=>{const c={};let ks=0;LM.forEach(x=>{const n=x.t[kol]||x[d];if(n)c[n]=(c[n]||0)+1;else ks++});
+  return `<div class="tgr1"><div class="tgr1h"><b>${jd}</b><small class="${ks?'tgks':'tgok'}">${ks?ks+' belum':'semua terisi'}</small></div><div class="tgr1o">${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<span title="${esc(n)}">${esc(pend(n))}<b>${v}</b></span>`).join('')||'<small class="muted">–</small>'}</div></div>`}).join('');
  const opsi=(arr,cur)=>{const a=[...arr];if(cur&&!a.some(x=>x.toLowerCase()===cur.toLowerCase()))a.unshift(cur);return `<option value="">— pilih —</option>`+a.map(x=>`<option ${x.toLowerCase()===String(cur).toLowerCase()?'selected':''}>${esc(x)}</option>`).join('')};
- const sel=(x,kol,lbl,arr,cur,asli)=>`<label class="f"><span>${lbl}</span><select data-tg="${esc(x.t.kunci)}" data-kol="${kol}" ${boleh?'':'disabled'}>${opsi(arr,cur)}</select>${!x.t[kol]&&cur?'<small class="muted">dari PROGRESS, belum disimpan</small>':''}</label>`;
- v.innerHTML=`<section class="card"><h2>Penugasan paket <span class="r muted" style="font-size:13px;font-weight:600">${nL} / ${S.tg.paket.length} paket lengkap</span></h2>
- <p class="note">Semua paket sesuai DPA Perubahan 2026. Admin, pejabat pengadaan dan tim teknis yang dipilih di sini dipakai Ruang Kerja dan Kontrak &amp; SPJ, menggantikan data PROGRESS.${boleh?' Pilihan tersimpan otomatis.':' Hanya Ikhsan yang dapat mengubah.'}</p>
- <div class="tgbar"><input type="search" id="tgQ" placeholder="Cari nama paket…" value="${esc(S.tgQ||'')}"><div class="seg" role="group">${[['','Semua'],['belum','Belum lengkap'],['lengkap','Lengkap']].map(([a,b])=>`<button type="button" data-tgf="${a}" aria-pressed="${f===a}">${b}</button>`).join('')}</div></div></section>
- <div class="tglist">${L.map(x=>`<section class="card tgi"><div class="tgh"><b>${esc(x.t.nama)}</b><small class="muted">${esc(x.t.kode_rek||'')}${x.t.pagu?' · Pagu '+rp(+x.t.pagu):''}${x.k?'':' · belum ada di daftar paket aplikasi'}</small></div>
-  <div class="grid tgg">${sel(x,'admin','Admin',S.tg.admin||[],x.dA)}${sel(x,'pejabat','Pejabat pengadaan',ppl,x.dP)}${sel(x,'tim','Tim teknis',ppl,x.dT)}</div>
-  ${x.t.oleh?`<small class="muted">Diubah ${esc(x.t.oleh)} · ${wkt(x.t.at)}</small>`:''}<span class="tgmsg muted" data-tgm="${esc(x.t.kunci)}"></span></section>`).join('')||'<div class="card"><p class="note">Tidak ada paket yang cocok.</p></div>'}</div>`;
+ const sel=(x,kol,lbl,arr,cur)=>`<label class="tgc${cur?'':' kosong'}${!x.t[kol]&&cur?' prg':''}"><span>${lbl}</span><select data-tg="${esc(x.t.kunci)}" data-kol="${kol}" aria-label="${lbl}" ${boleh?'':'disabled'}>${opsi(arr,cur)}</select></label>`;
+ v.innerHTML=`<section class="card"><h2>Penugasan paket <span class="r muted" style="font-size:13px;font-weight:600">${nL} / ${LM.length} paket lengkap</span></h2>
+ <p class="note">Semua paket sesuai DPA Perubahan 2026, dipakai Ruang Kerja dan Kontrak &amp; SPJ.${boleh?' Pilihan tersimpan otomatis.':' Hanya Ikhsan yang dapat mengubah.'} Kotak oranye = belum diisi; garis putus-putus = dari PROGRESS, belum disimpan.</p>
+ <div class="tgbar"><input type="search" id="tgQ" placeholder="Cari nama paket…" value="${esc(S.tgQ||'')}">
+ <div class="seg" role="group" aria-label="Jenis">${[['','Semua jenis'],['PL','PL'],['Tender','Tender']].map(([a,b])=>`<button type="button" data-tgm="${a}" aria-pressed="${fm===a}">${b} (${cJ(a)})</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="Status">${[['','Semua'],['belum','Belum lengkap'],['lengkap','Lengkap']].map(([a,b])=>`<button type="button" data-tgf="${a}" aria-pressed="${f===a}">${b}</button>`).join('')}</div></div>
+ <div class="tgring">${ring}</div></section>
+ <section class="card tgtab"><div class="tgrow tghd"><span>Paket (DPA)</span><span>Admin</span><span>Pejabat pengadaan</span><span>Tim teknis</span></div>
+ ${L.map(x=>`<div class="tgrow tgi" data-row="${esc(x.t.kunci)}"><div class="tgn"><b title="${esc(x.t.nama)}">${esc(x.t.nama)}</b><small class="muted">${x.jn?`<i class="tgj ${x.jn==='PL'?'pl':'td'}">${x.jn}</i>`:''}${x.t.pagu?rp(+x.t.pagu):''}${x.k?'':' · belum ada di daftar paket aplikasi'}<span class="tgmsg" data-tgms="${esc(x.t.kunci)}"></span></small></div>
+  ${sel(x,'admin','Admin',S.tg.admin||[],x.dA)}${sel(x,'pejabat','Pejabat pengadaan',ppl,x.dP)}${sel(x,'tim','Tim teknis',ppl,x.dT)}</div>`).join('')||'<p class="note" style="padding:14px">Tidak ada paket yang cocok.</p>'}</section>`;
  const qi=$('#tgQ');qi.oninput=()=>{S.tgQ=qi.value;const p=qi.selectionStart;vTugas();const n=$('#tgQ');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
  v.querySelectorAll('[data-tgf]').forEach(b=>b.onclick=()=>{S.tgF=b.dataset.tgf;vTugas()});
- v.onchange=async e=>{const el=e.target.closest('[data-tg]');if(!el||!boleh)return;const kunci=el.dataset.tg,box=el.closest('.tgi'),val=c=>box.querySelector(`[data-kol="${c}"]`).value,m=box.querySelector('[data-tgm]');m.textContent='Menyimpan…';
+ v.querySelectorAll('[data-tgm]').forEach(b=>b.onclick=()=>{S.tgM=b.dataset.tgm;vTugas()});
+ v.onchange=async e=>{const el=e.target.closest('[data-tg]');if(!el||!boleh)return;const kunci=el.dataset.tg,box=el.closest('.tgi'),val=c=>box.querySelector(`[data-kol="${c}"]`).value,m=box.querySelector('[data-tgms]');m.textContent=' · Menyimpan…';m.className='tgmsg';
   try{const r=await rpc('mon_tugas_simpan',{p_token:S.tok,p_kunci:kunci,p_admin:val('admin'),p_pejabat:val('pejabat'),p_tim:val('tim')});if(r&&r.error)throw new Error(r.error==='tidak_boleh'?'Hanya Ikhsan yang dapat mengubah':r.error);
-   const t=S.tg.paket.find(x=>x.kunci===kunci);Object.assign(t,{admin:val('admin')||null,pejabat:val('pejabat')||null,tim:val('tim')||null,oleh:r.oleh,at:r.at});terapTugas();m.textContent='✓ Tersimpan';setTimeout(()=>{if(S.tab==='tugas'&&!(document.activeElement&&document.activeElement.id==='tgQ'))vTugas()},900)}
-  catch(x){m.textContent='Gagal: '+x.message}}}
+   const t=S.tg.paket.find(x=>x.kunci===kunci);Object.assign(t,{admin:val('admin')||null,pejabat:val('pejabat')||null,tim:val('tim')||null,oleh:r.oleh,at:r.at});terapTugas();m.textContent=' · ✓ Tersimpan';m.className='tgmsg ok';setTimeout(()=>{if(S.tab==='tugas'&&!(document.activeElement&&document.activeElement.id==='tgQ')){const y=scrollY;vTugas();scrollTo(0,y)}},900)}
+  catch(x){m.textContent=' · Gagal: '+x.message;m.className='tgmsg bad'}}}
 function vRingAkun(){
  const me=S.me.nama,blok=[],lihat=x=>bolehTab(x)||(S.me.menu||[]).includes('dash');
  const chip=(t,c)=>`<span class="rchip" style="--c:${c}">${esc(t)}</span>`;
