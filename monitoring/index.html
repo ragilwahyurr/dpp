@@ -128,6 +128,9 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 .dckr{display:flex;flex-direction:column}.dckr em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85;margin-bottom:2px}
+.kat{overflow-x:auto}.kat table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.kat th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #e3e9f5;white-space:nowrap}.kat td{padding:10px;border-bottom:1px solid #eef2f9;vertical-align:middle}.kat .r{text-align:right}.kat td.z{color:#9aa7c2}
+.katb{height:5px;background:#eef2f9;border-radius:4px;margin-top:5px;max-width:180px;overflow:hidden}.katb i{display:block;height:100%;background:#0f9d58}
+.katg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.katg.ok{background:#e6f6ec;color:#0b6b3c}.katg.w{background:#fff4dc;color:#8a5a00}.katg.bad{background:#fdecea;color:#b3261e}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -256,7 +259,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797836212';</script>
+<script>window.MON_BUILD='1797837217';</script>
 
 <script>
 {
@@ -781,13 +784,15 @@ function vKinerja(){
   ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:r.P.length?100:null,bl=n-r.lap,ph=r.P.length-n;const kj=kjc([['Lapor progress',u.prg7],['Asistensi',u.ver7],['Isian LPSE',u.lpse7],['PCM / IPP',u.pcm7],['Data konsultan',u.kons7]],'Belum ada isian minggu ini');return row(u.nama.split(',')[0],`${esc(u.jabatan||'')}${r.P.length?' · '+r.P.length+' paket fisik'+(ph?' ('+ph+' PHO)':''):''}`,pc,n?warna(pc):'#0f9d58',r.lap,n,pc==null?`<span class="muted knt">${u.akt?"aktif "+kinTgl(u.akt):"belum ada aktivitas"}</span>`:!n?chip('Semua PHO','#0b7a43','#e3f6ea'):bl?chip(bl+' belum',pc>=50?'#8a5200':'#b3261e',pc>=50?'#fff3d6':'#fde8e7'):chip('Tuntas','#0b7a43','#e3f6ea'),kj)}).join('')}
   <p class="knnote">Bar = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir. Angka pekerjaan = jumlah isian 7 hari terakhir.</p></section>`}
  else{
-  const KX=n=>/ikhsan|ilma/i.test(n||'');const A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
-  const R=A.map(a=>{const P=a.paket||[],th={draf:0,pdf:0,spp:0,spm:0,sp2d:0},md={prc:0,pws:0,fsk:0};let maju=0,macet=0,sp2d=0;P.forEach(p=>{const t=spjTh(p);th[t]++;if(md[p.mode]!=null)md[p.mode]++;if(t!=='draf')maju++;if(t==='sp2d')sp2d++;else if(p.upd&&hari(String(p.upd).slice(0,10))>7)macet++});return {a,n:P.length,maju,macet,sp2d,th,md}});
-  const ada=R.filter(r=>r.n).sort((x,y)=>(y.maju/y.n)-(x.maju/x.n)||y.n-x.n),kosong=R.filter(r=>!r.n);
-  const tn=ada.reduce((s,r)=>s+r.n,0),tm=ada.reduce((s,r)=>s+r.maju,0);
-  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Admin Kontrak &amp; SPJ · paket yang sudah maju</h2><span class="muted"><b class="knbig">${tm}</b> dari ${tn} paket lewat tahap draf</span></div>
-  ${ada.concat(kosong).map(r=>{const pc=r.n?r.maju/r.n*100:null;const kj=r.n?`<span class="knkg">${kjc([['Perencanaan',r.md.prc],['Pengawasan',r.md.pws],['Fisik',r.md.fsk]],'')}</span><span class="knkg">${kjc([['Draf',r.th.draf,'#55658a'],['SPJ PDF',r.th.pdf,'#9a6b00'],['SPP',r.th.spp,'#a8520e'],['SPM',r.th.spm,'#2f5fc4'],['SP2D',r.th.sp2d,'#0b7a43']],'')}</span>${r.a.akt7?`<span class="knk">Aktivitas minggu ini <b>${r.a.akt7}</b></span>`:''}`:'<span class="muted">Belum memegang paket</span>';return row(r.a.nama,`Admin · ${r.n} paket`,pc,pc==null?'':warna(pc),r.maju,r.n,r.macet?chip(r.macet+' macet','#b3261e','#fde8e7'):`<span class="muted knt">${r.a.akt?"aktif "+kinTgl(r.a.akt):"belum ada aktivitas"}</span>`,kj)}).join('')||'<p class="muted">Belum ada admin.</p>'}
-  <p class="knnote">Bar = paket yang sudah lewat tahap draf. Macet = tidak ada perubahan &gt; 7 hari.</p></section>`}
+  const KX=n=>/ikhsan|ilma/i.test(n||''),A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
+  const TH=[['draf','Draf'],['pdf','Ekspor PDF'],['spp','SPP'],['spm','SPM'],['sp2d','SP2D']];
+  const R=A.map(a=>{const P=a.paket||[],c={draf:0,pdf:0,spp:0,spm:0,sp2d:0};let last=0,rup=0;P.forEach(p=>{c[spjTh(p)]++;last=Math.max(last,Date.parse(p.upd)||0);if(String(p.rup||'').trim())rup++});return {a,n:P.length,c,last,rup}});
+  R.sort((x,y)=>y.n-x.n||String(x.a.nama).localeCompare(y.a.nama));
+  const tn=R.reduce((s,r)=>s+r.n,0),ts=R.reduce((s,r)=>s+r.c.sp2d,0);
+  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja admin</h2><span class="muted"><b class="knbig">${ts}</b> dari ${tn} paket sudah SP2D</span></div>
+  <div class="kat"><table><thead><tr><th>Admin</th><th class="r">Paket</th>${TH.map(t=>`<th class="r">${t[1]}</th>`).join('')}<th class="r">Kode RUP</th><th>Terakhir aktif</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td><b>${esc(r.a.nama)}</b><div class="katb"><i style="width:${r.n?r.c.sp2d/r.n*100:0}%"></i></div></td><td class="r"><b>${r.n}</b></td>${TH.map(t=>`<td class="r${r.c[t[0]]?'':' z'}">${r.c[t[0]]}</td>`).join('')}<td class="r">${r.n?`<span class="katg ${r.rup===r.n?'ok':r.rup?'w':'bad'}" title="${r.rup} dari ${r.n} paket sudah diisi Kode RUP">${r.rup}/${r.n}</span>`:'<span class="muted">–</span>'}</td><td>${r.last?esc(tgl(new Date(r.last).toISOString().slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`).join('')}
+  </tbody></table></div><p class="knnote">Bar hijau = bagian paket yang sudah SP2D. Sama dengan Kinerja admin di dashboard Kontrak &amp; SPJ.</p></section>`}
  $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Minggu ini · ${fm(d0)}–${fm(now)} ${now.getFullYear()}</p></div>${seg}</div>${body}`;
  $('#view').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kinTab=b.dataset.kt;render()});
 }
