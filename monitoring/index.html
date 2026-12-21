@@ -260,7 +260,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797838630';</script>
+<script>window.MON_BUILD='1797838776';</script>
 
 <script>
 {
@@ -792,7 +792,7 @@ function vKinerja(){
   R.sort((x,y)=>y.n-x.n||String(x.a.nama).localeCompare(y.a.nama));
   const tn=R.reduce((s,r)=>s+r.n,0),ts=R.reduce((s,r)=>s+r.c.sp2d,0);
   body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja admin</h2><span class="muted"><b class="knbig">${ts}</b> dari ${tn} paket sudah SP2D</span></div>
-  <div class="kat"><table><thead><tr><th>Admin</th><th class="r">Paket</th>${TH.map(t=>`<th class="r">${t[1]}</th>`).join('')}<th class="r">Kode RUP</th><th>Terakhir aktif</th></tr></thead><tbody>
+  <div class="kat"><table class="katt"><colgroup><col style="width:24%"><col><col><col><col><col><col><col><col style="width:15%"></colgroup><thead><tr><th>Admin</th><th class="r">Paket</th>${TH.map(t=>`<th class="r">${t[1]}</th>`).join('')}<th class="r">Kode RUP</th><th>Terakhir aktif</th></tr></thead><tbody>
   ${R.map(r=>`<tr><td><b>${esc(r.a.nama)}</b><div class="katb"><i style="width:${r.n?r.c.sp2d/r.n*100:0}%"></i></div></td><td class="r"><b>${r.n}</b></td>${TH.map(t=>`<td class="r${r.c[t[0]]?'':' z'}">${r.c[t[0]]}</td>`).join('')}<td class="r">${r.n?`<span class="katg ${r.rup===r.n?'ok':r.rup?'w':'bad'}" title="${r.rup} dari ${r.n} paket sudah diisi Kode RUP">${r.rup}/${r.n}</span>`:'<span class="muted">–</span>'}</td><td>${r.last?esc(tgl(new Date(r.last).toISOString().slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`).join('')}
   </tbody></table></div><p class="knnote">Bar hijau = bagian paket yang sudah SP2D. Sama dengan Kinerja admin di dashboard Kontrak &amp; SPJ.</p></section>`}
  $('#view').innerHTML=`<div class="schd"><div><h1>Kinerja</h1><p>Minggu ini · ${fm(d0)}–${fm(now)} ${now.getFullYear()}</p></div>${seg}</div>${body}`;
