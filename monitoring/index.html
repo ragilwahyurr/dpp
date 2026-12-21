@@ -132,6 +132,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .katb{height:5px;background:#eef2f9;border-radius:4px;margin-top:5px;max-width:180px;overflow:hidden}.katb i{display:block;height:100%;background:#0f9d58}
 .katg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.katg.ok{background:#e6f6ec;color:#0b6b3c}.katg.w{background:#fff4dc;color:#8a5a00}.katg.bad{background:#fdecea;color:#b3261e}
 .katj{display:block;font-size:12px;color:var(--mute)}
+.scchk.ro>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}.scchk.ro>div.on{background:#e5edff;border-color:#c6d6fb}.scck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c5cedd;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.scchk.ro>div.on .scck{background:#1a56db;border-color:#1a56db}.scchk.ro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style></head><body><script src="../meja/kembali.js?v=3"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
@@ -260,7 +261,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797838776';</script>
+<script>window.MON_BUILD='1797843041';</script>
 
 <script>
 {
@@ -672,18 +673,14 @@ function vScDet(id){
   <div class="sctabs" role="tablist">${SC_TAB.map(([a,b,d])=>`<button type="button" role="tab" data-sct="${a}" aria-selected="${t===a}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${b}${a==='scm'&&i.temuan.filter(x=>!x.selesai).length?` <em>${i.temuan.filter(x=>!x.selesai).length}</em>`:''}</button>`).join('')}</div></section>`;
  let body='';
  const ro_=w?'':'disabled';
- if(t==='kurva'){const e=i.e,d=scPd(k),has=new Set(e.map(x=>+x.minggu));
-  body=`<div class="sc2 scd2"><section class="card scc"><h2 class="sch">Grafik Kurva S</h2>${e.length?`<svg class="scsvg" id="scSvg2" style="height:320px"></svg><div class="sclg"><span><i style="border-top:2px dashed #5b6880"></i>Rencana</span><span style="color:#1a56db"><i style="border-top:3px solid #1a56db"></i>Realisasi</span></div>`:'<p class="muted">Belum ada data progress mingguan.</p>'}</section>
-  <section class="card scc"><h2 class="sch">Update Progres Mingguan</h2><fieldset ${ro_} class="scform">
-   <label>Label Minggu<input class="in" data-pf="wkl" value="${has.has(d.wk)?'M'+d.wk:''}" placeholder="M${d.wk}" autocomplete="off"></label>
-   <label>Rencana Kumulatif (%)<input class="in" inputmode="decimal" data-pf="ren" value="${esc(d.ren)}"></label>
-   <label>Realisasi Kumulatif (%)<input class="in" inputmode="decimal" data-pf="real" value="${esc(d.real)}"></label>
-   <p class="note" id="fDev"></p>
-   ${w?`<button type="button" class="scpri" id="fS"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Simpan Progres</button>`:'<p class="muted">Akun ini hanya bisa melihat.</p>'}</fieldset></section></div>`}
+ if(t==='kurva'){const e=i.e;
+  body=`<section class="card scc" style="margin-top:14px"><h2 class="sch">Grafik Kurva S</h2>${e.length?`<svg class="scsvg" id="scSvg2" style="height:320px"></svg><div class="sclg"><span><i style="border-top:2px dashed #5b6880"></i>Rencana</span><span style="color:#1a56db"><i style="border-top:3px solid #1a56db"></i>Realisasi</span></div>
+   <div class="sctw"><table class="sctb"><thead><tr><th>Minggu</th><th>Tanggal</th><th>Rencana</th><th>Realisasi</th><th>Deviasi</th><th>Tahap pekerjaan</th></tr></thead><tbody>${e.slice().reverse().map(x=>{const dd=+x.realisasi-+x.rencana,cc=scKlas(+x.rencana,dd,i.akhir,null).st;return `<tr><td><b>M${x.minggu}</b></td><td>${esc(tgl(x.tgl))}</td><td>${scF(+x.rencana)}%</td><td>${scF(+x.realisasi)}%</td><td><span class="scb" style="--c:${SC_ST[cc][1]};--b:${SC_ST[cc][2]}">${dd>0?'+':''}${scF(dd)}%</span></td><td class="scwrap">${esc(scThpArr(x.tahap).join(', ')||'–')}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">Belum ada data progress mingguan.</p>'}
+   <p class="note">Diisi oleh tim teknis di aplikasi Tim Teknis › Pengawasan.</p></section>`}
  if(t==='cek'){const n=i.adm.filter(a=>a.ok).length;
   body=`<section class="card scc"><h2 class="sch">Kelengkapan Administrasi (SPMK – FHO)<span class="r" style="color:#1a56db;font-weight:800">${n}/${SC_ADM.length}</span></h2><div class="scab" style="margin:6px 0 14px"><i style="width:${n/SC_ADM.length*100}%"></i></div>
-  <div class="scchk">${i.adm.map(a=>`<label class="${a.ok?'on':''}"><input type="checkbox" data-adm="${a.id}" ${a.ok?'checked':''} ${ro_}><span>${a.l}${a.auto?' <small class="muted">(otomatis)</small>':''}</span></label>`).join('')}</div>
-</section>`}
+  <div class="scchk ro">${i.adm.map(a=>`<div class="${a.ok?'on':''}"><span class="scck" aria-hidden="true">${a.ok?'✓':''}</span><span>${a.l}</span><span class="sr">${a.ok?'sudah':'belum'}</span></div>`).join('')}</div>
+  <p class="note">Diisi oleh tim teknis di aplikasi Tim Teknis › Pengawasan.</p></section>`}
  if(t==='termin'){const tm=scTermin(sj);
   body=tm?`<section class="card scc"><h2 class="sch">Termin Pembayaran / Keuangan<span class="r muted">${tm.td?'Tender':'Pengadaan langsung'} · dari Kontrak &amp; SPJ</span></h2>
    <div class="sctw"><table class="sctb sctt"><thead><tr><th>Tahap</th><th class="r">Nominal</th><th class="c">Tanggal</th><th class="c">Status</th></tr></thead><tbody>
@@ -692,18 +689,11 @@ function vScDet(id){
    <div class="scfk2">${[['Realisasi fisik',i.real||0,'#1a56db'],['Keuangan cair',tm.a?tm.cair/tm.a*100:0,'#0f9d58']].map(([a,b,c])=>`<div class="scfk"><span>${a}<b>${scF(b)}%</b></span><span class="scab"><i style="width:${Math.min(100,b)}%;background:${c}"></i></span></div>`).join('')}</div>
    <p class="note">Jadwal termin dan status diambil dari aplikasi Kontrak &amp; SPJ (ubah di sana). Tahap sebelum tahap yang sedang diproses dianggap sudah cair. Uang muka dipotong kembali dari pembayaran termin, jadi "sudah diterima" = termin yang cair + uang muka yang belum dipotong. ${tm.td?`Jaminan pemeliharaan ${scF(tm.jp)}% ditahan setiap pembayaran dan dikembalikan saat pelunasan.`:''}${tm.a&&i.real!=null&&tm.cair/tm.a*100>i.real+0.01?' <b style="color:var(--bad)">Pembayaran melebihi realisasi fisik!</b>':''}</p></section>`
   :`<section class="card scc"><h2 class="sch">Termin Pembayaran / Keuangan</h2><p class="muted">Paket ini belum ada di aplikasi Kontrak &amp; SPJ, jadi jadwal termin belum bisa ditampilkan.</p></section>`}
- if(t==='add'){const A=p.addendum||[],aj=S.scAj||'waktu';
-  body=`<div class="sc2 scd2"><section class="card scc"><h2 class="sch">Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
+ if(t==='add'){const A=p.addendum||[];
+  body=`<section class="card scc" style="margin-top:14px"><h2 class="sch">Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
    ${A.length?A.map((a,j)=>`<div class="scadd"><div class="sctm1"><b>${esc(a.no||'Addendum '+(j+1))}</b><b class="muted">${esc(scTgl(a.tgl))}</b></div><div class="scjn">${scAdjL(a).map(x=>`<span class="sctag b">${esc(x)}</span>`).join('')}</div>
-    ${a.uraian?`<p>${esc(a.uraian)}</p>`:''}${num(a.nilai)?`<p class="muted">Nilai kontrak menjadi <b>${rp(num(a.nilai))}</b></p>`:''}${a.selesai?`<p class="muted">Tanggal selesai menjadi <b>${esc(scTgl(a.selesai))}</b></p>`:''}
-    ${w?`<button type="button" class="lnkx" data-ax="${j}">Hapus</button>`:''}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO.</p>'}</section>
-  <section class="card scc"><h2 class="sch">Tambah Addendum / CCO</h2><fieldset ${ro_} class="scform">
-   <input class="in" id="aN" placeholder="Nomor Addendum / CCO" aria-label="Nomor Addendum / CCO">
-   <input class="in" type="date" id="aT" value="${today()}" aria-label="Tanggal">
-   <select class="in" id="aJ" aria-label="Jenis perubahan">${SC_ADJ.map(([v,l])=>`<option value="${v}" ${aj===v?'selected':''}>${l}</option>`).join('')}</select>
-   ${aj==='nilai'?`<label>Nilai kontrak baru<input class="in" id="aV" inputmode="numeric" placeholder="Rp" value="${i.nilai||''}"></label>`:''}
-   <textarea class="in" rows="3" id="aU" placeholder="Uraian perubahan…" aria-label="Uraian perubahan"></textarea>
-   ${w?'<button type="button" class="scpri dk" id="aSave">Simpan Addendum</button>':''}</fieldset></section></div>`}
+    ${a.uraian?`<p>${esc(a.uraian)}</p>`:''}${num(a.nilai)?`<p class="muted">Nilai kontrak menjadi <b>${rp(num(a.nilai))}</b></p>`:''}${a.selesai?`<p class="muted">Tanggal akhir pelaksanaan menjadi <b>${esc(scTgl(a.selesai))}</b></p>`:''}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO.</p>'}
+   <p class="note">Diisi oleh tim teknis di aplikasi Tim Teknis › Pengawasan.</p></section>`}
  if(t==='scm'){const T=i.temuan.slice().sort((a,b)=>(!!a.selesai-!!b.selesai)||String(b.tgl).localeCompare(a.tgl)),M=p.scm||[],kl=i.kl||{};
   body=`<section class="card scc scrule" style="--c:${SC_ST[i.st][1]};--b:${SC_ST[i.st][2]}"><h2 class="sch">Status kontrak: ${SC_ST[i.st][0]}</h2><p>${esc(kl.why||(i.st==='aman'?'Realisasi sesuai atau di atas rencana.':i.st==='pho'?'Pekerjaan sudah PHO.':'Belum ada laporan progress.'))}</p>
   <div class="sc2 scd2"><section class="card scc"><h2 class="sch">Temuan Lapangan<span class="r muted">${T.filter(x=>!x.selesai).length} open</span></h2>
