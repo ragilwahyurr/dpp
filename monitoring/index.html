@@ -128,7 +128,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 .dckr{display:flex;flex-direction:column}.dckr em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85;margin-bottom:2px}
-.kat{overflow-x:auto}.kat table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.kat th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #e3e9f5;white-space:nowrap}.kat td{padding:10px;border-bottom:1px solid #eef2f9;vertical-align:middle}.kat .r{text-align:right}.kat td.z{color:#9aa7c2}
+.kat{overflow-x:auto}.kat table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.kat .katt{table-layout:fixed;min-width:640px}.kat .katt th.r,.kat .katt td.r{text-align:center}.kat .katt th:last-child,.kat .katt td:last-child{padding-left:20px}.kat th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #e3e9f5;white-space:nowrap}.kat td{padding:10px;border-bottom:1px solid #eef2f9;vertical-align:middle}.kat .r{text-align:right}.kat td.z{color:#9aa7c2}
 .katb{height:5px;background:#eef2f9;border-radius:4px;margin-top:5px;max-width:180px;overflow:hidden}.katb i{display:block;height:100%;background:#0f9d58}
 .katg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.katg.ok{background:#e6f6ec;color:#0b6b3c}.katg.w{background:#fff4dc;color:#8a5a00}.katg.bad{background:#fdecea;color:#b3261e}
 .katj{display:block;font-size:12px;color:var(--mute)}
@@ -260,7 +260,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797838290';</script>
+<script>window.MON_BUILD='1797838630';</script>
 
 <script>
 {
@@ -780,10 +780,10 @@ function vKinerja(){
   const R=(K.tim||[]).filter(u=>!/ikhsan|ilma/i.test(u.nama||'')).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}});
   const tot=u=>(u.pws7p||0)+(u.ver7p||0)+(u.lpse7p||0);R.sort((a,b)=>tot(b.u)-tot(a.u)||b.P.length-a.P.length||String(a.u.nama).localeCompare(b.u.nama));
   const tj=R.reduce((s,r)=>s+r.J.length,0),tl=R.reduce((s,r)=>s+r.lap,0);
-  const C=[['pws7p','Pengawasan'],['ver7p','Asistensi'],['lpse7p','LPSE']];
+  const C=[['pws7p','Pengawasan','prog'],['ver7p','Asistensi','ver'],['lpse7p','LPSE','lpse']];const bisa=(u,m)=>u.menu==null||u.peran==='pengelola'||(u.menu||[]).includes(m);
   body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja tim teknis</h2><span class="muted"><b class="knbig">${R.reduce((s,r)=>s+tot(r.u),0)}</b> paket diisi minggu ini</span></div>
-  <div class="kat"><table><thead><tr><th>Tim teknis</th><th class="r">Paket fisik</th>${C.map(c=>`<th class="r">${c[1]}</th>`).join('')}<th>Terakhir aktif</th></tr></thead><tbody>
-  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:0;return `<tr><td><b>${esc(u.nama.split(',')[0])}</b><small class="katj">${esc(u.jabatan||'')}</small></td><td class="r${r.P.length?'':' z'}"><b>${r.P.length}</b>${r.P.length-n?` <small class="muted">(${r.P.length-n} PHO)</small>`:''}</td>${C.map(c=>`<td class="r${u[c[0]]?'':' z'}">${u[c[0]]||0}</td>`).join('')}<td>${u.akt?esc(tgl(String(u.akt).slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`}).join('')}
+  <div class="kat"><table class="katt"><colgroup><col style="width:34%"><col><col><col><col><col style="width:18%"></colgroup><thead><tr><th>Tim teknis</th><th class="r">Paket fisik</th>${C.map(c=>`<th class="r">${c[1]}</th>`).join('')}<th>Terakhir aktif</th></tr></thead><tbody>
+  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:0;return `<tr><td><b>${esc(u.nama.split(',')[0])}</b><small class="katj">${esc(u.jabatan||'')}</small></td><td class="r${r.P.length?'':' z'}">${bisa(u,'prog')||r.P.length?`<b>${r.P.length}</b>`:'–'}${r.P.length-n?` <small class="muted">(${r.P.length-n} PHO)</small>`:''}</td>${C.map(c=>bisa(u,c[2])?`<td class="r${u[c[0]]?'':' z'}">${u[c[0]]||0}</td>`:'<td class="r z">–</td>').join('')}<td>${u.akt?esc(tgl(String(u.akt).slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`}).join('')}
   </tbody></table></div><p class="knnote">Angka = jumlah paket yang diisi dalam 7 hari terakhir. Pengawasan = paket yang diawasi dan diisi data progress-nya; Asistensi dan LPSE = paket yang diisi di menu itu. Paket fisik = paket berkontrak yang pernah diawasi.</p></section>`}
  else{
   const KX=n=>/ikhsan|ilma/i.test(n||''),A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
