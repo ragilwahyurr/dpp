@@ -260,7 +260,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797837755';</script>
+<script>window.MON_BUILD='1797838290';</script>
 
 <script>
 {
@@ -778,13 +778,13 @@ function vKinerja(){
  else if(sub==='tim'){
   const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k));
   const R=(K.tim||[]).filter(u=>!/ikhsan|ilma/i.test(u.nama||'')).map(u=>{const nn=kinNm(u.nama),P=L.filter(k=>kinNm(pj(k))===nn||prog(k).some(x=>kinNm(x.oleh)===nn)),J=P.filter(k=>!((D(k.id).prg||{}).pho||{}).ok),lap=J.filter(k=>{const l=lastProg(k);return l&&hari(l.tgl)<=7}).length;return {u,P,J,lap}});
-  R.sort((a,b)=>b.P.length-a.P.length||(b.u.prg7+b.u.ver7+b.u.lpse7+b.u.pcm7)-(a.u.prg7+a.u.ver7+a.u.lpse7+a.u.pcm7)||String(a.u.nama).localeCompare(b.u.nama));
+  const tot=u=>(u.pws7p||0)+(u.ver7p||0)+(u.lpse7p||0);R.sort((a,b)=>tot(b.u)-tot(a.u)||b.P.length-a.P.length||String(a.u.nama).localeCompare(b.u.nama));
   const tj=R.reduce((s,r)=>s+r.J.length,0),tl=R.reduce((s,r)=>s+r.lap,0);
-  const C=[['prg7','Progress'],['ver7','Asistensi'],['lpse7','LPSE'],['pcm7','PCM/IPP'],['kons7','Konsultan']];
-  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja tim teknis</h2><span class="muted"><b class="knbig">${tl}</b> dari ${tj} paket berjalan dilaporkan minggu ini</span></div>
-  <div class="kat"><table><thead><tr><th>Tim teknis</th><th class="r">Paket fisik</th><th class="r">Lapor minggu ini</th>${C.map(c=>`<th class="r">${c[1]}</th>`).join('')}<th>Terakhir aktif</th></tr></thead><tbody>
-  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:0;return `<tr><td><b>${esc(u.nama.split(',')[0])}</b><small class="katj">${esc(u.jabatan||'')}</small>${n?`<div class="katb"><i style="width:${pc}%;background:${pc>=80?'#0f9d58':pc>=50?'#c76a00':'#d93025'}"></i></div>`:''}</td><td class="r${r.P.length?'':' z'}"><b>${r.P.length}</b>${r.P.length-n?` <small class="muted">(${r.P.length-n} PHO)</small>`:''}</td><td class="r">${n?`<span class="katg ${r.lap===n?'ok':r.lap?'w':'bad'}">${r.lap}/${n}</span>`:'<span class="muted">–</span>'}</td>${C.map(c=>`<td class="r${u[c[0]]?'':' z'}">${u[c[0]]||0}</td>`).join('')}<td>${u.akt?esc(tgl(String(u.akt).slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`}).join('')}
-  </tbody></table></div><p class="knnote">Lapor minggu ini = paket fisik berjalan yang progress-nya dilaporkan dalam 7 hari terakhir (bar di bawah nama). Kolom Progress s.d. Konsultan = jumlah isian 7 hari terakhir.</p></section>`}
+  const C=[['pws7p','Pengawasan'],['ver7p','Asistensi'],['lpse7p','LPSE']];
+  body=`<section class="card knsec"><div class="knh"><h2 class="sch">Kinerja tim teknis</h2><span class="muted"><b class="knbig">${R.reduce((s,r)=>s+tot(r.u),0)}</b> paket diisi minggu ini</span></div>
+  <div class="kat"><table><thead><tr><th>Tim teknis</th><th class="r">Paket fisik</th>${C.map(c=>`<th class="r">${c[1]}</th>`).join('')}<th>Terakhir aktif</th></tr></thead><tbody>
+  ${R.map(r=>{const u=r.u,n=r.J.length,pc=n?r.lap/n*100:0;return `<tr><td><b>${esc(u.nama.split(',')[0])}</b><small class="katj">${esc(u.jabatan||'')}</small></td><td class="r${r.P.length?'':' z'}"><b>${r.P.length}</b>${r.P.length-n?` <small class="muted">(${r.P.length-n} PHO)</small>`:''}</td>${C.map(c=>`<td class="r${u[c[0]]?'':' z'}">${u[c[0]]||0}</td>`).join('')}<td>${u.akt?esc(tgl(String(u.akt).slice(0,10))):'<span class="muted">belum ada</span>'}</td></tr>`}).join('')}
+  </tbody></table></div><p class="knnote">Angka = jumlah paket yang diisi dalam 7 hari terakhir. Pengawasan = paket yang diawasi dan diisi data progress-nya; Asistensi dan LPSE = paket yang diisi di menu itu. Paket fisik = paket berkontrak yang pernah diawasi.</p></section>`}
  else{
   const KX=n=>/ikhsan|ilma/i.test(n||''),A=(K.admin||[]).filter(a=>a.peran==='admin'&&!KX(a.nama));
   const TH=[['draf','Draf'],['pdf','SPJ'],['spp','SPP'],['spm','SPM'],['sp2d','SP2D']];
