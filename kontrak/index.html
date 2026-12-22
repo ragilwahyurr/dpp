@@ -931,6 +931,14 @@ const LAST=new Map();document.addEventListener('change',e=>{const m={apaper:'#ap
 return(el,doc,paper,now)=>{if(!el)return;LAST.set(el,doc);clearTimeout(T.get(el));if(now||!el.classList.contains('pv'))return render(el,doc,paper);T.set(el,setTimeout(()=>render(el,doc,paper),200))}})();
 
 
+/* ===== Isian uang: titik ribuan otomatis saat mengetik ===== */
+document.addEventListener('input',e=>{const x=e.target;if(!(x instanceof HTMLInputElement)||!(x.closest('.rp')||x.dataset.rp))return;
+ const v=x.value,pos=x.selectionStart??v.length,dl=v.slice(0,pos).replace(/\D/g,'').length;
+ let d=v.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,15);
+ const f=d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'';if(f===v)return;x.value=f;
+ let i=0,c=0;while(i<f.length&&c<dl){if(/\d/.test(f[i]))c++;i++}
+ try{x.setSelectionRange(i,i)}catch(err){}},true);
+
 /* ===== Cetak: mencetak halaman pratinjau (sama dengan PDF) ===== */
 (()=>{const st=document.createElement('style');st.textContent=`.btn.line{background:#fff;color:var(--acc);border-color:var(--acc)}.btn.line:hover{background:var(--zone)}#printArea{display:none}
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff!important;margin:0!important;padding:0!important}body.printing #printArea{display:block}#printArea svg{display:block;page-break-after:always;break-after:page;box-shadow:none;margin:0}#printArea svg:last-child{page-break-after:auto;break-after:auto}#printArea text{stroke:none}}`;document.head.appendChild(st);
@@ -1455,7 +1463,7 @@ const st=document.createElement('style');st.textContent=`#tplDlg{width:min(860px
 li .tplb{margin-left:8px;font:600 13px Inter,system-ui,sans-serif;color:var(--acc);background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:32px;cursor:pointer;vertical-align:middle}li .tplb:hover{background:#fff8e6;border-color:var(--sun)}`;document.head.appendChild(st);
 let DOC=null,NAME='';
 /* isian langsung untuk dokumen tertentu (seperti kartu surat teguran) */
-const CKD=[['paket','Nama paket pekerjaan','aw'],['noKontrak','Nomor surat perjanjian'],['tglKontrak','Tanggal surat perjanjian','','date'],['nilaiAwal','Nilai kontrak (Rp)'],['masa','Masa pelaksanaan (hari kalender)'],['mulai','Tanggal mulai kerja (SPMK)','','date'],['pyPt','Nama badan usaha penyedia'],['pyNama','Nama wakil penyedia'],['pyJab','Jabatan wakil penyedia'],['pyAlamat','Alamat penyedia','aw'],['ppkNama','Nama PPK'],['ppkNip','NIP PPK'],['tempat','Tempat surat']];
+const CKD=[['paket','Nama paket pekerjaan','aw'],['noKontrak','Nomor surat perjanjian'],['tglKontrak','Tanggal surat perjanjian','','date'],['nilaiAwal','Nilai kontrak (termasuk PPN)','','rp'],['masa','Masa pelaksanaan (hari kalender)'],['mulai','Tanggal mulai kerja (SPMK)','','date'],['pyPt','Nama badan usaha penyedia'],['pyNama','Nama wakil penyedia'],['pyJab','Jabatan wakil penyedia'],['pyAlamat','Alamat penyedia','aw'],['ppkNama','Nama PPK'],['ppkNip','NIP PPK'],['tempat','Tempat surat']];
 const TH=['tahap','Tahap show cause meeting','','sel',[['I','Tahap I'],['II','Tahap II'],['III','Tahap III']]];
 const RAPAT=[['#','Rapat'],['rTgl','Tanggal rapat','','date'],['rJam','Pukul'],['rTpt','Tempat rapat','aw'],['#','Kemajuan pekerjaan'],['mg','Laporan pengawas minggu ke-'],['ren','Rencana kumulatif (%)'],['real','Realisasi kumulatif (%)']];
 const TF={
@@ -1495,7 +1503,7 @@ function formT(k){const F=TF[k],C=G();$('#tplFD').hidden=!F;dlg.classList.toggle
   if(ty==='sel')return fld(id,l,`<select id="${id}">${o.map(x=>`<option value="${x[0]}"${x[0]===val?' selected':''}>${x[1]}</option>`).join('')}</select>`,c);
   if(ty==='area')return fld(id,l,`<textarea id="${id}">${esc(val)}</textarea>`,c);
   return fld(id,l,`<input id="${id}" type="${ty==='date'?'date':'text'}" value="${esc(val)}"${/ren|real|target|mg|tk/.test(key)&&ty!=='date'?' inputmode="decimal"':''}>`,c)};
- const gg=key=>String(getF(k,key));$('#tplF').innerHTML=F.filter(f=>!f[5]||f[5](gg)).map(one).join('')+`<details class="ps aw" style="margin-top:10px"><summary>Data kontrak (dipakai juga untuk adendum dan surat teguran)</summary><div class="agf" style="margin-top:8px">${CKD.map(([key,l,c,ty])=>fld('tk-'+key,l,`<input id="tk-${key}" type="${ty||'text'}" value="${esc(C[key]??'')}">`,c||'')).join('')}</div></details>`}
+ const gg=key=>String(getF(k,key));$('#tplF').innerHTML=F.filter(f=>!f[5]||f[5](gg)).map(one).join('')+`<details class="ps aw" style="margin-top:10px"><summary>Data kontrak (dipakai juga untuk adendum dan surat teguran)</summary><div class="agf" style="margin-top:8px">${CKD.map(([key,l,c,ty])=>fld('tk-'+key,l,ty==='rp'?`<div class="rp"><input id="tk-${key}" type="text" inputmode="numeric" data-rp="1" value="${esc(num(C[key])?Math.round(num(C[key])).toLocaleString('id-ID'):'')}"></div>`:`<input id="tk-${key}" type="${ty||'text'}" value="${esc(C[key]??'')}">`,c||'')).join('')}</div></details>`}
 function build(){if(!CUR)return;const {k,arg,docName}=CUR,t=T[k],C=G(),LT=window.__lastTG,th=(k==='scm'||k==='uscm')&&SF.tahap?SF.tahap:arg;
  DOC={type:'tpl',blocks:t.b(C,{scm:th,hal:docName,v:LT&&LT[0].id==='bayar'?LT[1]:null}),lamp:[],warn:[],title:t.t};NAME=t.name?t.name():t.t+(th?' Tahap '+th:'');
  $('#tplT').textContent=NAME;PDFPREV($('#tplPrev'),DOC,$('#tplPaper').value,1)}
