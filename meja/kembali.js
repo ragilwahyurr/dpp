@@ -1,3 +1,5 @@
+/* muat daftar pilihan bertema terang */
+(function(){if(window.__ddTerang)return;var s=document.createElement('script');s.src=new URL('pilihan.js?v=1',document.currentScript.src).href;(document.head||document.documentElement).appendChild(s)})();
 /* Isian uang: titik ribuan otomatis saat mengetik, berlaku di semua aplikasi Meja Kerja.
    Hanya untuk isian nominal yang dikenali (Rp); aplikasi tetap membaca angkanya tanpa titik. */
 (function(){
