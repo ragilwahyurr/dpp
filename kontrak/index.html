@@ -1359,7 +1359,8 @@ const pars=(x,kp)=>{const L=String(x||'').split(/\n\s*\n|\n/).map(y=>y.trim()).f
 const PCMB=['Rencana keselamatan konstruksi (RKK)','Rencana mutu pekerjaan konstruksi','Organisasi kerja, personel manajerial, dan wakil sah/narahubung para pihak','Tata cara pelaksanaan pekerjaan dan permohonan izin memulai pekerjaan','Jadwal pelaksanaan dan kurva S, termasuk bobot tiap item sebagai dasar perhitungan prestasi','Metode kerja dengan memperhatikan keselamatan konstruksi','Jadwal mobilisasi personel, peralatan, dan bahan','Subkontraktor (apabila ada)','Jadwal pemeriksaan bersama lokasi','Tata cara pemeriksaan, pengujian mutu, dan pembayaran','Pelaporan (harian, mingguan, bulanan) dan rapat lapangan mingguan','Hal-hal lain'];
 let SF={tahap:'I',uNo:'',uTgl:'',uSifat:'Penting',uLamp:'-',dasar:'',rTgl:'',rJam:'09.00 WITA',rTpt:'',mg:'',ren:'',real:'',pw:'',pwNama:'',pwJab:'',baNo:'',sebab:'',target:'',tgtTgl:'',tk:'',alat:'',jamk:'',bahan:'',tem:'Kepala Dinas selaku Pengguna Anggaran\nArsip'};
 try{const o=JSON.parse(localStorage.getItem('pk-scm')||'null');if(o)SF={...SF,...o}}catch(e){}
-const svSF=()=>{try{localStorage.setItem('pk-scm',JSON.stringify(SF))}catch(e){}};
+const EMB=/[?&]embed=1\b/.test(location.search)&&window.parent!==window;
+const svSF=()=>{if(EMB)return;try{localStorage.setItem('pk-scm',JSON.stringify(SF))}catch(e){}};
 const T={
 spmk:{t:'Surat Perintah Mulai Kerja (SPMK)',b:C=>{const d=dv('spmk'),masa=num(C.masa);return[kop(C),{t:'title',lines:['SURAT PERINTAH MULAI KERJA (SPMK)']},{t:'p',a:'c',text:'Nomor: '+v(d.no),after:3},
  {t:'p',text:`Yang bertanda tangan di bawah ini ${v(C.ppkNama)}, ${ppkJ(C)} pada ${v(C.satker)}, berdasarkan Surat Perjanjian Nomor ${v(C.noKontrak)} tanggal ${td(C.tglKontrak)}, memerintahkan kepada ${v(C.pyPt)} yang diwakili oleh ${v(C.pyNama)} selaku ${v(C.pyJab)}, untuk segera memulai pelaksanaan pekerjaan dengan ketentuan sebagai berikut:`},
@@ -1597,13 +1598,39 @@ function build(){if(!CUR)return;const {k,arg,docName}=CUR,t=T[k],C=G(),LT=window
  DOC={type:'tpl',blocks:t.b(C,{scm:th,hal:docName,v:LT&&LT[0].id==='bayar'?LT[1]:null}),lamp:[],warn:[],title:t.t};NAME=t.name?t.name():t.t+(th?' Tahap '+th:'');
  $('#tplT').textContent=NAME;PDFPREV($('#tplPrev'),DOC,$('#tplPaper').value,1)}
 function openT(id,docName){const [k,arg]=id.split(':'),t=T[k];if(!t)return;const C=G(),LT=window.__lastTG;CUR={k,arg,docName};
- if(TF[k]){if(arg&&(k==='scm'||k==='uscm'))SF.tahap=arg;if(k==='tgk'){const au=arg||TGAUTO();if(au)SF['tgk.jenis']=au}if((k==='just'||k==='telaah')&&docName&&!SF[k+'.hal'])SF[k+'.hal']=docName.replace(/^(justifikasi teknis|telaahan( staf)?)( untuk| kepada PA\/KPA)?\s*/i,'')||'';if(LT&&LT[0].id==='kritis'){const lv=LT[1];if(lv.ren!=null&&lv.ren!=='')SF.ren=String(lv.ren);if(lv.real!=null&&lv.real!=='')SF.real=String(lv.real)}svSF()}
+ if(TF[k]){if(arg&&(k==='scm'||k==='uscm'))SF.tahap=arg;if(k==='tgk'){const au=arg||(EMB?null:TGAUTO());if(au)SF['tgk.jenis']=au}if((k==='just'||k==='telaah')&&docName&&!SF[k+'.hal'])SF[k+'.hal']=docName.replace(/^(justifikasi teknis|telaahan( staf)?)( untuk| kepada PA\/KPA)?\s*/i,'')||'';if(!EMB&&LT&&LT[0].id==='kritis'){const lv=LT[1];if(lv.ren!=null&&lv.ren!=='')SF.ren=String(lv.ren);if(lv.real!=null&&lv.real!=='')SF.real=String(lv.real)}svSF()}
  formT(k);const has=C.paket&&C.ppkNama;
  $('#tplN').textContent=TF[k]?'Isi data di bawah; pratinjau langsung berubah dan sama dengan file yang diunduh. Isian tersimpan otomatis di perangkat ini.':(has?'Data kontrak diambil dari isian Dokumen adendum. ':'Isi data kontrak di menu Dokumen adendum (kop, para pihak, dan kontrak) agar terisi otomatis. ')+'Bagian bertitik-titik diisi sesuai kondisi lapangan.';
  build();$('#tplMsg').textContent='';dlg.showModal();$('#tplX').focus()}
 const onF=e=>{const x=e.target;if(!x.id)return;if(x.id.startsWith('tf-')){const key=x.id.slice(3);setF(CUR.k,key,x.value);if(e.type==='change'&&(TF[CUR.k]||[]).some(f=>f[5])&&x.tagName==='SELECT')formT(CUR.k);build()}else if(x.id.startsWith('tk-')){const C=G();C[x.id.slice(3)]=x.value;window.ADMsave&&window.ADMsave();build()}};
 $('#tplF').addEventListener('input',onF);$('#tplF').addEventListener('change',onF);
 $('#tplPaper').addEventListener('change',()=>build());
+/* ===== Mode tertanam: dipanggil dari Tim Teknis › Pengawasan › Dokumen ===== */
+if(EMB){
+ document.documentElement.classList.add('emb');
+ const es=document.createElement('style');es.textContent='html.emb,html.emb body{background:transparent!important}html.emb body>*:not(dialog):not(.dd):not(.dpp){display:none!important}.bilah-meja{display:none!important}';document.head.appendChild(es);
+ const kirim=m=>{try{parent.postMessage(m,location.origin)}catch(e){}};
+ let EK=null,dibuat=false;
+ const isiDoc=k=>{const o={};(TF[k]||[]).forEach(f=>{const key=f[0];if(key==='#'||key.startsWith('c:'))return;const g=gk(k,key);if(SF[g]!=null&&SF[g]!=='')o[g]=SF[g]});return o};
+ addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data||{};if(m.t!=='doc')return;
+  const PK=new Set(Object.keys(m.C||{}));
+  /* data paket tidak disimpan ke perangkat; data dinas (PPK, kop, tempat) tetap tersimpan untuk dokumen berikutnya */
+  window.ADMsave=()=>{try{const o=JSON.parse(localStorage.getItem('pk-adm')||'{}');o.C=o.C||{};const C=G();Object.keys(C).forEach(x=>{if(!PK.has(x))o.C[x]=C[x]});localStorage.setItem('pk-adm',JSON.stringify(o))}catch(e){}};
+  const C=G();Object.assign(C,m.C||{});
+  const k=String(m.id).split(':')[0];
+  /* isian per paket: tersimpan dulu → dipakai; selain itu isian awal dari data pengawasan */
+  (TF[k]||[]).forEach(f=>{const key=f[0];if(key==='#'||key.startsWith('c:')||SHARED.has(key))return;delete SF[gk(k,key)]});
+  for(const d in DEF)if(d.startsWith(k+'.')&&SF[d]==null)SF[d]=DEF[d];
+  Object.assign(SF,m.isi||{});
+  Object.entries(m.pre||{}).forEach(([key,v])=>{const g=gk(k,key);if(v!=null&&v!==''&&(SF[g]==null||SF[g]===''||!(m.isi&&g in m.isi)))SF[g]=String(v)});
+  EK=m.key;dibuat=false;openT(m.id,m.nama);
+  if(m.tahap&&(k==='scm'||k==='uscm')){SF.tahap=m.tahap;formT(k);build()}});
+ ['#tplPdf','#tplDoc'].forEach(x=>{const b=$(x);b&&b.addEventListener('click',()=>{dibuat=true},true)});
+ dlg.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.cetak'))dibuat=true},true);
+ dlg.addEventListener('close',()=>{if(!CUR)return;kirim({t:'tutup',key:EK,id:CUR.k,isi:isiDoc(CUR.k),dibuat,no:SF[gk(CUR.k,'no')]||'',tgl:SF[gk(CUR.k,'tgl')]||''})});
+ kirim({t:'siap'});
+}
+
 $('#tplX').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let DLN;const getDL=async()=>{if(DLN!==undefined)return DLN;try{DLN=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DLN=null}return DLN};
 async function dl(kind,btn){const msg=$('#tplMsg');let data;try{data=kind==='pdf'?AD.pdf(DOC,$('#tplPaper').value):AD.docx(DOC,$('#tplPaper').value)}catch(e){msg.textContent='Gagal membuat file: '+e.message;return}
