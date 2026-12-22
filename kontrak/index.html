@@ -186,7 +186,7 @@ details.rkd>summary{cursor:pointer;font:600 15px Inter,system-ui,sans-serif;colo
 <button type="button" class="btn alt" id="reset">Kosongkan isian</button></section>
 <section class="res" id="res" aria-live="polite"></section>
 </div></main>
-<section class="band" id="tgv" style="padding-top:0" hidden><div class="wrap card"><h2>Surat teguran</h2><p class="mute" style="margin-bottom:12px">Jenis surat dipilih otomatis dari hasil analisis; angka progres diambil dari isian di atas. Data kontrak dipakai bersama menu Dokumen adendum.</p><div class="admw"><div><div id="tgf"></div></div><div class="apv"><div class="aact"><button type="button" class="btn" id="tpdf">Unduh PDF</button><button type="button" class="btn navy" id="tdoc">Unduh Word</button><label class="pp"><span>Kertas</span><select id="tpaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div><p class="amsg" id="tmsg" aria-live="polite"></p><ul class="awarn" id="twarn" hidden></ul><div class="paper" id="tprev"></div></div></div></div></section>
+<section class="band" id="tgv" style="padding-top:0" hidden><div class="wrap card"><h2>Surat teguran</h2><p class="mute" style="margin-bottom:12px">Jenis surat dipilih otomatis dari hasil analisis; angka progres diambil dari isian di atas. Data kontrak dipakai bersama menu Dokumen adendum.</p><div class="admw"><div><div id="tgf"></div></div><div class="apv"><div class="aact"><button type="button" class="btn" id="tpdf">Unduh PDF</button><button type="button" class="btn navy" id="tdoc">Unduh Word</button><button type="button" class="btn line cetak" data-prev="#tprev">Cetak</button><label class="pp"><span>Kertas</span><select id="tpaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div><p class="amsg" id="tmsg" aria-live="polite"></p><ul class="awarn" id="twarn" hidden></ul><div class="paper" id="tprev"></div></div></div></div></section>
 
 <section class="band" id="admv" style="padding-top:16px"><div class="wrap admw">
 <div class="acol">
@@ -195,7 +195,7 @@ details.rkd>summary{cursor:pointer;font:600 15px Inter,system-ui,sans-serif;colo
 <div class="card"><h2>Data perubahan</h2><div id="atf"></div></div>
 </div>
 <div class="apv card">
-<div class="aact"><button type="button" class="btn" id="apdf">Unduh PDF</button><button type="button" class="btn navy" id="adoc">Unduh Word</button><label class="pp"><span>Kertas</span><select id="apaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
+<div class="aact"><button type="button" class="btn" id="apdf">Unduh PDF</button><button type="button" class="btn navy" id="adoc">Unduh Word</button><button type="button" class="btn line cetak" data-prev="#aprev">Cetak</button><label class="pp"><span>Kertas</span><select id="apaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
 <p class="amsg" id="amsg" aria-live="polite"></p>
 <p class="asum" id="asum" hidden></p>
 <ul class="awarn" id="awarn" hidden></ul>
@@ -213,7 +213,7 @@ details.rkd>summary{cursor:pointer;font:600 15px Inter,system-ui,sans-serif;colo
 <details class="card ac"><summary>Data penyedia (setelah pemenang ditetapkan)</summary><div id="rkpy"></div></details>
 </div>
 <div class="apv card">
-<div class="aact"><button type="button" class="btn" id="rkpdf">Unduh PDF</button><button type="button" class="btn navy" id="rkdoc">Unduh Word</button><label class="pp"><span>Kertas</span><select id="rkpaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
+<div class="aact"><button type="button" class="btn" id="rkpdf">Unduh PDF</button><button type="button" class="btn navy" id="rkdoc">Unduh Word</button><button type="button" class="btn line cetak" data-prev="#rkprev">Cetak</button><label class="pp"><span>Kertas</span><select id="rkpaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
 <p class="amsg" id="rkmsg" aria-live="polite"></p>
 <p class="rks" id="rksum"></p>
 <details class="rkd" open><summary>Hasil pemeriksaan klausul</summary><ul id="rkchk"></ul></details>
@@ -923,6 +923,23 @@ const LAST=new Map();document.addEventListener('change',e=>{const m={apaper:'#ap
 return(el,doc,paper,now)=>{if(!el)return;LAST.set(el,doc);clearTimeout(T.get(el));if(now||!el.classList.contains('pv'))return render(el,doc,paper);T.set(el,setTimeout(()=>render(el,doc,paper),200))}})();
 
 
+/* ===== Cetak: mencetak halaman pratinjau (sama dengan PDF) ===== */
+(()=>{const st=document.createElement('style');st.textContent=`.btn.line{background:#fff;color:var(--acc);border-color:var(--acc)}.btn.line:hover{background:var(--zone)}#printArea{display:none}
+@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff!important;margin:0!important;padding:0!important}body.printing #printArea{display:block}#printArea svg{display:block;page-break-after:always;break-after:page;box-shadow:none;margin:0}#printArea svg:last-child{page-break-after:auto;break-after:auto}#printArea text{stroke:none}}`;document.head.appendChild(st);
+ let pa=null,ps=null;
+ const done=()=>{document.body.classList.remove('printing');if(pa)pa.innerHTML='';if(ps)ps.textContent=''};
+ addEventListener('afterprint',done);
+ document.addEventListener('click',e=>{const b=e.target.closest('.cetak');if(!b)return;const el=document.querySelector(b.dataset.prev),pg=el?[...el.querySelectorAll('svg.pgs')]:[];
+  const msg=b.closest('.aact')&&b.closest('.aact').parentElement.querySelector('.amsg');
+  if(!pg.length){if(msg)msg.textContent='Pratinjau belum siap. Coba lagi sebentar.';return}
+  const vb=pg[0].viewBox.baseVal,wmm=(vb.width*25.4/72).toFixed(1),hmm=(vb.height*25.4/72).toFixed(1);
+  if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa);ps=document.createElement('style');document.head.appendChild(ps)}
+  ps.textContent=`@media print{@page{size:${wmm}mm ${hmm}mm;margin:0}#printArea svg{width:${wmm}mm;height:${hmm}mm}}`;
+  pa.innerHTML=pg.map(x=>x.outerHTML).join('');document.body.classList.add('printing');
+  if(msg)msg.textContent='Membuka jendela cetak… Bila tidak muncul, unduh PDF lalu cetak dari file PDF.';
+  setTimeout(()=>{try{window.print()}catch(err){if(msg)msg.textContent='Cetak tidak tersedia di tampilan ini. Unduh PDF lalu cetak dari file PDF.'}setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},60)});
+})();
+
 /* ===== DOKUMEN ADENDUM: antarmuka ===== */
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1421,7 +1438,7 @@ const MAP=[[/SPMK/i,'spmk'],[/penyerahan lokasi/i,'lokasi'],[/rapat persiapan pe
 const pick=d=>{for(const [re,id] of MAP)if(re.test(d))return id;return null};
 /* dialog */
 const dlg=document.createElement('dialog');dlg.id='tplDlg';dlg.innerHTML=`<div class="tdh"><h2 id="tplT"></h2><button type="button" class="tx" id="tplX" aria-label="Tutup">×</button></div>
-<p class="mute tdn" id="tplN"></p><details class="tfd" id="tplFD" open hidden><summary>Isi data dokumen</summary><div id="tplF" class="agf"></div></details><div class="aact"><button type="button" class="btn" id="tplPdf">Unduh PDF</button><button type="button" class="btn navy" id="tplDoc">Unduh Word</button><label class="pp"><span>Kertas</span><select id="tplPaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
+<p class="mute tdn" id="tplN"></p><details class="tfd" id="tplFD" open hidden><summary>Isi data dokumen</summary><div id="tplF" class="agf"></div></details><div class="aact"><button type="button" class="btn" id="tplPdf">Unduh PDF</button><button type="button" class="btn navy" id="tplDoc">Unduh Word</button><button type="button" class="btn line cetak" data-prev="#tplPrev">Cetak</button><label class="pp"><span>Kertas</span><select id="tplPaper"><option value="A4">A4</option><option value="F4">F4</option></select></label></div>
 <p class="amsg" id="tplMsg" aria-live="polite"></p><div class="paper" id="tplPrev"></div>`;document.body.appendChild(dlg);
 const st=document.createElement('style');st.textContent=`#tplDlg{width:min(860px,96vw);max-height:92vh;border:0;border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px #0d122255}#tplDlg::backdrop{background:#0d1222aa}
 .tdh{display:flex;align-items:center;gap:10px}.tdh h2{flex:1;margin:0;font:700 18px Inter,system-ui,sans-serif;color:var(--acc)}.tx{width:44px;height:44px;border:0;border-radius:10px;background:var(--zone);font-size:24px;cursor:pointer;color:var(--acc)}
