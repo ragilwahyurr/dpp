@@ -1623,11 +1623,50 @@ if(EMB){
   for(const d in DEF)if(d.startsWith(k+'.')&&SF[d]==null)SF[d]=DEF[d];
   Object.assign(SF,m.isi||{});
   Object.entries(m.pre||{}).forEach(([key,v])=>{const g=gk(k,key);if(v!=null&&v!==''&&(SF[g]==null||SF[g]===''||!(m.isi&&g in m.isi)))SF[g]=String(v)});
-  EK=m.key;dibuat=false;openT(m.id,m.nama);
+  EK=m.key;dibuat=false;NOBISA=!!m.nomor;openT(m.id,m.nama);
   if(m.tahap&&(k==='scm'||k==='uscm')){SF.tahap=m.tahap;formT(k);build()}});
  ['#tplPdf','#tplDoc'].forEach(x=>{const b=$(x);b&&b.addEventListener('click',()=>{dibuat=true},true)});
  dlg.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.cetak'))dibuat=true},true);
- dlg.addEventListener('close',()=>{if(!CUR)return;kirim({t:'tutup',key:EK,id:CUR.k,isi:isiDoc(CUR.k),dibuat,no:SF[gk(CUR.k,'no')]||'',tgl:SF[gk(CUR.k,'tgl')]||''})});
+ dlg.addEventListener('close',()=>{if(!CUR)return;{const[nk,tk]=NOK(CUR.k);kirim({t:'tutup',key:EK,id:CUR.k,isi:isiDoc(CUR.k),dibuat,no:SF[gk(CUR.k,nk)]||'',tgl:SF[gk(CUR.k,tk)]||''})}});
+ /* Ambil nomor surat dari buku nomor (aplikasi Nomor Surat) lewat Tim Teknis */
+ const NOK=k=>k==='uscm'?['uNo','uTgl']:k==='scm'?['baNo','rTgl']:['no','tgl'];
+ let NOBISA=false,NOREQ=0;
+ const nst=document.createElement('style');nst.textContent=`.nobrs{display:flex;gap:8px;align-items:stretch}.nobrs input{flex:1 1 70px;min-width:0}.nobk{flex:none;min-height:44px;padding:4px 14px;border-radius:10px;background:#223468;border:1px solid #223468;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}.nobk:focus-visible{outline:2px solid #fcb717;outline-offset:2px}
+#noD{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100% - 32px);box-sizing:border-box;background:#fff;color:#0f1e3d;font:16px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px #0f1e3d55}#noD::backdrop{background:#0f1e3d99}
+#noD h2{font:700 18px/1.25 Inter,sans-serif;margin:0}#noD .h{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}#noD p{margin:0 0 10px}#noD .m{color:#55658a;font-size:14px}
+#noD button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #d5def0;background:#fff;color:#0f1e3d;font:600 15px Inter,sans-serif;cursor:pointer}#noD button:disabled{opacity:.5}#noD button:focus-visible{outline:2px solid #fcb717;outline-offset:2px}
+#noD .w{padding:10px 12px;border-radius:10px;font-size:14px;background:#fff4d6;color:#5c3900}#noD .e{background:#fde8e6;color:#8f1b12}#noD .o{background:#e2f5ea;color:#0a5a33}
+#noD .r{border:1px solid #d5def0;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;overflow-wrap:anywhere}#noD .r b{font-size:16px;display:block;line-height:1.3}#noD .r button{margin-top:8px;width:100%}
+#noD .pri{background:#fcb717!important;border-color:#e9a40c!important;color:#223468!important}#noD .big{width:100%;min-height:52px!important;margin-top:4px}`;document.head.append(nst);
+ const nd=document.createElement('dialog');nd.id='noD';nd.setAttribute('aria-labelledby','noDt');document.body.append(nd);
+ nd.addEventListener('click',e=>{if(e.target===nd||e.target.closest('[data-x]'))nd.close()});
+ const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ const tgI=s=>{const[a,b,c]=String(s).split('-').map(Number);return c+' '+BLN[b-1]+' '+a};
+ const nisi=h=>{nd.innerHTML=`<div class="h"><h2 id="noDt">Nomor surat</h2><button type="button" data-x>Tutup</button></div>${h}`;if(!nd.open)nd.showModal()};
+ const minta=(t,a)=>new Promise(r=>{const id=++NOREQ,f=e=>{if(e.origin!==location.origin)return;const m=e.data||{};if(m.t==='nores'&&m.id===id){removeEventListener('message',f);r(m)}};addEventListener('message',f);kirim({t,id,...a});setTimeout(()=>{removeEventListener('message',f);r({err:'Tidak ada jawaban dari Tim Teknis. Coba lagi.'})},20000)});
+ const pasangNo=v=>{const[nk]=NOK(CUR.k);setF(CUR.k,nk,v);formT(CUR.k);build()};
+ async function bukaNo(){if(!CUR)return;const k=CUR.k,[nk,tk]=NOK(k),tgl=String(getF(k,tk)||''),kini=String(getF(k,nk)||'').trim(),jenis=k==='tgk'?String(getF(k,'jenis')||'teg'):'';
+  if(!/^\d{4}-\d\d-\d\d$/.test(tgl))return nisi('<p class="w">Isi tanggal dokumennya dulu. Nomor mengikuti tanggal itu.</p>');
+  if(tgl<'2026-12-01')return nisi('<p class="w">Surat sebelum 1 Desember 2026 masih dicatat di buku Excel. Ketik nomor dari buku Excel di isiannya.</p>');
+  nisi('<p class="m">Memeriksa buku nomor…</p>');const r=await minta('nocek',{tgl,jenis});if(!nd.open)return;
+  if(r.err)return nisi(`<p class="w e">${esc(r.err)}</p><button type="button" class="big" data-ul>Coba lagi</button>`);
+  const x=r.r;let s=`<p class="m">${esc(x.nama)}<br>${esc(x.u)}<br>${tgI(tgl)}</p>`;
+  if(kini)s+=`<p class="w${x.ada.some(a=>a.full===kini)?' o':''}">Nomor di isian: ${esc(kini)}${x.ada.some(a=>a.full===kini)?' (sudah tercatat di buku nomor)':''}</p>`;
+  const ada=x.ada.filter(a=>a.full!==kini);
+  if(ada.length)s+=`<p style="margin-top:12px"><strong>Sudah diambil untuk dokumen ini</strong></p>${ada.map((a,i)=>`<div class="r"><b>${esc(a.full)}</b>${tgI(a.tgl)}${a.oleh?' · '+esc(a.oleh):''}<button type="button" data-pk="${i}"${kini?'':' class="pri"'}>${a.tgl===tgl?'Pakai nomor ini':'Pakai, tanggal ikut menjadi '+tgI(a.tgl)}</button></div>`).join('')}`;
+  if(!x.bisa)s+='<p class="w">Akun atasan hanya bisa melihat.</p>';
+  else if(x.kode==null)s+='<p class="w">Tanggal ini hari libur, atau kode harinya belum diatur di aplikasi Nomor Surat. Ganti tanggalnya untuk mengambil nomor baru.</p>';
+  else s+=`<button type="button" class="big${ada.length||kini?'':' pri'}" data-br>Ambil nomor baru ${esc(x.calon)}</button><p class="m" style="margin-top:8px">Nomor langsung tercatat di buku nomor aplikasi Nomor Surat atas nama Anda.</p>`;
+  nisi(s);
+  nd.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+   if('ul'in b.dataset)return bukaNo();
+   if(b.dataset.pk!==undefined){const a=ada[+b.dataset.pk];if(a.tgl!==tgl)setF(k,tk,a.tgl);pasangNo(a.full);nisi(`<p class="w o">Nomor ${esc(a.full)} sudah dipasang.</p>`);return}
+   if('br'in b.dataset){b.disabled=true;b.textContent='Mengambil nomor…';const q=await minta('noambil',{tgl,jenis});
+    if(q.err){b.disabled=false;b.textContent='Coba ambil lagi';let w=nd.querySelector('.gg');if(!w){w=document.createElement('p');w.className='w e gg';b.before(w)}w.textContent=q.err;return}
+    pasangNo(q.r.full);nisi(`<p class="w o">Nomor <strong>${esc(q.r.full)}</strong> sudah dipasang dan tercatat di aplikasi Nomor Surat atas nama ${esc(q.r.oleh||'Anda')}.</p>`)}}}
+ const hias=()=>{if(!CUR||!NOBISA)return;const[nk]=NOK(CUR.k),i=$('#tf-'+nk);if(!i||i.closest('.nobrs'))return;const w=document.createElement('div');w.className='nobrs';i.before(w);w.append(i);
+  const b=document.createElement('button');b.type='button';b.className='nobk';b.textContent=i.value?'Cek nomor':'Ambil nomor';b.onclick=bukaNo;w.append(b)};
+ new MutationObserver(hias).observe($('#tplF'),{childList:true});
  kirim({t:'siap'});
 }
 
