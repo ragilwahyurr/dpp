@@ -262,7 +262,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797845336';</script>
+<script>window.MON_BUILD='1797898117';</script>
 
 <script>
 {
@@ -378,6 +378,12 @@ function daftarKonsultan(){
 const ingat={get(){try{return JSON.parse(localStorage.getItem('mon_ingat')||'null')}catch(e){return null}},set(n,p){try{localStorage.setItem('mon_ingat',JSON.stringify({n,p}))}catch(e){}},hapus(){try{localStorage.removeItem('mon_ingat')}catch(e){}}};
 async function layarLogin(err){
  $('#who').hidden=true;$('#tabs').hidden=true;
+ {const q=new URLSearchParams(location.search),k=q.get('masuk');if(k){ls.set('mon_kl',k);q.delete('masuk');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}}
+ const kl=ls.get('mon_kl');
+ if(kl&&!S.linkTried){S.linkTried=true;$('#view').innerHTML='<div class="card empty">Masuk…</div>';
+  try{const r=await rpc('mon_login_link',{p_kunci:kl});
+   if(r&&r.token){S.tok=r.token;S.viaLink=true;ls.set('mon_tok',r.token);ls.set('mon_nama',r.nama);S.linkTried=false;await mulai();return}
+   ls.set('mon_kl',null);err='Link masuk sudah tidak berlaku, silakan masuk dengan PIN.'}catch(e){err=e.message}}
  const sv=ingat.get();
  if(sv&&sv.n&&sv.p&&!S.autoTried){S.autoTried=true;$('#view').innerHTML='<div class="card empty">Masuk sebagai '+esc(sv.n)+'…</div>';
   try{const r=await rpc('mon_login',{p_nama:sv.n,p_pin:sv.p});
@@ -412,7 +418,7 @@ function formPin(wajib){
   if(r.error){$('#pE').textContent={pin_lama_salah:'PIN lama salah',pin_6_angka:'PIN harus 6 angka',pin_sama:'PIN baru harus berbeda'}[r.error]||r.error;return}
   S.me.wajib_ganti=false;{const sv=ingat.get();if(sv&&sv.n===(S.meAsli||S.me).nama)ingat.set(sv.n,$('#p2').value)}tutupModal();toast('PIN berhasil diganti')}catch(x){$('#pE').textContent=x.message}};
 }
-async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true}if(!habis&&S.tok){try{await rpc('mon_logout',{p_token:S.tok})}catch(e){}}S.tok=null;ls.set('mon_tok',null);clearInterval(S.timer);$('#det').hidden=true;layarLogin(habis===true?'Sesi berakhir, silakan masuk lagi.':'')}
+async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true;ls.set('mon_kl',null);S.linkTried=true}if(!habis&&S.tok){try{await rpc('mon_logout',{p_token:S.tok})}catch(e){}}S.tok=null;ls.set('mon_tok',null);clearInterval(S.timer);$('#det').hidden=true;layarLogin(habis===true?'Sesi berakhir, silakan masuk lagi.':'')}
 
 /* ---------- Muat & sinkron ---------- */
 function terima(r){(r.paket||[]).forEach(p=>S.DB[p.id]={data:p.data||{},tahap:p.tahap,at:p.at,oleh:p.oleh});(r.konsultan||[]).forEach(k=>S.KONS[k.id]={data:k.data||{},at:k.at});S.last=r.now}
@@ -436,7 +442,7 @@ async function mulai(){
  $('#sync').textContent='Tersinkron '+wkt(S.last);
  if(ro()&&!ls.get('mon_tab'))S.tab='dash';
  tabs();render();
- if(S.me.wajib_ganti)formPin(true);
+ if(S.me.wajib_ganti&&!ls.get('mon_kl'))formPin(true);if(ls.get('mon_kl'))S.me.wajib_ganti=false;
  clearInterval(S.timer);S.timer=setInterval(async()=>{if(document.hidden)return;try{if(await tarik()&&$('#det').hidden&&$('#mod').hidden)render()}catch(e){$('#sync').textContent='Gagal sinkron'}},20000);
 }
 const TABS=[['dash','Dashboard'],['kinerja','Kinerja'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
@@ -1139,6 +1145,7 @@ function formUser(u){
 }
 
 /* ---------- Mulai ---------- */
+if(new URLSearchParams(location.search).get('masuk')){S.tok=null;ls.set('mon_tok',null)}
 if(S.tok)mulai();else layarLogin();
 }
 
