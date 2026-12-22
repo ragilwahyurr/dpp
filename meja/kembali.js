@@ -1,3 +1,19 @@
+/* Isian uang: titik ribuan otomatis saat mengetik, berlaku di semua aplikasi Meja Kerja.
+   Hanya untuk isian nominal yang dikenali (Rp); aplikasi tetap membaca angkanya tanpa titik. */
+(function(){
+ var SEL='.rp input,input[data-rp],input[data-nilai],input[data-uang],#iHps,#pPagu,#pHps,input[data-af="nilai"],input[data-k="nilai"]';
+ function ok(x){return x instanceof HTMLInputElement&&x.type!=='password'&&x.type!=='number'&&x.type!=='date'&&x.matches(SEL)}
+ function fm(d){return d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''}
+ document.addEventListener('input',function(e){var x=e.target;if(!ok(x))return;
+  var v=x.value,pos=x.selectionStart==null?v.length:x.selectionStart,dl=v.slice(0,pos).replace(/\D/g,'').length;
+  var f=fm(v.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,15));if(f===v)return;x.value=f;
+  var i=0,c=0;while(i<f.length&&c<dl){if(/\d/.test(f.charAt(i)))c++;i++}
+  try{x.setSelectionRange(i,i)}catch(er){}},true);
+ /* nilai awal yang masih tanpa titik ikut dirapikan */
+ function rapi(r){var L=(r||document).querySelectorAll?(r||document).querySelectorAll(SEL):[];for(var k=0;k<L.length;k++){var x=L[k];if(ok(x)&&/^\d{4,}$/.test(x.value)&&x!==document.activeElement)x.value=fm(x.value)}}
+ function mulai(){rapi();var t=0;new MutationObserver(function(){if(t)return;t=requestAnimationFrame(function(){t=0;rapi()})}).observe(document.body,{childList:true,subtree:true})}
+ if(document.body)mulai();else document.addEventListener('DOMContentLoaded',mulai);
+})();
 /* Jalan kembali ke Meja Kerja dari tiap aplikasi. Tombol Keluar selalu menjadi Kembali ke Meja Kerja; bilah atas di aplikasi lain hanya bila masuk lewat Meja Kerja.
    - Aplikasi yang punya tombol Keluar: tombol itu menjadi "Kembali ke Meja Kerja"; bilah hanya tampil di layar masuk.
      Tombol Ganti PIN disembunyikan, karena PIN diatur dari Meja Kerja.
