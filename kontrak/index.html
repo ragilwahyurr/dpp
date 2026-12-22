@@ -97,6 +97,7 @@ textarea{width:100%;min-height:180px;font:13px/1.5 Inter,system-ui,sans-serif;ma
 .refhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .refhead input{max-width:340px}
 table{width:100%;border-collapse:collapse;font-size:14px}
+.calc{margin:4px 0 14px;overflow-x:auto}.calc table{font-variant-numeric:tabular-nums;min-width:300px}.calc caption{text-align:left;font-weight:600;font-size:14px;padding:0 0 6px}.calc th,.calc td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}.calc th[scope=row]{text-align:left;font-weight:400;color:var(--mute)}.calc thead th{font-size:12px;color:var(--mute);font-weight:600}.calc tfoot th,.calc tfoot td{font-weight:700;border-bottom:0;color:var(--ink)}.calc p{font-size:13px;margin:6px 0 0}.calc td,.calc td:last-child,.calc td:nth-child(3){color:var(--ink);font-size:inherit;font-weight:400}.calc td+td{color:var(--mute)}.calc tfoot td,.calc tfoot td:nth-child(3){font-weight:700}@media(max-width:520px){.calc table{font-size:12px;min-width:0}.calc th,.calc td{padding:6px 4px;white-space:nowrap}.calc th[scope=row]{white-space:normal;width:30%}.calc thead th{white-space:normal}}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-size:12px;color:var(--mute);font-weight:600;background:var(--zone)}
 td:nth-child(3){font-weight:600}
@@ -278,8 +279,8 @@ return{...R,s:'stop',v:base+' — SCM III gagal: proses pemutusan kontrak',sub:'
 
 {id:'kesempatan',g:'Waktu dan progres',t:'Pemberian kesempatan dan denda',q:'Masa pelaksanaan hampir habis atau terlampaui dan pekerjaan belum selesai: boleh diberi kesempatan, dan berapa dendanya?',
 f:[{k:'nilai',l:'Harga kontrak sebelum PPN',t:'rp',d:4500000000},
-{k:'parsial',adv:1,l:'Dasar denda: nilai kontrak atau bagian kontrak?',t:'sel',o:[['tidak','Nilai kontrak'],['ya','Bagian kontrak']],d:'tidak'},
-{k:'bag',adv:1,l:'Harga bagian kontrak yang terlambat, sebelum PPN',t:'rp',d:0,show:v=>v.parsial==='ya'},
+{k:'parsial',l:'Dasar denda: nilai kontrak atau bagian kontrak?',t:'sel',o:[['tidak','Nilai kontrak'],['ya','Bagian kontrak (serah terima sebagian)']],d:'tidak'},
+{k:'bag',l:'Harga bagian kontrak yang terlambat, sebelum PPN',t:'rp',d:0,show:v=>v.parsial==='ya',h:'Sesuai harga bagian kontrak yang tercantum dalam kontrak'},
 {k:'hari',l:'Perkiraan hari keterlambatan',t:'num',d:30},
 {k:'habis',l:'Status masa pelaksanaan',t:'sel',o:[['belum','Belum berakhir (adendum masih bisa dibuat)'],['sudah','Sudah berakhir tanpa adendum']],d:'belum'},
 {k:'ke',adv:1,l:'Kesempatan yang diminta',t:'sel',o:[['1','Kesempatan pertama'],['2','Kesempatan kedua (50 hari sudah habis)']],d:'1'},
@@ -289,19 +290,26 @@ f:[{k:'nilai',l:'Harga kontrak sebelum PPN',t:'rp',d:4500000000},
 {k:'ta',adv:1,l:'Kesempatan akan melampaui tahun anggaran?',t:'yn',d:'tidak'},
 {k:'ang',adv:1,l:'Anggaran tahun berikutnya dipastikan tersedia?',t:'yn',d:'ya',show:v=>v.ta==='ya'},
 {k:'sisa',adv:1,l:'Sisa pembayaran kontrak yang belum dibayar',t:'rp',d:900000000}],
-run(v){const b=v.parsial==='ya'&&num(v.bag)>0?num(v.bag):num(v.nilai),dpd=b*.001,h=num(v.hari),tot=dpd*h,sisa=num(v.sisa);
-const fig=[['Denda per hari (1‰)',rp(dpd)],['Denda '+h+' hari',rp(tot)],['Denda 50 hari',rp(dpd*50)]];
+run(v){const nk=num(v.nilai),bg=num(v.bag),par=v.parsial==='ya'&&bg>0,b=par?bg:nk,dpd=b*.001,h=num(v.hari),tot=dpd*h,sisa=num(v.sisa);
+const fig=par?[['Bagian kontrak',pc(nk?bg/nk*100:0)+' dari harga kontrak'],['Denda per hari (1‰ × bagian)',rp(dpd)],['Denda '+h+' hari',rp(tot)],['Denda 50 hari',rp(dpd*50)]]:[['Denda per hari (1‰)',rp(dpd)],['Denda '+h+' hari',rp(tot)],['Denda 50 hari',rp(dpd*50)]];
+const row=(l,a,c)=>`<tr><th scope="row">${l}</th><td>${a}</td>${par?`<td>${c}</td>`:''}</tr>`,dk=nk*.001;
+const viz=`<div class="calc"><table><caption>Perhitungan denda keterlambatan</caption><thead><tr><th></th><th scope="col">${par?'Dasar bagian kontrak':'Dasar harga kontrak'}</th>${par?'<th scope="col">Pembanding: harga kontrak</th>':''}</tr></thead><tbody>
+${row('Harga dasar (sebelum PPN)',rp(b),rp(nk))}${row('Tarif','1‰ per hari','1‰ per hari')}${row('Denda per hari',rp(dpd),rp(dk))}${row('Hari keterlambatan',h+' hari',h+' hari')}</tbody><tfoot>${row('Jumlah denda',rp(tot),rp(dk*h))}</tfoot></table>
+<p class="mute">${rp(b)} × 1‰ × ${h} hari = <b>${rp(tot)}</b>${par?` · selisih terhadap dasar harga kontrak ${rp(dk*h-tot)}`:''}</p></div>`;
 if(v.ke==='1'&&h>50)fig.push(['Melebihi 50 hari',(h-50)+' hari']);
-const notes=[];if(tot>sisa)notes.push('Denda ('+rp(tot)+') melampaui sisa pembayaran ('+rp(sisa)+'): penyedia menyetor selisih '+rp(tot-sisa)+' ke kas negara/daerah (L2 §6.21 huruf d).');
+const notes=[];if(v.parsial==='ya'&&!(bg>0))notes.push('Isi harga bagian kontrak yang terlambat. Selama belum diisi, denda dihitung dari harga kontrak.');
+if(par&&bg>nk)notes.push('Harga bagian kontrak lebih besar dari harga kontrak. Periksa kembali angkanya.');
+if(par)notes.push('Denda dari harga bagian kontrak hanya berlaku bila kontrak memberlakukan serah terima sebagian dan harga bagian tersebut tercantum dalam kontrak (L2 §6.21 huruf b angka 1). Dasar denda tidak dapat diubah lewat adendum (L2 §6.14).');
+if(tot>sisa)notes.push('Denda ('+rp(tot)+') melampaui sisa pembayaran ('+rp(sisa)+'): penyedia menyetor selisih '+rp(tot-sisa)+' ke kas negara/daerah (L2 §6.21 huruf d).');
 if(v.ke==='1'&&h>50)notes.push('Kesempatan pertama paling lama 50 hari kalender. Sisa waktu hanya dapat dipenuhi melalui kesempatan kedua setelah penilaian ulang.');
 const basis=['L2 §6.20 Pemberian Kesempatan','L2 §6.21 Denda dan Ganti Kerugian','L2 §6.14 huruf b angka 9 (perubahan tidak dapat dilakukan setelah masa kontrak berakhir)'];
 const docs=['Penilaian kemajuan pekerjaan oleh PPK (dibantu pengawas)','Justifikasi teknis','Surat pernyataan kesanggupan penyedia','Adendum pemberian kesempatan','Perpanjangan jaminan pelaksanaan'];
-if(v.habis==='sudah')return{s:'stop',v:'Masa pelaksanaan sudah lewat tanpa adendum',sub:'Adendum pemberian kesempatan wajib dibuat sebelum masa pelaksanaan berakhir.',fig,notes:[...notes,'Ini titik rawan temuan. Segera konsultasikan dengan APIP/inspektorat dan ahli kontrak sebelum mengambil tindakan apa pun.'],steps:['Hentikan pembayaran apa pun di luar ketentuan kontrak sampai status hukum jelas.','Lakukan penilaian kemajuan dan hitung prestasi yang telah dicapai bersama pengawas.','Konsultasikan opsi penyelesaian (pemutusan, pembayaran prestasi terpasang) dengan APIP dan ahli kontrak.'],docs:['BA pemeriksaan kemajuan','Telaahan kepada PA/KPA'],basis};
+if(v.habis==='sudah')return{s:'stop',v:'Masa pelaksanaan sudah lewat tanpa adendum',sub:'Adendum pemberian kesempatan wajib dibuat sebelum masa pelaksanaan berakhir.',fig,viz,notes:[...notes,'Ini titik rawan temuan. Segera konsultasikan dengan APIP/inspektorat dan ahli kontrak sebelum mengambil tindakan apa pun.'],steps:['Hentikan pembayaran apa pun di luar ketentuan kontrak sampai status hukum jelas.','Lakukan penilaian kemajuan dan hitung prestasi yang telah dicapai bersama pengawas.','Konsultasikan opsi penyelesaian (pemutusan, pembayaran prestasi terpasang) dengan APIP dan ahli kontrak.'],docs:['BA pemeriksaan kemajuan','Telaahan kepada PA/KPA'],basis};
 if(v.tak==='ya'||v.desak==='ya'||v.mampu==='tidak'){const al=v.tak==='ya'?'penyedia menyatakan tidak sanggup':v.desak==='ya'?'pekerjaan tidak dapat ditunda':'penyedia dinilai tidak dapat menyelesaikan';
-return{s:'stop',v:'Tidak diberi kesempatan — putus kontrak',sub:'Alasan: '+al+'.',fig,notes,steps:['PPK menetapkan tidak memberi kesempatan dan melakukan pemutusan kontrak.','Kenakan sanksi administratif sesuai Perlem LKPP tentang pembinaan pelaku usaha.','Bayar pekerjaan yang telah dikerjakan dan dapat dimanfaatkan; perhitungkan denda.','Lanjutkan dengan penunjukan langsung (lihat modul Pemutusan kontrak).'],docs:['Penilaian kemajuan pekerjaan','Surat pemutusan kontrak','Usulan sanksi'],basis}}
-if(v.ta==='ya'&&v.ang==='tidak')return{s:'warn',v:'Kesempatan melampaui tahun anggaran belum dapat diberikan',sub:'Justifikasi teknis harus memastikan ketersediaan anggaran bila penyelesaian melewati tahun anggaran.',fig,notes,steps:['Pastikan komitmen anggaran tahun berikutnya dari PA.','Bila tidak tersedia, pertimbangkan pemutusan atau penyelesaian dalam tahun anggaran berjalan.'],docs,basis};
+return{s:'stop',v:'Tidak diberi kesempatan — putus kontrak',sub:'Alasan: '+al+'.',fig,viz,notes,steps:['PPK menetapkan tidak memberi kesempatan dan melakukan pemutusan kontrak.','Kenakan sanksi administratif sesuai Perlem LKPP tentang pembinaan pelaku usaha.','Bayar pekerjaan yang telah dikerjakan dan dapat dimanfaatkan; perhitungkan denda.','Lanjutkan dengan penunjukan langsung (lihat modul Pemutusan kontrak).'],docs:['Penilaian kemajuan pekerjaan','Surat pemutusan kontrak','Usulan sanksi'],basis}}
+if(v.ta==='ya'&&v.ang==='tidak')return{s:'warn',v:'Kesempatan melampaui tahun anggaran belum dapat diberikan',sub:'Justifikasi teknis harus memastikan ketersediaan anggaran bila penyelesaian melewati tahun anggaran.',fig,viz,notes,steps:['Pastikan komitmen anggaran tahun berikutnya dari PA.','Bila tidak tersedia, pertimbangkan pemutusan atau penyelesaian dalam tahun anggaran berjalan.'],docs,basis};
 const ok2=v.ke==='2';
-return{s:'warn',v:ok2?'Boleh kesempatan kedua sesuai kebutuhan':'Boleh diberi kesempatan, paling lama 50 hari kalender',sub:'Dengan denda keterlambatan 1‰ per hari dan adendum sebelum masa pelaksanaan berakhir.',fig,notes,
+return{s:'warn',v:ok2?'Boleh kesempatan kedua sesuai kebutuhan':'Boleh diberi kesempatan, paling lama 50 hari kalender',sub:'Dengan denda keterlambatan 1‰ per hari dan adendum sebelum masa pelaksanaan berakhir.',fig,viz,notes,
 steps:['Nilai kemajuan pekerjaan bersama konsultan pengawas.','Susun justifikasi teknis: analisis kemampuan penyedia, jangka waktu sesuai kebutuhan, dan kepastian anggaran bila lewat tahun anggaran.','Buat adendum sebelum masa pelaksanaan berakhir, memuat waktu kesempatan, pengenaan sanksi/denda, dan perpanjangan jaminan pelaksanaan.',ok2?'Bila kesempatan kedua juga gagal, lakukan pemutusan kontrak.':'Bila setelah 50 hari belum selesai: beri kesempatan kedua atau putus kontrak.','Denda dipotong pada pembayaran akhir/termin terakhir.'],docs,basis}}},
 
 {id:'waktu',g:'Waktu dan progres',t:'Perpanjangan waktu',q:'Apakah waktu pelaksanaan boleh diperpanjang, berapa lama, dan bolehkah melewati tahun anggaran?',
