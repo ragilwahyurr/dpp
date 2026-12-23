@@ -420,7 +420,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797928347';</script>
+<script>window.MON_BUILD='1797986615';</script>
 
 <script>
 {
@@ -1339,10 +1339,13 @@ async function dkNomor(m,src){const o=S.dkOpen,rep=x=>src.postMessage({t:'nores'
   const full=dkFmt(o.fmt,r.no,r.tgl||m.tgl);rep({r:{full,oleh:r.oleh}});
   const p=D(k.id).prg||{},old=(p.dok||{})[o.key]||{};await simpan(k,'prg',{...p,dok:{...(p.dok||{}),[o.key]:{...old,no:full}}},'nomor surat: '+o.key+' '+full)}
  catch(e){rep({err:dkNoErr(e)})}}
-function dokBuka(k,key){
+/* PPK & kop dari Kontrak & SPJ › Pejabat & tim */
+async function dkPjb(){if(S.pjb&&Date.now()-S.pjbAt<6e5)return S.pjb;try{const r=await rpc('pk_pejabat',{p_token:S.tok});S.pjb=r&&typeof r==='object'?r:{};S.pjbAt=Date.now()}catch(e){S.pjb=S.pjb||{}}return S.pjb}
+async function dokBuka(k,key){
+ if(!S.pjb||Date.now()-S.pjbAt>6e5){toast('Membuka dokumen…');await dkPjb()}
  const X=dokData(k),d=dokList(k,X).flatMap(g=>g[1]).find(x=>x.key===key);if(!d||!d.tpl)return;
  let w=$('#dkw');if(!w){w=document.createElement('div');w.id='dkw';w.innerHTML='<iframe title="Dokumen" allow="clipboard-write"></iframe>';document.body.appendChild(w)}
- const f=w.querySelector('iframe'),msg={t:'doc',id:d.tpl,key,nama:d.nama,C:dokC(k,X),isi:(X.dok[key]||{}).isi||{},pre:dokPre(k,X,d),tahap:'I',nomor:!ro()&&!!DKNO[key]};
+ const f=w.querySelector('iframe'),msg={t:'doc',id:d.tpl,key,nama:d.nama,C:{...dokC(k,X),...(S.pjb||{})},isi:(X.dok[key]||{}).isi||{},pre:dokPre(k,X,d),tahap:'I',nomor:!ro()&&!!DKNO[key]};
  S.dkOpen={k:k.id,key,mg:X.last?+X.last.minggu:0};w.hidden=false;document.documentElement.classList.add('dkon');
  if(S.dkSiap)f.contentWindow.postMessage(msg,location.origin);else{S.dkMsg=msg;toast('Membuka dokumen…');if(!f.getAttribute('src'))f.src='../kontrak/?embed=1'}
 }

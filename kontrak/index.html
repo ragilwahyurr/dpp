@@ -672,6 +672,29 @@ const route=()=>{const h=location.hash.slice(1);const md=h==='adendum'?'adm':h==
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<script>/* PPK & kop dari Kontrak & SPJ › Pejabat & tim (berlaku saat dibuka dari Meja Kerja atau Tim Teknis) */
+(function(){const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28',CK='pk-pjb';
+ const F={ppkNama:1,ppkNip:1,skPpk:1,ppkAlamat:1,kop1:1,kop2:1,kop3:1,satker:1,tempat:1};
+ const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const toks=[lg('mj_tok'),lg('mon_tok')].filter(t=>/^[0-9a-f-]{36}$/i.test(t||''));
+ let pj=null;if(toks.length)try{pj=JSON.parse(lg(CK)||'null')}catch(e){}
+ const pilah=o=>{const r={};for(const k in F)if(o&&typeof o[k]==='string'&&o[k].trim())r[k]=o[k].trim();return r};
+ const patchLS=o=>{try{const a=JSON.parse(lg('pk-adm')||'{}');a.C={...(a.C||{}),...o};ls('pk-adm',JSON.stringify(a))}catch(e){}
+  try{const r=JSON.parse(lg('pk-rk')||'null');if(r)ls('pk-rk',JSON.stringify({...r,...o}))}catch(e){}};
+ if(pj){pj=pilah(pj);patchLS(pj)}
+ window.PKPJ=()=>pj;
+ const st=document.createElement('style');st.textContent='input.pjk,textarea.pjk{background:#eef2f9!important;color:#223468!important;cursor:default}.pjn{display:block;margin-top:4px;font-size:12.5px;color:#4a5b82}.pjn::before{content:"🔗 "}';document.head.append(st);
+ const kunci=()=>{if(!pj)return;document.querySelectorAll('input[id],textarea[id]').forEach(i=>{const m=/^(ac|tc|rk|tk)-(\w+)$/.exec(i.id);if(!m||!pj[m[2]])return;
+  if(i.value!==pj[m[2]])i.value=pj[m[2]];if(!i.readOnly){i.readOnly=true;i.classList.add('pjk');i.setAttribute('aria-readonly','true')}
+  const f=i.closest('.fld');if(f&&!f.querySelector('.pjn')){const s=document.createElement('small');s.className='pjn';s.textContent='Dari Kontrak & SPJ › Pejabat & tim';(i.closest('.rp')||i).after(s)}})};
+ let raf=0;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;kunci()})}).observe(document.documentElement,{childList:true,subtree:true});
+ if(!toks.length)return;
+ (async()=>{for(const t of toks){try{const r=await fetch(SB+'/rest/v1/rpc/pk_pejabat',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
+   if(!r.ok)continue;const o=pilah(await r.json());if(!Object.keys(o).length)return;
+   const baru=JSON.stringify(o)!==JSON.stringify(pj);pj=o;ls(CK,JSON.stringify(o));if(!baru){window.RKpj&&window.RKpj(o);kunci();return}
+   patchLS(o);if(window.ADMC){Object.assign(window.ADMC,o);window.ADMsave&&window.ADMsave()}window.RKpj&&window.RKpj(o);
+   window.dispatchEvent(new Event('pk-pjb'));kunci();return}catch(e){}}})();
+})();</script>
 <script>
 /* ===== DOKUMEN ADENDUM: inti (tanpa DOM) ===== */
 const AD=(()=>{
@@ -1310,7 +1333,7 @@ async function dl(kind,btn){const msg=$('#rkmsg');if(!DOC||!DOC.blocks.length){m
  const d=await getDL();if(!d){msg.textContent='Unduhan tidak tersedia di tampilan ini. Buka aplikasi ini di claude.ai pada browser atau aplikasi Claude di komputer.';return}
  const fn=((R.tahap==='final'?'Kontrak':'Rancangan Kontrak')+' - '+(R.paket||'paket')).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').slice(0,150)+'.'+kind;
  btn.disabled=true;try{await d.save({filename:fn,data});msg.textContent=(kind==='pdf'?'PDF':'File Word')+' disimpan.'}catch(e){msg.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':e&&e.code==='host_unavailable'?'Aplikasi ini tidak bisa menyimpan file; buka di browser atau komputer.':'Unduhan gagal ('+(e&&e.code||'error')+').'}finally{btn.disabled=false}}
-let done=false;window.RKshow=()=>{if(!done){form();done=true}else update()};
+let done=false;window.RKshow=()=>{if(!done){form();done=true}else update()};window.RKpj=o=>{if(!Object.keys(o).some(k=>R[k]!==o[k]))return;Object.assign(R,o);save();if(done)form()};
 if(location.hash==='#rancangan')window.RKshow();
 }
 
@@ -1669,6 +1692,7 @@ if(EMB){
  new MutationObserver(hias).observe($('#tplF'),{childList:true});
  kirim({t:'siap'});
 }
+addEventListener('pk-pjb',()=>{if(CUR&&dlg.open){formT(CUR.k);build()}});
 
 $('#tplX').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let DLN;const getDL=async()=>{if(DLN!==undefined)return DLN;try{DLN=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DLN=null}return DLN};
