@@ -799,7 +799,14 @@ function layoutRuns(runs,W,z){const toks=[];runs.forEach(r=>{r.s.split(/( +)/).f
  for(const t of G){if(t.sp){if(cur.length)cur.push({sp:1});continue}const pre=cur.length&&cur[cur.length-1].sp?sw:0;
   if(cur.length&&w+pre+t.wd>W){while(cur.length&&cur[cur.length-1].sp)cur.pop();lines.push(cur);cur=[...t.w];w=t.wd}else{cur.push(...t.w);w+=pre+t.wd}}
  while(cur.length&&cur[cur.length-1].sp)cur.pop();if(cur.length)lines.push(cur);return lines.map(l=>({l,w:l.reduce((a,t)=>a+(t.sp?sw:tw(t.s,t.f,z)),0),n:l.filter(t=>t.sp).length}))}
-function pdf(doc,paper){const[PW,PH]=paper==='F4'?[215,330]:[210,297],ML=30,MR=20,MT=20,MB=25,W=PW-ML-MR;const pages=[];let ops,y;
+/* tanda tangan penyedia | pengawas | PPK berjajar tiga kolom: dipakai bila membuat dokumen muat 1 halaman */
+const kompak=d=>{const B=d.blocks,i=B.findIndex((b,k)=>b.t==='sign'&&!b.met&&B[k+1]&&B[k+1].t==='sign1');if(i<0)return null;const a=B[i],m=B[i+1],nb=[...B];
+ nb.splice(i,2,{t:'sign3',c:[[a.L,a.Ln,a.Ls,1],[a.R,a.Rn,a.Rs,1],[m.head.filter(Boolean),m.name,m.sub,0]]});
+ for(let k=i-1;k>=Math.max(0,i-6);k--)if(nb[k].keep>9){nb[k]={...nb[k],keep:nb[k].keep-9};break}return{...d,blocks:nb}};
+/* dokumen yang lebih sedikit dari 2 halaman diusahakan 1 halaman: tanda tangan berjajar, lalu jarak baris sedikit dirapatkan (huruf tetap 11 pt, margin tetap) */
+function pdf(doc,paper){const r=pdf0(doc,paper);doc._k=false;doc._f=false;if(doc.lamp&&doc.lamp.length||doc._n!==2)return r;const d2=kompak(doc);
+ for(const[dd,f]of[[d2,0],[doc,1],[d2,1]]){if(!dd)continue;const t={...dd};const r2=pdf0(t,paper,!!f);if(t._n===1){doc._k=dd===d2;doc._f=!!f;doc._n=1;return r2}}return r}
+function pdf0(doc,paper,fit){const[PW,PH]=paper==='F4'?[215,330]:[210,297],ML=30,MR=20,MT=20,MB=25,W=PW-ML-MR;const pages=[];let ops,y;
  const np=()=>{ops=[];pages.push(ops);y=MT};np();
  const need=h=>{if(y+h>PH-MB){np();return true}return false};
  const text=(x,yy,s,f,z)=>ops.push(`BT /F${f==='B'?2:1} ${z} Tf ${(x*K).toFixed(2)} ${((PH-yy)*K).toFixed(2)} Td (${s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}) Tj ET`);
@@ -809,20 +816,25 @@ function pdf(doc,paper){const[PW,PH]=paper==='F4'?[215,330]:[210,297],ML=30,MR=2
   let buf='',bf=null,bx=cx;const flush=()=>{if(buf){text(bx,yy,buf,bf,z)}buf=''};
   for(const t of L.l){if(t.sp){if(sx){flush();cx+=sw+sx;bx=cx;bf=null}else{buf+=' ';cx+=sw}continue}if(bf!==null&&t.f!==bf){flush();bx=cx}if(!buf)bx=cx;bf=t.f;buf+=t.s;cx+=tw(t.s,t.f,z)}flush()};
  const para=(t,x,Wd,z,al,lh)=>{const Ls=layoutRuns(runsOf(t),Wd,z);Ls.forEach((L,i)=>{need(lh);drawLine(L,x,y+lh*.78,Wd,z,al,i===Ls.length-1);y+=lh})};
- const Z=11,LH=5.3;
+ const Z=11,LH=fit?4.95:5.3,GP=fit?.9:1.6,GB=fit?.5:1;
  const blocks=[...doc.blocks];if(doc.lamp.length)blocks.push({t:'pb'},...doc.lamp);
  for(const b of blocks){
   if(b.t==='pb'){np();continue}
   if(b.t==='kop'){const lh=23,lw=lh*LOGO_W/LOGO_H,y0=y;ops.push(`q ${(lw*K).toFixed(2)} 0 0 ${(lh*K).toFixed(2)} ${(ML*K).toFixed(2)} ${((PH-y0-lh)*K).toFixed(2)} cm /Im1 Do Q`);const tx=ML+lw+3,tW=W-lw-3;let hh=0;const sz=b.lines.map((t,i)=>i===0?13:i===1?14:10);b.lines.forEach((t,i)=>{hh+=layoutRuns([{b:i<2,s:enc(t)}],tW,sz[i]).length*sz[i]*.42});y=y0+Math.max(0,(lh-hh)/2);b.lines.forEach((t,i)=>{const z=sz[i];layoutRuns([{b:i<2,s:enc(t)}],tW,z).forEach(l=>{drawLine(l,tx,y+z*.37,tW,z,'c',1);y+=z*.42})});y=Math.max(y,y0+lh)+1.5;line(ML,y,ML+W,y,.8);line(ML,y+.9,ML+W,y+.9,.25);y+=5.5;continue}
   if(b.t==='title'||b.t==='ltitle'){b.lines.forEach(t=>{para('**'+t+'**',ML,W,b.t==='title'?12:11,'c',5.6)});y+=1.5;continue}
-  if(b.t==='p'){y+=(b.before||0);if(b.keep)need(LH*b.keep+2);const x=ML+(b.ind?8:0);para(b.text,x,W-(b.ind?8:0),Z,b.a==='c'?'c':b.a==='r'?'r':b.a==='l'?'l':'j',LH);y+=1.6+(b.after||0);continue}
-  if(b.t==='kv'){const x=ML+(b.ind?8:0),lw=b.lw||(b.ind?28:62);b.rows.forEach(([k,v])=>{const Ls=layoutRuns(runsOf(v||'..........'),W-(x-ML)-lw-4,Z);need(LH);text(x,y+LH*.78,enc(k),'R',Z);text(x+lw,y+LH*.78,':','R',Z);Ls.forEach((L,i)=>{if(i)need(LH);drawLine(L,x+lw+3,y+LH*.78,W-(x-ML)-lw-4,Z,'l',1);y+=LH})});y+=1.6;continue}
-  if(b.t==='list'){b.items.forEach(([lab,t])=>{const x=ML+9;const Ls=layoutRuns(runsOf(t),W-9,Z);Ls.forEach((L,i)=>{need(LH);if(i===0)text(ML+(lab.length>2?0:1),y+LH*.78,enc(lab),'R',Z);drawLine(L,x,y+LH*.78,W-9,Z,'j',i===Ls.length-1);y+=LH});y+=.9});y+=1;continue}
+  if(b.t==='p'){y+=(b.before||0)*GB;if(b.keep)need(LH*b.keep+2);const x=ML+(b.ind?8:0);para(b.text,x,W-(b.ind?8:0),Z,b.a==='c'?'c':b.a==='r'?'r':b.a==='l'?'l':'j',LH);y+=GP+(b.after||0)*GB;continue}
+  if(b.t==='kv'){const x=ML+(b.ind?8:0),lw=b.lw||(b.ind?28:62);b.rows.forEach(([k,v])=>{const Ls=layoutRuns(runsOf(v||'..........'),W-(x-ML)-lw-4,Z);need(LH);text(x,y+LH*.78,enc(k),'R',Z);text(x+lw,y+LH*.78,':','R',Z);Ls.forEach((L,i)=>{if(i)need(LH);drawLine(L,x+lw+3,y+LH*.78,W-(x-ML)-lw-4,Z,'l',1);y+=LH})});y+=GP;continue}
+  if(b.t==='list'){b.items.forEach(([lab,t])=>{const x=ML+9;const Ls=layoutRuns(runsOf(t),W-9,Z);Ls.forEach((L,i)=>{need(LH);if(i===0)text(ML+(lab.length>2?0:1),y+LH*.78,enc(lab),'R',Z);drawLine(L,x,y+LH*.78,W-9,Z,'j',i===Ls.length-1);y+=LH});y+=fit?.4:.9});y+=fit?.5:1;continue}
   if(b.t==='pasal'){need(LH*4);y+=2;para('**Pasal '+b.no+'**',ML,W,Z,'c',LH);para('**'+b.h+'**',ML,W,Z,'c',LH);y+=1;continue}
-  if(b.t==='sign1'){need(44);y+=2;const cw=W/2,x=ML+cw;b.head.filter(Boolean).forEach((h,i)=>{para0(h,x,cw,y,0);y+=LH});y+=17;const n=enc(b.name||'....................'),nw=tw(n,'B',Z);text(x+(cw-nw)/2,y,n,'B',Z);line(x+(cw-nw)/2,y+.9,x+(cw+nw)/2,y+.9,.25);y+=LH;const s2=enc(b.sub||'');text(x+(cw-tw(s2,'R',Z))/2,y,s2,'R',Z);y+=6;continue}
-  if(b.t==='sign'){need(62);y+=4;const cw=W/2,cols=[[ML,b.L,b.Ln,b.Ls],[ML+cw,b.R,b.Rn,b.Rs]];let yy=y;
+  if(b.t==='sign1'){need(44);y+=2;const cw=W/2,x=ML+cw;b.head.filter(Boolean).forEach((h,i)=>{para0(h,x,cw,y,0);y+=LH});y+=17;const n=enc(b.name||'....................'),nw=tw(n,'B',Z);text(x+(cw-nw)/2,y,n,'B',Z);line(x+(cw-nw)/2,y+.9,x+(cw+nw)/2,y+.9,.25);y+=LH;const s2=enc(b.sub||'');text(x+(cw-tw(s2,'R',Z))/2,y,s2,'R',Z);y+=fit?4:6;continue}
+  if(b.t==='sign3'){const cw=W/3,w=cw-3,lay=(t,bd)=>layoutRuns([{b:bd,s:enc(t)}],w,Z);
+   const C3=b.c.map(([h,n,sb,b1])=>({h:h.map((t,i)=>lay(t,!!b1&&i===0)),n:lay(n||'....................',true),s:lay(sb||'',false)}));
+   const hl=Math.max(...C3.map(c=>c.h.reduce((a,L)=>a+L.length,0))),nl=Math.max(...C3.map(c=>c.n.length)),hh=hl*LH+26+nl*LH+LH;need(hh+6);y+=4;
+   C3.forEach((c,i)=>{const x=ML+cw*i+1.5;let yy=y;c.h.forEach(L=>L.forEach(l=>{drawLine(l,x,yy+LH*.78,w,Z,'c',1);yy+=LH}));yy=y+hl*LH+26;
+    c.n.forEach(l=>{drawLine(l,x,yy,w,Z,'c',1);line(x+(w-l.w)/2,yy+.9,x+(w+l.w)/2,yy+.9,.25);yy+=LH});c.s.forEach(l=>{drawLine(l,x,yy,w,Z,'c',1);yy+=LH})});y+=hh+4;continue}
+  if(b.t==='sign'){const hh=Math.max(b.L.length,b.R.length)*LH+28+LH+2;need(hh+6);y+=4;const cw=W/2,cols=[[ML,b.L,b.Ln,b.Ls],[ML+cw,b.R,b.Rn,b.Rs]];let yy=y;
    cols.forEach(([x,head,nm,sub],ci)=>{let y2=yy;head.forEach((h,i)=>{para0(h,x,cw,y2,i===0);y2+=LH});y2+=ci===0&&b.met?4:4;if(ci===0&&b.met){const mw=24,mh=13,mx=x+(cw-mw)/2;line(mx,y2,mx+mw,y2,.2);line(mx+mw,y2,mx+mw,y2+mh,.2);line(mx+mw,y2+mh,mx,y2+mh,.2);line(mx,y2+mh,mx,y2,.2);const t=enc('Meterai');text(mx+(mw-tw(t,'R',8))/2,y2+mh/2+1,t,'R',8)}y2+=24;
-    const n=enc(nm||'....................'),nw=tw(n,'B',Z);text(x+(cw-nw)/2,y2,n,'B',Z);line(x+(cw-nw)/2,y2+.9,x+(cw+nw)/2,y2+.9,.25);y2+=LH;const s2=enc(sub||'');text(x+(cw-tw(s2,'R',Z))/2,y2,s2,'R',Z)});y=yy+60;continue}
+    const n=enc(nm||'....................'),nw=tw(n,'B',Z);text(x+(cw-nw)/2,y2,n,'B',Z);line(x+(cw-nw)/2,y2+.9,x+(cw+nw)/2,y2+.9,.25);y2+=LH;const s2=enc(sub||'');text(x+(cw-tw(s2,'R',Z))/2,y2,s2,'R',Z)});y=yy+hh+4;continue}
   if(b.t==='table'){const tot=b.w.reduce((a,c)=>a+c,0),cw=b.w.map(c=>c/tot*W),z=b.sz||8,lh=z*.43;
    const cellLines=(r,bold)=>r.map((c,i)=>layoutRuns([{b:bold,s:enc(c)}],cw[i]-2,z));
    const rowH=ls=>Math.max(...ls.map(l=>l.length))*lh+2.2;
@@ -832,7 +844,7 @@ function pdf(doc,paper){const[PW,PH]=paper==='F4'?[215,330]:[210,297],ML=30,MR=2
    need(14);drawRow(b.head,true,.88);b.rows.forEach(r=>drawRow(r,false));(b.foot||[]).forEach(r=>drawRow(r.map(c=>c),false,.95));y+=3;continue}
  }
  function para0(t,x,cw,yy,bold){const s=enc(t);text(x+(cw-tw(s,bold?'B':'R',Z))/2,yy+LH*.78,s,bold?'B':'R',Z)}
- const n=pages.length;pages.forEach((o,i)=>{const s=enc('Halaman '+(i+1)+' dari '+n);o.push(`BT /F1 8 Tf ${((PW-MR)*K-tw(s,'R',8)*K).toFixed(2)} ${(10*K).toFixed(2)} Td (${s}) Tj ET`)});
+ const n=pages.length;doc._n=n;pages.forEach((o,i)=>{const s=enc('Halaman '+(i+1)+' dari '+n);o.push(`BT /F1 8 Tf ${((PW-MR)*K-tw(s,'R',8)*K).toFixed(2)} ${(10*K).toFixed(2)} Td (${s}) Tj ET`)});
  const chunks=[],offs=[];let len=0;const push=s=>{chunks.push(s);len+=s.length};const obj=(i,b)=>{offs[i]=len;push(i+' 0 obj\n'+b+'\nendobj\n')};
  push('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');const first=6;
  obj(2,`<< /Type /Pages /Count ${n} /Kids [${pages.map((_,i)=>(first+i*2)+' 0 R').join(' ')}] >>`);
@@ -846,7 +858,7 @@ const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 const wr=(t,o={})=>String(t??'').split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(p=>{const b=o.b||p.startsWith('**'),s=p.startsWith('**')?p.slice(2,-2):p;return`<w:r><w:rPr>${b?'<w:b/>':''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}</w:rPr><w:t xml:space="preserve">${xe(s)}</w:t></w:r>`}).join('');
 const wp=(t,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??80}" w:line="${o.line||264}" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind}"${o.hang?` w:hanging="${o.hang}"`:''}/>`:''}<w:jc w:val="${o.jc||'both'}"/>${o.bdr?'<w:pBdr><w:bottom w:val="double" w:sz="6" w:space="4" w:color="000000"/></w:pBdr>':''}</w:pPr>${o.raw||wr(t,o)}</w:p>`;
 function docx(doc,paper){const tw_=paper==='F4'?12189:11906,th=paper==='F4'?18709:16838,ml=1701,mr=1134,W=tw_-ml-mr;let x='';
- const bl=[...doc.blocks];if(doc.lamp.length)bl.push({t:'pb'},...doc.lamp);
+ if(doc._k===undefined)pdf(doc,paper);const bl=[...((doc._k&&kompak(doc))||doc).blocks];if(doc.lamp.length)bl.push({t:'pb'},...doc.lamp);
  const tbl=(widths,rows,o={})=>{const tot=widths.reduce((a,c)=>a+c,0),cw=widths.map(c=>Math.round(c/tot*(o.W||W)));const bd=o.border?'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')+'</w:tblBorders>':'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')+'</w:tblBorders>';
   return`<w:tbl><w:tblPr><w:tblW w:w="${cw.reduce((a,c)=>a+c,0)}" w:type="dxa"/>${o.ind?`<w:tblInd w:w="${o.ind}" w:type="dxa"/>`:''}${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cw.map(c=>`<w:gridCol w:w="${c}"/>`).join('')}</w:tblGrid>`+
   rows.map((r,ri)=>`<w:tr>${ri===0&&o.head?'<w:trPr><w:tblHeader/></w:trPr>':''}${r.cells.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${cw[i]}" w:type="dxa"/>${r.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${r.fill}"/>`:''}</w:tcPr>${(Array.isArray(c)?c:[c]).map(t=>wp(t,{jc:r.jc?r.jc[i]:'left',after:o.after??0,line:240,sz:o.sz,b:r.b})).join('')}</w:tc>`).join('')}</w:tr>`).join('')+'</w:tbl>'+wp('',{after:60})};
@@ -859,6 +871,7 @@ function docx(doc,paper){const tw_=paper==='F4'?12189:11906,th=paper==='F4'?1870
   if(b.t==='kv'){const ind=b.ind?454:0,lw=b.lw?Math.round(b.lw*56.7):(b.ind?1600:3500);x+=tbl([lw,200,W-ind-lw-200],b.rows.map(([k,v])=>({cells:[k,':',v||'..........']})),{W:W-ind,ind,after:20});continue}
   if(b.t==='list'){b.items.forEach(([lab,t])=>{x+=wp('',{ind:510,hang:510,after:60,raw:wr(lab)+'<w:r><w:tab/></w:r>'+wr(t)})});continue}
   if(b.t==='pasal'){x+=wp('Pasal '+b.no,{jc:'center',b:1,after:0,before:160,keep:1});x+=wp(b.h,{jc:'center',b:1,after:80,keep:1});continue}
+  if(b.t==='sign3'){x+=wp('',{after:120});x+=tbl([1,1,1],[{cells:b.c.map(([h,n,sb])=>[...h,'','','',`**${n||'....................'}**`,sb||'']),jc:['center','center','center']}]);continue}
   if(b.t==='sign1'){x+=wp('',{after:120});x+=tbl([1,1],[{cells:['',[...b.head,'','','',`**${b.name||'....................'}**`,b.sub||'']],jc:['center','center']}]);continue}
   if(b.t==='sign'){const c=(h,nm,sub,met)=>[...h,'',met?'[Meterai]':'','','',`**${nm||'....................'}**`,sub||''];x+=wp('',{after:120});x+=tbl([1,1],[{cells:[c(b.L,b.Ln,b.Ls,b.met),c(b.R,b.Rn,b.Rs)],jc:['center','center']}]);continue}
   if(b.t==='table'){const sz=Math.round((b.sz||8)*2);const al=[...b.al].map(a=>a==='r'?'right':a==='c'?'center':'left');x+=tbl(b.w,[{cells:b.head,b:1,fill:'E7E6E6',jc:b.head.map(()=>'center')},...b.rows.map(r=>({cells:r,jc:al})),...(b.foot||[]).map(r=>({cells:r,jc:al,fill:'F2F2F2'}))],{border:1,head:1,sz});continue}
@@ -925,7 +938,7 @@ function letter(type,C,X){const B=[],pct=v=>fv(v,2)+'%',lim=X.per==='II'?5:10,de
   else{B.push({t:'p',text:'Mengingat seluruh tahapan rapat pembuktian telah dilaksanakan dan target uji coba tidak tercapai, maka berdasarkan rekomendasi konsultan pengawas, kami akan melakukan pemutusan kontrak paling cepat 14 (empat belas) hari kalender sejak surat ini diterima, sesuai ketentuan Peraturan Lembaga LKPP Nomor 3 Tahun 2026 dan Surat Perjanjian.'});
    B.push({t:'p',text:'Atas pemutusan kontrak tersebut, Saudara dikenakan sanksi sesuai ketentuan peraturan perundang-undangan, dan PIHAK PERTAMA berhak memanfaatkan bahan, peralatan, dan hasil pekerjaan yang ada di lokasi.'});}}
  const tem=String(X.tembusan||'').split('\n').map(x=>x.trim()).filter(Boolean);
- B.push({t:'p',text:'Demikian disampaikan, atas perhatian dan kerja samanya diucapkan terima kasih.',keep:10+(tem.length?tem.length+1:0)});
+ B.push({t:'p',text:'Demikian disampaikan, atas perhatian dan kerja samanya diucapkan terima kasih.',keep:9});
  B.push({t:'sign1',head:[C.ppkJab||'Pejabat Pembuat Komitmen'],name:C.ppkNama,sub:'NIP. '+(C.ppkNip||'..........')});
  if(tem.length){B.push({t:'p',a:'l',text:'Tembusan Yth.:',before:2,keep:tem.length+1});B.push({t:'list',items:tem.map((x,i)=>[(i+1)+'.',x])})}
  return{type,blocks:B,lamp:[],warn:[],title:JD[type]}}
@@ -1353,9 +1366,9 @@ const KP=n=>({t:'p',text:'',keep:n,after:-1.6});
 const sign3=(C,S={})=>[{t:'sign',L:['Penyedia',v(C.pyPt)],Ln:C.pyNama||'',Ls:v(C.pyJab),R:['Konsultan Pengawas',v(S.pw)],Rn:S.pwNama||'',Rs:S.pwJab||('Jabatan '+D)},{t:'sign1',head:['Mengetahui/Menyetujui,',ppkJ(C)],name:C.ppkNama||D,sub:'NIP. '+v(C.ppkNip)}];
 const pihak=C=>[{t:'p',text:'kami yang bertanda tangan di bawah ini:'},
  {t:'list',items:[['1.',`${v(C.ppkNama)}, NIP ${v(C.ppkNip)}, ${ppkJ(C)} pada ${v(C.satker)}, selanjutnya disebut **PIHAK PERTAMA**;`],['2.',`${v(C.pyNama)}, ${v(C.pyJab)} ${v(C.pyPt)}, selanjutnya disebut **PIHAK KEDUA**.`]]}];
-const ba=(C,judul,body,sg,no)=>{const S=sg||[sign2(C)],sk=S.some(x=>x.t==='sign1')?21:12,li=body.map(x=>x.t).lastIndexOf('p');return[kop(C),{t:'title',lines:judul},{t:'p',a:'c',text:'Nomor: '+v(no),after:3},...body.map((x,i)=>i===li?{...x,keep:Math.ceil(String(x.text).length/85)+sk+(body.length-1-li)*2}:x),...S]};
+const ba=(C,judul,body,sg,no)=>{const S=sg||[sign2(C)],sk=S.reduce((a,x)=>a+(x.t==='sign'?(Math.max(x.L.length,x.R.length)>2?11:10):x.t==='sign1'?8+Math.max(0,x.head.filter(Boolean).length-1):0),0),li=body.map(x=>x.t).lastIndexOf('p');return[kop(C),{t:'title',lines:judul},{t:'p',a:'c',text:'Nomor: '+v(no),after:3},...body.map((x,i)=>i===li?{...x,keep:Math.ceil(String(x.text).length/85)+sk+(body.length-1-li)*2}:x),...S]};
 const surat=(C,hal,kepada,body,o={})=>{const B=[kop(C),{t:'p',a:'r',text:v(C.tempat)+', '+(o.tgl?tgl(o.tgl):D)},{t:'kv',lw:24,rows:[['Nomor',v(o.no)],['Sifat',o.sifat||'Penting'],['Lampiran',o.lamp||'-'],['Perihal','**'+hal+'**']]},
- {t:'p',text:'Kepada Yth.',before:3},{t:'p',text:kepada[0]},...kepada.slice(1).map(x=>({t:'p',text:x})),{t:'p',text:'di '+(o.di||'Tempat'),after:3},...body.map((x,i)=>i===body.length-1&&x.t==='p'?{...x,keep:Math.ceil(String(x.text).length/85)+11+(o.tembusan||[1,2,3]).length+1}:x),
+ {t:'p',text:'Kepada Yth.',before:3},{t:'p',text:kepada[0]},...kepada.slice(1).map(x=>({t:'p',text:x})),{t:'p',text:'di '+(o.di||'Tempat'),after:3},...body.map((x,i)=>i===body.length-1&&x.t==='p'?{...x,keep:Math.ceil(String(x.text).length/85)+8}:x),
  {t:'sign1',head:[ppkJ(C)],name:C.ppkNama||D,sub:'NIP. '+v(C.ppkNip)}];
  const tb=o.tembusan&&o.tembusan.length?o.tembusan:['Kepala Dinas selaku Pengguna Anggaran','Konsultan Pengawas','Arsip'];B.push({t:'p',text:'Tembusan:',before:4,keep:tb.length+1});B.push({t:'list',items:tb.map((x,i)=>[(i+1)+'.',x])});return B};
 const kpy=C=>['Pimpinan '+v(C.pyPt),v(C.pyAlamat)];
@@ -1478,7 +1491,7 @@ mohonbayar:{t:'Surat Permohonan Pembayaran Termin',b:(C,o)=>{const V=o.v||null,n
  {t:'table',sz:9.5,w:[8,112,60],al:'clr',head:['No','Uraian','Nilai'],rows:[['1','Prestasi fisik kumulatif yang diterima',pc(pg)],['2','Nilai prestasi kumulatif'+(pg>=100?' (paling banyak 95% sampai PHO)':''),rr(kum)],['3','Pembayaran prestasi sebelumnya (bruto)',rr(lalu)],['4','Tagihan termin ini (bruto)',rr(br)],['5','Potongan angsuran uang muka',V&&n?'('+rp(pot)+')':'(Rp'+D+')'],['6','Jumlah yang dimohonkan (4 − 5), sebelum pajak',(V&&n?rp(net):'Rp'+D)]]},
  {t:'p',text:`Pembayaran mohon ditransfer ke rekening bank ${D} nomor ${D} atas nama ${v(C.pyPt)}, sesuai rekening yang tercantum dalam kontrak.`,before:2},
  {t:'p',text:'Sebagai bahan pertimbangan, bersama ini kami lampirkan:'},{t:'list',items:lp},
- {t:'p',text:'Demikian permohonan ini kami sampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.',keep:14},
+ {t:'p',text:'Demikian permohonan ini kami sampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.',keep:10},
  {t:'sign1',head:['Hormat kami,',v(C.pyPt)],name:C.pyNama||D,sub:v(C.pyJab)},
  {t:'p',text:'Tembusan:',before:4,keep:3},{t:'list',items:[['1.','Konsultan Pengawas'],['2.','Arsip']]}]}},
 rekbayar:{t:'Surat Rekomendasi Pembayaran Termin',b:(C,o)=>{const V=o.v||null,n=V?num(V.nilai):0,pg=V?Math.min(num(V.prog),100):0,cap=pg>=100?95:pg,kum=n*cap/100,lalu=V?num(V.lalu):0,br=Math.max(0,kum-lalu),pc=x=>V?String(x).replace('.',',')+'%':D+' %',rr=x=>V&&n?rp(x):'Rp'+D;
@@ -1491,7 +1504,7 @@ rekbayar:{t:'Surat Rekomendasi Pembayaran Termin',b:(C,o)=>{const V=o.v||null,n=
  {t:'table',sz:9.5,w:[8,112,60],al:'clr',head:['No','Uraian','Nilai'],rows:[['1','Rencana fisik kumulatif sesuai jadwal',D+' %'],['2','Realisasi fisik kumulatif (terpasang dan memenuhi pemeriksaan mutu)',pc(pg)],['3','Prestasi yang diakui untuk pembayaran'+(pg>=100?' (sampai PHO paling banyak 95%)':''),pc(cap)],['4','Nilai prestasi kumulatif',rr(kum)],['5','Pembayaran prestasi sebelumnya (bruto)',rr(lalu)],['6','Nilai termin ini (bruto)',rr(br)]]},
  {t:'p',text:'Pekerjaan yang belum memenuhi spesifikasi atau belum terpasang dan **tidak diperhitungkan** dalam prestasi:',before:2},{t:'list',items:[['1.',D],['2.',D]]},
  {t:'p',text:'Kelengkapan yang telah kami periksa dan kami lampirkan:'},{t:'list',items:kel},
- {t:'p',text:`Berdasarkan hasil pemeriksaan tersebut, kami merekomendasikan pembayaran termin ke-${D} sebesar **${rr(br)}**${V&&n?' ('+terb(Math.round(br))+' rupiah)':''}, sebelum dipotong angsuran uang muka, retensi (apabila berlaku), denda (apabila ada), dan pajak sesuai ketentuan. Rekomendasi ini merupakan pertimbangan teknis; penerimaan prestasi dan pembayaran tetap diputuskan oleh PPK.`,keep:16},
+ {t:'p',text:`Berdasarkan hasil pemeriksaan tersebut, kami merekomendasikan pembayaran termin ke-${D} sebesar **${rr(br)}**${V&&n?' ('+terb(Math.round(br))+' rupiah)':''}, sebelum dipotong angsuran uang muka, retensi (apabila berlaku), denda (apabila ada), dan pajak sesuai ketentuan. Rekomendasi ini merupakan pertimbangan teknis; penerimaan prestasi dan pembayaran tetap diputuskan oleh PPK.`,keep:13},
  {t:'sign1',head:['Konsultan Pengawas',D],name:D,sub:'Team Leader/Ketua Tim'},
  {t:'p',text:'Tembusan:',before:4,keep:3},{t:'list',items:[['1.','Pimpinan '+v(C.pyPt)],['2.','Arsip']]}]}},
 teg:{t:'Surat Teguran',b:C=>{const d=dv('teg');return surat(C,'Teguran',kpy(C),[{t:'p',text:`Berdasarkan hasil pemantauan pelaksanaan pekerjaan ${paketT(C)} sesuai kontrak Nomor ${v(C.noKontrak)} tanggal ${td(C.tglKontrak)}, kami menemukan hal-hal yang tidak sesuai dengan ketentuan kontrak, yaitu:`},
@@ -1717,7 +1730,7 @@ const H=(x)=>({t:'p',text:'**'+x+'**',before:2,keep:4});
 const tb=(w,al,head,rows)=>({t:'table',sz:9,w,al,head,rows});
 const sg=(L,Ls,R,Rs,M,Ms)=>{const a=[{t:'sign',L,Ln:'',Ls,R,Rn:'',Rs,_m:!!M}];if(M)a.push({t:'sign1',head:M,name:D,sub:Ms||''});return a};
 const TK=['Pelaksana/manajer lapangan','Petugas keselamatan konstruksi','Mandor','Tukang batu','Tukang kayu','Tukang besi','Tukang listrik/pipa','Pekerja'];
-const fin=A=>{const si=A.findIndex(x=>x.t==='sign');if(si<1)return A;const need=A[si]._m?21:12;let j=si-1;while(j>0&&!(A[j].t==='p'&&String(A[j].text).trim()))j--;if(j>0&&A[j-1].t==='p'&&/^\*\*.*\*\*$/.test(A[j-1].text))j--;let ln=0;for(let k=j;k<si;k++)ln+=A[k].t==='p'?Math.ceil(String(A[k].text).length/85)+(A[k].before?1:0):3;A[j]={...A[j],keep:need+ln};return A};
+const fin=A=>{const si=A.findIndex(x=>x.t==='sign');if(si<1)return A;const need=A[si]._m?19:11;let j=si-1;while(j>0&&!(A[j].t==='p'&&String(A[j].text).trim()))j--;if(j>0&&A[j-1].t==='p'&&/^\*\*.*\*\*$/.test(A[j-1].text))j--;let ln=0;for(let k=j;k<si;k++)ln+=A[k].t==='p'?Math.ceil(String(A[k].text).length/85)+(A[k].before?1:0):3;A[j]={...A[j],keep:need+ln};return A};
 Object.assign(T,{
 lhk:{t:'Laporan Harian Kontraktor',b:C=>fin([...pyHead(C),{t:'title',lines:['LAPORAN HARIAN','PELAKSANAAN PEKERJAAN KONSTRUKSI']},
  rh(C,[['Hari/tanggal',D],['Hari ke-',D+' dari '+(num(C.masa)?C.masa:D)+' hari kalender']]),
