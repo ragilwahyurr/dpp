@@ -48,7 +48,7 @@ function hitung(baris,t){
   const rg=v=>v>=1e9||v>=1e6?v:v,batas=(x,n)=>{const m=String(x.spek).split(/s\.?\s?d\.?/i).map(s=>+s.replace(/\D/g,''));return m.length===2&&m[0]<=n&&n<=m[1]};
   const sb=(j,h)=>{const L=A.sbus.filter(x=>x.j===j&&+x.harga===h);return L.find(x=>batas(x,p.sebelumAP))||L[0]};p.sbuPrc=sb('prc',p.hprc);p.sbuPws=sb('pws',p.hpws);
   p.cek=[];if(!p.rek)p.cek.push('Kode rekening belum ketemu');if(!p.hasb)p.cek.push('Harga ASB belum ada');else if(!c.length)p.cek.push('Harga ASB ini tidak ada di daftar ASB SIPD');
-  else if(p.asb!=null&&p.zona){const z=c.map(x=>(String(x.spek).match(/zona\s*(\d)/i)||[])[1]).filter(Boolean);if(z.length&&!z.includes(String(p.zona)))p.cek.push(`Harga ASB memakai zona ${[...new Set(z)].join('/')}, lokasinya zona ${p.zona}`)}
+  else if(p.asb!=null&&p.zona&&!/^5\.1\.02\.01\.001\.000(39|40)$/.test(p.rek&&p.rek.kode)){const z=c.map(x=>(String(x.spek).match(/zona\s*(\d)/i)||[])[1]).filter(Boolean);if(z.length&&!z.includes(String(p.zona)))p.cek.push(`Harga ASB memakai zona ${[...new Set(z)].join('/')}, lokasinya zona ${p.zona}`)}
   if(p.prc&&!p.sbuPrc)p.cek.push('Nilai perencanaan tidak ada di daftar SBU SIPD');if(p.pws&&!p.sbuPws)p.cek.push('Nilai pengawasan tidak ada di daftar SBU SIPD');
   if(p.fisik<=0)p.cek.push('Pagu habis sebelum fisik');p.sudahInput=!!(p.asli.sudah||{})[t];p.nilaiSipd=(p.asli.nilai||{})[t];p.metode=p.fisik>4e8?'Tender':'PL'}
  const nm={};for(const p of P){const k=kc(p.nama).replace(/\s+/g,' ').trim();if(nm[k]){p.cek.push('Nama paket ganda');nm[k].cek.includes('Nama paket ganda')||nm[k].cek.push('Nama paket ganda')}else nm[k]=p}
