@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<title>Daftar Paket Cipta Karya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Daftar Paket"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light only;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#b3261b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=checkbox]),select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fbff;font-size:16px}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.25}
+.pri{background:var(--sun);border-color:#e9a40c;color:var(--navy)}
+.mute{color:var(--mute);font-size:14px}
+.err,.info{border-radius:10px;padding:10px 12px;font-size:14px}.err{background:#fde8e6;color:#8f1b12}.info{background:#e8eefa;color:var(--navy)}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--sun);padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 14px}
+.in{max-width:1040px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:44px;height:44px;border-radius:8px}
+h1{font-size:20px;line-height:1.2;font-weight:800}.brand p{font-size:14px;color:#dbe3ff}
+main{padding:22px max(16px,4vw,calc(50vw - 520px)) 40px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink)}dialog::backdrop{background:#0f1e3d88}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin:0}legend{font-weight:600;font-size:14px;padding:0 4px}
+.ck{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+
+/* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
+
+.kpl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+dialog form{display:grid;gap:16px;margin-top:14px}.alat{display:grid;gap:10px;margin-bottom:14px}.cari{display:grid;gap:10px;grid-template-columns:1fr 190px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:600}.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg b{font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+.daf{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.daf li+li{border-top:1px solid var(--line)}
+.daf button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:13px 16px;font-weight:400}.daf button:hover{background:#f3f7fe}.daf button:focus-visible{outline-offset:-3px}
+.daf .n{font-weight:600;font-size:15.5px;line-height:1.35}.daf .r{align-self:start}.daf .k{grid-column:1;color:var(--mute);font-size:14px;line-height:1.45}
+.daf .r{grid-row:1/span 2;grid-column:2;text-align:right;font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.daf .r small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.daf .p{grid-column:1/-1;color:#8a5200;font-size:14px;font-weight:600;line-height:1.4}
+.mati .n{color:var(--mute)}
+.lagi{display:block;margin:16px auto 0}
+.kosong{padding:28px 16px;text-align:center;color:var(--mute)}
+.dua{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fbff;color:inherit;resize:vertical;min-height:100px}textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label.f small{font-weight:400;color:var(--mute);font-size:13px}
+.cek{background:#fff6df;border-radius:12px;padding:12px 14px;display:grid;gap:10px;font-size:14.5px}.cek p{line-height:1.45}
+.cek .pil{display:flex;flex-wrap:wrap;gap:8px}.cek .pil button{font-size:14px;text-align:left;font-weight:500}
+dialog{width:min(640px,calc(100vw - 24px))}dialog h2{font-size:19px}
+.kaki{display:grid;gap:10px;grid-template-columns:1fr auto;position:sticky;bottom:-20px;background:#fff;padding:12px 0 20px;margin-bottom:-20px;border-top:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.riw{list-style:none;margin:0;padding:0;font-size:14px}.riw li{padding:8px 0;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:9}
+@media(max-width:560px){.cari{grid-template-columns:1fr}.daf .r{grid-row:auto;grid-column:1;text-align:left;font-size:14.5px}.daf .r small{display:inline;margin-left:6px}}
+</style></head><body>
+<script src="../meja/kembali.js?v=7"></script>
+<header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
+<main id="v"><p class="mute" role="status">Memuat daftar paket…</p></main>
+<dialog id="d"></dialog><div id="toast" role="status" hidden></div>
+<script>
+const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tok=(()=>{try{return localStorage.getItem('mj_tok')}catch(e){return null}})();
+const rp=n=>n==null||n===''?'–':'Rp '+Math.round(+n).toLocaleString('id-ID'),ang=s=>{const d=String(s||'').replace(/\D/g,'');return d?+d:null};
+const JN={fsk:'Fisik',prc:'Perencanaan',pws:'Pengawasan'};
+const PER=40;let D=null,F={q:'',j:'',f:'aktif',n:PER},awal='';
+const kePintu=()=>location.replace('../meja/?ke=paket');
+async function rpc(fn,a){let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:tok,...a})})}catch(e){throw Error('Tidak ada koneksi internet. Coba lagi.')}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=j&&j.message;if(m==='sesi_habis'||m==='wajib_ganti'){kePintu();throw Error('Membuka Meja Kerja…')}throw Error(m==='tanpa_akses'?'Akun Anda belum punya akses ke Daftar Paket. Minta pengelola menambahkannya di Meja Kerja.':'Server tidak menjawab. Coba lagi.')}
+ return j}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3200)}
+/* hal yang perlu diperiksa, dalam kalimat biasa */
+const CEK={penyedia_beda:'Penyedia di Kontrak & SPJ berbeda dengan PROGRESS',nilai_beda:'Nilai kontrak di Kontrak & SPJ berbeda dengan PROGRESS',nilai_lebih_pagu:'Nilai kontrak melebihi pagu',tidak_di_dpa:'Paket ini tidak ada di DPA Perubahan 2026',ganda_di_dpa:'Nama ini muncul lebih dari sekali di DPA',pagu_nol:'Pagu di DPA Rp 0',spk_tahun_lalu:'Isian di Kontrak & SPJ memakai SPK tahun lalu',tanpa_admin:'Belum ada admin',admin_beda:'Admin berbeda antar sheet PROGRESS'};
+const kata=c=>CEK[c]||c;
+async function muat(){try{D=await rpc('ip_ambil');layar()}catch(x){$('#v').innerHTML=`<p class="err" role="alert">${esc(x.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`}}
+const SAR=[['aktif','Aktif',p=>p.aktif],['cek','Perlu diperiksa',p=>p.cek.length&&(p.aktif||!p.cek.every(c=>['pagu_nol','tidak_di_dpa','spk_tahun_lalu'].includes(c)))],['tim','Belum ada tim teknis',p=>p.aktif&&!p.tim],['off','Tidak aktif',p=>!p.aktif]];
+const cocok=()=>{const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),s=SAR.find(x=>x[0]===F.f)[2];return D.paket.filter(p=>s(p)&&(!F.j||p.jenis===F.j)&&(!w.length||(t=>w.every(x=>t.includes(x)))([p.kode,p.nama,p.penyedia,p.admin,p.pejabat,p.tim].join(' ').toLowerCase())))};
+function layar(){
+ $('#v').innerHTML=`<div class="kpl"><div><h2>Daftar Paket 2026</h2><p class="mute">Satu daftar untuk semua paket. Ketuk paket untuk melihat atau memperbaiki.</p></div><div class="aksi"><button id="bX">Unduh Excel</button><button class="pri" id="bT">Tambah paket</button></div></div>
+ <div class="alat"><div class="cari"><input type="search" id="q" aria-label="Cari paket" placeholder="Cari paket, penyedia, atau admin" value="${esc(F.q)}"><select id="sJ" aria-label="Jenis paket">${[['','Semua jenis'],...Object.entries(JN)].map(([v,l])=>`<option value="${v}" ${F.j===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="seg" id="sF" role="group" aria-label="Saring"></div></div><div id="L"></div>`;
+ $('#q').oninput=e=>{F.q=e.target.value;F.n=PER;daftar()};$('#bT').onclick=()=>buka(null);$('#bX').onclick=unduh;
+ $('#sF').onclick=e=>{const b=e.target.closest('button');if(b){F.f=b.dataset.v;F.n=PER;daftar()}};$('#sJ').onchange=e=>{F.j=e.target.value;F.n=PER;daftar()};
+ daftar()}
+function daftar(){
+ $('#sF').innerHTML=SAR.map(([v,l,f])=>`<button type="button" data-v="${v}" aria-pressed="${F.f===v}">${l}<b>${D.paket.filter(f).length}</b></button>`).join('');
+ const A=cocok();
+ $('#L').innerHTML=A.length?`<p class="mute" role="status" style="margin-bottom:8px">${A.length} paket, pagu ${rp(A.reduce((a,p)=>a+(+p.pagu||0),0))}</p><ul class="daf">${A.slice(0,F.n).map(p=>`<li class="${p.aktif?'':'mati'}"><button type="button" data-i="${p.id}"><span class="n">${esc(p.nama)}</span><span class="r">${rp(p.pagu)}<small>pagu</small></span><span class="k">${esc([p.kode,p.metode,p.admin?'Admin '+p.admin:'Belum ada admin',p.tim?'Tim '+p.tim.split(',')[0]:'',p.penyedia].filter(Boolean).join(' · '))}</span>${p.cek.length?`<span class="p">${esc(p.cek.map(kata).join('. '))}</span>`:''}</button></li>`).join('')}</ul>${A.length>F.n?`<button class="lagi" id="bL">Tampilkan ${Math.min(PER,A.length-F.n)} lagi</button>`:''}`
+  :`<div class="daf kosong">${F.f==='cek'&&!F.q&&!F.j?'Tidak ada lagi yang perlu diperiksa.':'Tidak ada paket yang cocok. Coba kata lain atau ubah saringan.'}</div>`;
+ const d=$('.daf');if(d&&A.length)d.onclick=e=>{const b=e.target.closest('[data-i]');if(b)buka(D.paket.find(p=>p.id===+b.dataset.i))};
+ if($('#bL'))$('#bL').onclick=()=>{F.n+=PER;daftar()}}
+const pilih=(id,L,v,k)=>{const n=x=>String(x).toLowerCase(),c=v&&(L.find(x=>n(x)===n(v))||L.find(x=>new RegExp('\\b'+v.replace(/[^\w ]/g,'.')+'\\b','i').test(x)));return `<select id="${id}"><option value="">${k||'Belum ditentukan'}</option>${v&&!c?`<option selected>${esc(v)}</option>`:''}${L.map(x=>`<option value="${esc(x===c?v:x)}" ${x===c?'selected':''}>${esc(x)}</option>`).join('')}</select>`};
+function periksa(p){if(!p||!p.cek.length)return'';const a=p.asal||{},T=[];
+ if(p.cek.includes('penyedia_beda'))T.push(`<p>Pilih penyedia yang benar:</p><div class="pil"><button type="button" data-set="iPy" data-val="${esc(a.penyedia_spj)}">${esc(a.penyedia_spj)} (Kontrak &amp; SPJ)</button><button type="button" data-set="iPy" data-val="${esc(a.penyedia_kontrak)}">${esc(a.penyedia_kontrak)} (PROGRESS)</button></div>`);
+ if(p.cek.includes('nilai_beda')){const V=[[a.nilai_spj,'Kontrak & SPJ'],[a.nilai_kontrak||a.nilai_pl,'PROGRESS']].filter(x=>+x[0]);T.push(`<p>Pilih nilai kontrak yang benar:</p><div class="pil">${V.map(([v,l])=>`<button type="button" data-set="iNi" data-val="${Math.round(v)}">${rp(v)} (${esc(l)})</button>`).join('')}</div>`)}
+ if(p.cek.includes('spk_tahun_lalu'))T.push(`<p>Di Kontrak &amp; SPJ tertulis ${esc(a.penyedia_spj||'–')} dengan nilai ${rp(a.nilai_spj)}, SPK ${esc(String(a.tgl_spk||'').split('-').reverse().join('-'))}. Betulkan isian itu di Kontrak &amp; SPJ.</p>`);
+ return `<div class="cek"><p><b>Perlu diperiksa:</b> ${esc(p.cek.map(kata).join('. '))}.</p>${T.join('')}<label class="ck"><input type="checkbox" id="iB"><span>Sudah saya periksa dan benar</span></label></div>`}
+function buka(p){const b=!p;p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d');
+ d.innerHTML=`<h2>${b?'Tambah paket':esc(p.kode)+' · '+JN[p.jenis]}</h2>${!b&&p.oleh?`<p class="mute">Terakhir diubah ${esc(p.oleh)}, ${wkt(p.at)}</p>`:''}
+ <form id="f">${periksa(p)}
+ ${b?`<label class="f">Jenis paket<select id="iJ">${Object.entries(JN).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>`:''}
+ <label class="f">Nama paket<textarea id="iN" maxlength="400" required>${esc(p.nama)}</textarea>${b?'<small>Tulis sama persis dengan DPA.</small>':''}</label>
+ <div class="dua"><label class="f">Pagu (Rp)<input id="iPg" data-rp inputmode="numeric" value="${p.pagu!=null?Math.round(p.pagu).toLocaleString('id-ID'):''}"></label><label class="f">Metode<select id="iM"><option value="">Belum ditentukan</option>${['PL','Tender','Seleksi'].concat(p.metode&&!['PL','Tender','Seleksi'].includes(p.metode)?[p.metode]:[]).map(x=>`<option ${x===p.metode?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>
+ <label class="f">Kode rekening<input id="iR" value="${esc(p.kode_rek)}"></label>
+ <fieldset style="display:grid;gap:12px;padding-bottom:14px"><legend>Petugas</legend><p class="mute">Berlaku untuk perencanaan, fisik, dan pengawasan kegiatan ini, dan langsung dipakai Kontrak &amp; SPJ serta Tim Teknis.</p>
+ <div class="dua"><label class="f">Admin${pilih('iA',D.admin,p.admin)}</label><label class="f">Pejabat pengadaan${pilih('iPj',D.orang,p.pejabat)}</label><label class="f">Tim teknis${pilih('iT',D.orang,p.tim)}</label></div></fieldset>
+ <fieldset style="display:grid;gap:12px;padding-bottom:14px"><legend>Kontrak</legend><label class="f">Penyedia<input id="iPy" maxlength="160" value="${esc(p.penyedia)}"></label>
+ <div class="dua"><label class="f">Nilai kontrak (Rp)<input id="iNi" data-rp inputmode="numeric" value="${p.nilai!=null?Math.round(p.nilai).toLocaleString('id-ID'):''}"></label><label class="f">Team leader<input id="iTl" maxlength="120" value="${esc(p.team_leader)}"></label></div>
+ ${p.spj?'<p class="mute">Perubahan di bagian ini belum mengubah dokumen di Kontrak &amp; SPJ. Kalau salah di sana, betulkan juga di sana.</p>':''}</fieldset>
+ <label class="ck"><input type="checkbox" id="iAk" ${p.aktif?'checked':''}><span>Paket aktif tahun ini</span></label>
+ ${b?'':'<details id="rw"><summary>Riwayat perubahan</summary><p class="mute">Memuat…</p></details>'}
+ <p class="err" id="e" role="alert" hidden></p><div class="kaki"><button class="pri">Simpan</button><button type="button" id="bB">Batal</button></div></form>`;
+ d.showModal();d.scrollTop=0;const isi=()=>JSON.stringify([...d.querySelectorAll('input,select,textarea')].map(x=>x.type==='checkbox'?x.checked:x.value));awal=isi();
+ const tutup=()=>{if(isi()===awal||confirm('Perubahan belum disimpan. Tutup saja?'))d.close()};$('#bB').onclick=tutup;d.oncancel=e=>{e.preventDefault();tutup()};
+ d.querySelectorAll('[data-rp]').forEach(x=>x.oninput=()=>{const v=ang(x.value);x.value=v==null?'':v.toLocaleString('id-ID')});
+ d.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{const t=$('#'+x.dataset.set);t.value=x.dataset.set==='iNi'?(+x.dataset.val).toLocaleString('id-ID'):x.dataset.val;$('#iB').checked=true;d.querySelectorAll(`[data-set=${x.dataset.set}]`).forEach(y=>{y.style.borderColor=y===x?'var(--navy)':'';y.style.fontWeight=y===x?'700':''})});
+ if($('#rw'))$('#rw').ontoggle=async e=>{if(!e.target.open||e.target.dataset.ok)return;e.target.dataset.ok=1;try{const R=await rpc('ip_riwayat',{p_id:p.id});$('#rw p').outerHTML=R.length?`<ul class="riw">${R.map(r=>`<li><b>${esc(r.oleh)}</b>, ${wkt(r.at)}<br>${esc(beda(r))}</li>`).join('')}</ul>`:'<p class="mute">Belum pernah diubah lewat layar ini.</p>'}catch(x){$('#rw p').textContent=x.message}};
+ $('#f').onsubmit=async ev=>{ev.preventDefault();const E=m=>{$('#e').textContent=m;$('#e').hidden=!m;if(m)$('#e').scrollIntoView({block:'center'})},s=$('#f .pri');
+  const o={jenis:b?$('#iJ').value:p.jenis,nama:$('#iN').value,pagu:ang($('#iPg').value),metode:$('#iM').value,kode_rek:$('#iR').value,admin:$('#iA').value,pejabat:$('#iPj').value,tim:$('#iT').value,penyedia:$('#iPy').value,nilai:ang($('#iNi').value),team_leader:$('#iTl').value,aktif:$('#iAk').checked,beres:!!($('#iB')&&$('#iB').checked)};
+  if(o.nilai&&o.pagu&&o.nilai>o.pagu&&!confirm(`Nilai kontrak ${rp(o.nilai)} melebihi pagu ${rp(o.pagu)}. Tetap simpan?`))return;
+  s.disabled=true;E('');try{const r=await rpc('ip_simpan',{p_id:p.id||null,p_data:o,p_v:p.v||null});
+   if(r.error)return E({nama_kosong:'Nama paket belum diisi lengkap.',angka_salah:'Angka tidak boleh minus.',jenis_kosong:'Pilih jenis paket.',sudah_ada:`Paket dengan nama itu sudah ada (${r.kode}).`,berubah:`Paket ini baru saja berubah${r.oleh?' oleh '+r.oleh:''}. Tutup, muat ulang halaman, lalu isi lagi.`,tidak_ada:'Paket tidak ditemukan.'}[r.error]||'Gagal menyimpan. Coba lagi.');
+   d.close();toast(r.kode+' tersimpan');const y=scrollY;D=await rpc('ip_ambil');daftar();scrollTo(0,y)}catch(x){E(x.message)}finally{s.disabled=false}}}
+const wkt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const NK={nama:'Nama',pagu:'Pagu',kode_rek:'Kode rekening',metode:'Metode',admin:'Admin',pejabat:'Pejabat',tim:'Tim teknis',penyedia:'Penyedia',nilai:'Nilai',team_leader:'Team leader',aktif:'Aktif'};
+function beda(r){if(!r.dari)return'Paket ditambahkan';const f=(k,v)=>v==null||v===''?'kosong':k==='pagu'||k==='nilai'?rp(v):k==='aktif'?(v?'ya':'tidak'):v;const L=Object.keys(NK).filter(k=>String(r.dari[k]??'')!==String(r.jadi[k]??'')).map(k=>`${NK[k]}: ${f(k,r.dari[k])} → ${f(k,r.jadi[k])}`);return L.join('; ')||'Ditandai sudah diperiksa'}
+/* .xlsx sederhana tanpa pustaka luar */
+function unduh(){const K=[['Kode','kode',13],['Jenis',p=>JN[p.jenis],14],['Nama paket','nama',70],['Pagu','pagu',17],['Metode','metode',10],['Kode rekening','kode_rek',22],['Admin','admin',14],['Pejabat pengadaan','pejabat',26],['Tim teknis','tim',26],['Penyedia','penyedia',34],['Nilai kontrak','nilai',17],['Team leader','team_leader',26],['Aktif',p=>p.aktif?'Ya':'Tidak',8],['Perlu diperiksa',p=>p.cek.map(kata).join('. '),50]];
+ const A=cocok(),kol=i=>String.fromCharCode(65+i),x=s=>esc(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')),M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',T='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/';
+ const sel=(v,c,r,s)=>v==null||v===''?`<c r="${kol(c)}${r}"${s?` s="${s}"`:''}/>`:typeof v==='number'?`<c r="${kol(c)}${r}" s="2"><v>${v}</v></c>`:`<c r="${kol(c)}${r}" t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+ const rows=[`<row r="1">${K.map((k,i)=>sel(k[0],i,1,1)).join('')}</row>`,...A.map((p,n)=>`<row r="${n+2}">${K.map((k,i)=>{let v=typeof k[1]==='function'?k[1](p):p[k[1]];if(['pagu','nilai'].includes(k[1])&&v!=null)v=+v;return sel(v,i,n+2)}).join('')}</row>`)];
+ const f={'[Content_Types].xml':T+`<Types xmlns="${R}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+ '_rels/.rels':T+`<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+ 'xl/workbook.xml':T+`<workbook xmlns="${M}" xmlns:r="${R}officeDocument/2006/relationships"><sheets><sheet name="Daftar Paket 2026" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+ 'xl/_rels/workbook.xml.rels':T+`<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+ 'xl/styles.xml':T+`<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" applyFont="1"/><xf xfId="0" numFmtId="3" applyNumberFormat="1"/></cellXfs></styleSheet>`,
+ 'xl/worksheets/sheet1.xml':T+`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${K.map((k,i)=>`<col min="${i+1}" max="${i+1}" width="${k[2]}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><autoFilter ref="A1:${kol(K.length-1)}${A.length+1}"/></worksheet>`};
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(f));a.download='Daftar Paket 2026.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);toast(A.length+' paket diunduh')}
+function zip(F){const te=new TextEncoder,tb=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=tb[(c^x)&255]^(c>>>8);return~c>>>0},P=[],C=[];let o=0;
+ for(const n in F){const N=te.encode(n),B=te.encode(F[n]),h=new DataView(new ArrayBuffer(26));h.setUint16(0,20,1);h.setUint16(2,2048,1);h.setUint16(8,33,1);h.setUint32(10,crc(B),1);h.setUint32(14,B.length,1);h.setUint32(18,B.length,1);h.setUint16(22,N.length,1);
+  P.push(new Uint8Array([80,75,3,4]),h.buffer,N,B);const t=new DataView(new ArrayBuffer(16));t.setUint32(12,o,1);C.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,t.buffer.slice(2),N);o+=30+N.length+B.length}
+ const cs=C.reduce((a,x)=>a+(x.byteLength),0),e=new DataView(new ArrayBuffer(22)),k=Object.keys(F).length;e.setUint32(0,0x06054b50,1);e.setUint16(8,k,1);e.setUint16(10,k,1);e.setUint32(12,cs,1);e.setUint32(16,o,1);return new Blob([...P,...C,e.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+tok?muat():kePintu();
+</script></body></html>
