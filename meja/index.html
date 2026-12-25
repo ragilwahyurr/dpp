@@ -65,6 +65,8 @@ const APP=[
  ['koreksi','Koreksi Spek & RAB','Periksa spek teknis, RAB, dan HPS','../koreksi/','koreksi.png'],
  ['sppd','Surat Tugas & SPPD','Perjalanan dinas ke PDF','../sppd/','../sppd/icon-192.png'],
  ['kelayakan','Kelayakan Bangunan','Periksa kerusakan bangunan sekolah','../kelayakan/','../kelayakan/icon-192.png']];
+/* datang dari layar masuk sebuah aplikasi (?ke=spj): setelah masuk, aplikasi itu langsung dibuka lagi */
+let KE=(new URLSearchParams(location.search).get('ke')||'');if(KE)history.replaceState(null,'',location.pathname);
 let tok=ls.g('mj_tok'),aku=null,hal='',akhir=0;
 async function rpc(fn,a){let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})})}catch(e){throw Error('Tidak ada koneksi internet. Coba lagi.')}
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -112,7 +114,9 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;
    if(!wajib)$('#d').close();await buka(wajib?'PIN baru tersimpan. Pakai PIN ini di semua aplikasi.':'PIN berhasil diganti.')}catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else E(x.message)}finally{b.disabled=false}}}
 
 /* ---- meja ---- */
-async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);if(!diam||hal==='meja')meja(info)}
+async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);
+  if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&aku.app.includes(a[0])&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
+  if(!diam||hal==='meja')meja(info)}
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
   else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
 function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
@@ -139,7 +143,7 @@ async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memu
  $('#v').innerHTML=`<div class="sapa"><div><h2>Kelola pengguna</h2><p class="mute">${D.akun.filter(a=>a.aktif).length} dari ${D.akun.length} orang sudah bisa masuk.</p></div><div class="aksi"><button id="kB">Kembali ke meja</button><button class="pri" id="kT">Tambah orang</button></div></div>
  ${info?`<p class="info" role="status">${esc(info)}</p>`:''}
  <ul class="akun">${D.akun.map(a=>`<li><button data-i="${a.id}"><span><b>${esc(a.nama)}</b><small>${esc(a.app.map(nmApp).join(', ')||'Belum ada aplikasi')}</small></span><span class="st ${a.aktif?'on':''}">${a.aktif?(a.masuk?'Aktif':'Belum masuk'):'Ditutup'}</span></button></li>`).join('')}</ul>
- <p class="mute" style="margin-top:14px">Mengubah aplikasi di sini hanya mengatur isi meja. Akun lama di tiap aplikasi tetap berlaku lewat link aplikasinya.</p>`;
+ <p class="mute" style="margin-top:14px">Orang yang sudah pernah dibuka aksesnya hanya bisa masuk dengan PIN Meja Kerja. PIN lama di tiap aplikasi tidak berlaku lagi untuknya.</p>`;
  $('#kB').onclick=()=>buka();$('#kT').onclick=()=>ubah(null);
  $('.akun').onclick=e=>{const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
 function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'anggota'};let pin='';

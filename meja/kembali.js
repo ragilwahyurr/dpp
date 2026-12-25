@@ -54,3 +54,29 @@
  function atas(){if(document.body.firstElementChild!==n)document.body.insertBefore(n,document.body.firstChild)}
  atas();var o=new MutationObserver(atas);o.observe(document.body,{childList:true});setTimeout(function(){o.disconnect()},15000);
 })();
+/* Satu PIN: layar masuk Kontrak & SPJ, Tim Teknis, Monitoring, dan Nomor Surat diarahkan ke Meja Kerja (?ke=<aplikasi>),
+   yang langsung membuka aplikasi itu lagi. Login lama hanya untuk yang belum aktif di Meja Kerja. */
+(function(){
+ var m=/\/(spj|kerja|monitoring|surat)\/(index\.html)?$/.exec(location.pathname);if(!m)return;
+ var tuju=new URL('./?ke='+m[1],document.currentScript.src).href,F='#fLogin,#lgForm,#fM',J='mj_alih_'+m[1];
+ var s=document.createElement('style');
+ s.textContent='.mj-satu{font-family:Inter,system-ui,sans-serif}.mj-satu.lepas{background:#fff;border:1px solid #d5def0;border-radius:16px;padding:22px 18px;margin-bottom:14px}'+
+ '.lgc>.mj-satu{padding:20px 22px 12px}'+
+ '.mj-satu h2{margin:0 0 4px;font-size:20px;color:#0f1e3d}.mj-satu h2::before{display:none!important}.mj-satu p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#55658a}'+
+ '.mj-satu a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#fcb717;color:#182650;font-weight:700;font-size:16px;text-decoration:none}'+
+ '.mj-satu button{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;box-shadow:none;color:#223468;font:500 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}'+
+ '.mj-satu a:focus-visible,.mj-satu button:focus-visible{outline:3px solid #223468;outline-offset:2px}form.mj-tutup{display:none!important}';
+ document.head.appendChild(s);
+ ['mon_ingat','spj-sesi-v1-ingat'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}}); /* PIN yang dulu tersimpan */
+ function cek(){var f=document.querySelector(F);if(!f||f.dataset.mj||f.closest('[hidden]'))return;f.dataset.mj=1;
+  var t=null,a=0;try{t=localStorage.getItem('mj_tok');a=+sessionStorage.getItem(J)||0}catch(e){}
+  if(t&&Date.now()-a>30000){try{sessionStorage.setItem(J,Date.now());f.classList.add('mj-tutup');location.replace(tuju);return}catch(e){}}
+  var d=document.createElement('div');d.className='mj-satu'+(f.classList.contains('card')?' lepas':'');
+  d.innerHTML='<h2>Masuk lewat Meja Kerja</h2><p>Cukup satu PIN untuk membuka semua aplikasi Anda.</p><a>Masuk dengan PIN Meja Kerja</a><button type="button" aria-expanded="false">Belum punya akses Meja Kerja?</button>';
+  d.querySelector('a').href=tuju;f.classList.add('mj-tutup');f.parentNode.insertBefore(d,f);
+  d.querySelector('button').onclick=function(){this.setAttribute('aria-expanded',f.classList.toggle('mj-tutup')?'false':'true')};
+  /* judul "Masuk" bawaan kartu Nomor Surat tidak perlu dobel */
+  if(f.id==='fM')[].forEach.call(f.parentNode.children,function(x){if(x!==d&&x!==f&&/^(H2|P)$/.test(x.tagName))x.style.display='none'})}
+ function mulai(){cek();new MutationObserver(cek).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+ if(document.body)mulai();else document.addEventListener('DOMContentLoaded',mulai);
+})();

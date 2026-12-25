@@ -134,7 +134,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .katj{display:block;font-size:12px;color:var(--mute)}
 .scchk.ro>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}.scchk.ro>div.on{background:#e5edff;border-color:#c6d6fb}.scck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c5cedd;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.scchk.ro>div.on .scck{background:#1a56db;border-color:#1a56db}.scchk.ro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scadm{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#55658a}.scdot{display:flex;gap:4px;flex:none}.scdot i{width:8px;height:8px;border-radius:50%;background:#d5dcea}.scdot i.on{background:#223468}.scadm b{margin-left:auto;color:#223468;text-align:right}.scadm b em{font-style:normal;font-weight:500;color:#55658a}
-</style></head><body><script src="../meja/kembali.js?v=5"></script>
+</style></head><body><script src="../meja/kembali.js?v=6"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
 <style>
@@ -262,7 +262,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1797898117';</script>
+<script>window.MON_BUILD='1798180274';</script>
 
 <script>
 {
@@ -375,7 +375,8 @@ function daftarKonsultan(){
 }
 
 /* ---------- Login ---------- */
-const ingat={get(){try{return JSON.parse(localStorage.getItem('mon_ingat')||'null')}catch(e){return null}},set(n,p){try{localStorage.setItem('mon_ingat',JSON.stringify({n,p}))}catch(e){}},hapus(){try{localStorage.removeItem('mon_ingat')}catch(e){}}};
+/* PIN tidak disimpan di perangkat; sisa simpanan lama dihapus */
+const ingat={get(){this.hapus();return null},hapus(){try{localStorage.removeItem('mon_ingat')}catch(e){}}};ingat.hapus();
 async function layarLogin(err){
  $('#who').hidden=true;$('#tabs').hidden=true;
  {const q=new URLSearchParams(location.search),k=q.get('masuk');if(k){ls.set('mon_kl',k);q.delete('masuk');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}}
@@ -396,15 +397,13 @@ async function layarLogin(err){
   <h1>Masuk</h1><p class="muted" style="margin:0 0 14px">Pilih nama Anda lalu masukkan PIN 6 angka.</p>
   <label class="f"><span>Nama</span><select id="lN" required><option value="">— pilih nama —</option>${names.map(n=>`<option ${ls.get('mon_nama')===n.nama?'selected':''} value="${esc(n.nama)}">${esc(n.nama)} · ${esc(pr[n.peran]||n.peran)}</option>`).join('')}</select></label>
   <label class="f" style="margin-top:10px"><span>PIN</span><input id="lU" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" value="${esc(ls.get('mon_nama')||'')}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input id="lP" name="password" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
-  <label class="ingat"><input type="checkbox" id="lI" ${ls.get('mon_ingat_off')==='1'?'':'checked'}> Ingat nama &amp; PIN di HP ini <small>(tidak perlu masuk lagi)</small></label>
   <div class="acts"><button class="pri" style="flex:1">Masuk</button></div>
   <p class="msg bad" id="lE">${esc(err||'')}</p></form></div>`;
  $('#lN').onchange=()=>{$('#lU').value=$('#lN').value};
  $('#fLogin').onsubmit=async e=>{e.preventDefault();const n=$('#lN').value,p=$('#lP').value;$('#lE').textContent='';
   try{const r=await rpc('mon_login',{p_nama:n,p_pin:p});
-   if(r.error){$('#lE').textContent={nama_salah:'Nama tidak ditemukan',pin_salah:'PIN salah (5 kali salah = terkunci 15 menit)',terkunci:'Akun terkunci, coba lagi '+r.menit+' menit lagi'}[r.error]||r.error;return}
+   if(r.error){$('#lE').textContent={pakai_meja:'Akun ini masuk lewat Meja Kerja',nama_salah:'Nama tidak ditemukan',pin_salah:'PIN salah (5 kali salah = terkunci 15 menit)',terkunci:'Akun terkunci, coba lagi '+r.menit+' menit lagi'}[r.error]||r.error;return}
    S.tok=r.token;ls.set('mon_tok',r.token);ls.set('mon_nama',n);
-   if($('#lI').checked){ingat.set(n,p);ls.set('mon_ingat_off',null)}else{ingat.hapus();ls.set('mon_ingat_off','1')}
    S.autoTried=false;await mulai();
   }catch(x){$('#lE').textContent=x.message}};
 }
@@ -416,7 +415,7 @@ function formPin(wajib){
  $('#pX')&&($('#pX').onclick=tutupModal);
  $('#fPin').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('mon_ganti_pin',{p_token:S.tok,p_lama:$('#p1').value,p_baru:$('#p2').value});
   if(r.error){$('#pE').textContent={pin_lama_salah:'PIN lama salah',pin_6_angka:'PIN harus 6 angka',pin_sama:'PIN baru harus berbeda'}[r.error]||r.error;return}
-  S.me.wajib_ganti=false;{const sv=ingat.get();if(sv&&sv.n===(S.meAsli||S.me).nama)ingat.set(sv.n,$('#p2').value)}tutupModal();toast('PIN berhasil diganti')}catch(x){$('#pE').textContent=x.message}};
+  S.me.wajib_ganti=false;tutupModal();toast('PIN berhasil diganti')}catch(x){$('#pE').textContent=x.message}};
 }
 async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true;ls.set('mon_kl',null);S.linkTried=true}if(!habis&&S.tok){try{await rpc('mon_logout',{p_token:S.tok})}catch(e){}}S.tok=null;ls.set('mon_tok',null);clearInterval(S.timer);$('#det').hidden=true;layarLogin(habis===true?'Sesi berakhir, silakan masuk lagi.':'')}
 
