@@ -46,6 +46,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 .pinb{font-size:26px;font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.aksi{width:100%}.aksi button{flex:1 1 auto}}
 
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}button,a,select,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{opacity:.75}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 </style></head><body>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
@@ -76,12 +77,12 @@ const PS={nama_salah:'Nama tidak ditemukan.',pin_salah:'PIN salah. Setelah 5 kal
 const salah=r=>r.error==='terkunci'?`Akun terkunci. Coba lagi ${r.menit} menit lagi.`:PS[r.error]||'Gagal menyimpan. Coba lagi.';
 
 /* ---- sesi tiap aplikasi: ditaruh di tempat yang dibaca aplikasi itu ---- */
-const K_SPJ='spj-sesi-v1',C_SPJ=['spj-konsultan-v1','spj-konsultan-v1-src','spj-bawaan-v1'],C_MON=['kj_as','kj_cur','kj_tab','mon_tab'];
+const K_SPJ='spj-sesi-v1',C_SPJ=['spj-konsultan-v1','spj-konsultan-v1-src','spj-bawaan-v1'],C_MON=['kj_as','kj_cur','kj_tab','mon_tab','mon_cache'];
 function pasang(s){s=s||{};
  if(s.spj){if(ls.g(K_SPJ+'-nama')!==s.spj.nama)C_SPJ.forEach(k=>ls.s(k,null));ls.s(K_SPJ,JSON.stringify(s.spj));ls.s(K_SPJ+'-nama',s.spj.nama);ls.s(K_SPJ+'-ingat',null)}
  if(s.mon){if(ls.g('mon_nama')!==s.mon.nama)C_MON.forEach(k=>ls.s(k,null));ls.s('mon_tok',s.mon.token);ls.s('mon_nama',s.mon.nama);ls.s('mon_ingat',null)}
- if(s.sn){ls.s('nosurat-tok',s.sn.token);ls.s('nosurat-nama',s.sn.nama);ls.s('nosurat-peran',s.sn.peran)}}
-function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null}
+ if(s.sn){if(ls.g('nosurat-nama')!==s.sn.nama)ls.s('nosurat-buku',null);ls.s('nosurat-tok',s.sn.token);ls.s('nosurat-nama',s.sn.nama);ls.s('nosurat-peran',s.sn.peran)}}
+function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','mj_aku','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null}
 
 /* ---- masuk ---- */
 async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
@@ -115,11 +116,15 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;
    if(!wajib)$('#d').close();await buka(wajib?'PIN baru tersimpan. Pakai PIN ini di semua aplikasi.':'PIN berhasil diganti.')}catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else E(x.message)}finally{b.disabled=false}}}
 
 /* ---- meja ---- */
-async function buka(info,diam){try{aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);
+async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);ls.s('mj_aku',JSON.stringify({t:tok,a:aku}));siapkan();
+  if(diam&&!KE&&JSON.stringify(aku)===lama)return;
   if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&aku.app.includes(a[0])&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
   if(!diam||hal==='meja')meja(info)}
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
   else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
+/* simpan halaman aplikasi di meja ini ke perangkat, sekali per sesi, saat jaringan senggang */
+function siapkan(){try{if(sessionStorage.getItem('mj_siap')||(navigator.connection&&navigator.connection.saveData)||!navigator.serviceWorker||siapkan.on)return;siapkan.on=1}catch(e){return}
+ const L=APP.filter(a=>aku.app.includes(a[0])).map(a=>a[3]);navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{const c=await caches.open('mk-halaman-1');for(const u of L){try{const k=new URL(u,location.href).href;if(!(await c.match(k))){const r=await fetch(k);if(r.ok&&!r.redirected)await c.put(k,r)}}catch(e){}}try{sessionStorage.setItem('mj_siap','1')}catch(e){}},1200)).catch(()=>{})}
 function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
  const n=[['lpse','LPSE'],['ver','asistensi'],['prog','pengawasan pekerjaan'],['pcm','PCM & izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
  if(m.includes('lpse')&&!m.includes('prog')&&!m.includes('ver'))return['LPSE','Paket pengadaan Anda'];
@@ -169,6 +174,9 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
 /* kembali dari aplikasi: pastikan sesi masih berlaku */
 const segar=()=>{if(tok&&hal==='meja'&&!$('#d').open&&Date.now()-akhir>3000)buka('',true)};
 addEventListener('pageshow',e=>{if(e.persisted)segar()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)segar()});
-tok?buka():masuk();
+if('serviceWorker' in navigator){let sentuh=false;const t0=Date.now();['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{sentuh=true},{once:true,capture:true}));
+ navigator.serviceWorker.register('../sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='halaman-baru'&&!sentuh&&Date.now()-t0<8000)location.reload()})}
+if(!tok)masuk();else{let c=null;try{c=JSON.parse(ls.g('mj_aku'))}catch(e){}
+ if(!KE&&c&&c.t===tok&&c.a&&c.a.app){aku=c.a;pasang(aku.sesi);meja();buka('',true)}else buka()}
 </script><script src="pilihan.js?v=1"></script>
 </body></html>

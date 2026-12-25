@@ -1,3 +1,13 @@
+/* Halaman disimpan di perangkat supaya terbuka seketika, dan perpindahan antar aplikasi halus */
+(function(){
+ var s=document.createElement('style');s.textContent='@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}button,a,select,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{opacity:.75}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}';document.head.appendChild(s);
+ if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
+ var u=new URL('../sw.js',document.currentScript.src).href,t0=Date.now(),sentuh=false;
+ ['pointerdown','keydown'].forEach(function(n){addEventListener(n,function(){sentuh=true},{once:true,capture:true})});
+ navigator.serviceWorker.register(u).catch(function(){});
+ /* aplikasi yang punya pemeriksa versi sendiri memuat ulang sendiri */
+ navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.t==='halaman-baru'&&!window.SPJ_BUILD&&!window.MON_BUILD&&!window.SN_BUILD&&!sentuh&&Date.now()-t0<8000)location.reload()});
+})();
 /* muat daftar pilihan bertema terang */
 (function(){if(window.__ddTerang)return;var s=document.createElement('script');s.src=new URL('pilihan.js?v=1',document.currentScript.src).href;(document.head||document.documentElement).appendChild(s)})();
 /* Isian uang: titik ribuan otomatis saat mengetik, berlaku di semua aplikasi Meja Kerja.

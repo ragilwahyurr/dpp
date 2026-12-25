@@ -395,7 +395,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:480px){#dkK{padding:16px}#dkK .kgrid{gap:4px}#dkK .kgrid button{font-size:17px;border-radius:10px}#dkK .kbt button{flex:1 1 auto}}
 @media(max-width:760px){.dkgrid,.dkgrid.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.dkt{width:100%;order:2;padding-left:24px}.dkn{order:1}.dkr>.dkd{order:0}.dks{order:3;margin-left:24px}.dkr>button,.dka{order:4}}
 .asw{gap:8px!important}.asw select{margin-left:8px}.tghal span{white-space:nowrap}.tghal{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 24px}.tghal button{min-height:44px;padding:0 16px}.tghal button:disabled{opacity:.45}.tgus{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff8e1}.tgus p{margin:0;flex:1 1 240px}.rk1 span{font-size:12.5px!important}@media(max-width:700px){#view input:not([type=checkbox]):not([type=radio]),#view select,#view textarea,#asSel,#pkov input,#pkov select{font-size:16px!important}#asSel{min-height:44px}}
-</style></head><body><script src="../meja/kembali.js?v=7"></script><script src="rumus.js?v=2"></script>
+</style></head><body><script src="../meja/kembali.js?v=8"></script><script src="rumus.js?v=2"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -424,7 +424,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798181671';</script>
+<script>window.MON_BUILD='1798188570';</script>
 
 <script>
 {
@@ -464,7 +464,19 @@ const THL=Object.fromEntries(TH.map(t=>[t[0],t[1]])),THC=Object.fromEntries(TH.m
 
 
 const S={tok:ls.get('mon_tok'),me:null,K:[],byId:{},DB:{},KONS:{},users:[],cfg:{},srcAt:null,last:null,cur:ls.get('kj_cur'),tab:ls.get('kj_tab')||'ring',mine:ls.get('kj_mine')!=='0',openAt:null,prefill:null};
-async function rpc(fn,args){
+/* data terakhir ditampilkan seketika dari perangkat, lalu diganti data terbaru begitu server menjawab */
+const SMP={k:'mon_cache',d:null,mem:{},pernah:{},T:0,w:0,
+ baca(){if(this.d)return this.d;let c=null;try{c=JSON.parse(ls.get(this.k))}catch(e){}this.d=c&&c.t===S.tok&&Date.now()-c.at<6048e5?c:{t:S.tok,at:Date.now(),d:{}};return this.d},
+ tulis(f,r){const c=this.baca();c.t=S.tok;c.at=Date.now();c.d[f]=r;clearTimeout(this.T);this.T=setTimeout(()=>ls.set(this.k,JSON.stringify(c)),600)},
+ kosong(){this.d=null;this.mem={};this.pernah={};clearTimeout(this.T);ls.set(this.k,null)}};
+const tanpaJam=r=>{if(!r||!r.now)return JSON.stringify(r);const{now,...x}=r;return JSON.stringify(x)};
+const menganggur=()=>{const a=document.activeElement;return !(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&[...document.querySelectorAll('#mod,#pkov,#det')].every(x=>x.hidden)};
+async function rpcS(f,segar){
+ if(f in SMP.mem){const r=SMP.mem[f];delete SMP.mem[f];return r}
+ if(!SMP.pernah[f]){SMP.pernah[f]=1;const c=SMP.baca().d[f];
+  if(c!=null){const w=SMP.w;rpc(f,{p_token:S.tok}).then(r=>w===SMP.w?r:rpc(f,{p_token:S.tok})).then(r=>{const beda=tanpaJam(r)!==tanpaJam(c);SMP.tulis(f,r);if(beda||f==='mon_ambil'){SMP.mem[f]=r;segar(beda)}}).catch(()=>{const s=$('#sync');if(s&&S.tok)s.textContent='Belum tersambung, menampilkan data terakhir'});return JSON.parse(JSON.stringify(c))}}
+ const r=await rpc(f,{p_token:S.tok});SMP.tulis(f,r);return r}
+async function rpc(fn,args){if(/simpan|hapus|ganti|tetap/.test(fn))SMP.w++;
  let r;
  try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})}
  catch(e){throw new Error('Tidak ada koneksi internet')}
@@ -511,7 +523,7 @@ function bangunSumber(src){
 const tgKunci=s=>String(s||'').toLowerCase().replace(/pengawsan/g,'pengawasan').replace(/[^0-9a-z]/g,'');
 const tgOf=k=>{if(!S.tg||!k)return null;S.tgMap=S.tgMap||Object.fromEntries(S.tg.paket.map(t=>[t.kunci,t]));return S.tgMap[tgKunci(k.nama)]||null};
 function terapTugas(){if(!S.K||!S.tg)return;S.tgMap=null;S.K.forEach(k=>{const t=tgOf(k);k.admin=(t&&t.admin)||k.adminP;Object.values(k.sub).forEach(x=>{if(x)x.pejabat=(t&&t.pejabat)||x.pejabatP})})}
-async function muatTugas(){try{S.tg=await rpc('mon_tugas_daftar',{p_token:S.tok});terapTugas()}catch(e){}}
+async function muatTugas(){try{S.tg=await rpcS('mon_tugas_daftar',async()=>{await muatTugas();if(menganggur()&&S.tab!=='tugas')render()});terapTugas()}catch(e){}}
 const D=id=>(S.DB[id]&&S.DB[id].data)||{};
 const SPN={dpp:'upload',lpse:'tayang'};
 function stp(k,j){const s=k.sub[j];if(!s)return null;let m=(D(k.id)[j]||{}).status;m=SPN[m]||m;return m!=null&&m!==''?m:s.auto}
@@ -581,13 +593,14 @@ function formPin(wajib){
   if(r.error){$('#pE').textContent={pin_lama_salah:'PIN lama salah',pin_6_angka:'PIN harus 6 angka',pin_sama:'PIN baru harus berbeda'}[r.error]||r.error;return}
   S.me.wajib_ganti=false;tutupModal();toast('PIN berhasil diganti')}catch(x){$('#pE').textContent=x.message}};
 }
-async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true}if(!habis&&S.tok){try{await rpc('mon_logout',{p_token:S.tok})}catch(e){}}S.tok=null;ls.set('mon_tok',null);clearInterval(S.timer);$('#det').hidden=true;layarLogin(habis===true?'Sesi berakhir, silakan masuk lagi.':'')}
+async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true}if(!habis&&S.tok){try{await rpc('mon_logout',{p_token:S.tok})}catch(e){}}S.tok=null;SMP.kosong();ls.set('mon_tok',null);clearInterval(S.timer);$('#det').hidden=true;layarLogin(habis===true?'Sesi berakhir, silakan masuk lagi.':'')}
 
 
 /* ---------- Muat ---------- */
 function terima(r){(r.paket||[]).forEach(p=>S.DB[p.id]={data:p.data||{},tahap:p.tahap,at:p.at,oleh:p.oleh});(r.konsultan||[]).forEach(k=>S.KONS[k.id]={data:k.data||{},at:k.at});S.last=r.now}
+async function segarAmbil(beda){try{await muat()}catch(e){return}S.meAsli=null;terapkanAs();$('#sync').textContent='Tersinkron '+wkt(S.last);if(beda&&menganggur()){tabs();render()}}
 async function muat(){
- const r=await rpc('mon_ambil',{p_token:S.tok});
+ const r=await rpcS('mon_ambil',segarAmbil);
  S.me=r.me;S.users=r.users||[];S.cfg=r.cfg||{};S.DB={};S.KONS={};terima(r);
  S.srcAt=r.sumber&&r.sumber.at;bangunSumber(r.sumber);await Promise.all([muatTugas(),muatPcmPjb()]);
 }
@@ -623,7 +636,7 @@ function setelahAs(){const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelo
 async function mulai(){
  try{await muat()}catch(e){if(S.tok)layarLogin(e.message);return}
  S.meAsli=null;terapkanAs();
- await gStatus();
+ gStatus().then(()=>{if(S.tab==='lpse'&&menganggur())render()});
  $('#who').hidden=false;$('#tabs').hidden=false;
  const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=false);
@@ -849,7 +862,7 @@ function gHubungkan(){if(!window.google||!google.accounts||!google.accounts.oaut
    if(j.error)throw new Error(j.error==='tanpa_refresh'?'Google tidak memberi izin jangka panjang. Hapus akses aplikasi di myaccount.google.com/permissions lalu coba lagi.':j.error);
    toast('Google terhubung: '+(j.email||''));await gStatus();S.lpSeg={};render()}catch(x){toast(x.message,1)}},error_callback:()=>toast('Dibatalkan',1)});
  GCC.requestCode()}
-async function gStatus(){try{S.gStat=await rpc('mon_google_status',{p_token:S.tok})}catch(e){S.gStat=null}return S.gStat}
+async function gStatus(){try{S.gStat=await rpcS('mon_google_status',()=>gStatus())}catch(e){S.gStat=null}return S.gStat}
 async function gapi(m,fn,args){
  const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn,args})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
  const j=await r.json().catch(()=>({error:'Server tidak menjawab'}));
@@ -1504,7 +1517,7 @@ function pasangScm(k){
 /* nama & NIP diambil dari Kontrak & SPJ > Pejabat & tim setelah masuk */
 const PCM_PPK={nama:'',nip:''};
 const PCM_PPTK={nama:'',nip:''};
-async function muatPcmPjb(){try{const r=await rpc('pk_pptk',{p_token:S.tok});if(r){Object.assign(PCM_PPK,r.ppk);Object.assign(PCM_PPTK,r.pptk)}}catch(e){}}
+async function muatPcmPjb(){try{const r=await rpcS('pk_pptk',()=>muatPcmPjb());if(r){Object.assign(PCM_PPK,r.ppk);Object.assign(PCM_PPTK,r.pptk)}}catch(e){}}
 const PCM_KOP={l1:'PEMERINTAH KABUPATEN PASER',l2:'DINAS PEKERJAAN UMUM DAN TATA RUANG',l3:'Jalan Kesuma Bangsa KM.05 Komplek Perkantoran Gedung. A Kav. II Lantai I'};
 const BLNP=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const tglP=s=>{if(!s)return '……………';const[y,m,d]=String(s).slice(0,10).split('-').map(Number);if(!y)return esc(s);return d+' '+BLNP[m-1]+' '+y};
@@ -1516,7 +1529,7 @@ const bolehPcm=()=>S.me&&(S.me.peran==='pengelola'||(S.me.menu||[]).includes('pc
 const pcmPaket=()=>S.K.filter(k=>k.sub.fsk&&/tender|seleksi/i.test(k.sub.fsk.metode||'')&&kontrakSpj(k));
 const PCMD=k=>D(k.id).pcm||{};
 const spjOf=(k,m)=>(S.spjK||{})[m+'|'+norm(k.nama)]||{};
-async function muatSpj(){if(S.spjK||S.spjL)return;S.spjL=1;try{const r=await rpc('mon_spj_kontrak',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[x.mode+'|'+norm(x.nama)]=x});S.spjK=o}catch(e){S.spjK={}}S.spjL=0;if(S.tab==='pcm')vPcm();else{const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}}
+async function muatSpj(){if(S.spjK||S.spjL)return;S.spjL=1;try{const r=await rpcS('mon_spj_kontrak',()=>{S.spjK=null;muatSpj()});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[x.mode+'|'+norm(x.nama)]=x});S.spjK=o}catch(e){S.spjK={}}S.spjL=0;if(S.tab==='pcm')vPcm();else{const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}}
 const BUTIR=[
  ['Organisasi kerja dan personel','Penyedia, konsultan pengawas, dan PPK/tim teknis menyampaikan struktur organisasi beserta personel inti; personel penyedia sesuai dengan yang ditawarkan dalam dokumen penawaran dan Kontrak.'],
  ['Tata cara pengaturan pelaksanaan pekerjaan','Komunikasi dan perintah pelaksanaan pekerjaan dilakukan secara tertulis melalui konsultan pengawas dan diketahui PPK. Setiap pekerjaan dimulai setelah ada Izin Pelaksanaan Pekerjaan (permohonan izin kerja) yang disetujui.'],
@@ -1693,8 +1706,8 @@ async function unduhPdf(doc,btn){const t0=btn.textContent;btn.disabled=true;
 
 
 /* pindah aplikasi selalu memuat versi terbaru */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../monitoring/"],a[href^="../kerja/"]');if(!a)return;e.preventDefault();location.href=a.getAttribute('href').split('?')[0]+'?v='+Date.now()});
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../monitoring/"],a[href^="../kerja/"]');if(!a)return;e.preventDefault();location.href=a.getAttribute('href').split('?')[0]});
+{const tk=()=>{try{return localStorage.getItem('mon_tok')}catch(e){return null}};let t0=null;addEventListener('pagehide',()=>{t0=tk()});addEventListener('pageshow',e=>{if(e.persisted&&t0!==tk())location.reload()})}
 /* ---------- Konsultan ---------- */
 function vKons(){
  const L=daftarKonsultan();

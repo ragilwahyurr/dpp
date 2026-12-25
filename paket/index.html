@@ -56,7 +56,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:9}
 @media(max-width:560px){.cari{grid-template-columns:1fr}.daf .r{grid-row:auto;grid-column:1;text-align:left;font-size:14.5px}.daf .r small{display:inline;margin-left:6px}}
 </style></head><body>
-<script src="../meja/kembali.js?v=7"></script>
+<script src="../meja/kembali.js?v=8"></script>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v"><p class="mute" role="status">Memuat daftar paket…</p></main>
 <dialog id="d"></dialog><div id="toast" role="status" hidden></div>
@@ -76,7 +76,9 @@ function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeou
 /* hal yang perlu diperiksa, dalam kalimat biasa */
 const CEK={penyedia_beda:'Penyedia di Kontrak & SPJ berbeda dengan PROGRESS',nilai_beda:'Nilai kontrak di Kontrak & SPJ berbeda dengan PROGRESS',nilai_lebih_pagu:'Nilai kontrak melebihi pagu',tidak_di_dpa:'Paket ini tidak ada di DPA Perubahan 2026',ganda_di_dpa:'Nama ini muncul lebih dari sekali di DPA',pagu_nol:'Pagu di DPA Rp 0',spk_tahun_lalu:'Isian di Kontrak & SPJ memakai SPK tahun lalu',tanpa_admin:'Belum ada admin',admin_beda:'Admin berbeda antar sheet PROGRESS'};
 const kata=c=>CEK[c]||c;
-async function muat(){try{D=await rpc('ip_ambil');layar()}catch(x){$('#v').innerHTML=`<p class="err" role="alert">${esc(x.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`}}
+const simp=()=>{try{localStorage.setItem('paket_cache',JSON.stringify({t:tok,D}))}catch(e){}};
+async function muat(){let c=null;try{c=JSON.parse(localStorage.getItem('paket_cache')||'null')}catch(e){}if(c&&c.t===tok&&c.D){D=c.D;layar()}
+ try{const n=await rpc('ip_ambil'),beda=!D||JSON.stringify(n.paket)!==JSON.stringify(D.paket);D=n;simp();if(!$('#q'))layar();else if(beda){const y=scrollY;daftar();scrollTo(0,y)}}catch(x){if(D&&!/akses/.test(x.message)){toast(x.message);return}$('#v').innerHTML=`<p class="err" role="alert">${esc(x.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`}}
 const SAR=[['aktif','Aktif',p=>p.aktif],['cek','Perlu diperiksa',p=>p.cek.length&&(p.aktif||!p.cek.every(c=>['pagu_nol','tidak_di_dpa','spk_tahun_lalu'].includes(c)))],['tim','Belum ada tim teknis',p=>p.aktif&&!p.tim],['off','Tidak aktif',p=>!p.aktif]];
 const cocok=()=>{const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),s=SAR.find(x=>x[0]===F.f)[2];return D.paket.filter(p=>s(p)&&(!F.j||p.jenis===F.j)&&(!w.length||(t=>w.every(x=>t.includes(x)))([p.kode,p.nama,p.penyedia,p.admin,p.pejabat,p.tim].join(' ').toLowerCase())))};
 function layar(){
@@ -124,7 +126,7 @@ function buka(p){const b=!p;p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d')
   if(o.nilai&&o.pagu&&o.nilai>o.pagu&&!confirm(`Nilai kontrak ${rp(o.nilai)} melebihi pagu ${rp(o.pagu)}. Tetap simpan?`))return;
   s.disabled=true;E('');try{const r=await rpc('ip_simpan',{p_id:p.id||null,p_data:o,p_v:p.v||null});
    if(r.error)return E({nama_kosong:'Nama paket belum diisi lengkap.',angka_salah:'Angka tidak boleh minus.',jenis_kosong:'Pilih jenis paket.',sudah_ada:`Paket dengan nama itu sudah ada (${r.kode}).`,berubah:`Paket ini baru saja berubah${r.oleh?' oleh '+r.oleh:''}. Tutup, muat ulang halaman, lalu isi lagi.`,tidak_ada:'Paket tidak ditemukan.'}[r.error]||'Gagal menyimpan. Coba lagi.');
-   d.close();toast(r.kode+' tersimpan');const y=scrollY;D=await rpc('ip_ambil');daftar();scrollTo(0,y)}catch(x){E(x.message)}finally{s.disabled=false}}}
+   d.close();toast(r.kode+' tersimpan');const y=scrollY;D=await rpc('ip_ambil');simp();daftar();scrollTo(0,y)}catch(x){E(x.message)}finally{s.disabled=false}}}
 const wkt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const NK={nama:'Nama',pagu:'Pagu',kode_rek:'Kode rekening',metode:'Metode',admin:'Admin',pejabat:'Pejabat',tim:'Tim teknis',penyedia:'Penyedia',nilai:'Nilai',team_leader:'Team leader',aktif:'Aktif'};
 function beda(r){if(!r.dari)return'Paket ditambahkan';const f=(k,v)=>v==null||v===''?'kosong':k==='pagu'||k==='nilai'?rp(v):k==='aktif'?(v?'ya':'tidak'):v;const L=Object.keys(NK).filter(k=>String(r.dari[k]??'')!==String(r.jadi[k]??'')).map(k=>`${NK[k]}: ${f(k,r.dari[k])} → ${f(k,r.jadi[k])}`);return L.join('; ')||'Ditandai sudah diperiksa'}
