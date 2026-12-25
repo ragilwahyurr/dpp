@@ -23,7 +23,7 @@ function hitung(baris,t){
   const a=cari(A.asb,p.nama);o.asbAuto=a?a['z'+o.zona]||0:0;o.asbKata=a&&a.kata;o.hasb=p.asb!=null?+p.asb:o.asbAuto;
   o.kunciAuto=(cari(A.rek,p.nama)||{}).kata;const q=p.kunci||o.kunciAuto;o.rek=p.kode?A.rek.find(x=>x.kode===p.kode):q?A.rek.find(x=>kc(x.kata)===kc(q)):null;return o};
  const P=paketTahap(t).map(dasar),PM=t==='M'?P:paketTahap('M').map(dasar);
- const luar=J('luar').map(r=>{const o={id:r.id,v:r.v,asli:r.isi,...padaTahap(r.isi,t)};o.total=(+o.v1||0)*(+o.v2||1)*(+o.harga||0);return o}).filter(o=>!o.hapus);
+ const luar=J('luar').map(r=>{const o={id:r.id,v:r.v,asli:r.isi,...padaTahap(r.isi,t)};o.total=(+o.v1||0)*(+o.v2||1)*(+o.harga||0);o.luar=true;o.nama=o.ket||'';o.sudahInput=!!(r.isi.sudah||{})[t];return o}).filter(o=>!o.hapus);
  const jml=P.reduce((a,p)=>a+p.pagu,0),jl=luar.reduce((a,x)=>a+x.total,0),paguSub=+(set.pagu||{})[t]||0;
  /* daftar belanja pendukung (AP) dan SIMBG; dasarnya selalu paket tahap Murni seperti di file */
  const ps=+(set.pagu||{}).M||PM.reduce((a,p)=>a+p.pagu,0),hn=[...A.honor].sort((a,b)=>b.min-a.min).find(h=>h.min<=ps)||A.honor[0]||{};
@@ -34,12 +34,12 @@ function hitung(baris,t){
   if(o.auto==='pokja')o.n=PM.filter(p=>!retensi(p)&&p.sebelumAP>o.min&&p.sebelumAP<=o.max).length;
   if(o.auto==='pokjak')o.n=PM.filter(p=>p.prc&&p.hprc>o.min&&p.hprc<=o.max).length+PM.filter(p=>p.pws&&p.hpws>o.min&&p.hpws<=o.max).length;
   if(o.n!=null){o.vol=o.n*(o.kali||1);o.ketTampil=`${o.ket} (${o.kali} orang x ${o.n} paket)`}
-  if(o.orang!=null&&!o.auto)o.vol=(+o.orang||0)*(+o.bulan||0);return o});
+  if(o.orang!=null&&!o.auto){o.vol=(+o.orang||0)*(+o.bulan||0);if(/bulan/i.test(o.sat))o.ketTampil=`${o.ket} ( ${+o.orang||0} Orang x ${+o.bulan||0} Bulan )`}return o});
  for(const o of ap)if(o.auto==='harian')o.vol=ap.filter(x=>x.k===o.k&&x.rek===o.rek&&x!==o).reduce((a,x)=>a+(+x.vol||0),0);
  const pd=set.perdin||{},mati=(pd.mati||[]).map(kc),hit={};for(const p of PM){const k=kc(p.desaNama);hit[k]=(hit[k]||0)+1}
- const desaPerdin=A.desa.filter((d,i)=>hit[kc(d.nama).trim()]&&+d.harga>(+pd.min||0)&&d.harian&&!/kalimantan/i.test(d.kec)).map(d=>({desa:d.nama,n:hit[kc(d.nama).trim()],mati:mati.includes(kc(d.nama)),d}));
- for(const x of desaPerdin){if(x.mati)continue;const s=`Desa ${judul(x.desa)} Kec. ${judul(x.d.kec)}`,v=x.n*(pd.orang||4),kait=(pd.kait||{})[x.desa]||pd.paket;
-  ap.push({k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,ket:'Biaya Transportasi Perjalanan Dinas ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harga,paket:kait},{k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,ket:'Uang Harian Perjalanan Dinas Dalam Daerah ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harian,paket:kait})}
+ const desaPerdin=A.desa.filter((d,i)=>hit[kc(d.nama).trim()]&&+d.harga>(+pd.min||0)&&d.harian&&!/kalimantan/i.test(d.kec)).map(d=>{const n=hit[kc(d.nama).trim()],kl=(pd.kali||{})[String(d.nama).trim()],m=mati.includes(kc(d.nama));return{desa:d.nama,n,kali:kl!=null?+kl:m?0:n,mati:kl!=null?!+kl:m,d}});
+ for(const x of desaPerdin){const s=`Desa ${judul(x.desa)} Kec. ${judul(x.d.kec)}`,v=x.kali*(pd.orang||4),kait=(pd.kait||{})[x.desa]||pd.paket;
+  ap.push({k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,jalan:x.kali,ket:'Biaya Transportasi Perjalanan Dinas ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harga,paket:kait},{k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,ket:'Uang Harian Perjalanan Dinas Dalam Daerah ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harian,paket:kait})}
  for(const o of ap){o.ketTampil=o.ketTampil||o.ket;o.total=(+o.vol||0)*(+o.harga||0)}
  const apJ=ap.filter(o=>o.k==='AP').reduce((a,o)=>a+o.total,0),simbgJ=ap.filter(o=>o.k==='SIMBG').reduce((a,o)=>a+o.total,0);
  const kait={};for(const o of ap)if(o.k==='AP'&&o.total)for(const i of o.paket||[])kait[i]=(kait[i]||0)+o.total/o.paket.length;
