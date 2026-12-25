@@ -81,9 +81,10 @@ dialog h3{margin:0;font:600 19px Inter}
 @media(prefers-reduced-motion:no-preference){details.card[open] .body{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
+small{font-size:max(12.5px,.86em)}
 </style>
 </head>
-<body><script src="../meja/kembali.js?v=6"></script>
+<body><script src="../meja/kembali.js?v=7"></script>
 <header><img id="hlogo" alt=""><div><h1>SPPD Cipta Karya</h1><p>Isi data perjalanan dinas → simpan PDF → kirim WA</p></div></header>
 <main id="app"></main>
 <div id="msg"></div>
@@ -119,9 +120,9 @@ const KADIS=[
 {jab:"Kepala Dinas",nama:"Asnawi, ST, M.Si",nip:"19720422 200604 1 012"},
 {jab:"Kepala Dinas",nama:"Ir. HASANUDDIN, MM",nip:"19670306 199603 1 002"},
 {jab:"Plt. Kepala Dinas",nama:"USMA, S.Pt, M.Si",nip:"19720620 200212 2 003"}];
-const S0={dasar:"Nota Dinas Nomor 000.1.2.3/676/IX/2026 Tanggal 22 September 2026",maksud:"Monev Pembangunan Bedah Sentral, Radiologi dan CSSD",tujuan:"RS Kerang",berangkat:"2026-09-23",kembali:"2026-09-23",tglSurat:"",kendaraan:"",asal:"Tana Paser",
-kode:"800.1.11.1",unit:"DPUTR",nomorST:"",nomorSPPD:"4124",kegiatan:"",rekening:"",instansi:"Dinas Pekerjaan Umum dan Tata Ruang",pada:"Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser",tingkat:"",pengikut:"-",ket:"",
-peg:["p8","p1","p9"],kadis:{...KADIS[0]},pptk:"p1",ttdNota:"p1",anNota:"",kepada:"Bapak Kepala Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser",dari:"Kepala Bidang Cipta Karya",
+const S0={dasar:"",maksud:"",tujuan:"",berangkat:new Date().toLocaleDateString("sv"),kembali:new Date().toLocaleDateString("sv"),tglSurat:"",kendaraan:"",asal:"Tana Paser",
+kode:"800.1.11.1",unit:"DPUTR",nomorST:"",nomorSPPD:"",kegiatan:"",rekening:"",instansi:"Dinas Pekerjaan Umum dan Tata Ruang",pada:"Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser",tingkat:"",pengikut:"-",ket:"",
+peg:[],kadis:{...KADIS[0]},pptk:"p1",ttdNota:"p1",anNota:"",kepada:"Bapak Kepala Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser",dari:"Kepala Bidang Cipta Karya",
 hasil:"",tglLap:"",telaah:false,persoalan:"",pra:"",fakta:"",simpul:"",
 doc:{telaah:false,nota:true,st:true,sppd:true,lap:true},kertas:"F4",wa:"",
 kop1:"PEMERINTAH KABUPATEN PASER",kop2:"DINAS PEKERJAAN UMUM DAN TATA RUANG",kop3:"Kompleks Perkantoran Jl. Kusuma Bangsa KM. 05 Gedung A Lantai 1 Kav 1-2",kop4:"Tana Paser"};

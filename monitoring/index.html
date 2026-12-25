@@ -134,7 +134,8 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .katj{display:block;font-size:12px;color:var(--mute)}
 .scchk.ro>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}.scchk.ro>div.on{background:#e5edff;border-color:#c6d6fb}.scck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c5cedd;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.scchk.ro>div.on .scck{background:#1a56db;border-color:#1a56db}.scchk.ro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scadm{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#55658a}.scdot{display:flex;gap:4px;flex:none}.scdot i{width:8px;height:8px;border-radius:50%;background:#d5dcea}.scdot i.on{background:#223468}.scadm b{margin-left:auto;color:#223468;text-align:right}.scadm b em{font-style:normal;font-weight:500;color:#55658a}
-</style></head><body><script src="../meja/kembali.js?v=6"></script>
+.dcl0{display:block;font-size:12.5px;line-height:1.35;color:#ffd978;margin-top:4px;font-weight:500}
+</style></head><body><script src="../meja/kembali.js?v=7"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
 <style>
@@ -174,7 +175,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
   <div><b>Monitoring Paket</b><small>Bidang Cipta Karya · Dinas PU</small></div></div>
- <div class="who" id="who" hidden><span class="chip" id="me"></span><span id="sync"></span><a class="kj" href="../kerja/">Ruang Kerja</a><button id="bRef" title="Muat ulang data">Muat ulang</button><button id="bPin">Ganti PIN</button><button id="bOut">Kembali ke Meja Kerja</button></div>
+ <div class="who" id="who" hidden><span class="chip" id="me"></span><span id="sync"></span><a class="kj" href="../kerja/">Tim Teknis</a><button id="bRef" title="Muat ulang data">Muat ulang</button><button id="bPin">Ganti PIN</button><button id="bOut">Kembali ke Meja Kerja</button></div>
 </div></header>
 <nav class="tabs" id="tabs" hidden><div role="tablist" id="tablist"></div></nav>
 
@@ -262,7 +263,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798180274';</script>
+<script>window.MON_BUILD='1798181671';</script>
 
 <script>
 {
@@ -475,7 +476,7 @@ const scKec=k=>k._sck||(k._sck=scKecOf(k.nama));
 const scThpGrup=x=>{const g=SC_TAHAP.find(([,a])=>a.includes(x));return g?g[0]:''};
 const scThpArr=x=>Array.isArray(x)?x.filter(Boolean):String(x||'').split(/\s*;\s*/).map(t=>t.trim()).filter(Boolean);
 /* Jadwal termin dari aplikasi Kontrak & SPJ (logika sama dengan SPJ fisik) */
-const SC_STB={draf:['Disiapkan','#55658a','#eef2f9'],lengkap:['Data lengkap','#55658a','#eef2f9'],pdf:['SPJ dibuat','#1a56db','#e5edff'],diperiksa:['Diperiksa','#1a56db','#e5edff'],diajukan:['Diajukan SPP','#c76a00','#fff3d6'],lanjut:['Diproses','#c76a00','#fff3d6'],cair:['Cair','#0f9d58','#e3f6ea'],belum:['Belum cair','#55658a','#f7f9fd']};
+const SC_STB={draf:['Disiapkan','#55658a','#eef2f9'],lengkap:['Data lengkap','#55658a','#eef2f9'],pdf:['SPJ dibuat','#1a56db','#e5edff'],diperiksa:['Diperiksa','#1a56db','#e5edff'],diajukan:['Diajukan SPP','#c76a00','#fff3d6'],lanjut:['Diproses','#c76a00','#fff3d6'],cair:['Cair','#0b7a43','#e3f6ea'],lalu:['Belum ada SP2D','#8a5200','#fff3d6'],belum:['Belum cair','#55658a','#f7f9fd']};
 function scTermin(sj){
  if(!sj||!sj.nama)return null;
  const a=num(sj.nilai),g=num(sj.pagu)||a,td=g>400e6,R=[],dv=(v,d)=>v==null||v===''?d:(+v||0);
@@ -493,20 +494,21 @@ function scTermin(sj){
   if(bk==='tum')bk='t1';if(bk==='L'&&akhir100)bk='t'+akhir100;
   if(bk[0]==='t'&&!R.find(r=>r.id===bk)){const k=+bk.slice(1)||1,v=pg(k)??(+sj.persen||0);R.splice(R.length-1,0,{id:bk,l:`Termin ${k} (${scF(v)}%)`,n:0})}
   cur=bk}
- const ci=R.findIndex(r=>r.id===cur),st=sj.status||'draf';
- R.forEach((r,j)=>{r.st=ci<0?'belum':j<ci?'cair':j===ci?st:'belum';r.tgl=j===ci?(st==='cair'?String(sj.status_at||'').slice(0,10):sj.tglBAP||''):'';r.lalu=j<ci});
+ /* cair hanya bila ada tanggal SP2D (atau status Cair di Kontrak & SPJ); termin sebelumnya tanpa SP2D dihitung terpisah */
+ const ci=R.findIndex(r=>r.id===cur),st=sj.sp2d||sj.status==='cair'?'cair':sj.spm||sj.spp?'diajukan':sj.status||'draf',lalu0=st==='cair'?'cair':'lalu';
+ R.forEach((r,j)=>{r.st=ci<0?'belum':j<ci?lalu0:j===ci?st:'belum';r.tgl=j===ci?(st==='cair'?String(sj.sp2d||sj.status_at||'').slice(0,10):sj.tglBAP||''):'';r.lalu=j<ci});
  const jp=td?dv(sj.jpPersen,5):5;
- const T=R.filter(r=>!r.um),U=R.find(r=>r.um),tc=T.filter(r=>r.st==='cair');let umSisa=0;
- if(U&&U.st==='cair'){const lastC=tc.length?tc[tc.length-1]:null,pv=lastC?(/\((\d+(?:[.,]\d+)?)%\)/.exec(lastC.l)||[])[1]:null;const frac=!lastC?0:sj.umMode==='prog'?Math.min(1,(parseFloat(String(pv||'0').replace(',','.'))||0)/100):1;umSisa=U.n*(1-frac)}
+ const T=R.filter(r=>!r.um),U=R.find(r=>r.um),tc=T.filter(r=>r.st===lalu0||r.st==='cair');let umSisa=0;
+ if(U&&(U.st==='cair'||U.st==='lalu')){const lastC=tc.length?tc[tc.length-1]:null,pv=lastC?(/\((\d+(?:[.,]\d+)?)%\)/.exec(lastC.l)||[])[1]:null;const frac=!lastC?0:sj.umMode==='prog'?Math.min(1,(parseFloat(String(pv||'0').replace(',','.'))||0)/100):1;umSisa=U.n*(1-frac)}
  const isP=r=>['pdf','diperiksa','diajukan','lanjut'].includes(r.st);
- return {R,a,td,jp,total:T.reduce((x,r)=>x+r.n,0),cair:tc.reduce((x,r)=>x+r.n,0)+umSisa,proses:R.filter(isP).reduce((x,r)=>x+r.n,0)}}
+ return {R,a,td,jp,total:T.reduce((x,r)=>x+r.n,0),cair:st==='cair'?tc.reduce((x,r)=>x+r.n,0)+umSisa:0,lalu:st==='cair'?0:tc.reduce((x,r)=>x+r.n,0)+umSisa,proses:R.filter(isP).reduce((x,r)=>x+r.n,0)}}
 const SC_ADJ=[['waktu','Perubahan Waktu'],['nilai','Perubahan Nilai'],['item','Perubahan Item / CCO'],['lingkup','Perubahan Lingkup']];
 const scAdjL=a=>{const J=Array.isArray(a.jenis)?a.jenis:[a.jenis];return J.filter(Boolean).map(x=>(SC_ADJ.find(y=>y[0]===x)||[,x])[1])};
 /* ---------- Dashboard konstruksi (Ringkasan eksekutif, kartu paket, SCM) ---------- */
 const SC_KAT=[['waktu','Waktu'],['mutu','Mutu'],['k3','K3'],['adm','Administrasi'],['lain','Lainnya']];
 const SC_KATL=Object.fromEntries(SC_KAT);
 const SC_ADM=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['add','Addendum / CCO'],['pho','BA PHO'],['fho','BA FHO']];
-const SC_ST={aman:['Aman','#0f9d58','#e3f6ea'],warn:['Peringatan','#c76a00','#fff3d6'],scm:['Kritis / SCM','#d93025','#fde8e7'],nol:['Belum ada progress','#55658a','#eef2f9'],pho:['Selesai (PHO)','#0f9d58','#e3f6ea']};
+const SC_ST={aman:['Aman','#0b7a43','#e3f6ea'],warn:['Peringatan','#c76a00','#fff3d6'],scm:['Kritis / SCM','#b3261e','#fde8e7'],nol:['Belum ada progress','#55658a','#eef2f9'],pho:['Selesai (PHO)','#0b7a43','#e3f6ea']};
 function scSpj(k){return (S.spjR||{})[norm(k.nama)]||null}
 function scAdm(k,x){const d=D(k.id),p=d.prg||{},a=p.adm||{},sj=scSpj(k)||{},pc=(d.pcm||{}).pcm||{};
  const auto={spmk:!!(p.tgl_spmk||sj.tglSPMK),pcm:!!(pc.no||pc.tgl),pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length};
@@ -519,16 +521,16 @@ function scInfo(k){
  let akhir=(adS&&adS.selesai)||sj&&sj.tglSelesai||'';if(!akhir&&p.tgl_spmk&&p.durasi){const [y,m,dd]=p.tgl_spmk.split('-').map(Number),t=new Date(y,m-1,dd+ +p.durasi-1);akhir=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
  const sisa=akhir?-hari(akhir):null;
  const kl=pho?{st:'pho'}:scKlas(ren,dev,akhir,sisa),st=kl.st;
- const tm=scTermin(sj),cair=tm?tm.cair:0,proses=tm?tm.proses:0;
+ const tm=scTermin(sj),cair=tm?tm.cair:0,lalu=tm?tm.lalu:0,proses=tm?tm.proses:0;
  const nilai=(adN&&num(adN.nilai))||nilai0;
  const mulai=p.tgl_spmk||(sj&&(sj.tglSPMK||sj.tglSPK))||'',dH=(x,y)=>{const a=new Date(x),b=new Date(y);return isNaN(a)||isNaN(b)?0:Math.round((b-a)/864e5)+1};
  const masa=+p.durasi||+(sj&&sj.wkt)||(mulai&&akhir&&dH(mulai,akhir)>0?dH(mulai,akhir):0)||(+(String(f.masa||'').match(/\d+/)||[0])[0]);
- return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
+ return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,lalu,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
 async function scMuatSpj(){if(S.spjR||S.spjRL)return;S.spjRL=1;try{const r=await rpc('mon_spj_ringkas',{p_token:S.tok});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[norm(x.nama)]=x});S.spjR=o}catch(e){S.spjR={}}S.spjRL=0;const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
-function scBadge(i){const s=SC_ST[i.st];return `<span class="scb" style="--c:${s[1]};--b:${s[2]}"><i></i>${s[0]}${i.dev!=null&&!i.pho?` (${i.dev>0?'+':''}${scF(i.dev)}%)`:''}</span>`}
+function scBadge(i){const s=SC_ST[i.st];return `<span class="scb" style="--c:${s[1]};--b:${s[2]}"><i></i>${s[0]}${i.dev!=null&&!i.pho?(i.kl&&i.kl.per==='III'?' (lewat waktu)':` (${i.dev>0?'+':''}${scF(i.dev)}%)`):''}</span>`}
 function scKurva(svg,e){
  const W=Math.max(300,svg.clientWidth||600),H=250,pl=34,pr=14,pt=12,pb=28,n=e.length;
  const X=i=>pl+(W-pl-pr)*(n>1?i/(n-1):.5),Y=v=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(100,v))/100);
@@ -565,7 +567,7 @@ function vDashSC(bag){
  const nil=L.reduce((a,i)=>a+i.nilai,0),wsum=L.filter(i=>i.real!=null).reduce((a,i)=>a+(i.nilai||1),0);
  const avgR=wsum?L.filter(i=>i.real!=null).reduce((a,i)=>a+i.real*(i.nilai||1),0)/wsum:null;
  const wr=L.filter(i=>i.ren!=null).reduce((a,i)=>a+(i.nilai||1),0),avgP=wr?L.filter(i=>i.ren!=null).reduce((a,i)=>a+i.ren*(i.nilai||1),0)/wr:null;
- const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),proses=sj.reduce((a,i)=>a+i.proses,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
+ const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),lalu=sj.reduce((a,i)=>a+i.lalu,0),proses=sj.reduce((a,i)=>a+i.proses,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
  const kv=L.filter(i=>i.e.length);if(!kv.some(i=>i.k.id===S.scK))S.scK=(kv.find(i=>i.st==='scm')||kv.find(i=>i.st==='warn')||kv[0]||{k:{}}).k.id;
  const att=L.filter(i=>i.dev!=null&&i.dev<0&&!i.pho).sort((a,b)=>a.dev-b.dev);
  const tem=[];L.forEach(i=>i.temuan.forEach(t=>{if(!t.selesai)tem.push([i,t])}));tem.sort((a,b)=>String(b[1].tgl).localeCompare(a[1].tgl));
@@ -574,9 +576,9 @@ function vDashSC(bag){
   <div><small>Paket berkontrak</small><b>${S.spjR?L.length:'…'}<span class="sctot"> / ${tot} paket</span></b><i class="scsisa">${S.spjR?`Sisa <em>${tot-L.length}</em> paket belum berkontrak`:'Memuat data Kontrak &amp; SPJ…'}</i><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
   <div><small>Nilai kontrak</small><b>Rp ${jt(nil)}</b><i>${rp(nil)}</i></div>
   <div><small>Progres fisik</small><b style="color:#1a56db">${avgR!=null?scF(avgR)+'%':'–'}</b><i>Rencana: ${avgP!=null?scF(avgP)+'%':'–'}</i><i class="scpho">${cnt.pho} dari ${L.length} paket sudah PHO</i></div>
-  <div><small>Keuangan (SPJ)</small><b style="color:var(--ok)">${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b><i>${kon?'Rp '+jt(cair)+' cair'+(proses?' · Rp '+jt(proses)+' diproses':''):'Belum ada SPJ fisik'}</i></div>
+  <div><small>Keuangan (SPJ)</small><b style="color:var(--ok)">${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b><i>${kon?'Rp '+jt(cair)+' cair (SP2D)'+(lalu?' · Rp '+jt(lalu)+' termin lalu belum ada SP2D':'')+(proses?' · Rp '+jt(proses)+' diproses':''):'Belum ada SPJ fisik'}</i></div>
  </div>
- <div class="scst">${[['aman','Aman (deviasi ≥ 0%)',cnt.aman+cnt.pho],['warn','Peringatan (terlambat, belum kritis)',cnt.warn],['scm','Kritis / SCM (Perlem LKPP 12/2021)',cnt.scm]].map(([s,l,n])=>`<button type="button" data-scst="${s}" style="--c:${SC_ST[s][1]};--b:${SC_ST[s][2]}"><small>${l}</small><b>${n}</b> pkt</button>`).join('')}</div>
+ <div class="scst">${[['aman','Aman (deviasi ≥ 0%)',cnt.aman+cnt.pho],['warn','Peringatan (terlambat, belum kritis)',cnt.warn],['scm','Kritis / SCM (batas sesuai SSUK kontrak)',cnt.scm]].map(([s,l,n])=>`<button type="button" data-scst="${s}" style="--c:${SC_ST[s][1]};--b:${SC_ST[s][2]}"><small>${l}</small><b>${n}</b> pkt</button>`).join('')}</div>
  <div class="sc2">
   <section class="card scc"><div class="schh"><div><h2 class="sch">Kurva S (Rencana vs Realisasi)</h2><p class="muted">Pilih paket untuk melihat tren mingguan</p></div>${kv.length?`<select class="in" id="scSel">${kv.map(i=>`<option value="${i.k.id}" ${i.k.id===S.scK?'selected':''}>${esc(i.k.nama)}</option>`).join('')}</select>`:''}</div>
    ${kv.length?`<svg class="scsvg" id="scSvg" role="img" aria-label="Kurva S rencana dan realisasi"></svg><div class="sclg"><span><i style="border-top:2px dashed #5b6880"></i>Rencana</span><span style="color:#1a56db"><i style="border-top:3px solid #1a56db"></i>Realisasi</span></div>`:'<p class="muted">Belum ada laporan progress mingguan.</p>'}</section>
@@ -692,9 +694,9 @@ function vScDet(id){
   body=tm?`<section class="card scc"><h2 class="sch">Termin Pembayaran / Keuangan<span class="r muted">${tm.td?'Tender':'Pengadaan langsung'} · dari Kontrak &amp; SPJ</span></h2>
    <div class="sctw"><table class="sctb sctt"><thead><tr><th>Tahap</th><th class="r">Nominal</th><th class="c">Tanggal</th><th class="c">Status</th></tr></thead><tbody>
    ${tm.R.map(r=>{const b=SC_STB[r.st]||SC_STB.draf;return `<tr><td><b>${esc(r.l)}</b></td><td class="r"><b>${r.n?rp(r.n):'–'}</b></td><td class="c muted">${r.tgl?esc(scTgl(r.tgl)):'–'}</td><td class="c"><span class="scb" style="--c:${b[1]};--b:${b[2]}">${b[0]}</span></td></tr>`}).join('')}
-   </tbody><tfoot><tr><td>Total nilai kontrak${tm.R.some(r=>r.um)?' <small class="muted">(tanpa uang muka)</small>':''}</td><td class="r">${rp(tm.total)}</td><td></td><td class="c" style="color:var(--ok)">${rp(tm.cair)} sudah diterima</td></tr></tfoot></table></div>
-   <div class="scfk2">${[['Realisasi fisik',i.real||0,'#1a56db'],['Keuangan cair',tm.a?tm.cair/tm.a*100:0,'#0f9d58']].map(([a,b,c])=>`<div class="scfk"><span>${a}<b>${scF(b)}%</b></span><span class="scab"><i style="width:${Math.min(100,b)}%;background:${c}"></i></span></div>`).join('')}</div>
-   <p class="note">Jadwal termin dan status diambil dari aplikasi Kontrak &amp; SPJ (ubah di sana). Tahap sebelum tahap yang sedang diproses dianggap sudah cair. Uang muka dipotong kembali dari pembayaran termin, jadi "sudah diterima" = termin yang cair + uang muka yang belum dipotong. ${tm.td?`Jaminan pemeliharaan ${scF(tm.jp)}% ditahan setiap pembayaran dan dikembalikan saat pelunasan.`:''}${tm.a&&i.real!=null&&tm.cair/tm.a*100>i.real+0.01?' <b style="color:var(--bad)">Pembayaran melebihi realisasi fisik!</b>':''}</p></section>`
+   </tbody><tfoot><tr><td>Total nilai kontrak${tm.R.some(r=>r.um)?' <small class="muted">(tanpa uang muka)</small>':''}</td><td class="r">${rp(tm.total)}</td><td></td><td class="c" style="color:var(--ok)">${rp(tm.cair)} cair (SP2D)${tm.lalu?`<br><small style="color:#8a5200">${rp(tm.lalu)} belum ada SP2D</small>`:''}</td></tr></tfoot></table></div>
+   <div class="scfk2">${[['Realisasi fisik',i.real||0,'#1a56db'],['Keuangan cair (SP2D)',tm.a?tm.cair/tm.a*100:0,'#0f9d58']].map(([a,b,c])=>`<div class="scfk"><span>${a}<b>${scF(b)}%</b></span><span class="scab"><i style="width:${Math.min(100,b)}%;background:${c}"></i></span></div>`).join('')}</div>
+   <p class="note">Jadwal termin dan status diambil dari aplikasi Kontrak &amp; SPJ (ubah di sana). Pembayaran dihitung cair hanya bila tanggal SP2D sudah diisi di sana. Tahap sebelumnya yang belum punya SP2D ditandai "Belum ada SP2D". Uang muka dipotong kembali dari pembayaran termin. ${tm.td?`Jaminan pemeliharaan ${scF(tm.jp)}% ditahan setiap pembayaran dan dikembalikan saat pelunasan.`:''}${tm.a&&i.real!=null&&(tm.cair+tm.lalu)/tm.a*100>i.real+0.01?' <b style="color:var(--bad)">Pembayaran melebihi realisasi fisik!</b>':''}</p></section>`
   :`<section class="card scc"><h2 class="sch">Termin Pembayaran / Keuangan</h2><p class="muted">Paket ini belum ada di aplikasi Kontrak &amp; SPJ, jadi jadwal termin belum bisa ditampilkan.</p></section>`}
  if(t==='add'){const A=p.addendum||[];
   body=`<section class="card scc" style="margin-top:14px"><h2 class="sch">Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
@@ -800,7 +802,7 @@ function vDashC(){
  const L=S.K.filter(k=>k.sub.fsk&&kontrakSpj(k)).map(scInfo),tot=S.K.filter(k=>k.sub.fsk).length,cnt={aman:0,warn:0,scm:0,nol:0,pho:0};L.forEach(i=>cnt[i.st]++);
  const nil=L.reduce((a,i)=>a+i.nilai,0),w=L.filter(i=>i.real!=null),ws=w.reduce((a,i)=>a+(i.nilai||1),0),avgR=ws?w.reduce((a,i)=>a+i.real*(i.nilai||1),0)/ws:null;
  const wr=L.filter(i=>i.ren!=null),wrs=wr.reduce((a,i)=>a+(i.nilai||1),0),avgP=wrs?wr.reduce((a,i)=>a+i.ren*(i.nilai||1),0)/wrs:null;
- const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
+ const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),lalu=sj.reduce((a,i)=>a+i.lalu,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
  const lp={upload:0,tayang:0,kontrak:0,belum:0};S.K.forEach(k=>['prc','fsk','pws'].forEach(j=>{if(!k.sub[j])return;const s=stp(k,j);if(s==='upload'||s==='tayang'||s==='kontrak')lp[s]++;else lp.belum++}));
  const vs={proses:0,revisi:0,acc:0};let vt=null;S.K.forEach(k=>{const v=D(k.id).ver||{};if(vs[v.status]!=null)vs[v.status]++;const pt=v.putaran||[],t=pt.length?pt[pt.length-1].tgl:null;if(t&&(!vt||t>vt.t))vt={k,t,n:pt.length,st:v.status}});
  const SVT={proses:'lagi asistensi',revisi:'revisi',acc:'sudah ACC'};
@@ -810,10 +812,10 @@ function vDashC(){
  const bx=(n,l,c,b)=>`<div class="dcb" style="--c:${c};--b:${b}"><b>${n}</b>${l}</div>`;
  const pct=v=>v!=null?scF(v)+'%':'–';
  return `<div class="dcw"><aside class="dcl">
- <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak'):'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><span class="dckr"><em>Realisasi fisik total</em><b>${pct(avgR)}</b></span><span>rencana ${pct(avgP)}</span></div>
+ <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket fisik berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak')+' · menurut Kontrak &amp; SPJ':'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><span class="dckr"><em>Realisasi fisik total</em><b>${pct(avgR)}</b></span><span>rencana ${pct(avgP)}</span></div>
   <div class="dckb"><u style="width:${Math.min(100,avgP||0)}%"></u><i style="width:${Math.min(100,avgR||0)}%"></i></div>
-  <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b></div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
- <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">${lp.belum} sub-paket belum diproses di LPSE</p></section>
+  <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair (SP2D)<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b>${lalu?`<small class="dcl0">Rp ${jt(lalu)} termin lalu belum ada SP2D</small>`:''}</div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
+ <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">Gabungan perencanaan, fisik, dan pengawasan. ${lp.belum} lagi belum diproses di LPSE.</p></section>
  <section class="card dcs"><h2 class="sch">Asistensi</h2><div class="dc3">${bx(vs.proses,'Asistensi','#8a5200','#fff3d6')}${bx(vs.revisi,'Revisi','#b3261e','#fde8e7')}${bx(vs.acc,'ACC','#0b7a43','#e3f6ea')}</div>${vt?`<p class="muted">Terbaru: <b style="color:var(--ink)">${esc(vt.k.nama)}</b> · ${esc(SVT[vt.st]||'asistensi')} ke-${vt.n} (${esc(tgl(vt.t))})</p>`:'<p class="muted">Belum ada asistensi tercatat.</p>'}</section>
  <section class="card dcs"><h2 class="sch">Pembayaran</h2><div class="dc3">${bx(S.spjT?pt.spp:'…','SPP','#a8520e','#fdeedd')}${bx(S.spjT?pt.spm:'…','SPM','#2f5fc4','#e6eeff')}${bx(S.spjT?pt.sp2d:'…','SP2D','#0b7a43','#e3f6ea')}</div><p class="muted">${S.spjT?`${nT} paket di Kontrak &amp; SPJ · ${pt.pdf} sudah ekspor PDF, belum diajukan${pt.sp2d?` · SP2D: ${[['prc','perencanaan'],['pws','pengawasan'],['fsk','fisik']].filter(([m])=>pm[m]).map(([m,l])=>pm[m]+' '+l).join(', ')}`:''}`:'Memuat data Kontrak &amp; SPJ…'}</p></section>
  <section class="card dcs"><h2 class="sch">Perlu perhatian</h2><div class="dcp">${att.map(i=>`<button type="button" data-scd="${i.k.id}"><i style="background:${SC_ST[i.st][1]}"></i><span><b>${esc(i.k.nama)}</b> — ${i.st==='scm'?`kritis ${scF(i.dev)}%${i.kl&&i.kl.per?', periode '+i.kl.per:''}`:`terlambat ${scF(i.dev)}%`}</span></button>`).join('')}${telat?`<div><i style="background:#1a56db"></i><span><b>${telat} paket fisik</b> belum lapor progress minggu ini</span></div>`:''}${!att.length&&!telat?'<p class="muted">Tidak ada yang perlu perhatian.</p>':''}</div></section>
@@ -1117,7 +1119,7 @@ const menuTxt=m=>m==null?'Semua menu dasar':!m.length?'Tidak ada (Monitoring saj
 function vUser(){
  const pr={atasan:'Atasan (hanya lihat)',pengelola:'Pengelola',anggota:'Anggota tim'},akt=S.users.filter(u=>u.aktif).length;
  $('#view').innerHTML=`<section class="card"><h2>Pengguna aplikasi<span class="r badge ${akt>=10?'b-bad':''}">${akt} / 10 aktif</span></h2>
- <div class="scroll"><table class="t"><thead><tr><th>Nama</th><th>Jabatan</th><th>Peran</th><th>Menu Ruang Kerja</th><th>Status</th><th></th></tr></thead><tbody>
+ <div class="scroll"><table class="t"><thead><tr><th>Nama</th><th>Jabatan</th><th>Peran</th><th>Menu Tim Teknis</th><th>Status</th><th></th></tr></thead><tbody>
  ${S.users.map(u=>`<tr><td><b style="font-weight:600">${esc(u.nama)}</b></td><td>${esc(u.jabatan||'')}</td><td>${pr[u.peran]}</td><td>${menuTxt(u.menu)}</td><td>${u.aktif?'<span class="badge b-ok">Aktif</span>':'<span class="badge">Nonaktif</span>'}</td><td><button data-u="${u.id}">Ubah</button></td></tr>`).join('')}
  </tbody></table></div><div class="acts"><button class="pri" id="uAdd" ${akt>=10?'disabled':''}>Tambah pengguna</button></div>
  <p class="note">Maksimal 10 pengguna aktif. Atasan bisa melihat semua menu tetapi tidak bisa mengubah data. Pengguna baru masuk dengan PIN sementara lalu wajib menggantinya.</p></section>

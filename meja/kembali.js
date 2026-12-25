@@ -27,7 +27,7 @@
  if((!t&&!punya)||document.querySelector('.ke-meja'))return;
  var asal=new URL('./',document.currentScript.src).href;
  var s=document.createElement('style');
- s.textContent='.bilah-meja{position:relative;background:#182650;padding:0 max(16px,calc(50vw - 552px))}'+
+ s.textContent='header .brand b,header .brand h1{font-family:Inter,system-ui,sans-serif!important;font-weight:800;text-transform:uppercase;letter-spacing:.01em}.bilah-meja{position:relative;background:#182650;padding:0 max(16px,calc(50vw - 552px))}'+
  '.ke-meja{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 0;color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;letter-spacing:0;text-transform:none}'+
  '.ke-meja:hover{text-decoration:underline}.ke-meja:focus-visible{outline:3px solid #fcb717;outline-offset:-3px}.ke-meja svg{flex:none}'+
  '@media(max-width:520px){.punya-keluar .who>#aku{flex-basis:100%}}.punya-keluar :is(#ubPin,#bPin,#gPin){display:none!important}.punya-keluar .bilah-meja{display:none}body.punya-keluar:has(#fLogin,#masuk:not([hidden]),#login:not([hidden])) .bilah-meja{display:block;z-index:2147483000}@media print{.bilah-meja{display:none!important}}';

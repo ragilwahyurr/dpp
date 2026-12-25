@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Kerja Tim Teknis</title>
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tim Teknis</title>
 <meta name="claude:search" content="Aplikasi kerja tim teknis bidang Cipta Karya dalam satu tempat: pilih paket, siapkan dokumen pengadaan dan status LPSE, catat asistensi dan verifikasi konsultan, periksa RAB dan spesifikasi teknis, isi progress mingguan sampai PHO. Data langsung tampil di aplikasi monitoring atasan. Tampilan biru tua dengan pita kuning, nyaman di HP.">
 <link rel="icon" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="manifest.json?v=2"><meta name="theme-color" content="#223468">
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -394,11 +394,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 @media(min-width:481px){#dkK .kgrid button{aspect-ratio:auto;height:52px}}
 @media(max-width:480px){#dkK{padding:16px}#dkK .kgrid{gap:4px}#dkK .kgrid button{font-size:17px;border-radius:10px}#dkK .kbt button{flex:1 1 auto}}
 @media(max-width:760px){.dkgrid,.dkgrid.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.dkt{width:100%;order:2;padding-left:24px}.dkn{order:1}.dkr>.dkd{order:0}.dks{order:3;margin-left:24px}.dkr>button,.dka{order:4}}
-</style></head><body><script src="../meja/kembali.js?v=6"></script><script src="rumus.js?v=2"></script>
+.asw{gap:8px!important}.asw select{margin-left:8px}.tghal span{white-space:nowrap}.tghal{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 24px}.tghal button{min-height:44px;padding:0 16px}.tghal button:disabled{opacity:.45}.tgus{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff8e1}.tgus p{margin:0;flex:1 1 240px}.rk1 span{font-size:12.5px!important}@media(max-width:700px){#view input:not([type=checkbox]):not([type=radio]),#view select,#view textarea,#asSel,#pkov input,#pkov select{font-size:16px!important}#asSel{min-height:44px}}
+</style></head><body><script src="../meja/kembali.js?v=7"></script><script src="rumus.js?v=2"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
-  <div><b>Ruang Kerja Tim Teknis</b><small>Bidang Cipta Karya · Dinas PU</small></div></div>
+  <div><b>Tim Teknis</b><small>Bidang Cipta Karya · Dinas PU</small></div></div>
  <div class="who" id="who" hidden><span class="chip" id="me"></span><label id="asWrap" class="asw" hidden><span>Lihat akun</span><select id="asSel"></select></label><span id="sync"></span><a class="kj" href="../monitoring/">Monitoring</a><button id="bPin">Ganti PIN</button><button id="bOut">Kembali ke Meja Kerja</button></div>
 </div></header>
 <div id="asBar" class="asbar" hidden></div>
@@ -423,7 +424,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798180274';</script>
+<script>window.MON_BUILD='1798181671';</script>
 
 <script>
 {
@@ -588,7 +589,7 @@ function terima(r){(r.paket||[]).forEach(p=>S.DB[p.id]={data:p.data||{},tahap:p.
 async function muat(){
  const r=await rpc('mon_ambil',{p_token:S.tok});
  S.me=r.me;S.users=r.users||[];S.cfg=r.cfg||{};S.DB={};S.KONS={};terima(r);
- S.srcAt=r.sumber&&r.sumber.at;bangunSumber(r.sumber);await muatTugas();
+ S.srcAt=r.sumber&&r.sumber.at;bangunSumber(r.sumber);await Promise.all([muatTugas(),muatPcmPjb()]);
 }
 async function tarik(){
  if(!S.tok||!S.last)return false;
@@ -617,7 +618,7 @@ function pasangAs(){const w=$('#asWrap');if(!S.asliPeng()){w&&(w.hidden=true);re
 function setelahAs(){const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=false);
  if(!S.K.some(milikSaya))S.mine=false;else S.mine=true;
- if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p></div>`;return}
+ if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0">Tim Teknis tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p></div>`;return}
  $('#tabs').hidden=false;if(!bolehTab(S.tab))S.tab=tabOk()[0][0];tabs();render();scrollTo(0,0)}
 async function mulai(){
  try{await muat()}catch(e){if(S.tok)layarLogin(e.message);return}
@@ -629,7 +630,7 @@ async function mulai(){
  $('#sync').textContent='Tersinkron '+wkt(S.last);
  if(!cur())S.cur=null;
  if(!S.K.some(milikSaya))S.mine=false;
- if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Ruang Kerja tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
+ if(!tabOk().length){$('#tabs').hidden=true;$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Tim Teknis tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
  if(!bolehTab(S.tab))S.tab=tabOk()[0][0];
  tabs();render();
  if(S.me.wajib_ganti)formPin(true);else if(!cur()&&S.tab!=='ring'&&S.tab!=='pcm')bukaPilih();
@@ -726,6 +727,9 @@ function vMonFrame(){
  const tinggi=()=>{const t=f.getBoundingClientRect().top;f.style.height=Math.max(420,innerHeight-Math.max(t,0)-4)+'px'};tinggi();setTimeout(tinggi,300);
  if(!S.frR){S.frR=1;addEventListener('resize',()=>{const g=$('#monFr');g&&(g.style.height=Math.max(420,innerHeight-Math.max(g.getBoundingClientRect().top,0)-4)+'px')})}
 }
+async function tetapkanUsul(L){if(!confirm(`Tetapkan usulan yang tampil untuk ${L.length} paket? Tiap paket tetap bisa diubah lagi.`))return;
+ const b=$('#tgUsul');b.disabled=true;let n=0,g=0;for(const x of L){b.textContent=`Menetapkan ${n+g+1} dari ${L.length}…`;try{const r=await rpc('mon_tugas_simpan',{p_token:S.tok,p_kunci:x.t.kunci,p_admin:x.dA,p_pejabat:x.dP,p_tim:x.dT});if(r&&r.error)throw 0;Object.assign(x.t,{admin:x.dA,pejabat:x.dP,tim:x.dT,oleh:r.oleh,at:r.at});n++}catch(e){g++}}
+ terapTugas();toast(g?`${n} paket ditetapkan, ${g} gagal. Coba lagi untuk sisanya.`:`${n} paket ditetapkan`,g?1:0);if(S.tab==='tugas')vTugas()}
 function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p class="note">Memuat daftar paket DPA…</p></div>';muatTugas().then(()=>{if(S.tab==='tugas')render()});return}
  const boleh=!!S.tg.boleh,q=(S.tgQ||'').toLowerCase(),f=S.tgF||'',fm=S.tgM||'',ppl=S.users.filter(u=>u.aktif&&u.peran!=='atasan').map(u=>u.nama);
  const kOf=t=>S.K.find(k=>tgKunci(k.nama)===t.kunci)||null;
@@ -734,6 +738,7 @@ function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p
  const LM=L0.filter(x=>!fm||x.jn===fm);
  const L=LM.filter(x=>(!q||x.t.nama.toLowerCase().includes(q))&&(!f||(f==='belum'?!x.lengkap:x.lengkap)));
  const nL=LM.filter(x=>x.lengkap).length,cJ=j=>L0.filter(x=>!j||x.jn===j).length;
+ const PER=20,hal=Math.max(1,Math.ceil(L.length/PER)),ke=S.tgH=Math.min(Math.max(1,S.tgH||1),hal),Lh=L.slice((ke-1)*PER,ke*PER),usul=boleh?L.filter(x=>(x.dA&&!x.t.admin)||(x.dP&&!x.t.pejabat)||(x.dT&&!x.t.tim)):[];
  const pend=s=>String(s).split(',')[0];
  const ring=[['admin','Admin','dA'],['pejabat','Pejabat pengadaan','dP'],['tim','Tim teknis','dT']].map(([kol,jd,d])=>{const c={};let ks=0;LM.forEach(x=>{const n=x.t[kol]||x[d];if(n)c[n]=(c[n]||0)+1;else ks++});
   return `<div class="tgr1"><div class="tgr1h"><b>${jd}</b><small class="${ks?'tgks':'tgok'}">${ks?ks+' belum':'semua terisi'}</small></div><div class="tgr1o">${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<span title="${esc(n)}">${esc(pend(n))}<b>${v}</b></span>`).join('')||'<small class="muted">–</small>'}</div></div>`}).join('');
@@ -743,13 +748,15 @@ function vTugas(){const v=$('#view');if(!S.tg){v.innerHTML='<div class="card"><p
  <div class="tgbar"><input type="search" id="tgQ" placeholder="Cari nama paket…" value="${esc(S.tgQ||'')}">
  <div class="seg" role="group" aria-label="Jenis">${[['','Semua jenis'],['PL','PL'],['Tender','Tender']].map(([a,b])=>`<button type="button" data-tgm="${a}" aria-pressed="${fm===a}">${b} (${cJ(a)})</button>`).join('')}</div>
  <div class="seg" role="group" aria-label="Status">${[['','Semua'],['belum','Belum lengkap'],['lengkap','Lengkap']].map(([a,b])=>`<button type="button" data-tgf="${a}" aria-pressed="${f===a}">${b}</button>`).join('')}</div></div>
- <div class="tgring">${ring}</div></section>
+ <div class="tgring">${ring}</div>${usul.length?`<div class="tgus"><p>${usul.length} paket punya usulan dari data PROGRESS yang belum ditetapkan. Kolom yang masih kosong tetap dipilih sendiri.</p><button type="button" class="pri" id="tgUsul">Tetapkan ${usul.length} paket</button></div>`:''}</section>
  <section class="card tgtab"><div class="tgrow tghd"><span>Paket (DPA)</span><span>Admin</span><span>Pejabat pengadaan</span><span>Tim teknis</span></div>
- ${L.map(x=>`<div class="tgrow tgi" data-row="${esc(x.t.kunci)}"><div class="tgn"><b title="${esc(x.t.nama)}">${esc(x.t.nama)}</b><small class="muted">${x.jn?`<i class="tgj ${x.jn==='PL'?'pl':'td'}">${x.jn}</i>`:''}${x.t.pagu?rp(+x.t.pagu):''}${x.k?'':' · belum ada di daftar paket aplikasi'}<span class="tgmsg" data-tgms="${esc(x.t.kunci)}"></span></small></div>
-  ${sel(x,'admin','Admin',S.tg.admin||[],x.dA)}${sel(x,'pejabat','Pejabat pengadaan',ppl,x.dP)}${sel(x,'tim','Tim teknis',ppl,x.dT)}</div>`).join('')||'<p class="note" style="padding:14px">Tidak ada paket yang cocok.</p>'}</section>`;
- const qi=$('#tgQ');qi.oninput=()=>{S.tgQ=qi.value;const p=qi.selectionStart;vTugas();const n=$('#tgQ');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
- v.querySelectorAll('[data-tgf]').forEach(b=>b.onclick=()=>{S.tgF=b.dataset.tgf;vTugas()});
- v.querySelectorAll('[data-tgm]').forEach(b=>b.onclick=()=>{S.tgM=b.dataset.tgm;vTugas()});
+ ${Lh.map(x=>`<div class="tgrow tgi" data-row="${esc(x.t.kunci)}"><div class="tgn"><b title="${esc(x.t.nama)}">${esc(x.t.nama)}</b><small class="muted">${x.jn?`<i class="tgj ${x.jn==='PL'?'pl':'td'}">${x.jn}</i>`:''}${x.t.pagu?rp(+x.t.pagu):''}${x.k?'':' · belum ada di daftar paket aplikasi'}<span class="tgmsg" data-tgms="${esc(x.t.kunci)}"></span></small></div>
+  ${sel(x,'admin','Admin',S.tg.admin||[],x.dA)}${sel(x,'pejabat','Pejabat pengadaan',ppl,x.dP)}${sel(x,'tim','Tim teknis',ppl,x.dT)}</div>`).join('')||'<p class="note" style="padding:14px">Tidak ada paket yang cocok.</p>'}</section>${hal>1?`<nav class="tghal" aria-label="Halaman penugasan"><button type="button" data-tgh="${ke-1}" ${ke<=1?'disabled':''}>Sebelumnya</button><span>${ke} dari ${hal}</span><button type="button" data-tgh="${ke+1}" ${ke>=hal?'disabled':''}>Berikutnya</button></nav>`:''}`;
+ v.querySelectorAll('[data-tgh]').forEach(b=>b.onclick=()=>{S.tgH=+b.dataset.tgh;vTugas();$('#tgQ').scrollIntoView({block:'center'})});
+ {const b=$('#tgUsul');if(b)b.onclick=()=>tetapkanUsul(usul)}
+ const qi=$('#tgQ');qi.oninput=()=>{S.tgQ=qi.value;S.tgH=1;const p=qi.selectionStart;vTugas();const n=$('#tgQ');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
+ v.querySelectorAll('[data-tgf]').forEach(b=>b.onclick=()=>{S.tgF=b.dataset.tgf;S.tgH=1;vTugas()});
+ v.querySelectorAll('[data-tgm]').forEach(b=>b.onclick=()=>{S.tgM=b.dataset.tgm;S.tgH=1;vTugas()});
  v.onchange=async e=>{const el=e.target.closest('[data-tg]');if(!el||!boleh)return;const kunci=el.dataset.tg,box=el.closest('.tgi'),val=c=>box.querySelector(`[data-kol="${c}"]`).value,m=box.querySelector('[data-tgms]');m.textContent=' · Menyimpan…';m.className='tgmsg';
   try{const r=await rpc('mon_tugas_simpan',{p_token:S.tok,p_kunci:kunci,p_admin:val('admin'),p_pejabat:val('pejabat'),p_tim:val('tim')});if(r&&r.error)throw new Error(r.error==='tidak_boleh'?'Hanya Ikhsan dan Ragil yang dapat mengubah':r.error);
    const t=S.tg.paket.find(x=>x.kunci===kunci);Object.assign(t,{admin:val('admin')||null,pejabat:val('pejabat')||null,tim:val('tim')||null,oleh:r.oleh,at:r.at});terapTugas();m.textContent=' · ✓ Tersimpan';m.className='tgmsg ok';setTimeout(()=>{if(S.tab==='tugas'&&!(document.activeElement&&document.activeElement.id==='tgQ')){const y=scrollY;vTugas();scrollTo(0,y)}},900)}
@@ -1494,8 +1501,10 @@ function pasangScm(k){
 }
 
 /* ---------- PCM & IPP (paket fisik tender) ---------- */
-const PCM_PPK={nama:'Ir. Muhamad Syaukani, ST., M.Si',nip:'19750928 200604 1 008'};
-const PCM_PPTK={nama:'Ir. Ikhsan Fitrian Noor, ST',nip:'19800820 200804 1 002'};
+/* nama & NIP diambil dari Kontrak & SPJ > Pejabat & tim setelah masuk */
+const PCM_PPK={nama:'',nip:''};
+const PCM_PPTK={nama:'',nip:''};
+async function muatPcmPjb(){try{const r=await rpc('pk_pptk',{p_token:S.tok});if(r){Object.assign(PCM_PPK,r.ppk);Object.assign(PCM_PPTK,r.pptk)}}catch(e){}}
 const PCM_KOP={l1:'PEMERINTAH KABUPATEN PASER',l2:'DINAS PEKERJAAN UMUM DAN TATA RUANG',l3:'Jalan Kesuma Bangsa KM.05 Komplek Perkantoran Gedung. A Kav. II Lantai I'};
 const BLNP=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const tglP=s=>{if(!s)return '……………';const[y,m,d]=String(s).slice(0,10).split('-').map(Number);if(!y)return esc(s);return d+' '+BLNP[m-1]+' '+y};
