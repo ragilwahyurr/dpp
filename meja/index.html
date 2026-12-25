@@ -90,7 +90,7 @@ async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
  <label class="f">PIN 6 angka<input id="mP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
  <label class="ck"><input type="checkbox" id="mI" ${ls.g('mj_ingat_off')?'':'checked'}><span>Simpan nama di perangkat ini</span></label>
  <p class="err" id="mE" role="alert" ${err?'':'hidden'}>${esc(err)}</p><button class="pri">Masuk</button></form>
- <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN Kontrak & SPJ. Kalau tidak punya, pakai PIN Tim Teknis, lalu PIN Nomor Surat.</p></section>`;
+ <p class="info" style="margin-top:16px">Pertama kali masuk? Pakai PIN yang biasa Anda pakai di Kontrak & SPJ, Tim Teknis, atau Nomor Surat. Setelah itu Anda membuat satu PIN baru.</p></section>`;
  $('#mN').onchange=()=>{$('#mU').value=$('#mN').value};
  const E=m=>{const e=$('#mE');e.textContent=m;e.hidden=!m};
  $('#fM').onsubmit=async e=>{e.preventDefault();const b=$('#fM button'),n=$('#mN').value,p=$('#mP').value;if(!n)return E('Pilih nama dulu.');b.disabled=true;E('');
