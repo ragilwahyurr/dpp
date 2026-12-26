@@ -478,7 +478,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798283011';</script>
+<script>window.MON_BUILD='1798284068';</script>
 
 <script>
 {
@@ -1096,7 +1096,7 @@ async function lpSinkron1(m,n){if(ro()||(S.gStat&&!S.gStat.terhubung))return fal
  lpTaruh(m,n,await lpRpc('lpse_segar',{p_mode:m,p_nama:n,p_v:c.v??null,p_terkirim:!!ada}));
  return !lpTunda(m,n)}
 async function segarL(k,j,paksa){const m=DM[j];
- const tampil=()=>{const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()};
+ const tampil=()=>{const a=document.activeElement;if(!S.eks&&S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()};
  let n=null;
  try{n=await lpAmbil(m,k);tampil()}catch(e){toast('Gagal memuat data LPSE: '+e.message,1);return}
  if(ro()||(S.gStat&&!S.gStat.terhubung))return;
@@ -1132,7 +1132,7 @@ function pasangLpse(k){
   try{const tr={};if(d.sbu===''||d.pemeliharaan===''){const T=(S.rmT||{})[j],r0=st.DC[nm2(p.n)]||{};if(T&&window.DppRumus){const h=DppRumus[m]({nama:r0.nama||p.n,tanggal:r0.tanggal,uraian:r0.uraian,alat:r0.alat,pagu:num(r0.pagu),masa:r0.masa},T).nilai;if(h.sbu)tr.sbu=h.sbu;if(h.pemeliharaan)tr.pemeliharaan=h.pemeliharaan}}
    const a=await lpRpc('lpse_simpan',{p_mode:m,p_nama:p.n,p_ubah:d,p_turunan:tr}),r=a.r;lpTaruh(m,p.n,a);const st2=dpp(m);s.textContent='✓ Tersimpan';
    if(m==='fisik'&&(d.tanggal!=null||d.masa!=null)){const w=dpp('pengawasan');Object.keys(w.DC).forEach(x=>{if(tgKunci(x).replace(/^pengawasan/,'')===tgKunci(p.n))delete w.DC[x]});dppSimpan('pengawasan',w);delete S.lpSeg[k.id+'pws']}
-   clearTimeout(S.lpT);S.lpT=setTimeout(()=>lpSinkron(m,p.n).then(()=>{const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}).catch(()=>{}),1500);
+   clearTimeout(S.lpT);S.lpT=setTimeout(()=>lpSinkron(m,p.n).then(()=>{const a=document.activeElement;if(!S.eks&&S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}).catch(()=>{}),1500);
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
   catch(e){s.textContent='Gagal menyimpan: '+e.message;toast('Belum tersimpan: '+e.message,1)}};
  {const r0=p&&st.DC[nm2(p.n)],ks=r0&&rupSpj(r0.nama||p.n,j),kk=m+'|'+nm2(p.n);S.rupKirim=S.rupKirim||{};
@@ -1163,14 +1163,17 @@ function pasangLpse(k){
  $('#lAll').onclick=()=>{v.querySelectorAll('[data-dk]').forEach(i=>i.checked=true);hitDk()};
  $('#lNone').onclick=()=>{v.querySelectorAll('[data-dk]').forEach(i=>i.checked=false);hitDk()};
  const ek=async paksa=>{const s=[...v.querySelectorAll('[data-dk]:checked')].map(x=>+x.dataset.dk);if(!s.length){toast('Pilih minimal satu dokumen',1);return}
-  const b=$('#gEks'),t=$('#gSt'),hs=$('#gHasil');b.disabled=true;t.textContent='Mengekspor '+s.length+' dokumen… (bisa 1–2 menit)';hs.innerHTML='';
+  const b=$('#gEks'),t=$('#gSt'),hs=$('#gHasil');b.disabled=true;S.eks=true;clearTimeout(S.lpT);t.textContent='Membuat '+s.length+' dokumen… (bisa 1–2 menit)';hs.innerHTML='';
   try{if(!await lpSinkron(m,p.n))throw new Error('isian terakhir belum sampai ke file DPP, coba lagi sebentar');
-   const r=await gapi(m,'murniEkspor',[p.n,s,!!paksa]);b.disabled=false;t.textContent='';
-   if(r.kurang&&r.kurang.length){hs.innerHTML=`<div class="note">Data belum lengkap: <b>${r.kurang.map(esc).join(', ')}</b>. Dokumen bisa berisi "-".</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
-   if(r.pesan){hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
-   const D_=dpp(m).D;hs.innerHTML=`<p class="msg ok">${r.berhasil||0} PDF tersimpan${r.gagal&&r.gagal.length?', gagal: '+esc(r.gagal.join('; ')):''}.</p><ul>${(r.file||[]).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.dokumen)}</a></li>`).join('')}</ul>${D_&&D_.folderDpp?`<p class="note">Folder: <a href="${esc(D_.folderDpp)}" target="_blank" rel="noopener">DPP</a> · <a href="${esc(D_.folderMdp)}" target="_blank" rel="noopener">MDP &amp; BA Reviu</a></p>`:''}`;
-   if(r.berhasil)tampilBerkas(m,p.n,true,(r.file||[]).map(x=>x.dokumen));if(r.berhasil){const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}await syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,(r.file||[]).map(x=>x.dokumen));toast('Status: '+SPL[stp(k,j)||''])}}
-  catch(e){b.disabled=false;t.textContent='';if(e.message==='belum_terhubung'){toast('Google belum terhubung',1);render()}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}};
+   const r=await gapi(m,'murniEkspor',[p.n,s,!!paksa]);
+   if(r.kurang&&r.kurang.length){b.disabled=false;t.textContent='';hs.innerHTML=`<div class="note">Data belum lengkap: <b>${r.kurang.map(esc).join(', ')}</b>. Dokumen bisa berisi "-".</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
+   if(r.pesan){b.disabled=false;t.textContent='';hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
+   const jadi=(r.file||[]).map(x=>x.dokumen),gagal=r.gagal&&r.gagal.length?`<p class="msg bad">Gagal dibuat: ${esc(r.gagal.join('; '))}</p>`:'';
+   if(r.berhasil){PDFC.clear();const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,jadi);
+    await unduhHasil(m,p.n,jadi,t,hs,gagal)}else hs.innerHTML=gagal||'<p class="msg bad">Tidak ada dokumen yang dibuat.</p>';
+   b.disabled=false;t.textContent=''}
+  catch(e){b.disabled=false;t.textContent='';if(e.message==='belum_terhubung'){toast('Google belum terhubung',1);S.eks=false;render()}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}
+  finally{S.eks=false}};
  $('#gEks').onclick=()=>ek(false);
 }
 
@@ -1178,6 +1181,32 @@ function pasangLpse(k){
 const BK={};
 function ukr(n){return n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function wktB(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+/* Hasil ekspor langsung diunduh ke perangkat yang menekan tombol: 1 dokumen = PDF, lebih dari 1 = satu ZIP */
+const diHP=()=>/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const nmFile=x=>String(x).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim();
+function simpanFile(b,nm){const u=URL.createObjectURL(b),x=document.createElement('a');x.href=u;x.download=nm;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+let CRCT=null;function crc32(b){if(!CRCT){CRCT=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let q=0;q<8;q++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRCT[i]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function buatZip(L){const T=new TextEncoder(),P=[],C=[],d=new Date(),jam=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,tg=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate();let o=0,cs=0;
+ L.forEach(([nm,buf])=>{const n=T.encode(nm),b=new Uint8Array(buf),c=crc32(b),h=new DataView(new ArrayBuffer(30)),e=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);
+  [[h,4],[e,6]].forEach(([w,q])=>{w.setUint16(q,20,true);w.setUint16(q+2,0x800,true);w.setUint16(q+6,jam,true);w.setUint16(q+8,tg,true);w.setUint32(q+10,c,true);w.setUint32(q+14,b.length,true);w.setUint32(q+18,b.length,true);w.setUint16(q+22,n.length,true)});
+  e.setUint32(42,o,true);P.push(h.buffer,n,b);C.push(e.buffer,n);o+=30+n.length+b.length;cs+=46+n.length});
+ const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,L.length,true);z.setUint16(10,L.length,true);z.setUint32(12,cs,true);z.setUint32(16,o,true);
+ return new Blob([...P,...C,z.buffer],{type:'application/zip'})}
+async function unduhHasil(m,n,dok,t,hs,gagal){
+ const ulang=(ps)=>{hs.innerHTML=`${gagal}<p class="msg bad">Dokumen sudah dibuat, tetapi belum terunduh: ${esc(ps)}</p><button type="button" class="pri" data-ul>Unduh lagi</button>`;hs.querySelector('[data-ul]').onclick=()=>unduhHasil(m,n,dok,t,hs,gagal).finally(()=>t.textContent='')};
+ try{t.textContent='Mengunduh '+dok.length+' dokumen…';hs.innerHTML='';await tampilBerkas(m,n,true);
+  const x=BK[m+'|'+n]||{};if(x.err)throw new Error(x.err);
+  const L=dok.map(d=>(x.list||[]).find(f=>norm(f.dok)===norm(d)));if(!L.length||L.some(f=>!f))throw new Error('berkas belum terbaca, coba lagi sebentar');
+  const F=[];for(const f of L)F.push([nmFile(f.nama),(await ambilPdf(m,n,f.id)).slice(0)]);
+  const satu=F.length===1,nama=satu?F[0][0]:nmFile('DPP '+n).slice(0,120)+'.zip',blob=satu?new Blob([F[0][1]],{type:'application/pdf'}):buatZip(F);
+  if(diHP()){const fs=F.map(([a,b])=>new File([b],a,{type:'application/pdf'})),bisa=navigator.canShare&&navigator.canShare({files:fs});
+   hs.innerHTML=`${gagal}<p class="msg ok">${F.length} PDF siap.</p><button type="button" class="pri" data-ul>Simpan ke HP</button>`;
+   hs.querySelector('[data-ul]').onclick=()=>bisa?navigator.share({files:fs}).catch(()=>{}):simpanFile(blob,nama);return}
+  simpanFile(blob,nama);
+  hs.innerHTML=`${gagal}<p class="msg ok">✓ ${F.length} PDF masuk ke folder Unduhan laptop ini${satu?'':' dalam satu file ZIP'}.</p><button type="button" class="lnk3" data-ul>Unduh lagi</button>`;
+  hs.querySelector('[data-ul]').onclick=()=>simpanFile(blob,nama)}
+ catch(e){ulang(e.message)}}
 async function tampilBerkas(m,n,paksa,buka){
  const key=m+'|'+n,box=()=>$('#gBerkas');const c=BK[key];
  const gambar=()=>{const b=box();if(!b)return;const x=BK[key];if(!x)return;
