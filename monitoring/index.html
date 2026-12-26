@@ -263,7 +263,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798188570';</script>
+<script>window.MON_BUILD='1798282088';</script>
 
 <script>
 {
@@ -328,32 +328,10 @@ function modal(html){$('#modbox').innerHTML=html;$('#mod').hidden=false;const f=
 function tutupModal(){$('#mod').hidden=true}
 const ro=()=>S.me&&S.me.peran==='atasan';
 
-/* ---------- Sumber: file PROGRESS (disinkron dari spreadsheet) ---------- */
-function bangunSumber(src){
- const g=(src&&src.ranges)||{};
- const rng=k=>{const key=Object.keys(g).find(x=>x.toLowerCase().startsWith(k));return key?g[key]:[]};
- const pp=rng('paket pekerjaan!');
- const plF=rng('paket pl!b'),plP=rng('paket pl!m'),plW=rng('paket pl!v');
- const KT=rng('kontrak!');
- const pl={fsk:{},prc:{},pws:{}};
- plF.forEach(r=>{if(r&&r[1])pl.fsk[norm(r[1])]={pagu:num(r[2]),nilai:num(r[4]),admin:(r[5]||'').trim(),pejabat:(r[6]||'').trim(),selesai:/selesai/i.test(r[7]||'')}});
- [[plP,'prc'],[plW,'pws']].forEach(([a,j])=>a.forEach(r=>{if(r&&r[1])pl[j][norm(r[1])]={pagu:num(r[2]),nilai:num(r[3]),admin:(r[4]||'').trim(),pejabat:(r[5]||'').trim(),selesai:/selesai/i.test(r[6]||'')}}));
- const kt={fsk:{},prc:{},pws:{}},jm={Fisik:'fsk',Perencanaan:'prc',Pengawasan:'pws'};
- KT.forEach(r=>{const j=jm[(r[0]||'').trim()];if(j&&r[1])kt[j][norm(r[1])]={penyedia:(r[2]||'').trim(),nilai:num(r[4])}});
- const K=[],seen={};
- pp.forEach(r=>{
-  if(!r||!(r[0]||'').trim())return;
-  let id='k-'+slug(r[0]);if(seen[id]){let i=2;while(seen[id+'-'+i])i++;id+='-'+i}seen[id]=1;
-  const n=norm(r[0]),k={id,nama:r[0].trim(),pagu:num(r[1]),admin:(r[8]||'').trim(),sub:{}};
-  [['fsk',2,3],['prc',4,5],['pws',6,7]].forEach(([j,a,b])=>{
-   const p=num(r[a]),m=(r[b]||'').trim();
-   if(!(p>0||(m&&m!=='-')))return;
-   const L=pl[j][n],T=kt[j][n];
-   let auto='';if(T||(L&&L.selesai))auto='kontrak';
-   k.sub[j]={pagu:p,metode:m==='-'?'':m,auto,penyedia:T?T.penyedia:'',nilai:(T&&T.nilai)||(L&&L.nilai)||0,pejabat:L?L.pejabat:''};
-  });
-  K.push(k);
- });
+/* ---------- Sumber: Daftar Paket (paket induk di database), sama dengan aplikasi Tim Teknis ---------- */
+function bangunPaket(L){
+ const K=(L||[]).map(p=>{const sub={};Object.entries(p.sub||{}).forEach(([j,x])=>{sub[j]={pagu:+x.pagu||0,metode:x.metode||'',auto:x.auto||'',penyedia:x.penyedia||'',nilai:+x.nilai||0,pejabat:x.pejabat||''}});
+  return {id:p.id,nama:p.nama,pagu:+p.pagu||0,admin:p.admin||'',sub}});
  S.K=K;S.byId=Object.fromEntries(K.map(k=>[k.id,k]));
 }
 const D=id=>(S.DB[id]&&S.DB[id].data)||{};
@@ -436,9 +414,9 @@ async function keluar(habis){if(habis!==true){ingat.hapus();S.autoTried=true;ls.
 function terima(r){(r.paket||[]).forEach(p=>S.DB[p.id]={data:p.data||{},tahap:p.tahap,at:p.at,oleh:p.oleh});(r.konsultan||[]).forEach(k=>S.KONS[k.id]={data:k.data||{},at:k.at});S.last=r.now}
 async function segarAmbil(beda){try{await muat()}catch(e){return}if(ls.get('mon_kl'))S.me.wajib_ganti=false;$('#sync').textContent='Tersinkron '+wkt(S.last);if(beda&&menganggur()){tabs();render()}}
 async function muat(){
- const r=await rpcS('mon_ambil',segarAmbil);
+ const [r,L]=await Promise.all([rpcS('mon_ambil',segarAmbil),rpcS('mon_paket_lpse',segarAmbil)]);
  S.me=r.me;S.users=r.users||[];S.cfg=r.cfg||{};S.DB={};S.KONS={};terima(r);
- S.srcAt=r.sumber&&r.sumber.at;bangunSumber(r.sumber);
+ bangunPaket(L);
 }
 async function tarik(){
  if(!S.tok||!S.last)return false;
@@ -971,7 +949,7 @@ function opt(arr,v){return arr.map(([a,b])=>`<option value="${a}" ${String(v??''
 function kartuPengadaan(k,j){
  const s=k.sub[j],d=D(k.id)[j]||{},st=stp(k,j)||'',dp=d.dpp||{};
  return `<section class="card" data-sec="${j}"><h2>Pengadaan ${JENIS[j]}<span class="r badge ${st==='kontrak'?'b-ok':st==='tayang'||st==='upload'?'b-warn':''}">${esc(SPL[st]||st)}</span></h2>
- <dl class="kv"><dt>Pagu</dt><dd>${rp(s.pagu)}</dd><dt>Metode</dt><dd>${esc(s.metode||'–')}</dd>${s.pejabat?`<dt>Pejabat pengadaan</dt><dd>${esc(s.pejabat)}</dd>`:''}${s.auto?`<dt>Di PROGRESS</dt><dd>Sudah kontrak<span class="auto">otomatis</span></dd>`:''}</dl>
+ <dl class="kv"><dt>Pagu</dt><dd>${rp(s.pagu)}</dd><dt>Metode</dt><dd>${esc(s.metode||'–')}</dd>${s.pejabat?`<dt>Pejabat pengadaan</dt><dd>${esc(s.pejabat)}</dd>`:''}${s.auto?`<dt>Status</dt><dd>Sudah kontrak<span class="auto">otomatis</span></dd>`:''}</dl>
  <fieldset ${ro()?'disabled':''}><div class="f"><span>Status pengadaan</span><div class="seg" data-seg="status">${SP.map(([a,b])=>`<button type="button" data-v="${a}" aria-pressed="${st===a}">${b}</button>`).join('')}</div></div>
  <div class="f" style="margin-top:10px"><span>Checklist dokumen persiapan pengadaan (DPP)</span><div class="docs">${DOCS[j].map((x,i)=>`<label><input type="checkbox" data-doc="${i}" ${dp[i]?'checked':''}>${x}</label>`).join('')}</div></div>
  <div class="grid" style="margin-top:10px">
@@ -1059,7 +1037,7 @@ function bukaDetail(id){
   <label class="f"><span>Tim teknis (PJ paket)</span><select data-k="pj"><option value="">— belum ditunjuk —</option>${S.users.filter(u=>u.aktif&&u.peran!=='atasan').map(u=>`<option ${info.pj===u.nama?'selected':''}>${esc(u.nama)}</option>`).join('')}</select></label>
   <label class="f"><span>Lokasi / kecamatan</span><input data-k="lokasi" value="${esc(info.lokasi||'')}"></label>
   <label class="f w"><span>Catatan umum</span><textarea data-k="ket">${esc(info.ket||'')}</textarea></label></div></fieldset>
-  <p class="note">Admin SPJ di PROGRESS: ${esc(k.admin||'–')}</p>
+  <p class="note">Admin SPJ: ${esc(k.admin||'–')}</p>
   <div class="acts"><button class="pri sv" data-save="info">Simpan</button><span class="msg"></span></div></section>
  ${k.sub.prc?kartuPengadaan(k,'prc')+kartuVer(k):''}
  ${k.sub.fsk?kartuPengadaan(k,'fsk'):''}

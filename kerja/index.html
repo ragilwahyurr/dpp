@@ -423,7 +423,7 @@ main{max-width:none;padding:0;margin:0}
 .g22{grid-template-columns:repeat(2,minmax(0,1fr))}.kak li b{display:block}.kak li span{display:block;font-size:13.5px;line-height:1.4}.kak li small{color:var(--mute);font-size:12.5px}
 .f.kosong input,.f.kosong select{border:2px solid var(--acc);background-color:#fff8e3}.f.kosong input::placeholder{color:#6b5000;opacity:1;font-weight:600}
 .lsp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lsp button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 13px;border-radius:12px;min-height:60px}.lsp i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#e4eaf6;color:var(--navy)}.lsp b{display:block;font-size:15px;line-height:1.25}.lsp small{font-size:12.5px;font-weight:500;color:var(--mute)}.lsp .ok i{background:#e6f5ec;color:#0b6b3c}.lsp [aria-pressed=true]{outline:2px solid var(--navy);outline-offset:-2px;background:#eaf0fb}.lsp [aria-pressed=true] i{background:var(--navy);color:#fff}
-.lbar{width:100%;min-height:50px;font-size:16px}.lakh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.lakh button{min-height:50px;font-size:16px}.lwarn{background:#fdecea;color:#8f1d15;border-radius:10px;padding:11px 14px;font-size:14.5px}
+.lbar{width:100%;min-height:50px;font-size:16px}.lakh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.lakh button{min-height:50px;font-size:16px}.lputus{margin:0 0 12px;padding:9px 14px;border-radius:10px;background:#fff3d1;color:#6b4e00;font-size:14px}.lwarn{background:#fdecea;color:#8f1d15;border-radius:10px;padding:11px 14px;font-size:14.5px}
 .kp{margin-top:12px}.kpb{width:100%;min-height:46px;height:auto;text-align:left;font-size:16px;font-weight:500;padding:9px 38px 9px 12px;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23223468' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;line-height:1.35}.kpb.kosong{border:2px solid var(--acc);background-color:#fff8e3;color:#6b5000;font-weight:600}.kpb[aria-expanded=true]{border-color:var(--navy);background-color:#eaf0fb}
 .kpan{border:2px solid var(--navy);border-radius:10px;background:#fff;overflow:hidden}.kpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:6px 12px}.kpl label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}.kpl input{width:21px;height:21px;flex:none;accent-color:var(--navy);margin:0}.kpl label:has(input:disabled){opacity:.45}
 .kpt{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #e3e9f3}.kpt input{flex:1}.kpa{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid #e3e9f3;background:var(--field)}
@@ -478,7 +478,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798281205';</script>
+<script>window.MON_BUILD='1798282187';</script>
 
 <script>
 {
@@ -700,7 +700,7 @@ $('#bOut').onclick=()=>{$('#cekwrap').hidden=true;keluar()};$('#bPin').onclick=(
 const akTutup=()=>{$('#akm').hidden=true;$('#akB').setAttribute('aria-expanded','false')};
 $('#akB').onclick=e=>{e.stopPropagation();const a=$('#akm');a.hidden=!a.hidden;$('#akB').setAttribute('aria-expanded',String(!a.hidden))};
 document.addEventListener('click',e=>{if(!$('#akm').hidden&&!e.target.closest('#akm'))akTutup()});document.addEventListener('keydown',e=>{if(e.key==='Escape')akTutup()});
-$('#akG').onclick=e=>{const b=e.target.closest('[data-g]');if(b){akTutup();keTab(b.dataset.g)}};
+$('#akG').onclick=e=>{if(e.target.closest('[data-gh]')){akTutup();bukaHubung();return}const b=e.target.closest('[data-g]');if(b){akTutup();keTab(b.dataset.g)}};
 $('#phB').onclick=()=>mundur();
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
 
@@ -772,7 +772,7 @@ function tabs(){
  if(!um&&k&&!T.some(t=>t[0]===S.tab))S.tab=T.length?(T.find(t=>t[0]===(tahap(k)==='lak'?'prog':'lpse'))||T[0])[0]:'';
  document.body.dataset.lv=S.lv;$('#wadah').classList.toggle('umum',um);
  $('#akB').textContent=String(S.me.nama||'').replace(/,.*/,'').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'–';
- $('#akG').innerHTML=tabOk().filter(t=>UMUM(t[0])).map(t=>`<button type="button" class="akl" data-g="${t[0]}">${t[0]==='ring'?'Ringkasan semua paket':'Penugasan paket'}</button>`).join('');
+ $('#akG').innerHTML=tabOk().filter(t=>UMUM(t[0])).map(t=>`<button type="button" class="akl" data-g="${t[0]}">${t[0]==='ring'?'Ringkasan semua paket':'Penugasan paket'}</button>`).join('')+(S.asliPeng()&&!S.me._as?`<button type="button" class="akl" data-gh>Sambungan Google${S.gStat&&!S.gStat.terhubung?'<span class="pl b" style="margin-left:auto">Terputus</span>':''}</button>`:'');
  $('#tabs').hidden=!um&&!k;$('#tablist').hidden=um||(hp&&S.lv==='isi');
  const nm=(TABS.find(t=>t[0]===S.tab)||[])[1]||'',x=k&&infoP(k),py=k&&penyedia(k,'fsk'),w=k&&k.sub.fsk?waktuPaket(k):{};
  const ket=!k?'':[py?esc(py):'',w.masa?'Masa '+w.masa+' hari':'',x.sisa!=null?`<em class="${x.sisa<0?'b':x.sisa<=14?'w':''}">${x.sisa<0?'Lewat '+(-x.sisa)+' hari':'Sisa '+x.sisa+' hari'}</em>`:THL[x.t],pj(k)?'PJ '+esc(pj(k)):''].filter(Boolean).join(' · ');
@@ -937,7 +937,7 @@ function gHubungkan(){if(!window.google||!google.accounts||!google.accounts.oaut
  if(!GCC)GCC=google.accounts.oauth2.initCodeClient({client_id:GCID,scope:GSC,ux_mode:'popup',callback:async r=>{if(!r||!r.code){toast('Dibatalkan',1);return}
   try{const res=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,aksi:'hubungkan',code:r.code})});const j=await res.json();
    if(j.error)throw new Error(j.error==='tanpa_refresh'?'Google tidak memberi izin jangka panjang. Hapus akses aplikasi di myaccount.google.com/permissions lalu coba lagi.':j.error);
-   toast('Google terhubung: '+(j.email||''));await gStatus();S.lpSeg={};render()}catch(x){toast(x.message,1)}},error_callback:()=>toast('Dibatalkan',1)});
+   toast('Google terhubung: '+(j.email||''));await gStatus();S.lpSeg={};tutupModal();render()}catch(x){toast(x.message,1)}},error_callback:()=>toast('Dibatalkan',1)});
  GCC.requestCode()}
 async function gStatus(){try{S.gStat=await rpcS('mon_google_status',()=>gStatus())}catch(e){S.gStat=null}return S.gStat}
 async function gapi(m,fn,args){
@@ -955,8 +955,10 @@ function kartuHubung(){
  <li><b>Hubungkan</b> ${g.terhubung?`<span class="badge b-ok">terhubung${g.email?' · '+esc(g.email):''}</span>`:''}<br><small>Masuk dengan akun Google pemilik spreadsheet DPP lalu izinkan.</small><div style="margin-top:6px"><button type="button" class="pri" id="gHub" ${g.secret?'':'disabled'}>${g.terhubung?'Hubungkan ulang':'Hubungkan Google'}</button></div></li></ol></section>`;
 }
 function pasangHubung(){const s=$('#gSecOk');if(!s)return;
- s.onclick=async()=>{const v=$('#gSec').value.trim();if(!v){toast('Tempel client secret dulu',1);return}try{const r=await rpc('mon_google_set',{p_token:S.tok,p_secret:v});if(r.error)throw new Error(r.error);$('#gSec').value='';await gStatus();toast('Client secret tersimpan');render()}catch(x){toast(x.message,1)}};
+ s.onclick=async()=>{const v=$('#gSec').value.trim();if(!v){toast('Tempel client secret dulu',1);return}try{const r=await rpc('mon_google_set',{p_token:S.tok,p_secret:v});if(r.error)throw new Error(r.error);$('#gSec').value='';await gStatus();toast('Client secret tersimpan');bukaHubung()}catch(x){toast(x.message,1)}};
  $('#gHub').onclick=gHubungkan}
+/* sambungan Google hanya untuk pengelola, dibuka dari menu akun */
+function bukaHubung(){modal(`${kartuHubung()}<button type="button" id="gTutup" style="width:100%;margin-top:10px">Tutup</button>`);$('#gTutup').onclick=tutupModal;pasangHubung()}
 const dpp=m=>{const c=lj.get('dpp_'+m)||{};return {D:c.D||null,DC:c.DC||{},cur:c.cur||''}};
 function dppSimpan(m,o){const DC={};Object.keys(o.DC||{}).slice(-40).forEach(k=>DC[k]=o.DC[k]);lj.set('dpp_'+m,{D:o.D,DC,cur:o.cur||''})}
 function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(x=>norm(x.n)===t)||D.paket.find(x=>{const q=norm(x.n);return q&&(q.includes(t)||t.includes(q))})||null}
@@ -996,11 +998,11 @@ function vLpse(k){
  if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
  const j=S.dj,m=DM[j],st=dpp(m),p=cariPk(st.D,k),r=p&&st.DC[nm2(p.n)];
  const seg=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>`;
- const login=!(S.gStat&&S.gStat.terhubung);
+ const login=!!(S.gStat&&!S.gStat.terhubung),putusH=login&&!ro()?`<p class="lputus">Perubahan belum bisa disimpan atau diekspor karena sambungan ke file DPP terputus.${S.asliPeng()?' Sambungkan lagi dari tombol akun di kanan atas.':' Hubungi pengelola.'}</p>`:'';
  if(!st.D||(p&&!r)){
-  $('#view').innerHTML=seg+(login?kartuHubung():'<div class="card empty"><p>Memuat data dari spreadsheet DPP…</p></div>');pasangHubung();
+  $('#view').innerHTML=seg+(login?putusH+'<div class="card empty"><p>Data paket ini belum pernah tersimpan di aplikasi.</p></div>':'<div class="card empty"><p>Memuat data DPP…</p></div>');
   if(!login)segarL(k,j);return}
- if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini tidak ada di spreadsheet DPP ${JENIS[j]} Murni${iniTender(k)&&j==='fsk'?' karena dilelang lewat tender':''}.</div>`+(login?kartuHubung():'');pasangHubung();if(!login&&!S.lpSeg['x'+k.id+j]){S.lpSeg['x'+k.id+j]=1;segarL(k,j,true)}return}
+ if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini tidak ada di spreadsheet DPP ${JENIS[j]} Murni${iniTender(k)&&j==='fsk'?' karena dilelang lewat tender':''}.</div>`;if(!login&&!S.lpSeg['x'+k.id+j]){S.lpSeg['x'+k.id+j]=1;segarL(k,j,true)}return}
  const D_=st.D,E=D_.ekstra||{};
  const ring=ringH(r,j);
  const pers=(r.personil||[]).map(x=>`<li><b>${esc(x.jabatan)}</b>${x.keahlian?`<span>${esc(x.keahlian)}</span>`:''}${x.pendidikan?`<small>${esc(x.pendidikan)}</small>`:''}</li>`).join('')||'<li class="muted">Belum ada personil di KAK</li>';
@@ -1031,10 +1033,9 @@ function vLpse(k){
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
   ${ro()?'':`<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" id="gEks">Ekspor ${nd} dokumen PDF</button></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
  :`<section class="card"><h2>Langkah 3 · Kontrak<span class="r svs" data-sv2>Tersimpan otomatis</span></h2><div class="grid g22">${kon}</div></section>`;
- $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
+ $('#view').innerHTML=seg+putusH+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
  <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul><div id="rmCek" class="rmcek"></div></section></div>
- <div class="lpc lpi">${langk}${isi_}</div></div></fieldset>
- ${login?`<div style="margin-top:14px">${kartuHubung()}</div>`:''}`;
+ <div class="lpc lpi">${langk}${isi_}</div></div></fieldset>`;
  syncMon(k,j,r,p);
  if(!login&&!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
 }
@@ -1112,7 +1113,6 @@ async function syncMon(k,j,r,p,ekspor){if(ro())return;
 function pasangLpse(k){
  const v=$('#view'),j=S.dj,m=DM[j];muatRupSpj();
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{tutupKp();S.dj=b.dataset.dj;render()});
- pasangHubung();
  v.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{tutupKp();S.ls=+b.dataset.ls;const y=v.querySelector('.lpi');render();if(iniHP()){const z=$('.lpi');z&&scrollTo(0,z.getBoundingClientRect().top+scrollY-70)}});
  if(v.querySelector('#gBerkas')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
  {const s0=dpp(m),p1=s0.D?cariPk(s0.D,k):null,r1=p1&&s0.DC[nm2(p1.n)];if(r1)cekRumus(k,r1,j)}
@@ -1860,7 +1860,7 @@ function opt(arr,v){return arr.map(([a,b])=>`<option value="${a}" ${String(v??''
 function kartuPengadaan(k,j){
  const s=k.sub[j],d=D(k.id)[j]||{},st=stp(k,j)||'',dp=d.dpp||{};
  return `<section class="card" data-sec="${j}"><h2>Pengadaan ${JENIS[j]}<span class="r badge ${st==='kontrak'?'b-ok':st==='tayang'||st==='upload'?'b-warn':''}">${esc(SPL[st]||st)}</span></h2>
- <dl class="kv"><dt>Pagu</dt><dd>${rp(s.pagu)}</dd><dt>Metode</dt><dd>${esc(s.metode||'–')}</dd>${s.pejabat?`<dt>Pejabat pengadaan</dt><dd>${esc(s.pejabat)}</dd>`:''}${s.auto?`<dt>Di PROGRESS</dt><dd>Sudah kontrak<span class="auto">otomatis</span></dd>`:''}</dl>
+ <dl class="kv"><dt>Pagu</dt><dd>${rp(s.pagu)}</dd><dt>Metode</dt><dd>${esc(s.metode||'–')}</dd>${s.pejabat?`<dt>Pejabat pengadaan</dt><dd>${esc(s.pejabat)}</dd>`:''}${s.auto?`<dt>Status</dt><dd>Sudah kontrak<span class="auto">otomatis</span></dd>`:''}</dl>
  <fieldset ${ro()?'disabled':''}><div class="f"><span>Status pengadaan</span><div class="seg" data-seg="status">${SP.map(([a,b])=>`<button type="button" data-v="${a}" aria-pressed="${st===a}">${b}</button>`).join('')}</div></div>
  <div class="f" style="margin-top:10px"><span>Checklist dokumen persiapan pengadaan (DPP)</span><div class="docs">${DOCS[j].map((x,i)=>`<label><input type="checkbox" data-doc="${i}" ${dp[i]?'checked':''}>${x}</label>`).join('')}</div></div>
  <div class="grid" style="margin-top:10px">
