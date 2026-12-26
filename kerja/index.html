@@ -423,7 +423,7 @@ main{max-width:none;padding:0;margin:0}
 .g22{grid-template-columns:repeat(2,minmax(0,1fr))}.kak li b{display:block}.kak li span{display:block;font-size:13.5px;line-height:1.4}.kak li small{color:var(--mute);font-size:12.5px}
 .f.kosong input,.f.kosong select{border:2px solid var(--acc);background-color:#fff8e3}.f.kosong input::placeholder{color:#6b5000;opacity:1;font-weight:600}
 .lsp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lsp button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 13px;border-radius:12px;min-height:60px}.lsp i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#e4eaf6;color:var(--navy)}.lsp b{display:block;font-size:15px;line-height:1.25}.lsp small{font-size:12.5px;font-weight:500;color:var(--mute)}.lsp .ok i{background:#e6f5ec;color:#0b6b3c}.lsp [aria-pressed=true]{outline:2px solid var(--navy);outline-offset:-2px;background:#eaf0fb}.lsp [aria-pressed=true] i{background:var(--navy);color:#fff}
-.lbar{width:100%;min-height:50px;font-size:16px}.lakh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.lakh button{min-height:50px;font-size:16px}.lputus{margin:0 0 12px;padding:9px 14px;border-radius:10px;background:#fff3d1;color:#6b4e00;font-size:14px}.lwarn{background:#fdecea;color:#8f1d15;border-radius:10px;padding:11px 14px;font-size:14.5px}
+.lbar{width:100%;min-height:50px;font-size:16px}.lakh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.lakh button{min-height:50px;font-size:16px}.lputus{margin:0;padding:9px 14px;border-radius:10px;background:#fff3d1;color:#6b4e00;font-size:14px}.lwarn{background:#fdecea;color:#8f1d15;border-radius:10px;padding:11px 14px;font-size:14.5px}
 .kp{margin-top:12px}.kpb{width:100%;min-height:46px;height:auto;text-align:left;font-size:16px;font-weight:500;padding:9px 38px 9px 12px;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23223468' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;line-height:1.35}.kpb.kosong{border:2px solid var(--acc);background-color:#fff8e3;color:#6b5000;font-weight:600}.kpb[aria-expanded=true]{border-color:var(--navy);background-color:#eaf0fb}
 .kpan{border:2px solid var(--navy);border-radius:10px;background:#fff;overflow:hidden}.kpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:6px 12px}.kpl label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}.kpl input{width:21px;height:21px;flex:none;accent-color:var(--navy);margin:0}.kpl label:has(input:disabled){opacity:.45}
 .kpt{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #e3e9f3}.kpt input{flex:1}.kpa{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid #e3e9f3;background:var(--field)}
@@ -478,7 +478,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798282187';</script>
+<script>window.MON_BUILD='1798283011';</script>
 
 <script>
 {
@@ -998,11 +998,11 @@ function vLpse(k){
  if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
  const j=S.dj,m=DM[j],st=dpp(m),p=cariPk(st.D,k),r=p&&st.DC[nm2(p.n)];
  const seg=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>`;
- const login=!!(S.gStat&&!S.gStat.terhubung),putusH=login&&!ro()?`<p class="lputus">Perubahan belum bisa disimpan atau diekspor karena sambungan ke file DPP terputus.${S.asliPeng()?' Sambungkan lagi dari tombol akun di kanan atas.':' Hubungi pengelola.'}</p>`:'';
+ const putus=!!(S.gStat&&!S.gStat.terhubung),putusH=putus&&!ro()?`<p class="lputus">PDF belum bisa diekspor karena sambungan ke file DPP terputus. Isian tetap tersimpan.${S.asliPeng()?' Sambungkan lagi lewat menu akun → Sambungan Google.':' Hubungi pengelola.'}</p>`:'';
  if(!st.D||(p&&!r)){
-  $('#view').innerHTML=seg+(login?putusH+'<div class="card empty"><p>Data paket ini belum pernah tersimpan di aplikasi.</p></div>':'<div class="card empty"><p>Memuat data DPP…</p></div>');
-  if(!login)segarL(k,j);return}
- if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini tidak ada di spreadsheet DPP ${JENIS[j]} Murni${iniTender(k)&&j==='fsk'?' karena dilelang lewat tender':''}.</div>`;if(!login&&!S.lpSeg['x'+k.id+j]){S.lpSeg['x'+k.id+j]=1;segarL(k,j,true)}return}
+  $('#view').innerHTML=seg+'<div class="card empty"><p>Memuat data LPSE…</p></div>';
+  if(!S.lpSeg['m'+k.id+j]||Date.now()-S.lpSeg['m'+k.id+j]>8000){S.lpSeg['m'+k.id+j]=Date.now();segarL(k,j)}return}
+ if(!p){$('#view').innerHTML=seg+`<div class="card empty">Paket ini belum ada di data LPSE ${JENIS[j]}${iniTender(k)&&j==='fsk'?' karena dilelang lewat tender':''}.</div>`;if(!S.lpSeg['x'+k.id+j]){S.lpSeg['x'+k.id+j]=1;segarL(k,j,true)}return}
  const D_=st.D,E=D_.ekstra||{};
  const ring=ringH(r,j);
  const pers=(r.personil||[]).map(x=>`<li><b>${esc(x.jabatan)}</b>${x.keahlian?`<span>${esc(x.keahlian)}</span>`:''}${x.pendidikan?`<small>${esc(x.pendidikan)}</small>`:''}</li>`).join('')||'<li class="muted">Belum ada personil di KAK</li>';
@@ -1027,17 +1027,17 @@ function vLpse(k){
  const langk=`<div class="lsp" role="group" aria-label="Langkah pengisian">${lk.map(([a,b,ok],i)=>`<button type="button" data-ls="${i}" aria-pressed="${ls_===i}" class="${ok?'ok':''}"><i>${ok?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span></button>`).join('')}</div>`;
  const nd=(D_.dokumen||[]).length;
  const isi_=ls_===0?`<section class="card"><h2>Langkah 1 · Persiapan<span class="r svs" data-sv1 data-sv3>Tersimpan otomatis</span></h2><div class="grid g22">${isian}</div>${urH}</section><button type="button" class="pri lbar" data-ls="1">Lanjut ke Dokumen ›</button>`
- :ls_===1?`${L_.siap.length?`<div class="lwarn"><b>Belum diisi:</b> ${L_.siap.map(esc).join(', ')}. Dokumen bisa berisi tanda "-".</div>`:''}<section class="card"><h2>Langkah 2 · Pilih dokumen<span class="r" id="lNd">${nd} dipilih</span></h2>
+ :ls_===1?`${putusH}${L_.siap.length?`<div class="lwarn"><b>Belum diisi:</b> ${L_.siap.map(esc).join(', ')}. Dokumen bisa berisi tanda "-".</div>`:''}<section class="card"><h2>Langkah 2 · Pilih dokumen<span class="r" id="lNd">${nd} dipilih</span></h2>
   ${ro()?'':'<div class="lsm"><button type="button" id="lAll">Pilih semua</button><button type="button" id="lNone">Kosongkan</button></div>'}
   <div class="ldk">${(D_.dokumen||[]).map((x,i)=>`<div class="ldr"><label><input type="checkbox" data-dk="${i}" checked><span><b>${esc(x)}</b><small data-dks="${i}"></small></span></label><button type="button" data-dkl="${i}" hidden>Lihat</button></div>`).join('')}</div><div id="gBerkas" class="bks"></div>
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
-  ${ro()?'':`<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" id="gEks">Ekspor ${nd} dokumen PDF</button></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
+  ${ro()?'':`<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" id="gEks" ${putus?'disabled':''}>Ekspor ${nd} dokumen PDF</button></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
  :`<section class="card"><h2>Langkah 3 · Kontrak<span class="r svs" data-sv2>Tersimpan otomatis</span></h2><div class="grid g22">${kon}</div></section>`;
- $('#view').innerHTML=seg+putusH+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
+ $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
  <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul><div id="rmCek" class="rmcek"></div></section></div>
  <div class="lpc lpi">${langk}${isi_}</div></div></fieldset>`;
  syncMon(k,j,r,p);
- if(!login&&!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
+ if(!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
 }
 S.lpSeg={};
 /* isian LPSE yang masih kosong: persiapan (sebelum dokumen dicetak) dan kontrak (setelah ada pemenang) */
@@ -1077,22 +1077,32 @@ function pasangKotak(v,opsi,lama,simpanK){v.querySelectorAll('.kp').forEach(w=>{
   b.classList.toggle('kosong',!h.length);b.firstElementChild.textContent=h.length?h.map(x=>id==='ur'?pendekP(x):rapiP(x)).join(', '):'Belum dipilih';simpanK(id,h,mx)};
 })}
 const kcK=x=>String(x??'').replace(/\s+/g,' ').trim().toLowerCase();
-async function dariCache(m,st,k){try{let p=st.D?cariPk(st.D,k):null;const ks=[];if(!st.D)ks.push(m+'|murniMuat|');if(p&&!st.DC[nm2(p.n)])ks.push(m+'|murniDetail|'+kcK(p.n));if(!ks.length)return false;
- let c=await rpc('mon_dpp_cache_ambil',{p_token:S.tok,p_kunci:ks})||{},ada=false;
- if(!st.D&&c[m+'|murniMuat|']){st.D=c[m+'|murniMuat|'].d;ada=true;p=cariPk(st.D,k);if(p&&!st.DC[nm2(p.n)]){const c2=await rpc('mon_dpp_cache_ambil',{p_token:S.tok,p_kunci:[m+'|murniDetail|'+kcK(p.n)]})||{};c={...c,...c2}}}
- if(p&&!st.DC[nm2(p.n)]&&c[m+'|murniDetail|'+kcK(p.n)]){st.DC[nm2(p.n)]=c[m+'|murniDetail|'+kcK(p.n)].d;ada=true}
- if(ada)dppSimpan(m,st);return ada}catch(e){return false}}
+/* Isian LPSE tersimpan di database (lpse_isian). File DPP hanya disamakan di latar belakang untuk cetak PDF. */
+S.lpV={};
+const lpKey=(m,n)=>m+'|'+kcK(n);
+async function lpRpc(fn,a){const r=await rpc(fn,{p_token:S.tok,...a});if(r&&r.error)throw new Error({tanpa_akses_lpse:'Akun ini tidak punya akses LPSE',hanya_lihat:'Akun ini hanya bisa melihat',paket_tidak_ada:'Paket ini belum ada di data LPSE',isian_salah:'Isian tidak dikenali'}[r.error]||r.error);return r||{}}
+function lpTaruh(m,n,a){if(!a||!a.r)return;S.lpV[lpKey(m,n)]={v:a.v,tunda:a.tunda||{}};const st=dpp(m);st.DC[nm2(n)]=a.r;dppSimpan(m,st)}
+const lpTunda=(m,n)=>Object.keys((S.lpV[lpKey(m,n)]||{}).tunda||{}).length;
+async function lpAmbil(m,k){const st=dpp(m);let p=st.D?cariPk(st.D,k):null,a=await lpRpc('lpse_ambil',{p_mode:m,p_nama:p?p.n:null});
+ if(a.D){const x=dpp(m);x.D=a.D;dppSimpan(m,x)}
+ const q=a.D?cariPk(a.D,k):p;if(!q)return null;if(!p||q.n!==p.n)a=await lpRpc('lpse_ambil',{p_mode:m,p_nama:q.n});
+ lpTaruh(m,q.n,a);return q.n}
+/* kirim perubahan yang belum sampai ke file DPP, lalu ambil hitungan terbarunya */
+const lpAntre={};
+function lpSinkron(m,n){const y=lpKey(m,n),j=(lpAntre[y]||Promise.resolve()).catch(()=>{}).then(()=>lpSinkron1(m,n));lpAntre[y]=j;return j}
+async function lpSinkron1(m,n){if(ro()||(S.gStat&&!S.gStat.terhubung))return false;
+ const c=S.lpV[lpKey(m,n)]||{},ada=lpTunda(m,n);
+ if(ada)await gapi(m,'murniSimpan',[n,c.tunda]);else await gapi(m,'murniDetail',[n]);
+ lpTaruh(m,n,await lpRpc('lpse_segar',{p_mode:m,p_nama:n,p_v:c.v??null,p_terkirim:!!ada}));
+ return !lpTunda(m,n)}
 async function segarL(k,j,paksa){const m=DM[j];
  const tampil=()=>{const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()};
- try{const st=dpp(m);
- if(!paksa&&await dariCache(m,st,k))tampil();
- const lama=Date.now()-(+(ls.get('lpM_'+m)||0))>300000;let p=st.D?cariPk(st.D,k):null;const T=[];
- if(!st.D||paksa||lama)T.push(gapi(m,'murniMuat',[]).then(D=>{st.D=D;ls.set('lpM_'+m,String(Date.now()));dppSimpan(m,st)}));
- if(p)T.push(gapi(m,'murniDetail',[p.n]).then(d=>{st.DC[nm2(p.n)]=d;dppSimpan(m,st)}));
- await Promise.all(T);
- if(!p){p=st.D?cariPk(st.D,k):null;if(p){const d=await gapi(m,'murniDetail',[p.n]);st.DC[nm2(p.n)]=d;dppSimpan(m,st)}}
- tampil()}
- catch(e){if(e.message==='belum_terhubung'){if(S.tab==='lpse')render()}else toast('Gagal memuat data DPP: '+e.message,1)}}
+ let n=null;
+ try{n=await lpAmbil(m,k);tampil()}catch(e){toast('Gagal memuat data LPSE: '+e.message,1);return}
+ if(ro()||(S.gStat&&!S.gStat.terhubung))return;
+ try{if(paksa||!n||Date.now()-(+(ls.get('lpM_'+m)||0))>300000){await gapi(m,'murniMuat',[]);ls.set('lpM_'+m,String(Date.now()));n=await lpAmbil(m,k)}
+  if(n){await lpSinkron(m,n)}tampil()}
+ catch(e){if(e.message==='belum_terhubung')tampil()}}
 function statusOf(r,p,o,D_){const f=r.kontrak||{};const nk=(D_.kontrak||[]).find(x=>x.tipe==='nilai');
  if(nk&&num(f[nk.k]))return 'kontrak';if(r.tanggal)return 'tayang';if((p&&p.ada)||o.ekspor)return 'upload';return ''}
 async function syncMon(k,j,r,p,ekspor){if(ro())return;
@@ -1119,9 +1129,12 @@ function pasangLpse(k){
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel)||v.querySelector('.svs')||document.createElement('span');s.textContent=teks||'Menyimpan…';
-  try{const r=await gapi(m,'murniSimpan',[p.n,d]);const st2=dpp(m);if(r&&r.nama){st2.DC[nm2(p.n)]=r;dppSimpan(m,st2)}s.textContent='✓ Tersimpan';
+  try{const tr={};if(d.sbu===''||d.pemeliharaan===''){const T=(S.rmT||{})[j],r0=st.DC[nm2(p.n)]||{};if(T&&window.DppRumus){const h=DppRumus[m]({nama:r0.nama||p.n,tanggal:r0.tanggal,uraian:r0.uraian,alat:r0.alat,pagu:num(r0.pagu),masa:r0.masa},T).nilai;if(h.sbu)tr.sbu=h.sbu;if(h.pemeliharaan)tr.pemeliharaan=h.pemeliharaan}}
+   const a=await lpRpc('lpse_simpan',{p_mode:m,p_nama:p.n,p_ubah:d,p_turunan:tr}),r=a.r;lpTaruh(m,p.n,a);const st2=dpp(m);s.textContent='✓ Tersimpan';
+   if(m==='fisik'&&(d.tanggal!=null||d.masa!=null)){const w=dpp('pengawasan');Object.keys(w.DC).forEach(x=>{if(tgKunci(x).replace(/^pengawasan/,'')===tgKunci(p.n))delete w.DC[x]});dppSimpan('pengawasan',w);delete S.lpSeg[k.id+'pws']}
+   clearTimeout(S.lpT);S.lpT=setTimeout(()=>lpSinkron(m,p.n).then(()=>{const a=document.activeElement;if(S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}).catch(()=>{}),1500);
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
-  catch(e){s.textContent=e.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+e.message}};
+  catch(e){s.textContent='Gagal menyimpan: '+e.message;toast('Belum tersimpan: '+e.message,1)}};
  {const r0=p&&st.DC[nm2(p.n)],ks=r0&&rupSpj(r0.nama||p.n,j),kk=m+'|'+nm2(p.n);S.rupKirim=S.rupKirim||{};
   if(ks&&String(r0.rup||'').replace(/\D/g,'')!==ks&&S.rupKirim[kk]!==ks){S.rupKirim[kk]=ks;kirim({rup:ks},'[data-sv1]','Menyamakan kode RUP dari Kontrak & SPJ ke sheet…')}}
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
@@ -1133,7 +1146,7 @@ function pasangLpse(k){
  const r00=st.DC[nm2(p.n)]||{},EX=(st.D||{}).ekstra||{};
  pasangKotak(v,id=>(id==='ur'?EX.opsiUraian:EX.opsiAlat)||[],id=>((id==='ur'?r00.uraian:r00.alat)||[]).filter(x=>String(x).trim()),(id,h,mx)=>{
   if(id==='ur'){r00.uraian=h;kirim({uraian:h},'[data-sv3]','Menyimpan uraian…')}else{const a=Array.from({length:mx},(_,i)=>h[i]||'');r00.alat=a;kirim({alat:a},'[data-sv3]','Menyimpan peralatan…')}});
- const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} dokumen PDF`:'Pilih dokumen dulu';b.disabled=!n}if(t)t.textContent=n+' dipilih'};
+ const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} dokumen PDF`:'Pilih dokumen dulu';b.disabled=!n||!!(S.gStat&&!S.gStat.terhubung)}if(t)t.textContent=n+' dipilih'};
  const sbuForm=()=>{const dd=$('#sbuDd');if(!dd)return;const r0=st.DC[nm2(p.n)]||{},cur0=kos(r0.sbu)?'':String(r0.sbu);
   const op=[...new Set(Object.values(st.DC||{}).map(x=>x&&x.sbu).filter(x=>x&&!kos(x)).map(String))].sort();
   dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button><button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button><button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
@@ -1151,7 +1164,8 @@ function pasangLpse(k){
  $('#lNone').onclick=()=>{v.querySelectorAll('[data-dk]').forEach(i=>i.checked=false);hitDk()};
  const ek=async paksa=>{const s=[...v.querySelectorAll('[data-dk]:checked')].map(x=>+x.dataset.dk);if(!s.length){toast('Pilih minimal satu dokumen',1);return}
   const b=$('#gEks'),t=$('#gSt'),hs=$('#gHasil');b.disabled=true;t.textContent='Mengekspor '+s.length+' dokumen… (bisa 1–2 menit)';hs.innerHTML='';
-  try{const r=await gapi(m,'murniEkspor',[p.n,s,!!paksa]);b.disabled=false;t.textContent='';
+  try{if(!await lpSinkron(m,p.n))throw new Error('isian terakhir belum sampai ke file DPP, coba lagi sebentar');
+   const r=await gapi(m,'murniEkspor',[p.n,s,!!paksa]);b.disabled=false;t.textContent='';
    if(r.kurang&&r.kurang.length){hs.innerHTML=`<div class="note">Data belum lengkap: <b>${r.kurang.map(esc).join(', ')}</b>. Dokumen bisa berisi "-".</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
    if(r.pesan){hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
    const D_=dpp(m).D;hs.innerHTML=`<p class="msg ok">${r.berhasil||0} PDF tersimpan${r.gagal&&r.gagal.length?', gagal: '+esc(r.gagal.join('; ')):''}.</p><ul>${(r.file||[]).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.dokumen)}</a></li>`).join('')}</ul>${D_&&D_.folderDpp?`<p class="note">Folder: <a href="${esc(D_.folderDpp)}" target="_blank" rel="noopener">DPP</a> · <a href="${esc(D_.folderMdp)}" target="_blank" rel="noopener">MDP &amp; BA Reviu</a></p>`:''}`;
@@ -1167,6 +1181,7 @@ function wktB(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('id
 async function tampilBerkas(m,n,paksa,buka){
  const key=m+'|'+n,box=()=>$('#gBerkas');const c=BK[key];
  const gambar=()=>{const b=box();if(!b)return;const x=BK[key];if(!x)return;
+  if(x.err&&S.gStat&&!S.gStat.terhubung){b.innerHTML='';return}
   if(x.err){b.innerHTML=`<p class="note">Daftar hasil ekspor tidak bisa dimuat: ${esc(x.err)} <button type="button" class="lnk3" id="bkUlang">Coba lagi</button></p>`;$('#bkUlang').onclick=()=>tampilBerkas(m,n,true);return}
   if(!x.list){b.innerHTML='<p class="note">Memeriksa hasil ekspor di Drive…</p>';return}
   const nmD=[...document.querySelectorAll('.ldr')].map(e=>norm(e.querySelector('b').textContent)),sisa=[];
