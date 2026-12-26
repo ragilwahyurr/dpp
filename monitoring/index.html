@@ -95,7 +95,7 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 @media(max-width:600px){.scsl{width:100%}.scsl select{flex:1;max-width:none}.scfk2,.scg2{grid-template-columns:1fr}}
 .sckpi i.scpho{display:block;margin-top:3px;color:var(--ok)}
 .scauto{border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin:12px 0}.scauto small{display:block;color:var(--mute);font-size:12px;font-weight:600}.scauto b{font-size:17px;color:var(--c)}.scauto p{margin:4px 0 0;font-size:13.5px}
-.sccat{margin-top:12px;border-top:1px solid #e3e9f5;padding-top:10px}.sccat p{margin:8px 0 0;font-size:14px;background:#f7f9fd;border-radius:8px;padding:8px 10px}
+.sccat{margin-top:0}.sccat p{margin:8px 0 0;font-size:14px;background:#f7f9fd;border-radius:8px;padding:8px 10px}
 .scdd{display:inline-flex;align-items:center;gap:6px}.scdd em{font-style:normal;font-size:12px;font-weight:700;background:#ffffff33;border-radius:10px;padding:0 6px}
 .scch .scdd[aria-pressed=true]{background:#223468;border-color:#223468;color:#fff}.scsep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 #scMenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #22346833;padding:6px;min-width:200px;max-height:60vh;overflow:auto}
@@ -263,7 +263,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798295950';</script>
+<script>window.MON_BUILD='1798327652';</script>
 
 <script>
 {
@@ -496,8 +496,7 @@ function scTermin(sj){
 const SC_ADJ=[['waktu','Perubahan Waktu'],['nilai','Perubahan Nilai'],['item','Perubahan Item / CCO'],['lingkup','Perubahan Lingkup']];
 const scAdjL=a=>{const J=Array.isArray(a.jenis)?a.jenis:[a.jenis];return J.filter(Boolean).map(x=>(SC_ADJ.find(y=>y[0]===x)||[,x])[1])};
 /* ---------- Dashboard konstruksi (Ringkasan eksekutif, kartu paket, SCM) ---------- */
-const SC_KAT=[['waktu','Waktu'],['mutu','Mutu'],['k3','K3'],['adm','Administrasi'],['lain','Lainnya']];
-const SC_KATL=Object.fromEntries(SC_KAT);
+
 const SC_ADM=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['add','Addendum / CCO'],['pho','BA PHO'],['fho','BA FHO']];
 const SC_ST={aman:['Aman','#0b7a43','#e3f6ea'],warn:['Peringatan','#c76a00','#fff3d6'],scm:['Kritis / SCM','#b3261e','#fde8e7'],nol:['Belum ada progress','#55658a','#eef2f9'],pho:['Selesai (PHO)','#0b7a43','#e3f6ea']};
 function scSpj(k){return (S.spjR||{})[norm(k.nama)]||null}
@@ -516,7 +515,7 @@ function scInfo(k){
  const nilai=(adN&&num(adN.nilai))||nilai0;
  const mulai=p.tgl_spmk||(sj&&(sj.tglSPMK||sj.tglSPK))||'',dH=(x,y)=>{const a=new Date(x),b=new Date(y);return isNaN(a)||isNaN(b)?0:Math.round((b-a)/864e5)+1};
  const masa=+p.durasi||+(sj&&sj.wkt)||(mulai&&akhir&&dH(mulai,akhir)>0?dH(mulai,akhir):0)||(+(String(f.masa||'').match(/\d+/)||[0])[0]);
- return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,lalu,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',temuan:(p.temuan||[]),adm:scAdm(k)}}
+ return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,lalu,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',adm:scAdm(k)}}
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
@@ -537,7 +536,7 @@ function scKurva(svg,e){
 }
 function scCsv(L){
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const rows=[['Paket','Metode','Penyedia','Nilai kontrak','Rencana (%)','Realisasi (%)','Deviasi (%)','Status','Tanggal selesai','Sisa waktu (hari)','Dibayarkan (SPJ)','Temuan open','Administrasi']].concat(L.map(i=>[i.k.nama,(i.k.sub.fsk||{}).metode||'',i.peny,i.nilai||'',i.ren??'',i.real??'',i.dev!=null?scF(i.dev):'',SC_ST[i.st][0],i.akhir||'',i.sisa??'',Math.round(i.cair)||'',i.temuan.filter(t=>!t.selesai).length,i.adm.filter(a=>a.ok).length+'/'+SC_ADM.length]));
+ const rows=[['Paket','Metode','Penyedia','Nilai kontrak','Rencana (%)','Realisasi (%)','Deviasi (%)','Status','Tanggal selesai','Sisa waktu (hari)','Dibayarkan (SPJ)','Administrasi']].concat(L.map(i=>[i.k.nama,(i.k.sub.fsk||{}).metode||'',i.peny,i.nilai||'',i.ren??'',i.real??'',i.dev!=null?scF(i.dev):'',SC_ST[i.st][0],i.akhir||'',i.sisa??'',Math.round(i.cair)||'',i.adm.filter(a=>a.ok).length+'/'+SC_ADM.length]));
  const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Monitoring konstruksi '+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const tglS=s=>{const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'2-digit'})};
@@ -561,7 +560,6 @@ function vDashSC(bag){
  const sj=L.filter(i=>i.spjNilai),cair=sj.reduce((a,i)=>a+i.cair,0),lalu=sj.reduce((a,i)=>a+i.lalu,0),proses=sj.reduce((a,i)=>a+i.proses,0),kon=sj.reduce((a,i)=>a+i.spjNilai,0);
  const kv=L.filter(i=>i.e.length);if(!kv.some(i=>i.k.id===S.scK))S.scK=(kv.find(i=>i.st==='scm')||kv.find(i=>i.st==='warn')||kv[0]||{k:{}}).k.id;
  const att=L.filter(i=>i.dev!=null&&i.dev<0&&!i.pho).sort((a,b)=>a.dev-b.dev);
- const tem=[];L.forEach(i=>i.temuan.forEach(t=>{if(!t.selesai)tem.push([i,t])}));tem.sort((a,b)=>String(b[1].tgl).localeCompare(a[1].tgl));
  const f=S.scf||(S.scf={q:'',st:''});
  const H=`<div class="sckpi">
   <div><small>Paket berkontrak</small><b>${S.spjR?L.length:'…'}<span class="sctot"> / ${tot} paket</span></b><i class="scsisa">${S.spjR?`Sisa <em>${tot-L.length}</em> paket belum berkontrak`:'Memuat data Kontrak &amp; SPJ…'}</i><i><span style="color:var(--ok)">${cnt.aman+cnt.pho} Aman</span> · <span style="color:#c76a00">${cnt.warn} Warn</span> · <span style="color:var(--bad)">${cnt.scm} SCM</span>${cnt.nol?` · <span class="muted">${cnt.nol} belum diisi</span>`:''}</i></div>
@@ -613,11 +611,6 @@ function pasangSC(){
  S.scDr=dr;if(sel){sel.onchange=()=>{S.scK=sel.value;dr()};dr();clearTimeout(S.scRT);if(!S.scRz){S.scRz=1;addEventListener('resize',()=>{clearTimeout(S.scRT);S.scRT=setTimeout(()=>{if(S.tab!=='dash')return;if(S.scDet&&S.scRF)S.scRF();else if($('#scSvg'))S.scDr&&S.scDr()},200)})}}
  if(!S.scDel){S.scDel=1;$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-scd]');if(!b)return;e.stopPropagation();S.scY=scrollY;S.scDet=b.dataset.scd;S.scTab='kurva';S.scPd=null;render();scrollTo(0,0)},true)}
  const cv=$('#scCsv');cv&&(cv.onclick=()=>scCsv(L));const pr=$('#scPrint');pr&&(pr.onclick=()=>print());
- document.querySelectorAll('[data-tdone]').forEach(b=>b.onclick=async()=>{const [id,tid]=b.dataset.tdone.split('|'),k=S.byId[id];if(!k)return;
-  if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin selesai?';return}b.disabled=true;
-  const v=JSON.parse(JSON.stringify(D(id).prg||{}));v.temuan=(v.temuan||[]).map(t=>t.id===tid?{...t,selesai:true,tglSelesai:today(),olehSelesai:S.me.nama}:t);
-  const t=(v.temuan||[]).find(x=>x.id===tid);S.openAt=(S.DB[id]||{}).at||null;
-  const buka=S.open;const ok=await simpan(k,'prg',v,'temuan selesai: '+((t&&t.uraian)||'').slice(0,60));if(!ok)b.disabled=false;else if(!buka&&typeof tutupDet==='function')tutupDet()});
 }
 
 /* ---------- Detail & Kontrol paket konstruksi ---------- */
@@ -635,7 +628,7 @@ function scKlas(ren,dev,akhir,sisaHari,real){
  if(p2&&((akhir&&akhir>thn)||(sisaHari!=null&&sisaHari<0)))return {st:'scm',per:'III',why:`Periode III: terlambat ${scF(lambat)}% dan pekerjaan diperkirakan melampaui tahun anggaran`};
  return {st:'warn',why:p2?`Terlambat ${scF(lambat)}% (batas kritis periode II: 5%)`:`Terlambat ${scF(lambat)}% (batas kritis periode I: 10%)`};
 }
-const SC_TAB=[['kurva','Kurva S','M3 17l5-6 4 3 6-8 3 3'],['cek','Checklist','M9 4h6v3H9zM7 5H5v15h14V5h-2M9 13l2 2 4-4'],['termin','Termin','M3 7h18v12H3zM3 11h18M7 15h3'],['add','Addendum','M6 3v12a3 3 0 1 0 3 3M18 21V9a3 3 0 1 0-3-3'],['scm','Temuan & SCM','M4 5h16v11H9l-5 4zM9 9h6M9 12h4']];
+const SC_TAB=[['kurva','Kurva S','M3 17l5-6 4 3 6-8 3 3'],['cek','Checklist','M9 4h6v3H9zM7 5H5v15h14V5h-2M9 13l2 2 4-4'],['termin','Termin','M3 7h18v12H3zM3 11h18M7 15h3'],['add','Addendum','M6 3v12a3 3 0 1 0 3 3M18 21V9a3 3 0 1 0-3-3'],['scm','SCM','M4 5h16v11H9l-5 4zM9 9h6M9 12h4']];
 async function scSimpan(k,ubah,info){
  if(!scBoleh()){toast('Akun ini hanya bisa melihat',1);return false}
  try{await tarik();const nd=JSON.parse(JSON.stringify(D(k.id).prg||{}));ubah(nd);
@@ -670,7 +663,7 @@ function vScDet(id){
   <p>Lokasi: ${esc(i.lok||'–')} • Penyedia: ${esc(i.peny||'–')}</p>
   <p>Pelaksanaan: ${esc(scTgl(mulai))} s/d ${esc(scTgl(i.akhir))}${i.sisa!=null&&!i.pho?` · ${i.sisa<0?'lewat '+(-i.sisa)+' hari':'sisa '+i.sisa+' hari'}`:''}</p></div>
   <div class="scnk"><small>Nilai kontrak${ad&&num(ad.nilai)?' (addendum)':''}</small><b>${i.nilai?rp(i.nilai):'–'}</b><span>Realisasi ${i.real!=null?scF(i.real)+'%':'–'} / Rencana ${i.ren!=null?scF(i.ren)+'%':'–'}</span></div></div>
-  <div class="sctabs" role="tablist">${SC_TAB.map(([a,b,d])=>`<button type="button" role="tab" data-sct="${a}" aria-selected="${t===a}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${b}${a==='scm'&&i.temuan.filter(x=>!x.selesai).length?` <em>${i.temuan.filter(x=>!x.selesai).length}</em>`:''}</button>`).join('')}</div></section>`;
+  <div class="sctabs" role="tablist">${SC_TAB.map(([a,b,d])=>`<button type="button" role="tab" data-sct="${a}" aria-selected="${t===a}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${b}</button>`).join('')}</div></section>`;
  let body='';
  const ro_=w?'':'disabled';
  if(t==='kurva'){const e=i.e;
@@ -694,13 +687,10 @@ function vScDet(id){
    ${A.length?A.map((a,j)=>`<div class="scadd"><div class="sctm1"><b>${esc(a.no||'Addendum '+(j+1))}</b><b class="muted">${esc(scTgl(a.tgl))}</b></div><div class="scjn">${scAdjL(a).map(x=>`<span class="sctag b">${esc(x)}</span>`).join('')}</div>
     ${a.uraian?`<p>${esc(a.uraian)}</p>`:''}${num(a.nilai)?`<p class="muted">Nilai kontrak menjadi <b>${rp(num(a.nilai))}</b></p>`:''}${a.selesai?`<p class="muted">Tanggal akhir pelaksanaan menjadi <b>${esc(scTgl(a.selesai))}</b></p>`:''}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO.</p>'}
    <p class="note">Diisi oleh tim teknis di aplikasi Tim Teknis › Pengawasan.</p></section>`}
- if(t==='scm'){const T=i.temuan.slice().sort((a,b)=>(!!a.selesai-!!b.selesai)||String(b.tgl).localeCompare(a.tgl)),M=p.scm||[],kl=i.kl||{};
+ if(t==='scm'){const M=p.scm||[],kl=i.kl||{};
   body=`<section class="card scc scrule" style="--c:${SC_ST[i.st][1]};--b:${SC_ST[i.st][2]}"><h2 class="sch">Status kontrak: ${SC_ST[i.st][0]}</h2><p>${esc(kl.why||(i.st==='aman'?'Realisasi sesuai atau di atas rencana.':i.st==='pho'?'Pekerjaan sudah PHO.':'Belum ada laporan progress.'))}</p>
-  <div class="sc2 scd2"><section class="card scc"><h2 class="sch">Temuan Lapangan<span class="r muted">${T.filter(x=>!x.selesai).length} open</span></h2>
-   ${T.length?T.map(x=>`<div class="sctm ${x.selesai?'done':''}"><div class="sctm1"><span class="sctk">${esc(SC_KATL[x.kat]||'Lainnya')}</span>${x.selesai?`<small style="color:var(--ok);font-weight:700">✓ Selesai ${esc(scTgl(x.tglSelesai))}</small>`:w?`<button type="button" class="scdone" data-tdone="${id}|${x.id}">Tandai Selesai</button>`:''}</div><p style="margin-top:8px">${esc(x.uraian)}</p>${x.rek?`<div class="screk"><b>Rekomendasi:</b> ${esc(x.rek)}</div>`:''}<small class="muted">${esc(scTgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small></div>`).join(''):'<p class="muted">Belum ada temuan.</p>'}
-   ${(C=>C.length?`<div class="sccat"><span class="sclb">Catatan lapangan dari laporan progress</span>${C.map(x=>`<p><b>M${x.minggu}</b> <small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small><br>${esc(x.catatan)}</p>`).join('')}</div>`:'')(i.e.filter(x=>String(x.catatan||'').trim()).slice(-5).reverse())}
-   ${w?`<div class="scform" style="margin-top:14px;border-top:1px solid #e3e9f5;padding-top:12px"><span class="sclb">Catat temuan baru</span><div class="tmk">${SC_KAT.map(([a,b],j)=>`<label class="scpill"><input type="radio" name="tK" value="${a}" ${j?'':'checked'}>${b}</label>`).join('')}</div>
-    <textarea class="in" rows="2" id="tU" placeholder="Uraian temuan"></textarea><textarea class="in" rows="2" id="tR" placeholder="Rekomendasi / instruksi"></textarea><button type="button" class="scpri" id="tS">Simpan Temuan</button></div>`:''}</section>
+  <div class="sc2 scd2"><section class="card scc"><h2 class="sch">Catatan lapangan</h2>
+   ${(C=>C.length?`<div class="sccat">${C.map(x=>`<p><b>M${x.minggu}</b> <small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small><br>${esc(x.catatan)}</p>`).join('')}</div>`:'<p class="muted">Belum ada catatan lapangan di laporan mingguan.</p>')(i.e.filter(x=>String(x.catatan||'').trim()).slice(-5).reverse())}</section>
   <section class="card scc"><h2 class="sch">Rapat Pembuktian (SCM)</h2>
    ${M.length?M.map((m,j)=>{const h=scHasil(i.e,m);return `<div class="scadd"><div class="sctm1"><b>SCM tahap ${esc(m.tahap)}</b><small class="muted">${esc(scTgl(m.tgl))}</small></div>${m.dev!=null?`<p class="muted">Deviasi saat rapat ${scF(+m.dev)}%</p>`:''}<p>Target uji coba: <b>${m.target?scF(+m.target)+'%':'–'}</b> sampai ${esc(scTgl(m.batas))}</p><p>Hasil: <b style="color:${h==='Berhasil'?'var(--ok)':h==='Gagal'?'var(--bad)':'inherit'}">${esc(h)}</b></p>${m.ket?`<p class="muted">${esc(m.ket)}</p>`:''}${w?`<button type="button" class="lnkx" data-mx="${j}">Hapus</button>`:''}</div>`}).join(''):''}
    ${(a=>`<div class="scauto" style="--c:${a.t?'#d93025':'#55658a'}"><small>SCM berikutnya (otomatis)</small><b>${a.t?'SCM tahap '+a.t:'Tidak perlu SCM'}</b><p>${esc(a.why)}</p></div>
@@ -737,11 +727,6 @@ function pasangScDet(id){
   if(!await scSimpan(k,nd=>{nd.addendum=[...(nd.addendum||[]),a];nd.adm={...(nd.adm||{})}},'addendum '+a.no))as.disabled=false});
  v.querySelectorAll('[data-ax]').forEach(b=>b.onclick=async()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin?';return}
   await scSimpan(k,nd=>{nd.addendum=(nd.addendum||[]).filter((_,j)=>j!==+b.dataset.ax)},'hapus addendum')});
- const ts=$('#tS');ts&&(ts.onclick=async()=>{const u=$('#tU').value.trim();if(!u){toast('Isi uraian temuan',1);return}ts.disabled=true;
-  const x={id:Date.now().toString(36),kat:(v.querySelector('[name=tK]:checked')||{}).value||'lain',uraian:u,rek:$('#tR').value.trim(),tgl:today(),oleh:S.me.nama,selesai:false};
-  if(!await scSimpan(k,nd=>{nd.temuan=[...(nd.temuan||[]),x]},'temuan: '+u.slice(0,60)))ts.disabled=false});
- v.querySelectorAll('[data-tdone]').forEach(b=>b.onclick=async()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin selesai?';return}b.disabled=true;const tid=b.dataset.tdone.split('|')[1];
-  await scSimpan(k,nd=>{nd.temuan=(nd.temuan||[]).map(t=>t.id===tid?{...t,selesai:true,tglSelesai:today(),olehSelesai:S.me.nama}:t)},'temuan selesai')});
  const ms=$('#mS');ms&&(ms.onclick=async()=>{const m={tahap:ms.dataset.mt,tgl:$('#mD').value,target:String(pct2($('#mG').value)??''),batas:$('#mB').value,ket:$('#mK').value.trim(),dev:i.dev,ren:i.ren,real:i.real};
   if(!m.target){toast('Isi target progres uji coba',1);return}if(!m.batas){toast('Isi batas waktu uji coba',1);return}ms.disabled=true;
   if(!await scSimpan(k,nd=>{nd.scm=[...(nd.scm||[]),m]},'SCM tahap '+m.tahap))ms.disabled=false});

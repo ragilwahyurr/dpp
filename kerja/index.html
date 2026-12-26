@@ -330,10 +330,10 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .bkp{flex:none;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--acc);border-radius:20px;padding:5px 12px}
 
 .tmk{display:flex;gap:6px;flex-wrap:wrap}.tmk button{min-height:40px;font-size:14px;padding:0 14px;border-radius:20px}.tmk button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.tmi{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#f7f9fd}.tmi.done{opacity:.7;background:#fff}
+.tmi{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#f7f9fd}
 .tmi1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tmc{font-size:12px;font-weight:700;background:#fff3d6;color:#8a5200;border-radius:6px;padding:3px 8px}
-.tmi p{margin:8px 0;font-size:14.5px}.tmr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
-.tms{display:block;color:var(--ok);font-weight:700;margin-top:6px}.tma{display:flex;gap:10px;align-items:center;margin-top:8px}.tmok{min-height:38px;font-size:13.5px;background:#e3f6ea;border-color:#9fd8b5;color:#0b7a43}
+.tmi p{margin:8px 0;font-size:14.5px}
+.tma{display:flex;gap:10px;align-items:center;margin-top:8px}
 .tp .sub2{grid-template-columns:repeat(3,1fr)}@media(max-width:520px){.tp .sub2 button{font-size:12.5px;padding:0 4px;line-height:1.2}}
 
 .tgbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.tgbar input{flex:1 1 240px;min-width:0;height:46px;box-sizing:border-box;padding:0 14px;border:1px solid #c6d0e6;border-radius:12px;background:#f8fbff;font:inherit;font-size:15px;color:var(--navy)}
@@ -421,7 +421,7 @@ main{max-width:none;padding:0;margin:0}
 .dua2{display:grid;gap:14px}@media(min-width:1181px){.dua2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .lip,.lip2{padding:0!important;overflow:hidden}.lip summary,.lip2 summary{display:flex;gap:12px;align-items:center;padding:12px 40px 12px 16px;min-height:60px;cursor:pointer;list-style:none;position:relative}.lip summary::-webkit-details-marker,.lip2 summary::-webkit-details-marker{display:none}.lip summary::after,.lip2 summary::after{content:"";position:absolute;right:18px;top:calc(50% - 7px);width:9px;height:9px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.lip[open]>summary::after,.lip2[open]>summary::after{transform:rotate(225deg);top:calc(50% - 2px)}.lip summary>span:first-child,.lip2 summary>span:first-child{flex:1;min-width:0}.lip summary b,.lip2 summary b{display:block;font-size:15.5px}.lip summary small,.lip2 summary small{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}.lipi{padding:14px 16px;border-top:1px solid #e3e9f3;background:#f6f9fe}.lipi .in,.lipi .f input{background:#fff}
 .lip2{border-top:1px solid #e3e9f3;margin:0 -16px}.lip2>div{padding:0 16px 8px}.dkg h2+.lip2{border-top:0}
-.tp.pcm{display:grid;gap:12px}.tp.pcm .sub2{margin:0;grid-template-columns:1fr 1fr}.tp .sub2,.tp .sub2.x{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tp.pcm .sub2{grid-template-columns:1fr 1fr!important}
+.tp.pcm{display:grid;gap:12px}.tp.pcm .sub2{margin:0;grid-template-columns:1fr 1fr}.tp .sub2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tp .sub2.x{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tp.pcm .sub2{grid-template-columns:1fr 1fr!important}
 .dkk{display:grid;gap:14px}.dkk>div{display:grid;gap:14px;align-content:start}@media(min-width:1181px){.dkk{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}}.dkg h2{margin-bottom:0!important}.dkg>.dkr:first-of-type{border-top:0}.dkg>.note{margin:14px 0 0}.dks{display:none}
 .rkt th:nth-child(4){width:104px}.tg{white-space:nowrap}
 .sdh .pkfil,.sdh .pkfil.dua{grid-template-columns:1fr 1fr}.sdh #pkk{grid-column:1/-1}
@@ -493,7 +493,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798297682';</script>
+<script>window.MON_BUILD='1798327651';</script>
 
 <script>
 {
@@ -1305,7 +1305,7 @@ function vProg(k){
  const pgEf=S.pd.pwBeda?S.pd.pengawas:(vr.orang||'');
  const kons=`<div class="card ks2"><div><small>Konsultan perencana</small><b>${esc(vr.orang||'Belum diisi di Asistensi')}</b><span>${esc(konsultanPrc(k)||'')}</span></div><div><small>Konsultan pengawas</small>${ro()?`<b>${esc(pgEf||'—')}</b>`:S.pd.pwBeda?`<input class="in" data-pf="pengawas" value="${esc(S.pd.pengawas)}" placeholder="Nama konsultan pengawas"><button type="button" class="lnk3" data-pwb="0">Samakan dengan konsultan perencana</button>`:`<b>${esc(vr.orang||'Belum diisi di Asistensi')}</b><span>Sama dengan konsultan perencana · <button type="button" class="lnk3" data-pwb="1">Ganti jika berbeda</button></span>`}<span>${esc(k.sub.pws?(penyedia(k,'pws')||'Pengawasan belum kontrak'):'Tidak ada paket pengawasan')}</span></div></div>`;
  if(S.tab==='dok'){$('#view').innerHTML=`<div class="tp">${dokProg(k)}</div>`;return}
- $('#view').innerHTML=`<div class="tp">${kons}<div class="sub2"><button type="button" data-pt="in" aria-pressed="${sub==='in'}">Isi laporan</button><button type="button" data-pt="rw" aria-pressed="${sub==='rw'}">Riwayat (${e.length})</button><button type="button" data-pt="sc" aria-pressed="${sub==='sc'}">Temuan${(t=>t?` (${t})`:'')(((dv.prg||{}).temuan||[]).filter(x=>!x.selesai).length)}</button></div>${sub==='rw'?riwProg(k):sub==='sc'?scmProg(k):sub==='dk'?dokProg(k):formProg(k)}</div>`;
+ $('#view').innerHTML=`<div class="tp">${kons}<div class="sub2"><button type="button" data-pt="in" aria-pressed="${sub==='in'}">Isi laporan</button><button type="button" data-pt="rw" aria-pressed="${sub==='rw'}">Riwayat (${e.length})</button></div>${sub==='rw'?riwProg(k):sub==='dk'?dokProg(k):formProg(k)}</div>`;
  const w=$('.tp .wk [aria-pressed=true]');if(w){const r=w.parentElement;r.scrollLeft=w.offsetLeft-r.clientWidth/2+w.clientWidth/2}
 }
 const devTxt=dev=>dev==null?'<span class="muted">Isi rencana dan realisasi untuk melihat deviasi.</span>':`<span>Deviasi</span><b class="${dev<0?'neg':'pos'}">${dev>0?'+':''}${f2(dev)}%</b><span class="muted">${dev<-10?'Kritis — terlambat lebih dari 10%':dev<0?'Terlambat dari rencana':'Sesuai / lebih cepat dari rencana'}</span>`;
@@ -1372,7 +1372,7 @@ function pasangProg(k){
   sv.disabled=true;const wk=d.wk;
   const ok=await simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':''));
   if(ok){S.pd=draftProg(k,wk);render()}else sv.disabled=false});
- if((S.pt||'in')==='sc')pasangScm(k);if(S.pt==='dk')pasangDok(k);
+ if(S.pt==='dk')pasangDok(k);
 }
 
 
@@ -1571,16 +1571,14 @@ function pasangDok(k){const v=$('#view');
  v.querySelectorAll('[data-dkm]').forEach(b=>b.onclick=async()=>{const key=b.dataset.dkm,on=b.dataset.v==='1';b.disabled=true;const p=JSON.parse(JSON.stringify(D(k.id).prg||{})),a={...(p.adm||{})};
   if(on)a[key]=true;else delete a[key];const nm=(dokList(k,dokData(k)).flatMap(g=>g[1]).find(d=>d.key===key)||{}).nama||key;
   if(await simpan(k,'prg',{...p,adm:a},(on?'✓ ':'✗ ')+nm+(on?' (ditandai sudah ada)':'')))toast(on?nm+' ditandai sudah ada':'Tanda '+nm+' dibatalkan');else b.disabled=false});
- if(typeof pasangScm==='function')pasangScm(k);
+ pasangAdd(k);
  const fx=v.querySelector('[data-dkfix]');if(fx)fx.onclick=async()=>{const X=dokData(k),p=D(k.id).prg||{},t={...(p.dokTgl||{})},n0=Object.keys(t).length;
   for(let r=0;r<8;r++){const w=dokList(k,{...X,dtg:t}).flatMap(g=>g[1]).filter(d=>d.warn);let ch=0;w.forEach(d=>{if(t[d.key]){delete t[d.key];ch=1}else if(d.pv&&t[d.pv]){delete t[d.pv];ch=1}});if(!ch)break}
   const n=n0-Object.keys(t).length;if(!n){toast('Tanggal yang ditandai berasal dari data laporan/kontrak. Periksa datanya di Kontrak & SPJ atau Progress fisik.');return}
   await simpan(k,'prg',{...p,dokTgl:t},'tanggal dokumen disesuaikan');toast(n+' tanggal dokumen kembali ke rekomendasi')};
 }
 
-/* ---------- Temuan lapangan & kelengkapan administrasi (SCM) ---------- */
-const TM_KAT=[['waktu','Waktu'],['mutu','Mutu'],['k3','K3'],['adm','Administrasi'],['lain','Lainnya']];
-const TM_KATL=Object.fromEntries(TM_KAT);
+/* ---------- Kelengkapan administrasi & addendum ---------- */
 const ADM_L=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat PCM'],['mc0','MC-0 / Mutual Check Awal'],['lap','Laporan harian, mingguan & bulanan'],['add','Addendum / CCO'],['pho','BA PHO'],['fho','BA FHO']];
 const AD_J=[['waktu','Perubahan Waktu'],['nilai','Perubahan Nilai'],['item','Perubahan Item / CCO'],['lingkup','Perubahan Lingkup']];
 const adJL=a=>(Array.isArray(a.jenis)?a.jenis:[a.jenis]).filter(Boolean).map(x=>(AD_J.find(y=>y[0]===x)||[,x])[1]);
@@ -1599,39 +1597,9 @@ function addHtml(k){const A=(D(k.id).prg||{}).addendum||[],f=S.adD||(S.adD={no:'
   ${f.jenis==='waktu'?`<label class="f" style="margin-top:10px"><span>Tanggal akhir pelaksanaan (setelah addendum)</span><input class="in" type="date" data-af="selesai" value="${esc(f.selesai)}"></label>`:''}
   <label class="f" style="margin-top:10px"><span>Uraian perubahan / alasan</span><textarea class="in" rows="3" data-af="uraian" placeholder="mis. Penambahan waktu 30 hari karena cuaca / pekerjaan tambah kurang item keramik.">${esc(f.uraian)}</textarea></label>
   <button type="button" class="pri" id="adAdd" style="margin-top:12px;width:100%">+ Simpan addendum / CCO</button></div></details>`}</div>`}
-function scmProg(k){
- const p=D(k.id).prg||{},T=(p.temuan||[]).slice().sort((a,b)=>(!!a.selesai-!!b.selesai)||String(b.tgl).localeCompare(a.tgl)),a=p.adm||{},oto=admOto(k);
- const t=S.tmD||(S.tmD={kat:'waktu',uraian:'',rek:''}),open=T.filter(x=>!x.selesai).length;
- const tlKey=(()=>{try{const F=dokList(k,dokData(k)).flatMap(g=>g[1]);const u=F.find(d=>d.key==='uscm');return u&&u.st==='now'?'uscm':'teg'}catch(e){return 'teg'}})(),tlLbl=tlKey==='uscm'?'Buat undangan SCM':'Buat surat teguran';S.tlKey=tlKey;
- return `<fieldset ${ro()?'disabled':''}><div class="cols"><div>
- <div class="card"><h2>Catat temuan lapangan</h2>
-  <div class="f"><span>Kategori</span><div class="tmk">${TM_KAT.map(([x,l])=>`<button type="button" data-tk="${x}" aria-pressed="${t.kat===x}">${l}</button>`).join('')}</div></div>
-  <label class="f" style="margin-top:10px"><span>Uraian temuan</span><textarea class="in" rows="3" data-tf="uraian" placeholder="mis. Deviasi −9,8%. Pemasangan plafon & keramik tertinggal jadwal.">${esc(t.uraian)}</textarea></label>
-  <label class="f" style="margin-top:10px"><span>Rekomendasi / instruksi</span><textarea class="in" rows="2" data-tf="rek" placeholder="mis. Gelar SCM-I, penyedia menambah 2 regu tukang dan lembur.">${esc(t.rek)}</textarea></label>
-  ${ro()?'':'<button type="button" class="pri" id="tmAdd" style="margin-top:12px;width:100%">+ Simpan temuan</button>'}
-  <p class="note" style="margin-top:10px">Kelengkapan administrasi dan riwayat addendum sekarang ada di tab Dokumen.</p>
- </div></div><div>
- <div class="card"><h2>Temuan paket ini<span class="r muted">${open} open · ${T.length-open} selesai</span></h2>
-  ${T.length?T.map(x=>`<div class="tmi ${x.selesai?'done':''}"><div class="tmi1"><span class="tmc">${esc(TM_KATL[x.kat]||'Lainnya')}</span><small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small></div><p>${esc(x.uraian)}</p>${x.rek?`<div class="tmr"><b>Rekomendasi:</b> ${esc(x.rek)}</div>`:''}
-   ${x.selesai?`<small class="tms">✓ Selesai ${esc(tgl(x.tglSelesai||''))}${x.olehSelesai?' · '+esc(x.olehSelesai):''}</small>`:''}
-   ${ro()?'':`<div class="tma">${!x.selesai&&x.kat==='waktu'?`<button type="button" class="pri" data-tl="1">${tlLbl}</button>`:''}${x.selesai?`<button type="button" class="lnk3" data-tb="${x.id}">Buka lagi</button>`:`<button type="button" class="tmok" data-ts="${x.id}">Tandai selesai</button>`}<button type="button" class="lnk3 del" data-tx="${x.id}">Hapus</button></div>`}</div>`).join(''):'<p class="muted">Belum ada temuan untuk paket ini.</p>'}
- </div></div></fieldset>`;
-}
-function pasangScm(k){
- const v=$('#view'),t=S.tmD;
+function pasangAdd(k){
+ const v=$('#view');
  const kirim=async(fn,info)=>{const val=JSON.parse(JSON.stringify(D(k.id).prg||{}));fn(val);return await simpan(k,'prg',val,info)};
- v.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{t.kat=b.dataset.tk;v.querySelectorAll('[data-tk]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- v.querySelectorAll('[data-tf]').forEach(i=>i.oninput=()=>t[i.dataset.tf]=i.value);
- const ad=$('#tmAdd');ad&&(ad.onclick=async()=>{if(!t.uraian.trim()){toast('Isi uraian temuan',1);return}ad.disabled=true;
-  const x={id:Date.now().toString(36),kat:t.kat,uraian:t.uraian.trim(),rek:t.rek.trim(),tgl:today(),oleh:S.me.nama,selesai:false};
-  if(await kirim(val=>{val.temuan=[...(val.temuan||[]),x]},'temuan '+(TM_KATL[x.kat]||'')+': '+x.uraian.slice(0,60))){S.tmD={kat:t.kat,uraian:'',rek:''};render()}else ad.disabled=false});
- v.querySelectorAll('[data-ts],[data-tb]').forEach(b=>b.onclick=async()=>{const id=b.dataset.ts||b.dataset.tb,sel=!!b.dataset.ts;b.disabled=true;
-  if(await kirim(val=>{val.temuan=(val.temuan||[]).map(x=>x.id===id?(sel?{...x,selesai:true,tglSelesai:today(),olehSelesai:S.me.nama}:{...x,selesai:false,tglSelesai:'',olehSelesai:''}):x)},sel?'temuan selesai':'temuan dibuka lagi'))render();else b.disabled=false});
- v.querySelectorAll('[data-tx]').forEach(b=>b.onclick=async()=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Yakin hapus?';return}b.disabled=true;
-  if(await kirim(val=>{val.temuan=(val.temuan||[]).filter(x=>x.id!==b.dataset.tx)},'hapus temuan'))render();else b.disabled=false});
- v.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{keTab('dok');dokBuka(k,S.tlKey||'teg')});
- v.querySelectorAll('[data-ad]').forEach(c=>c.onchange=async()=>{const id=c.dataset.ad,l=(ADM_L.find(x=>x[0]===id)||[,id])[1];
-  if(!await kirim(val=>{val.adm={...(val.adm||{}),[id]:c.checked}},(c.checked?'✓ ':'✗ ')+l)){c.checked=!c.checked}else render()});
  const f=S.adD;v.querySelectorAll('details.adf').forEach(d=>d.ontoggle=()=>{S.adOpen=d.open});
  v.querySelectorAll('[data-af]').forEach(i=>i.oninput=()=>{f[i.dataset.af]=i.value});
  v.querySelectorAll('[data-aj]').forEach(b=>b.onclick=()=>{f.jenis=b.dataset.aj;const y=scrollY;render();scrollTo(0,y)});
