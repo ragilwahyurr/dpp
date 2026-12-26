@@ -469,7 +469,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798294854';</script>
+<script>window.MON_BUILD='1798295488';</script>
 
 <script>
 {
@@ -1228,7 +1228,8 @@ async function ambilPdf(m,n,dok){const r=dpp(m).DC[nm2(n)],kk=[m,n,dok,(S.lpV[lp
  if(PDFC.has(kk))return PDFC.get(kk);const b=await buatPdf(m,n,dok);if(PDFC.size>8)PDFC.delete(PDFC.keys().next().value);PDFC.set(kk,b);return b}
 /* kiriman terakhir paket ini */
 function kirimanH(a){const z=a&&a.kiriman&&a.kiriman[0];if(!z)return '';const lain=a.kiriman.length-1;
- return `<div class="krs${z.diunduh?' ok':''}"><div><b>${z.diunduh?'✓ Sudah diunduh ':'Terkirim ke '}${z.diunduh?'oleh ':''}${esc(z.ke)}</b><small>Dikirim ${wktB(z.at)} · ${z.dok.length} dokumen · ${z.diunduh?'diunduh '+wktB(z.diunduh):'belum diunduh'}${lain?` · ${lain} kiriman sebelumnya`:''}</small></div>${z.diunduh?'':'<button type="button" data-wa>Kabari lewat WhatsApp</button>'}</div>`}
+ const st=z.diunggah?'✓ Sudah diunggah ke LPSE oleh ':z.diunduh?'✓ Sudah diunduh oleh ':'Terkirim ke ';
+ return `<div class="krs${z.diunduh?' ok':''}"><div><b>${st}${esc(z.ke)}</b><small>Dikirim ${wktB(z.at)} · ${z.dok.length} dokumen · ${z.diunggah?'diunggah '+wktB(z.diunggah):z.diunduh?'diunduh '+wktB(z.diunduh)+', belum diunggah':'belum diunduh'}${lain?` · ${lain} kiriman sebelumnya`:''}</small></div>${z.diunduh?'':'<button type="button" data-wa>Kabari lewat WhatsApp</button>'}</div>`}
 /* keterangan "Diekspor" dan tombol Lihat di tiap dokumen */
 function tampilBerkas(m,n){const E=(S.lpV[lpKey(m,n)]||{}).ekspor||{},L=((dpp(m).D||{}).dokumen||[]).map(d=>({id:d,dok:d,nama:nmDok(d,n)}));
  L.forEach((f,i)=>{const a=document.querySelector(`[data-dks="${i}"]`),l=document.querySelector(`[data-dkl="${i}"]`);if(!a||!l)return;const e=E[f.dok];a.textContent=e?'Diekspor '+wktB(e.at)+(e.oleh?' · '+String(e.oleh).split(/[ ,]/)[0]:''):'Belum diekspor';l.hidden=false;l.onclick=()=>lihatPdf(m,n,L,i)})}
