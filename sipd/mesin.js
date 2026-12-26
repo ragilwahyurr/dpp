@@ -59,4 +59,8 @@ function hitung(baris,t){
 function beda(baris,t){const i=TAHAP.findIndex(x=>x[0]===t);if(i<1)return[];const a=hitung(baris,TAHAP[i-1][0]).P,b=hitung(baris,t).P,O=[];
  for(const p of b){const q=a.find(x=>x.id===p.id);if(!q)O.push({p,j:'Paket baru',s:p.pagu});else{const L=[];if(q.nama.trim()!==p.nama.trim())L.push('ganti nama');if(p.pagu>q.pagu)L.push('pagu naik');if(p.pagu<q.pagu)L.push('pagu turun');if(L.length)O.push({p,q,j:L.join(', ').replace(/^./,c=>c.toUpperCase()),s:p.pagu-q.pagu})}}
  for(const q of a)if(!b.some(x=>x.id===q.id))O.push({p:q,j:'Paket dihapus',s:-q.pagu});return O}
-G.Mesin={TAHAP,hitung,beda,padaTahap,volume,volRapi,judul};if(typeof module!=='undefined')module.exports=G.Mesin})(typeof window!=='undefined'?window:globalThis);
+/* banding dua tahap (hasil hitung): ganti pagu, ganti nama, paket baru, paket dihapus; selisihnya dirinci sampai sama dengan selisih total */
+function banding(a,b){const rapi=x=>String(x||'').replace(/\s+/g,' ').trim(),q=new Map(a.P.map(p=>[p.id,p])),ada=new Set(b.P.map(p=>p.id)),r={pagu:[],nama:[],baru:[],hapus:a.P.filter(p=>!ada.has(p.id)).map(p=>({p,s:-p.pagu}))};
+ for(const p of b.P){const o=q.get(p.id);if(!o){r.baru.push({p,s:p.pagu});continue}if(p.pagu!==o.pagu)r.pagu.push({p,o,s:p.pagu-o.pagu});if(rapi(p.nama)!==rapi(o.nama))r.nama.push({p,o,s:0})}
+ r.n=new Set([...r.pagu,...r.nama,...r.baru,...r.hapus].map(x=>x.p.id)).size;r.honor=b.jl-a.jl;r.lepas=b.apLepas-a.apLepas;r.total=b.total-a.total;return r}
+G.Mesin={TAHAP,hitung,beda,banding,padaTahap,volume,volRapi,judul};if(typeof module!=='undefined')module.exports=G.Mesin})(typeof window!=='undefined'?window:globalThis);
