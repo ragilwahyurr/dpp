@@ -144,8 +144,8 @@ textarea{resize:vertical;min-height:72px}
 @media(max-width:759px){.lg .kt em{font-size:11px;margin-left:3px}.tabs{padding-right:6px}.tabs button{min-height:46px}.ri{display:flex;flex-direction:column}#bX{position:static;order:9;margin:4px 12px 12px;min-height:42px;font-size:14px}.pl{padding:12px;gap:7px}.pl span,.pl strong{flex:1 0 100%;margin:0}.pl button{min-height:38px;padding:6px 11px;font-size:12.5px}.k4{grid-template-columns:minmax(0,1fr);padding:12px}.lain{padding:0 14px 12px}.ka,.ka.c2,.ka.c3,.ka.c5{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}.ka.gj .kk:first-child,.ka.c2 .kk{grid-column:1/-1}.kk{padding:11px}.kk b{font-size:14.5px}.kt2 small{display:block;margin:0}}
 .kt2 b{font-weight:700;flex:none}.kt2 span{min-width:0}
 @media(max-width:360px){.ka,.ka.c2,.ka.c3,.ka.c5{padding:9px;gap:7px}.kk{padding:10px 9px}.kk b{font-size:13.5px}.kk>div,.kk small{font-size:12px}}
-/* ukuran isi: lebar paling banyak 1.240 px di tengah */
-#T,#app{max-width:1240px;margin-inline:auto}@media(min-width:760px){.grid .f{align-items:center}.grid .f .l{padding-top:0}}@media(min-width:1000px){#T{padding-top:4px}}
+/* ukuran isi diatur pas() */
+#T,#app{margin-inline:auto}@media(min-width:760px){.grid .f{align-items:center}.grid .f .l{padding-top:0}}@media(min-width:1000px){#T{padding-top:4px}}
 #bPn{flex:none;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #ffffff66;border-radius:9px;background:none;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}#bPn:hover{background:#ffffff1f}#bPn svg{width:18px;height:18px;fill:none;stroke:var(--kuning);stroke-width:1.8}
 /* panel samping */
 .panel #T{display:none}.panel .bilah-meja{padding:6px 12px!important;gap:12px}.panel #jd{font-size:12.5px}.panel #jd span{display:none}.panel #jd div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.panel .wrap{padding:10px 12px;display:grid;gap:10px;max-width:640px;margin:0 auto}
@@ -214,9 +214,12 @@ function layar(tetap){const y=scrollY,fokus=document.activeElement&&document.act
  ({paket:vInput,lain:vLain,rekap:vRekap,acuan:vAcuan})[S.tab]();pas();
  if(tetap){scrollTo(0,y);if(fokus&&$('#'+fokus))$('#'+fokus).focus({preventScroll:true})}else scrollTo(0,0)}
 $('#T').onclick=e=>{const b=e.target.closest('button');if(!b||!H)return;{S.t=b.dataset.t;S.rb=null;ls.s('sipd_tahap',S.t);H=Mesin.hitung(B,S.t);S.asb=0;S.sbu=''}layar()};
-/* ukuran isi: tulisan 15 px, lebar paling banyak 1.240 px di tengah; hanya dikecilkan bila layar laptopnya pendek */
-function pas(){const a=$('#app'),ya=innerWidth>=1000&&!panelOn()&&['paket','lain'].includes(S.tab),D=document.documentElement;a.style.zoom=a.style.minHeight=a.style.maxWidth='';a.classList.remove('penuh');const muat1=()=>D.scrollHeight<=innerHeight+1&&!$$('.gul').some(x=>x.scrollWidth>x.clientWidth+1);if(!ya||muat1())return;const b=a.offsetTop,L=[];for(let z=S.tab==='paket'?.66:.74;z<1;z+=.02)L.push(z);a.classList.add('penuh');
- const coba=z=>{a.style.zoom=z.toFixed(2);a.style.maxWidth=Math.floor(1240/z)+'px';a.style.minHeight=Math.floor((innerHeight-b)/z)+'px';return muat1()};let m=0,n=L.length-1;while(m<n){const k=Math.ceil((m+n)/2);coba(L[k])?m=k:n=k-1}coba(L[m])}
+/* ukuran isi: lebarnya sekitar 92% ruang yang ada, dibesarkan paling banyak 1,2 kali selama masih muat satu layar, atau dikecilkan bila layarnya pendek */
+function pas(){const a=$('#app'),T=$('#T'),D=document.documentElement;for(const x of [a,T])x.style.zoom=x.style.maxWidth='';a.style.minHeight='';a.classList.remove('penuh');if(innerWidth<1000||panelOn())return;
+ const r=D.clientWidth-parseFloat(getComputedStyle(document.body).paddingLeft),lb=Math.min(r-24,Math.max(1240,r*.92)),satu=['paket','lain'].includes(S.tab),pk=S.tab==='paket',ukur=z=>{const y=Math.max(1,z);a.style.zoom=z.toFixed(2);a.style.maxWidth=Math.floor(lb/z)+'px';T.style.zoom=y.toFixed(2);T.style.maxWidth=Math.floor(lb/y)+'px'},atas=Math.min(1.2,lb/1240);
+ if(!satu)return ukur(Math.max(1,Math.min(1.15,atas)));
+ const L=[];for(let z=pk?.66:.74;z<=atas+.001;z+=.02)L.push(z);a.classList.add('penuh');
+ const coba=z=>{a.style.minHeight='';ukur(z);if(pk)a.style.minHeight=Math.floor((innerHeight-a.getBoundingClientRect().top-scrollY-6)/z)+'px';return D.scrollHeight<=innerHeight+1&&!$$('.gul').some(x=>x.scrollWidth>x.clientWidth+1)};let m=0,n=L.length-1;while(m<n){const k=Math.ceil((m+n)/2);coba(L[k])?m=k:n=k-1}coba(L[m])}
 addEventListener('resize',()=>{clearTimeout(pas.t);pas.t=setTimeout(()=>H&&pas(),150)});if(document.fonts)document.fonts.ready.then(()=>H&&pas());
 const cp=(l,t,a)=>`<button type="button" class="cp" data-c="${esc(t)}" aria-label="${esc(a||l)}">${l}</button>`;
 const fld=(l,v,c,sub,x='')=>`<div class="f"><div class="l">${l}</div><div class="v num">${v}${sub?`<small>${sub}</small>`:''}${x}</div>${c!=null&&c!==''?cp('Salin',c,'Salin '+l.replace(/<[^>]*>/g,'').trim()):''}</div>`;
