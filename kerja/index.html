@@ -292,7 +292,6 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .mb{display:block;height:5px;border-radius:3px;background:var(--zone);margin-top:4px;overflow:hidden}.mb i{display:block;height:100%;background:var(--acc)}
 .tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--zone);color:var(--navy)}.tg.ok{background:#e6f6ec;color:#0b6b3c}.tg.bad{background:#fdecea;color:#b3261e}
 .kak{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}.kak li{background:var(--bg,#f5f7fb);border-radius:10px;padding:8px 12px}
-.rmcek{margin-top:10px}.rmup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.rmup .sbub{margin-top:0}.rmok{margin:0;padding:8px 12px;border-radius:10px;background:#e6f4ea;color:#14532d;font-size:13.5px;font-weight:600}.rmb{padding:10px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f3d27a;font-size:13.5px}.rmb>b{display:block;color:#6b4e00;margin-bottom:4px}.rmb p{margin:6px 0}.rmb p span{display:block;font-weight:700;color:var(--navy)}.rmb i{font-style:normal;font-weight:600}
 .sbuv{display:block;font-weight:600}.sbub{margin-top:6px;min-height:34px;padding:0 12px;font-size:13px;border-radius:9px;background:#fff;color:var(--navy);border:1px solid #c6d0e6;font-weight:700}.sbuf{display:grid;gap:8px;margin-top:2px}.sbuf textarea{width:100%;box-sizing:border-box;min-height:96px;font:inherit;font-size:14px;font-weight:500;padding:10px 12px;border:1px solid #c6d0e6;border-radius:10px;resize:vertical}.sbuf .ac{display:flex;flex-wrap:wrap;gap:6px}.sbuf .ac button{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:9px}.mini2{display:flex;gap:6px}.mini2 button{min-height:34px;font-size:13px;padding:0 10px}
 .svs{font-size:12.5px;font-weight:500;color:var(--mute)}
 .jseg{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:12px}.jseg button{flex:1 1 0;min-width:0;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:56px;border-radius:12px}.jseg button small{font-size:12px;font-weight:500;color:var(--mute)}.jseg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jseg button[aria-pressed=true] small{color:#cfd8f5}@media(max-width:640px){.jseg button{padding:7px 8px;min-height:52px}.jseg button b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jseg button small{font-size:11px;line-height:1.25;overflow-wrap:anywhere}}
@@ -469,7 +468,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798295950';</script>
+<script>window.MON_BUILD='1798296641';</script>
 
 <script>
 {
@@ -980,20 +979,9 @@ async function rmBuka(d){const b=Uint8Array.from(atob((await (await fetch(d.berk
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
 async function rmTabel(jenis){S.rmP=S.rmP||{};if(!S.rmP[jenis])S.rmP[jenis]=(async()=>{const x=await rpc('mon_rumus_tabel',{p_token:S.tok,p_jenis:jenis});if(!x||!x.data)return null;(S.rmD=S.rmD||{})[jenis]=x.diperbarui;
   let d=x.data;if(d.kunci)d=await rmBuka(d);if(d.ikut){const a=await rmTabel(d.ikut);d=Object.assign({},a||{},d)}return d})().catch(e=>{S.rmP[jenis]=null;throw e});return S.rmP[jenis]}
-function cekRumus(k,r,j){j=j||'fsk';const el=$('#rmCek');if(!el||!window.DppRumus)return;S.rmT=S.rmT||{};
- if(S.rmT[j]===undefined){if(!(S.rmL||{})[j]){S.rmL=S.rmL||{};S.rmL[j]=1;rmTabel(RMJ[j]).then(t=>{S.rmT[j]=t||null;S.rmL[j]=0;const ae=document.activeElement;if(S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render();else if($('#rmCek'))cekRumus(k,r,j)}).catch(()=>{S.rmL[j]=0;S.rmT[j]=null;const e2=$('#rmCek');if(e2)e2.innerHTML=''})}el.innerHTML='<p class="note">Memeriksa rumus aplikasi…</p>';return}
- const T=S.rmT[j];if(!T){el.innerHTML='';return}
- const sama=(a,b)=>{const na=num(a),nb=num(b);if(typeof a==='number'||typeof b==='number')return na===nb;return String(a??'').replace(/\s+/g,' ').trim().toLowerCase()===String(b??'').replace(/\s+/g,' ').trim().toLowerCase()};
- const rpN=x=>typeof x==='number'?rp(x):x;let h,L,ket;
- if(j==='fsk'){h=DppRumus.fisik({nama:r.nama||k.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu']];ket='RUP, MAK, lokasi, SBU'}
- else if(j==='prc'){h=DppRumus.perencanaan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu)},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
- else{h=DppRumus.pengawasan({nama:r.nama||k.nama,tanggal:r.tanggal,pagu:num(r.pagu),masa:r.masa},T);L=[['Kode RUP','rup','rup'],['MAK','mak','mak'],['Lokasi','lokasi','lokasi'],['SBU','sbu','sbu'],['HPS','hps','hps']];ket='RUP, MAK, lokasi, SBU, HPS'}
- {const kr=rupSpj(r.nama||k.nama,j);if(kr){h.nilai.rup=kr;h.sumber.rup='Kontrak & SPJ'}}
- const v=h.nilai,sb=h.sumber,beda=L.filter(x=>!sama(v[x[1]],r[x[2]]));
- el.innerHTML=beda.length?`<div class="rmb"><b>Hitungan aplikasi beda di ${beda.length} isian</b>${beda.map(x=>`<p><span>${x[0]}</span>Aplikasi: <i>${esc(rpN(v[x[1]])||'(kosong)')}</i>${sb[x[1]]?` <small>(${esc(sb[x[1]])})</small>`:''}<br>Sheet: <i>${esc(rpN(r[x[2]])||'(kosong)')}</i></p>`).join('')}<small class="muted">Dokumen tetap dicetak dari sheet. Beda wajar bila isian diubah manual.</small></div>`:`<p class="rmok">✓ Hitungan aplikasi sama dengan sheet (${ket}).${j==='fsk'?' Masa pemeliharaan: '+esc(v.pemeliharaan):''}</p>`;
- if(S.asliPeng()){const dp=(S.rmD||{})[RMJ[j]];el.insertAdjacentHTML('beforeend',`<div class="rmup"><button type="button" class="sbub" data-rmup>Perbarui tabel acuan dari sheet</button><small class="muted">${dp?'Terakhir diperbarui '+new Date(dp).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`)}
-  const b=el.querySelector('[data-rmup]');b.onclick=()=>{b.disabled=true;b.textContent='Menyalin tabel dari sheet…';
-   gapi(DM[j],'rumusPerbarui',[]).then(()=>{if(S.rmP)delete S.rmP[RMJ[j]];if(S.rmT)delete S.rmT[j];toast('Tabel acuan '+RMJ[j]+' sudah diperbarui dari sheet');render()}).catch(x=>{b.disabled=false;b.textContent='Perbarui tabel acuan dari sheet';toast(x.message==='belum_terhubung'?'Google belum terhubung':'Gagal: '+x.message,1)})}}
+/* tabel hitungan (RUP, MAK, SBU, HPS) dimuat diam-diam dari database aplikasi */
+function siapRumus(j){S.rmT=S.rmT||{};S.rmL=S.rmL||{};if(!window.DppRumus||S.rmT[j]!==undefined||S.rmL[j])return;S.rmL[j]=1;
+ rmTabel(RMJ[j]).then(t=>{S.rmT[j]=t||null;S.rmL[j]=0;const ae=document.activeElement;if(j==='fsk'&&S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render()}).catch(()=>{S.rmL[j]=0;S.rmT[j]=null})}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini.':'Paket ini tidak punya pengadaan di DPA.'}</p></div>`;return}
@@ -1035,7 +1023,7 @@ function vLpse(k){
   ${ro()?'':`<div class="lakh tg3"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" id="gEks">Ekspor ${nd} PDF</button><button type="button" class="pri" id="gKir">Kirim ke admin</button></div><div id="gKrs"></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
  :`<section class="card"><h2>Langkah 3 · Kontrak<span class="r svs" data-sv2>Tersimpan otomatis</span></h2><div class="grid g22">${kon}</div></section>`;
  $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
- <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul><div id="rmCek" class="rmcek"></div></section></div>
+ <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul></section></div>
  <div class="lpc lpi">${langk}${isi_}</div></div></fieldset>`;
  syncMon(k,j,r,p);
  if(!S.lpSeg[k.id+j]){S.lpSeg[k.id+j]=1;segarL(k,j)}
@@ -1131,7 +1119,7 @@ function pasangLpse(k){
  v.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{tutupKp();S.dj=b.dataset.dj;render();halus($('#view .lp')||$('#view .lpsk'))});
  v.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{tutupKp();S.ls=+b.dataset.ls;render();halus($('#view .lpi'));if(iniHP()){const z=$('.lpi');z&&scrollTo(0,z.getBoundingClientRect().top+scrollY-70)}});
  if(v.querySelector('#gBerkas')){const p0=dpp(m).D?cariPk(dpp(m).D,k):null;if(p0)tampilBerkas(m,p0.n)}
- {const s0=dpp(m),p1=s0.D?cariPk(s0.D,k):null,r1=p1&&s0.DC[nm2(p1.n)];if(r1)cekRumus(k,r1,j)}
+ siapRumus(j);
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel)||v.querySelector('.svs')||document.createElement('span');s.textContent=teks||'Menyimpan…';
@@ -1142,7 +1130,7 @@ function pasangLpse(k){
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
   catch(e){s.textContent='Gagal menyimpan: '+e.message;toast('Belum tersimpan: '+e.message,1)}};
  {const r0=p&&st.DC[nm2(p.n)],ks=r0&&rupSpj(r0.nama||p.n,j),kk=m+'|'+nm2(p.n);S.rupKirim=S.rupKirim||{};
-  if(ks&&String(r0.rup||'').replace(/\D/g,'')!==ks&&S.rupKirim[kk]!==ks){S.rupKirim[kk]=ks;kirim({rup:ks},'[data-sv1]','Menyamakan kode RUP dari Kontrak & SPJ ke sheet…')}}
+  if(ks&&String(r0.rup||'').replace(/\D/g,'')!==ks&&S.rupKirim[kk]!==ks){S.rupKirim[kk]=ks;kirim({rup:ks},'[data-sv1]','Menyamakan kode RUP dari Kontrak & SPJ…')}}
  v.oninput=e=>{const i=e.target;if(i.hasAttribute&&i.hasAttribute('data-rp')){const n=i.value.replace(/[^\d]/g,'');i.value=n?Number(n).toLocaleString('id-ID'):''}};
  v.onchange=e=>{const i=e.target;if(!i.closest('.lp'))return;
   if(i.dataset.g){kirim({[i.dataset.g]:i.value},'[data-sv1]','Menyimpan '+({tanggal:'tanggal MDP',masa:'masa pelaksanaan',hps:'HPS',pemeliharaan:'masa pemeliharaan'}[i.dataset.g])+'…');return}
