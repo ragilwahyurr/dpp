@@ -147,7 +147,7 @@ textarea{resize:vertical;min-height:72px}
 /* ukuran isi diatur pas() */
 #T,#app{margin-inline:auto}@media(min-width:760px){.grid .f{align-items:center}.grid .f .l{padding-top:0}}@media(min-width:1000px){#T{padding-top:4px}}
 /* panel samping */
-.panel #T{display:none}.panel .bilah-meja{padding:6px 12px!important;gap:12px}.panel #jd{font-size:12.5px}.panel #jd span{display:none}.panel #jd div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.panel .wrap{padding:10px 12px;display:grid;gap:10px;max-width:640px;margin:0 auto}
+.panel #T{display:none}.panel .bilah-meja{padding:6px 12px!important;gap:12px}.panel #jd{font-size:12.5px}.panel #jd span{display:none}.panel #jd div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.panel .wrap{padding:10px 12px;display:grid;gap:10px;max-width:760px;margin:0 auto}
 .pn0{display:flex;align-items:center;gap:10px}.pn0 select{flex:1;min-width:0;min-height:40px;padding:0 10px;border:1px solid var(--tepi);border-radius:10px;background:#fff;color:var(--teal);font-weight:600;font-size:14px}.pno2{flex:none;background:#FCEBEA;color:#A3211A;border:1px solid #E9A8A3;border-radius:14px;padding:4px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .pn1{display:flex;gap:6px}.panel #iPk{order:0;flex:1;min-height:56px;padding:6px 12px}.panel .nav{width:42px;border-radius:12px}
 .pn2{background:#fff;border:1px solid var(--tepi);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #22346812}.pnj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.pnj button{border:0;border-bottom:3px solid transparent;background:#fff;color:#55658A;padding:8px 4px 6px;min-height:46px;font-size:14.5px;font-weight:600}.pnj i{font-style:normal;color:#0c6a37}.pnj [aria-pressed=true] i{color:var(--kuning)}.pnj .off:not([aria-pressed=true]){color:#6b7488;text-decoration:line-through}.pnj button+button{border-left:1px solid var(--line)}.pnj button:hover:not(:disabled):not([aria-pressed=true]){background:#F4F6FA}.pnj [aria-pressed=true]{background:var(--teal);color:#fff;border-bottom-color:var(--kuning)}.pnj button:focus-visible{outline-offset:-4px}
@@ -207,7 +207,7 @@ function railI(){const r=$('#rail'),f=r.contains(document.activeElement),k=HAL()
  r.innerHTML=`<div class="gm${['PAKET','AP','HONOR'].includes(k)?' ak':''}"><i>SUB KEGIATAN 1</i><b>Bangunan Gedung</b><small class="tt3">${rp(H.total)} · ${namaT(S.t)}</small>${klopT(H.total,H.paguSub)}${b('PAKET','paket','',H.P.length+' paket')}${b('AP','lain','AP',rp(H.apJ))}${b('HONOR','lain','HONOR',rp(H.jl))}</div><div class="gm${k==='SIMBG'?' ak':''}"><i>SUB KEGIATAN 2</i><b>SIMBG</b><small class="tt3">${rp(H.simbgJ)}</small>${klopT(H.simbgJ,ps)}${b('SIMBG','lain','SIMBG',new Set(H.ap.filter(o=>o.k==='SIMBG').map(o=>o.rek)).size+' rekening')}</div><div class="gm">${b('REKAP','rekap')}${b('ACUAN','acuan')}</div>`;if(f){const a=$('#rail [aria-current]');if(a)a.focus({preventScroll:true})}}
 $('#rail').onclick=e=>{const x=e.target.closest('button');if(!x||!H)return;S.tab=x.dataset.tab;if(x.dataset.b&&x.dataset.b!==S.bl){S.bl=x.dataset.b;S.bg=0}layar();if(!lebarL())menu(false)};
 $('#tirai').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&S.menu&&!lebarL()&&!$('dialog[open]'))menu(false)});
-{let l=lebarL();addEventListener('resize',()=>{if(lebarL()!==l){l=lebarL();menu(l&&ls.g('sipd_menu')!=='0',true)}})}
+{let l=lebarL();addEventListener('resize',()=>{if(lebarL()!==l){l=lebarL();menu(l&&!panelOn()&&ls.g('sipd_menu')!=='0',true)}})}
 /* kotak tahap: nama, jumlah paket, total, dan centang Klop bila totalnya sama dengan pagu */
 const kotakT=(k,n,on,tot,pagu,np)=>`<button type="button" data-t="${k}" class="${on?'on':''}" aria-pressed="${on}"><span class="kt"><b>${n} <em>${np} paket</em></b><small>${rp(tot)}</small></span>${klopT(tot,pagu)}</button>`;
 /* pagu honor per tahap; tahap yang belum diisi memakai pagu tahap sebelumnya */
@@ -219,7 +219,7 @@ function layar(tetap){const y=scrollY,fokus=document.activeElement&&document.act
 $('#T').onclick=e=>{const b=e.target.closest('button');if(!b||!H)return;{S.t=b.dataset.t;S.rb=null;ls.s('sipd_tahap',S.t);H=Mesin.hitung(B,S.t);S.asb=0;S.sbu=''}layar()};
 /* ukuran isi: lebarnya sekitar 92% ruang yang ada, dibesarkan paling banyak 1,2 kali selama masih muat satu layar, atau dikecilkan bila layarnya pendek */
 function pas(){const a=$('#app'),T=$('#T'),D=document.documentElement;for(const x of [a,T])x.style.zoom=x.style.maxWidth='';a.style.minHeight='';a.classList.remove('penuh');if(innerWidth<1000||panelOn())return;
- const r=D.clientWidth-parseFloat(getComputedStyle(document.body).paddingLeft),lb=Math.min(r-24,Math.max(1240,r*.92)),satu=['paket','lain'].includes(S.tab),pk=S.tab==='paket',ukur=z=>{const y=Math.max(1,z);a.style.zoom=z.toFixed(2);a.style.maxWidth=Math.floor(lb/z)+'px';T.style.zoom=y.toFixed(2);T.style.maxWidth=Math.floor(lb/y)+'px'},atas=Math.min(1.2,lb/1240);
+ const r=D.clientWidth-parseFloat(getComputedStyle(document.body).paddingLeft),lb=Math.min(r-24,Math.max(1240,r*.92)),satu=['paket','lain'].includes(S.tab),pk=S.tab==='paket',ukur=z=>{const y=Math.max(1,z);a.style.zoom=z.toFixed(2);a.style.maxWidth=Math.floor(lb/z)+'px';T.style.zoom=y.toFixed(2);T.style.maxWidth=Math.floor(lb/y)+'px'},atas=Math.max(1,Math.min(1.2,lb/1240));
  if(!satu)return ukur(Math.max(1,Math.min(1.15,atas)));
  const L=[];for(let z=pk?.66:.74;z<=atas+.001;z+=.02)L.push(z);a.classList.add('penuh');
  const coba=z=>{a.style.minHeight='';ukur(z);if(pk)a.style.minHeight=Math.floor((innerHeight-a.getBoundingClientRect().top-scrollY-6)/z)+'px';return D.scrollHeight<=innerHeight+1&&!$$('.gul').some(x=>x.scrollWidth>x.clientWidth+1)};let m=0,n=L.length-1;while(m<n){const k=Math.ceil((m+n)/2);coba(L[k])?m=k:n=k-1}coba(L[m])}
@@ -282,7 +282,8 @@ function ikatUbah(p){
  $$('.asbbox').forEach(b=>{const j=b.dataset.j,sl=$('select',b),tk=$('input',b),L=j==='asb'?H.A.asbs:H.A.sbus,sim=()=>{const h=angka(tk.value),a=h?null:L.find(x=>x.kode===sl.value);if(!h&&!a)return toast(`Pilih ${j==='asb'?'ASB':'SBU'} atau ketik harga dulu`);sibuk(async()=>{await cepat(p,j==='asb'?{asb:h||+a.harga,asbKode:a?a.kode:null}:{['j'+j]:h||+a.harga},(j==='asb'?'ASB':'SBU')+' disimpan · volume fisik disesuaikan')})};
   $('.sm',b).onclick=sim;tk.onkeydown=e=>{if(e.key==='Enter')sim()};$('.rs',b).onclick=()=>sibuk(()=>cepat(p,j==='asb'?{asb:null,asbKode:null}:{['j'+j]:null},(j==='asb'?'ASB':'SBU')+' kembali otomatis'))})}
 /* ---------- panel samping: jendela sempit di sebelah web SIPD, khusus menyalin dan menandai selesai ---------- */
-const jariHalus=matchMedia('(hover:hover) and (pointer:fine)'),panelOn=()=>S.tab==='paket'&&innerWidth<900&&jariHalus.matches;
+/* panel muncul bila jendelanya sempit, atau jelas dikecilkan dari lebar layar; HP memakai tampilannya sendiri */
+const iniHP=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600,panelOn=()=>S.tab==='paket'&&!iniHP()&&(innerWidth<1100||innerWidth<1300&&outerWidth>0&&outerWidth<screen.availWidth*.78);
 const ikatOk=(p,semua)=>{const o=$('#bOk');if(o)o.onclick=()=>tandai(p,()=>{S.pj='fisik';if(!S.tampil){const n=semua.slice(semua.indexOf(p)+1).find(x=>!x.sudahInput);ganti(n?n.id:null)}},()=>S.buka=p.id,S.tampil?'Paket disimpan':'Paket disimpan · disembunyikan dari daftar','Paket dimunculkan lagi di daftar')};
 /* tanda sudah disalin, dipakai bersama tampilan penuh dan panel; gugur sendiri bila nilainya berubah */
 let TD={},akhirS='';const bacaTD=()=>{try{TD=JSON.parse(ls.g('sipd_salin'))||{}}catch(e){TD={}}};bacaTD();
@@ -309,7 +310,7 @@ function vPanel(p,V,semua){const i=V.indexOf(p),R=p?barisS(p):{},J=[['fisik','Fi
 {const m=location.hash.match(/^#p=(\d+)$/);if(m){S.buka=S.pH=+m[1];history.replaceState(null,'',location.pathname)}}
 /* jendela penuh dan panel saling menyegarkan setelah ada yang disimpan */
 addEventListener('storage',e=>{if(e.key==='sipd_salin'){bacaTD();if(H&&S.tab==='paket'&&!$('dialog[open]')&&!$('.asbbox'))layar(true);return}if(e.key!=='sipd_cache'||!e.newValue||!H||$('dialog[open]')||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))return;try{const c=JSON.parse(e.newValue);if(c.t===tok&&c.B&&c.B.length){B=c.B;H=Mesin.hitung(B,S.t);RT=null;layar(true)}}catch(x){}});
-{let a=panelOn();addEventListener('resize',()=>{const y=panelOn();if(a!==y&&H&&!$('dialog[open]'))layar(true);a=y})}
+{let a=panelOn();addEventListener('resize',()=>{const y=panelOn();if(a===y||!H)return;a=y;menu(!y&&lebarL()&&ls.g('sipd_menu')!=='0',true);if(!$('dialog[open]'))layar(true);else $('dialog[open]').addEventListener('close',()=>layar(true),{once:true})})}
 /* tandai sudah atau belum diinput di SIPD, lalu lanjut ke berikutnya */
 const tandai=(p,lanjut,mundur,ya,batal)=>sibuk(async()=>{const r=brs(p.id),sd={...r.isi.sudah},y=!p.sudahInput;if(y){sd[S.t]=true;lanjut()}else delete sd[S.t];try{await simpan([kirim(p.id,{...r.isi,sudah:sd})],y?ya:batal)}catch(x){mundur();layar(true);throw x}});
 /* kotak ganti ASB/SBU, terbuka di dalam kartunya */
@@ -455,5 +456,5 @@ function zip(F){const te=new TextEncoder,tb=[...Array(256)].map((_,n)=>{for(let 
  for(const n in F){const N=te.encode(n),B=te.encode(F[n]),h=new DataView(new ArrayBuffer(26));h.setUint16(0,20,1);h.setUint16(2,2048,1);h.setUint16(8,33,1);h.setUint32(10,crc(B),1);h.setUint32(14,B.length,1);h.setUint32(18,B.length,1);h.setUint16(22,N.length,1);
   P.push(new Uint8Array([80,75,3,4]),h.buffer,N,B);const t=new DataView(new ArrayBuffer(16));t.setUint32(12,o,1);C.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,t.buffer.slice(2),N);o+=30+N.length+B.length}
  const cs=C.reduce((a,x)=>a+(x.byteLength),0),e=new DataView(new ArrayBuffer(22)),k=Object.keys(F).length;e.setUint32(0,0x06054b50,1);e.setUint16(8,k,1);e.setUint16(10,k,1);e.setUint32(12,cs,1);e.setUint32(16,o,1);return new Blob([...P,...C,e.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-if(tok){navi();menu(lebarL()&&ls.g('sipd_menu')!=='0',true);muat()}else kePintu();
+if(tok){navi();menu(lebarL()&&!panelOn()&&ls.g('sipd_menu')!=='0',true);muat()}else kePintu();
 </script></body></html>
