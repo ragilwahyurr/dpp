@@ -413,7 +413,7 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
  #spjbar .acts{gap:5px}#spjbar .acts button{padding:0 7px;font-size:12.5px!important}.lkf span{display:none}.rqa button{padding:0 8px!important;font-size:14px}
 }
 </style></head><body><script src="../meja/kembali.js?v=8"></script><div id="app"></div><div id="host" aria-hidden="true"></div><script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script>/* data paket, pejabat, dan NIP tidak ditanam di halaman; dimuat dari server setelah masuk */window.SPJ_BW=null;try{window.SPJ_BW=JSON.parse(localStorage.getItem('spj-bawaan-v1')||'null')}catch(e){}window.SPJ_PPK=(window.SPJ_BW&&window.SPJ_BW.ppk)||[];</script>
-<script>window.SPJ_BUILD='1798258710';</script>
+<script>window.SPJ_BUILD='1798259222';</script>
 <script>window.SPJ_ADMMAP=(window.SPJ_BW&&window.SPJ_BW.adm)||{};</script>
 <style id="spjcss">
 /* SPJ Terintegrasi — lapisan login, bar pengguna, dashboard atasan (senada map SPJ biru-kuning) */
@@ -1302,14 +1302,19 @@ function kopBlok(p,o){o=o||KOP.get(kopNk(p.penyedia));
  if(o&&(o.logo||o.telp||o.email||o.web))return `<div class="kopd">${o.logo?`<img src="${o.logo}" alt="">`:''}<div class="kopdt"><div class="kn">${esc(p.penyedia)}</div><div class="ka">${esc(p.alamat)}</div>${kopTel(o)?`<div class="ka">${kopTel(o)}</div>`:''}</div>${o.logo?'<span class="kops"></span>':''}</div><div class="kopl"></div>`;
  return `<div class="ctr"><div style="font-size:22px;font-weight:700">${esc(p.penyedia)}</div><div style="font-size:13px">${esc(p.alamat)}</div></div><div class="kopl"></div>`}
 let KE=null; // editor state {step:'crop'|'data', img, top, bot, logo, telp, email, web, msg}
-/* tombol tampilkan / sembunyikan kop, hanya bila kop rekanan sudah terisi */
-function kopTog(){const p=P();if(!p||!p.penyedia)return '';const k=kopNk(p.penyedia),o=KOP.get(k);if(!o||!(o.img||o.logo||o.telp||o.email))return '';const b=S.kopOpen===k||(KE&&KE.k===k);return `<div class="acts" style="margin-top:0"><button type="button" data-act="${b?'kop-tutup':'kop-buka'}" aria-expanded="${!!b}">${b?'Sembunyikan':'Tampilkan'} kop surat</button></div>`}
+/* kartu kop: terisi = tersembunyi, belum terisi = tampil; pilihan pengguna diingat di perangkat ini */
+const KOPT={};try{for(const k of JSON.parse(localStorage.getItem('spj_kop_tutup')||'[]'))KOPT[k]=false}catch(e){}
+const kopAda=k=>{const o=KOP.get(k);return !!(o&&(o.img||o.logo||o.telp||o.email||o.web))};
+const kopLihat=k=>!!(KE&&KE.k===k)||(k in KOPT?KOPT[k]:!kopAda(k));
+function kopSet(k,v){if(v===null)delete KOPT[k];else KOPT[k]=v;try{localStorage.setItem('spj_kop_tutup',JSON.stringify(Object.keys(KOPT).filter(x=>KOPT[x]===false)))}catch(e){}}
+/* tombol tampilkan / sembunyikan kop, selalu ada begitu rekanan dipilih */
+function kopTog(){const p=P();if(!p||!p.penyedia)return '';const k=kopNk(p.penyedia);if(window.SPJKOP&&!KOP.has(k)&&KOPW.has(k))return '';const b=kopLihat(k);return `<div class="acts" style="margin-top:0"><button type="button" data-act="${b?'kop-tutup':'kop-buka'}" aria-expanded="${!!b}">${b?'Sembunyikan':'Tampilkan'} kop surat</button></div>`}
 function kopHTML(){const p=P();if(!p)return '';if(!p.penyedia)return `<section class="card kopc"><h2>Kop surat penyedia</h2><p class="muted" style="margin:0">Pilih atau isi data penyedia dulu, lalu kop suratnya bisa diunggah di sini.</p></section>`;const k=kopNk(p.penyedia),ok=!!window.SPJKOP;
  if(ok&&!KOP.has(k)&&!KOPW.has(k)){KOPW.add(k);kopEnsure(p.penyedia).then(()=>{KOPW.delete(k);if(tab==='data'){const y=scrollY;view();scrollTo(0,y)}})}
- const o=KOP.get(k)||{},st=o.img&&o.pakai!=='data'?['Gambar kop','ok']:(o.logo||o.telp||o.email)?['Kop dari data','ok']:['Belum diatur — memakai kop teks',''],bisa=ok&&window.SPJKOP.bisa();
+ const o=KOP.get(k)||{},st=o.img&&o.pakai!=='data'?['Gambar kop','ok']:(o.logo||o.telp||o.email||o.web)?['Kop dari data','ok']:['Belum diatur — memakai kop teks',''],bisa=ok&&window.SPJKOP.bisa();
  /* kop yang sudah ada tidak ditampilkan; tombol Tampilkan kop surat ada di kartu rekanan (kopTog). Selama memuat juga tidak ditampilkan supaya tidak berkedip */
  if(ok&&!KOP.has(k)&&KOPW.has(k))return '';
- if(st[1]==='ok'&&!(KE&&KE.k===k)&&!(S.kopOpen===k))return '';
+ if(!kopLihat(k))return '';
  let ed='';
  if(KE&&KE.k===k&&KE.step==='crop')ed=`<div class="kope"><div class="b">Pilih bagian kop</div><p class="muted" style="margin:2px 0 8px">Geser batas atas dan bawah sampai hanya bagian kop yang tersisa. Pinggiran putih dipotong otomatis.</p>
   <canvas id="kopcv" class="kopcv"></canvas><div class="grid"><label class="f"><span>Batas atas</span><input type="range" min="0" max="95" step="0.5" value="${KE.top}" data-kopr="top"></label><label class="f"><span>Batas bawah</span><input type="range" min="5" max="100" step="0.5" value="${KE.bot}" data-kopr="bot"></label></div>
@@ -1343,10 +1348,10 @@ function kopCrop(){const im=KE.src,y0=Math.round(im.height*KE.top/100),y1=Math.r
  const w=R-L+1,h=B-T+1,sc=Math.min(1,1600/w),o=D.createElement('canvas');o.width=Math.round(w*sc);o.height=Math.round(h*sc);const og=o.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,o.width,o.height);og.drawImage(c,L,T,w,h,0,0,o.width,o.height);
  let u=o.toDataURL('image/jpeg',.86);if(u.length>650000){const o2=D.createElement('canvas');o2.width=Math.round(o.width*.7);o2.height=Math.round(o.height*.7);o2.getContext('2d').drawImage(o,0,0,o2.width,o2.height);u=o2.toDataURL('image/jpeg',.82)}return u}
 async function kopSave(patch){const p=P(),k=kopNk(p.penyedia),o=Object.assign({},KOP.get(k)||{},patch,{nk:k,nama:p.penyedia});
- try{await window.SPJKOP.save(o);KOP.set(k,o);KE=null;S.kopOpen=null;kopRe();if(o.img||o.logo||o.telp||o.email){const t=$('#toast');if(t){t.textContent='Kop surat tersimpan. Untuk melihat atau mengubahnya, tekan Tampilkan kop surat.';t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,4000)}}}catch(e){if(KE)KE.msg='Gagal menyimpan: '+(e.message||e);else alert('Gagal menyimpan: '+(e.message||e));kopRe()}}
+ try{await window.SPJKOP.save(o);KOP.set(k,o);KE=null;kopSet(k,null);kopRe();if(o.img||o.logo||o.telp||o.email){const t=$('#toast');if(t){t.textContent='Kop surat tersimpan. Untuk melihat atau mengubahnya, tekan Tampilkan kop surat.';t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,4000)}}}catch(e){if(KE)KE.msg='Gagal menyimpan: '+(e.message||e);else alert('Gagal menyimpan: '+(e.message||e));kopRe()}}
 function kopAct(a,b){const p=P(),k=kopNk(p.penyedia),o=KOP.get(k)||{};
- if(a==='kop-buka'){S.kopOpen=k;kopRe();return}
- if(a==='kop-tutup'){S.kopOpen=null;KE=null;kopRe();return}
+ if(a==='kop-buka'){kopSet(k,true);kopRe();return}
+ if(a==='kop-tutup'){kopSet(k,false);KE=null;kopRe();return}
  if(a==='kop-ed'){KE={k,step:'data',logo:o.logo||'',telp:o.telp||'',email:o.email||'',web:o.web||'',msg:''};kopRe()}
  else if(a==='kop-batal'){KE=null;kopRe()}
  else if(a==='kop-logodel'){kopKeep();KE.logo='';kopRe()}
