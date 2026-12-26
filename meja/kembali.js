@@ -9,7 +9,7 @@
  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.t==='halaman-baru'&&!window.SPJ_BUILD&&!window.MON_BUILD&&!window.SN_BUILD&&!sentuh&&Date.now()-t0<8000)location.reload()});
 })();
 /* muat daftar pilihan bertema terang */
-(function(){if(window.__ddTerang)return;var s=document.createElement('script');s.src=new URL('pilihan.js?v=1',document.currentScript.src).href;(document.head||document.documentElement).appendChild(s)})();
+(function(){if(window.__ddTerang)return;var s=document.createElement('script');s.src=new URL('pilihan.js?v=2',document.currentScript.src).href;(document.head||document.documentElement).appendChild(s)})();
 /* Isian uang: titik ribuan otomatis saat mengetik, berlaku di semua aplikasi Meja Kerja.
    Hanya untuk isian nominal yang dikenali (Rp); aplikasi tetap membaca angkanya tanpa titik. */
 (function(){

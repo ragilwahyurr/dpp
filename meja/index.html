@@ -212,5 +212,5 @@ if('serviceWorker' in navigator){let sentuh=false;const t0=Date.now();['pointerd
  navigator.serviceWorker.register('../sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='halaman-baru'&&!sentuh&&Date.now()-t0<8000)location.reload()})}
 if(!tok)masuk();else{let c=null;try{c=JSON.parse(ls.g('mj_aku'))}catch(e){}
  if(!KE&&c&&c.t===tok&&c.a&&c.a.app){aku=c.a;pasang(aku.sesi);meja();buka('',true)}else buka()}
-</script><script src="pilihan.js?v=1"></script>
+</script><script src="pilihan.js?v=2"></script>
 </body></html>
