@@ -408,12 +408,12 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
  .top{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}.top .savebox{grid-column:2}.top .mseg{grid-column:1/-1;grid-row:2;width:100%}.top .brand b{font-size:14.5px}.top #st{font-size:12.5px}
  main{padding-top:10px}.lknav button{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 3px;min-height:68px}.lknav small{display:none}.lknav b{font-size:12.5px;line-height:1.2}.lknav em{width:28px;height:28px}
  .card{padding:14px}#view .card>h2{margin:-14px -14px 12px;padding:9px 14px}.dkt{margin:-12px -14px -14px}.dkt .dh1{display:none}.dkt .dr{grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 14px}.dkt .dn{padding-top:0}
- .byr b{font-size:20px}.dl{padding:11px 13px}.lkf{margin-bottom:14px}.lkf button{flex:1}
+ .byr b{font-size:20px}.dl{padding:11px 12px}.card .dl:not(.rgs .dl){grid-template-columns:92px minmax(0,1fr);gap:7px 10px}.lkf{margin-bottom:14px}.lkf button{flex:1}
  #spjbar .who{width:auto;flex:1 0 100%}
  #spjbar .acts{gap:5px}#spjbar .acts button{padding:0 7px;font-size:12.5px!important}.lkf span{display:none}.rqa button{padding:0 8px!important;font-size:14px}
 }
 </style></head><body><script src="../meja/kembali.js?v=8"></script><div id="app"></div><div id="host" aria-hidden="true"></div><script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script>/* data paket, pejabat, dan NIP tidak ditanam di halaman; dimuat dari server setelah masuk */window.SPJ_BW=null;try{window.SPJ_BW=JSON.parse(localStorage.getItem('spj-bawaan-v1')||'null')}catch(e){}window.SPJ_PPK=(window.SPJ_BW&&window.SPJ_BW.ppk)||[];</script>
-<script>window.SPJ_BUILD='1798257929';</script>
+<script>window.SPJ_BUILD='1798258123';</script>
 <script>window.SPJ_ADMMAP=(window.SPJ_BW&&window.SPJ_BW.adm)||{};</script>
 <style id="spjcss">
 /* SPJ Terintegrasi — lapisan login, bar pengguna, dashboard atasan (senada map SPJ biru-kuning) */
@@ -1760,7 +1760,7 @@ const ubahK=()=>S._hk&&S._hk.size?`<div class="acts" style="margin:0 0 14px"><bu
 function lkHTML(){const p=P()||{},F=M()==='fsk',hid=lkHid(),cari=(L,x)=>L.find(([h])=>x.test(h)),ALL=F?fpF(p):FPM[M()]||FP0,id=/^Identitas/,rk=/^Penyedia jasa kons/,kp=/^Konsultan pengawas/,mc=/^Perhitungan/,no=/^Nomor & tanggal/;
  const kunci=k=>DPAF.includes(k)&&p._dpa&&!kosong(p,k),sp=progOf(p.key);
  /* 1 Kontrak */
- const r1=[];if(kunci('kodeRek'))r1.push(['Rekening',`${esc(p.kodeRek)}${p._rekNama?`<small>${esc(p._rekNama)}</small>`:''}`]);if(kunci('pagu'))r1.push(['Pagu',`Rp ${rp(p.pagu)}${sp&&sp.pagu&&sp.pagu!==+p.pagu?`<small>Di PROGRESS tertulis Rp ${rp(sp.pagu)}, tidak dipakai</small>`:''}`]);if(sp&&norm(sp.nama)!==norm(p.nama))r1.push(['Nama di PROGRESS',esc(sp.nama)]);
+ const r1=paketDL(p,sp,kunci);
  const idA=(cari(ALL,id)||[0,[]])[1],hd=idA.filter(([k])=>hid.has(k)&&!kunci(k));hd.forEach(([k,l,t])=>r1.push([l.replace(' (Rp)',''),lkIsi(k,l,t)]));
  const urut=['nama','kodeRek','pagu','nilai','noSPK','lokasi','tglSPK','tglSelesai'],pos=k=>{const i=urut.indexOf(k);return i<0?99:i},f1=(cari(FP,id)||[0,[]])[1].filter(([k])=>!kunci(k)).map(f=>f[0]==='noSPK'?['noSPK',f[1],'']:f).sort((a,b)=>pos(a[0])-pos(b[0]));
  const s1=`<section class="card"><h2>Kontrak<span class="cnt"></span></h2>${dl(r1)}${ubahK()}${f1.length?`<div class="grid">${f1.map(f=>field('pk',f)).join('')}</div>`:''}</section>`;
@@ -1779,9 +1779,11 @@ const DKET={noSPMK:'Tanggalnya menjadi tanggal mulai kerja'};
 function dokT(L){return `<div class="dkt"><div class="dh1"><span>Dokumen</span><span>Nomor</span><span>Tanggal</span></div>${L.filter(([k])=>/^no/.test(k)).map(f=>{const t=L.find(([k])=>k==='tgl'+f[0].slice(2)),jm=f[0]==='noUnd'&&L.find(([k])=>k==='jamUnd'),w=[f[0],t&&t[0]].some(k=>REQK.includes(k));return `<div class="dr"><div class="dn"><b>${kapital(f[1].replace(/^(Kode \/ )?no\. (urut )?/i,''))}${w?bintang:''}</b>${DKET[f[0]]?`<small class="muted">${DKET[f[0]]}</small>`:''}${jm?field('pk',jm):''}</div>${field('pk',f)}${t?field('pk',t):''}</div>`}).join('')}</div>`}
 function lkRak(X){const N=LKN(),kaki=i=>`<div class="lkf">${i?`<button type="button" data-lk="${i}">‹ ${N[i-1]}</button>`:'<span></span>'}${i<N.length-1?`<button type="button" class="pri" data-lk="${i+2}">${N[i+1]} ›</button>`:'<button type="button" class="pri" data-tab="pdf">Cetak PDF ›</button>'}</div>`;
  return `<div id="reqbar" hidden></div><nav class="lknav" id="lknav" aria-label="Langkah pengisian">${N.map((n,i)=>`<button type="button" data-lk="${i+1}"><em>${i+1}</em><span><b>${n}</b><small></small></span></button>`).join('')}</nav><div class="lkb"><div>${X.map((x,i)=>`<div class="lkp" data-l="${i+1}" hidden>${x}${kaki(i)}</div>`).join('')}</div><aside class="rgs"><section class="card"><h2>Ringkasan</h2><div id="rgs"></div></section></aside></div>`}
+/* keterangan paket dari DPA: nama, pagu, lalu rekening */
+const paketDL=(p,sp,kunci)=>[...(kunci('nama')?[['Nama paket',`${esc(p.nama)}${sp&&norm(sp.nama)!==norm(p.nama)?`<small>Di PROGRESS: ${esc(sp.nama)}</small>`:''}`]]:[]),...(kunci('pagu')?[['Pagu',`Rp ${rp(p.pagu)}${sp&&sp.pagu&&sp.pagu!==+p.pagu?`<small>Di PROGRESS tertulis Rp ${rp(sp.pagu)}, tidak dipakai</small>`:''}`]]:[]),...(kunci('kodeRek')?[['Rekening',`${esc(p.kodeRek)}${p._rekNama?`<small>${esc(p._rekNama)}</small>`:''}`]]:[])];
 /* isian Kontrak per langkah; bagian yang tidak dikenal masuk ke langkah Isi kontrak */
 function lkK(){const p=P()||{},sp=progOf(p.key),kunci=k=>DPAF.includes(k)&&p._dpa&&!kosong(p,k),cari=x=>FP.find(([h])=>x.test(h)),id=/^Identitas/,rk=/^Penyedia jasa kons/,pr=/^Proses /,no=/^Nomor & tanggal/;
- const r1=[];if(kunci('kodeRek'))r1.push(['Rekening',`${esc(p.kodeRek)}${p._rekNama?`<small>${esc(p._rekNama)}</small>`:''}`]);if(kunci('pagu'))r1.push(['Pagu',`Rp ${rp(p.pagu)}${sp&&sp.pagu&&sp.pagu!==+p.pagu?`<small>Di PROGRESS tertulis Rp ${rp(sp.pagu)}, tidak dipakai</small>`:''}`]);if(sp&&norm(sp.nama)!==norm(p.nama))r1.push(['Nama di PROGRESS',esc(sp.nama)]);
+ const r1=paketDL(p,sp,kunci);
  const urut=['nama','kodeRek','pagu','nilai','hps','lokasi','sumberDana'],pos=k=>{const i=urut.indexOf(k);return i<0?99:i},s1=`<section class="card"><h2>Paket<span class="cnt"></span></h2>${dl(r1)}<div class="grid">${cari(id)[1].filter(([k])=>!kunci(k)).sort((a,b)=>pos(a[0])-pos(b[0])).map(f=>field('pk',f)).join('')}</div></section>${kInfo()}`;
  const s2=sect('pk',cari(rk));
  const xp=cari(pr),ur={noUndPL:0,noPnw:1,noBAHP:2},Lp=xp?[...xp[1]].sort((a,b)=>(ur[a[0]]??9)-(ur[b[0]]??9)):[],lepas=Lp.filter(([k])=>!/^(no|tgl)/.test(k)),Ln=cari(no)[1],lain=Ln.filter(([k])=>!/^no/.test(k)&&!(k.startsWith('tgl')&&Ln.some(f=>f[0]==='no'+k.slice(3))));
