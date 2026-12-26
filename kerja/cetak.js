@@ -36,7 +36,7 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
   var PW=595.28,PH=841.89,ml=o.ml*72,mt=o.mt*72,av=PW-(o.ml+o.mr)*72,H=PH-(o.mt+o.mb)*72;
   var tot=0,X=[0];T.C.forEach(function(c){tot+=c?c+1:0;X.push(tot)});var k=Math.min(1,av/(tot*PT));ml+=(av-tot*PT*k)/2;X=X.map(function(x){return x*PT}); // koordinat dalam pt sebelum skala
   var gb={},dl={},dm={};T.M.forEach(function(g){gb[g[0]+','+g[1]]=g;for(var r=g[0];r<=g[2];r++)for(var c=g[1];c<=g[3];c++)if(r!==g[0]||c!==g[1])dl[r+','+c]=1;for(r=g[0];r<=g[2];r++)for(c=g[1];c<=g[3];c++)dm[r+','+c]=g});
-  var ub=(isi&&isi.__baris)||{},tg=T.R.map(function(h,i){return(ub[i+1]===undefined?h:ub[i+1])*PT}),auto=T.A||{},sel=[],penuh={};
+  var ub=(isi&&isi.__baris)||{},tg=T.R.map(function(h,i){var z=ub[i+1-(T.H||0)];return(z===undefined?h:z)*PT}),auto=T.A||{},sel=[],penuh={};
   T.X.forEach(function(x){var s=T.S[x[2]],v=x[3],run=null,kiri='';if(v===undefined){sel.push({x:x,s:s});return}
     if(typeof v==='string')run=[[v,s[0]]];else if(v.r)run=v.r.map(function(q){return[q[0],q[1]||s[0]]});
     else{var n=v.f&&isi&&Object.prototype.hasOwnProperty.call(isi,v.f)?isi[v.f]:v.v,t=format(n,v.n);if(t&&t.t!==undefined&&s[1]==='left')t=t.l+(t.l==='Rp.'?' ':' ')+t.t;if(t&&t.t!==undefined){kiri=t.l;t=t.t}if(t!=='')run=[[t,s[0]]];x=x.slice();x.num=typeof n==='number'}

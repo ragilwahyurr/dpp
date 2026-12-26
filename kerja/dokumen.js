@@ -2,7 +2,7 @@
    Butuh cetak.js dan rumus.js. Template dibuka dengan kunci dari server. */
 (function(){
 'use strict';
-const DASAR=new URL('./',document.currentScript.src).href,VCT='85b88fb4';
+const DASAR=new URL('./',document.currentScript.src).href,VCT='35bdbb22';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 {const g=document.createElement('style');g.textContent=`#pdo{position:fixed;inset:0;z-index:2147483000;background:#0d1222;display:none;flex-direction:column}#pdo.on{display:flex}
 #pdo .pvb{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#18203a;color:#fff;border-bottom:3px solid #fcb717}#pdo .pvb b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -31,7 +31,7 @@ const CT={};let ctPdf=null,ctKunci=null;
 function muatSkrip(u){return new Promise((r,j)=>{const x=document.createElement('script');x.src=u;x.onload=r;x.onerror=()=>j(new Error('Pembuat PDF gagal dimuat. Periksa koneksi.'));document.head.appendChild(x)})}
 function muatJsPdf(){if(window.jspdf)return Promise.resolve();return ctPdf||(ctPdf=muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(e=>{ctPdf=null;throw e}))}
 function muatTemplat(m,minta){return CT[m]||(CT[m]=(async()=>{
- const [kj,b]=await Promise.all([ctKunci||(ctKunci=Promise.resolve(minta()).catch(e=>{ctKunci=null;throw e})),fetch(DASAR+'cetak-'+m+'.bin?v='+VCT).then(r=>{if(!r.ok)throw new Error('Template dokumen gagal dimuat');return r.arrayBuffer()},()=>{throw new Error('Tidak ada koneksi internet')})]);
+ const [kj,b]=await Promise.all([ctKunci||(ctKunci=Promise.resolve(minta()).catch(e=>{ctKunci=null;throw e})),fetch(DASAR+'cetak-'+m+'-2.bin?v='+VCT).then(r=>{if(!r.ok)throw new Error('Template dokumen gagal dimuat');return r.arrayBuffer()},()=>{throw new Error('Tidak ada koneksi internet')})]);
  const kk=await crypto.subtle.importKey('raw',Uint8Array.from(atob(kj),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(m)},kk,b.slice(12));
  return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())})().catch(e=>{delete CT[m];throw e}))}
