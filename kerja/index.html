@@ -449,7 +449,7 @@ main{max-width:none;padding:0;margin:0}
  .lsp{gap:6px}.lsp button{flex-direction:column;text-align:center;gap:4px;padding:9px 4px}.lsp small{display:block}
 }
 @media(max-width:560px){.brand small{display:none}.lp .f:has(input[data-kt]:not([data-rp]):not([readonly])){grid-column:1/-1}.kpl{grid-template-columns:1fr}.lp .grid.g22{gap:10px}.dkr>button,.dka{flex:1 1 auto;justify-content:center}}
-</style></head><body><script src="../meja/kembali.js?v=8"></script><script src="rumus.js?v=2"></script>
+</style></head><body><script src="../meja/kembali.js?v=8"></script><script src="rumus.js?v=2"></script><script src="cetak.js?v=85b88fb4"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -478,7 +478,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798284068';</script>
+<script>window.MON_BUILD='1798287380';</script>
 
 <script>
 {
@@ -948,7 +948,7 @@ async function gapi(m,fn,args){
 function kartuHubung(){
  if(S.me.peran!=='pengelola')return `<div class="card empty"><p style="margin:0">Data LPSE diambil dari spreadsheet DPP lewat server. Penghubung Google belum diaktifkan pengelola, hubungi pengelola aplikasi.</p></div>`;
  const g=S.gStat||{};
- return `<section class="card"><h2>Hubungkan spreadsheet DPP (sekali saja)</h2><p class="muted" style="margin-top:0">Setelah terhubung, semua akun dengan menu LPSE memakai data spreadsheet DPP tanpa login Google. Akses dijalankan dari server atas nama akun Google pemilik spreadsheet.</p>
+ return `<section class="card"><h2>Sambungan ke file DPP (tidak wajib)</h2><p class="muted" style="margin-top:0">Mengisi LPSE dan mengekspor PDF tidak memerlukan sambungan ini. Gunanya hanya supaya isian di aplikasi ikut tertulis ke spreadsheet DPP.</p>
  <ol class="langk"><li><b>Client secret</b> ${g.secret?'<span class="badge b-ok">tersimpan</span>':''}<br><small>Google Cloud Console → APIs &amp; Services → Credentials → OAuth client yang dipakai aplikasi DPP → salin <i>Client secret</i>.</small>
   <div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="gSec" type="password" autocomplete="off" placeholder="${g.secret?'Ganti client secret (opsional)':'Tempel client secret'}" style="flex:1"><button type="button" class="nav" id="gSecOk">Simpan</button></div></li>
  <li><b>Status aplikasi OAuth</b><br><small>OAuth consent screen → Publishing status → <b>Publish app</b> (In production). Kalau tetap "Testing", sambungan putus sendiri setiap 7 hari.</small></li>
@@ -998,7 +998,6 @@ function vLpse(k){
  if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
  const j=S.dj,m=DM[j],st=dpp(m),p=cariPk(st.D,k),r=p&&st.DC[nm2(p.n)];
  const seg=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>`;
- const putus=!!(S.gStat&&!S.gStat.terhubung),putusH=putus&&!ro()?`<p class="lputus">PDF belum bisa diekspor karena sambungan ke file DPP terputus. Isian tetap tersimpan.${S.asliPeng()?' Sambungkan lagi lewat menu akun → Sambungan Google.':' Hubungi pengelola.'}</p>`:'';
  if(!st.D||(p&&!r)){
   $('#view').innerHTML=seg+'<div class="card empty"><p>Memuat data LPSE…</p></div>';
   if(!S.lpSeg['m'+k.id+j]||Date.now()-S.lpSeg['m'+k.id+j]>8000){S.lpSeg['m'+k.id+j]=Date.now();segarL(k,j)}return}
@@ -1027,11 +1026,11 @@ function vLpse(k){
  const langk=`<div class="lsp" role="group" aria-label="Langkah pengisian">${lk.map(([a,b,ok],i)=>`<button type="button" data-ls="${i}" aria-pressed="${ls_===i}" class="${ok?'ok':''}"><i>${ok?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span></button>`).join('')}</div>`;
  const nd=(D_.dokumen||[]).length;
  const isi_=ls_===0?`<section class="card"><h2>Langkah 1 · Persiapan<span class="r svs" data-sv1 data-sv3>Tersimpan otomatis</span></h2><div class="grid g22">${isian}</div>${urH}</section><button type="button" class="pri lbar" data-ls="1">Lanjut ke Dokumen ›</button>`
- :ls_===1?`${putusH}${L_.siap.length?`<div class="lwarn"><b>Belum diisi:</b> ${L_.siap.map(esc).join(', ')}. Dokumen bisa berisi tanda "-".</div>`:''}<section class="card"><h2>Langkah 2 · Pilih dokumen<span class="r" id="lNd">${nd} dipilih</span></h2>
+ :ls_===1?`${L_.siap.length?`<div class="lwarn"><b>Belum diisi:</b> ${L_.siap.map(esc).join(', ')}. Dokumen bisa berisi tanda "-".</div>`:''}<section class="card"><h2>Langkah 2 · Pilih dokumen<span class="r" id="lNd">${nd} dipilih</span></h2>
   ${ro()?'':'<div class="lsm"><button type="button" id="lAll">Pilih semua</button><button type="button" id="lNone">Kosongkan</button></div>'}
   <div class="ldk">${(D_.dokumen||[]).map((x,i)=>`<div class="ldr"><label><input type="checkbox" data-dk="${i}" checked><span><b>${esc(x)}</b><small data-dks="${i}"></small></span></label><button type="button" data-dkl="${i}" hidden>Lihat</button></div>`).join('')}</div><div id="gBerkas" class="bks"></div>
   <p class="note">Status di Monitoring otomatis: ekspor dokumen → <b>Upload paket</b>, tanggal MDP terisi → <b>Tayang</b>, nilai kontrak terisi → <b>Kontrak</b>.</p></section>
-  ${ro()?'':`<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" id="gEks" ${putus?'disabled':''}>Ekspor ${nd} dokumen PDF</button></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
+  ${ro()?'':`<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" id="gEks">Ekspor ${nd} dokumen PDF</button></div><span class="svs" id="gSt"></span><div id="gHasil"></div>`}`
  :`<section class="card"><h2>Langkah 3 · Kontrak<span class="r svs" data-sv2>Tersimpan otomatis</span></h2><div class="grid g22">${kon}</div></section>`;
  $('#view').innerHTML=seg+`<fieldset ${ro()?'disabled':''}><div class="lp" data-lp="${j}"><div class="lpc lpr">
  <section class="card"><h2>Ringkasan paket<span id="gBadge" class="r badge ${stp(k,j)==='kontrak'?'b-ok':diLpse(stp(k,j))?'b-warn':''}">${esc(SPL[stp(k,j)||''])}</span></h2><dl class="kv2">${ring}</dl><p class="note" style="margin:12px 0 4px">Personil (KAK)</p><ul class="kak">${pers}</ul><div id="rmCek" class="rmcek"></div></section></div>
@@ -1081,7 +1080,7 @@ const kcK=x=>String(x??'').replace(/\s+/g,' ').trim().toLowerCase();
 S.lpV={};
 const lpKey=(m,n)=>m+'|'+kcK(n);
 async function lpRpc(fn,a){const r=await rpc(fn,{p_token:S.tok,...a});if(r&&r.error)throw new Error({tanpa_akses_lpse:'Akun ini tidak punya akses LPSE',hanya_lihat:'Akun ini hanya bisa melihat',paket_tidak_ada:'Paket ini belum ada di data LPSE',isian_salah:'Isian tidak dikenali'}[r.error]||r.error);return r||{}}
-function lpTaruh(m,n,a){if(!a||!a.r)return;S.lpV[lpKey(m,n)]={v:a.v,tunda:a.tunda||{}};const st=dpp(m);st.DC[nm2(n)]=a.r;dppSimpan(m,st)}
+function lpTaruh(m,n,a){if(!a||!a.r)return;{const z=S.lpV[lpKey(m,n)]||{};S.lpV[lpKey(m,n)]={v:a.v,tunda:a.tunda||{},ekspor:'ekspor' in a?a.ekspor||{}:z.ekspor||{},pejabat:'pejabat' in a?a.pejabat:z.pejabat}}const st=dpp(m);st.DC[nm2(n)]=a.r;dppSimpan(m,st)}
 const lpTunda=(m,n)=>Object.keys((S.lpV[lpKey(m,n)]||{}).tunda||{}).length;
 async function lpAmbil(m,k){const st=dpp(m);let p=st.D?cariPk(st.D,k):null,a=await lpRpc('lpse_ambil',{p_mode:m,p_nama:p?p.n:null});
  if(a.D){const x=dpp(m);x.D=a.D;dppSimpan(m,x)}
@@ -1130,7 +1129,7 @@ function pasangLpse(k){
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel)||v.querySelector('.svs')||document.createElement('span');s.textContent=teks||'Menyimpan…';
   try{const tr={};if(d.sbu===''||d.pemeliharaan===''){const T=(S.rmT||{})[j],r0=st.DC[nm2(p.n)]||{};if(T&&window.DppRumus){const h=DppRumus[m]({nama:r0.nama||p.n,tanggal:r0.tanggal,uraian:r0.uraian,alat:r0.alat,pagu:num(r0.pagu),masa:r0.masa},T).nilai;if(h.sbu)tr.sbu=h.sbu;if(h.pemeliharaan)tr.pemeliharaan=h.pemeliharaan}}
-   const a=await lpRpc('lpse_simpan',{p_mode:m,p_nama:p.n,p_ubah:d,p_turunan:tr}),r=a.r;lpTaruh(m,p.n,a);const st2=dpp(m);s.textContent='✓ Tersimpan';
+   const a=await (S.lpK=lpRpc('lpse_simpan',{p_mode:m,p_nama:p.n,p_ubah:d,p_turunan:tr})),r=a.r;lpTaruh(m,p.n,a);const st2=dpp(m);s.textContent='✓ Tersimpan';
    if(m==='fisik'&&(d.tanggal!=null||d.masa!=null)){const w=dpp('pengawasan');Object.keys(w.DC).forEach(x=>{if(tgKunci(x).replace(/^pengawasan/,'')===tgKunci(p.n))delete w.DC[x]});dppSimpan('pengawasan',w);delete S.lpSeg[k.id+'pws']}
    clearTimeout(S.lpT);S.lpT=setTimeout(()=>lpSinkron(m,p.n).then(()=>{const a=document.activeElement;if(!S.eks&&S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}).catch(()=>{}),1500);
    const rr=r&&r.nama?r:st2.DC[nm2(p.n)];if(rr){await syncMon(k,j,rr,p);const a=document.activeElement;if(!(a&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render();else{v.querySelector('.kv2').innerHTML=ringH(rr,j);const g=$('#gBadge');if(g){const s2=stp(k,j)||'';g.textContent=SPL[s2];g.className='r badge '+(s2==='kontrak'?'b-ok':diLpse(s2)?'b-warn':'')}}}}
@@ -1146,7 +1145,7 @@ function pasangLpse(k){
  const r00=st.DC[nm2(p.n)]||{},EX=(st.D||{}).ekstra||{};
  pasangKotak(v,id=>(id==='ur'?EX.opsiUraian:EX.opsiAlat)||[],id=>((id==='ur'?r00.uraian:r00.alat)||[]).filter(x=>String(x).trim()),(id,h,mx)=>{
   if(id==='ur'){r00.uraian=h;kirim({uraian:h},'[data-sv3]','Menyimpan uraian…')}else{const a=Array.from({length:mx},(_,i)=>h[i]||'');r00.alat=a;kirim({alat:a},'[data-sv3]','Menyimpan peralatan…')}});
- const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} dokumen PDF`:'Pilih dokumen dulu';b.disabled=!n||!!(S.gStat&&!S.gStat.terhubung)}if(t)t.textContent=n+' dipilih'};
+ const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} dokumen PDF`:'Pilih dokumen dulu';b.disabled=!n}if(t)t.textContent=n+' dipilih'};
  const sbuForm=()=>{const dd=$('#sbuDd');if(!dd)return;const r0=st.DC[nm2(p.n)]||{},cur0=kos(r0.sbu)?'':String(r0.sbu);
   const op=[...new Set(Object.values(st.DC||{}).map(x=>x&&x.sbu).filter(x=>x&&!kos(x)).map(String))].sort();
   dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button><button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button><button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
@@ -1163,17 +1162,13 @@ function pasangLpse(k){
  $('#lAll').onclick=()=>{v.querySelectorAll('[data-dk]').forEach(i=>i.checked=true);hitDk()};
  $('#lNone').onclick=()=>{v.querySelectorAll('[data-dk]').forEach(i=>i.checked=false);hitDk()};
  const ek=async paksa=>{const s=[...v.querySelectorAll('[data-dk]:checked')].map(x=>+x.dataset.dk);if(!s.length){toast('Pilih minimal satu dokumen',1);return}
-  const b=$('#gEks'),t=$('#gSt'),hs=$('#gHasil');b.disabled=true;S.eks=true;clearTimeout(S.lpT);t.textContent='Membuat '+s.length+' dokumen… (bisa 1–2 menit)';hs.innerHTML='';
-  try{if(!await lpSinkron(m,p.n))throw new Error('isian terakhir belum sampai ke file DPP, coba lagi sebentar');
-   const r=await gapi(m,'murniEkspor',[p.n,s,!!paksa]);
-   if(r.kurang&&r.kurang.length){b.disabled=false;t.textContent='';hs.innerHTML=`<div class="note">Data belum lengkap: <b>${r.kurang.map(esc).join(', ')}</b>. Dokumen bisa berisi "-".</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
-   if(r.pesan){b.disabled=false;t.textContent='';hs.innerHTML=`<p class="msg bad">${esc(r.pesan)}</p>`;return}
-   const jadi=(r.file||[]).map(x=>x.dokumen),gagal=r.gagal&&r.gagal.length?`<p class="msg bad">Gagal dibuat: ${esc(r.gagal.join('; '))}</p>`:'';
-   if(r.berhasil){PDFC.clear();const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}syncMon(k,j,st2.DC[nm2(p.n)]||{},pp,jadi);
-    await unduhHasil(m,p.n,jadi,t,hs,gagal)}else hs.innerHTML=gagal||'<p class="msg bad">Tidak ada dokumen yang dibuat.</p>';
-   b.disabled=false;t.textContent=''}
-  catch(e){b.disabled=false;t.textContent='';if(e.message==='belum_terhubung'){toast('Google belum terhubung',1);S.eks=false;render()}else hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}
-  finally{S.eks=false}};
+  const b=$('#gEks'),t=$('#gSt'),hs=$('#gHasil'),D_=dpp(m).D||{},dok=s.map(x=>(D_.dokumen||[])[x]).filter(Boolean);b.disabled=true;hs.innerHTML='';
+  try{if(S.lpK)await S.lpK.catch(()=>{});await new Promise(z=>setTimeout(z,30));const r0=dpp(m).DC[nm2(p.n)];if(!r0)throw new Error('Isian paket belum dimuat');const kr=await kurangCetak(m,r0,dok);
+   if(kr.length&&!paksa){b.disabled=false;hs.innerHTML=`<div class="lwarn" style="margin:12px 0">${kr.map(x=>`<div>${esc(x)}</div>`).join('')}</div><button type="button" id="gPaksa">Tetap ekspor</button>`;$('#gPaksa').onclick=()=>ek(true);return}
+   S.eks=true;await unduhHasil(m,p.n,dok,t,hs,async()=>{const a=await lpRpc('lpse_ekspor_catat',{p_mode:m,p_nama:p.n,p_dok:dok}).catch(()=>null);if(a&&a.ekspor){const z=S.lpV[lpKey(m,p.n)];if(z)z.ekspor=a.ekspor}
+    const st2=dpp(m),pp=cariPk(st2.D,k);if(pp){pp.ada=true;dppSimpan(m,st2)}await syncMon(k,j,st2.DC[nm2(p.n)]||r0,pp||p,dok);tampilBerkas(m,p.n)})}
+  catch(e){hs.innerHTML=`<p class="msg bad">Gagal: ${esc(e.message)}</p>`}
+  finally{b.disabled=false;t.textContent='';S.eks=false}};
  $('#gEks').onclick=()=>ek(false);
 }
 
@@ -1193,46 +1188,55 @@ function buatZip(L){const T=new TextEncoder(),P=[],C=[],d=new Date(),jam=d.getHo
   e.setUint32(42,o,true);P.push(h.buffer,n,b);C.push(e.buffer,n);o+=30+n.length+b.length;cs+=46+n.length});
  const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,L.length,true);z.setUint16(10,L.length,true);z.setUint32(12,cs,true);z.setUint32(16,o,true);
  return new Blob([...P,...C,z.buffer],{type:'application/zip'})}
-async function unduhHasil(m,n,dok,t,hs,gagal){
- const ulang=(ps)=>{hs.innerHTML=`${gagal}<p class="msg bad">Dokumen sudah dibuat, tetapi belum terunduh: ${esc(ps)}</p><button type="button" class="pri" data-ul>Unduh lagi</button>`;hs.querySelector('[data-ul]').onclick=()=>unduhHasil(m,n,dok,t,hs,gagal).finally(()=>t.textContent='')};
- try{t.textContent='Mengunduh '+dok.length+' dokumen…';hs.innerHTML='';await tampilBerkas(m,n,true);
-  const x=BK[m+'|'+n]||{};if(x.err)throw new Error(x.err);
-  const L=dok.map(d=>(x.list||[]).find(f=>norm(f.dok)===norm(d)));if(!L.length||L.some(f=>!f))throw new Error('berkas belum terbaca, coba lagi sebentar');
-  const F=[];for(const f of L)F.push([nmFile(f.nama),(await ambilPdf(m,n,f.id)).slice(0)]);
-  const satu=F.length===1,nama=satu?F[0][0]:nmFile('DPP '+n).slice(0,120)+'.zip',blob=satu?new Blob([F[0][1]],{type:'application/pdf'}):buatZip(F);
-  if(diHP()){const fs=F.map(([a,b])=>new File([b],a,{type:'application/pdf'})),bisa=navigator.canShare&&navigator.canShare({files:fs});
-   hs.innerHTML=`${gagal}<p class="msg ok">${F.length} PDF siap.</p><button type="button" class="pri" data-ul>Simpan ke HP</button>`;
-   hs.querySelector('[data-ul]').onclick=()=>bisa?navigator.share({files:fs}).catch(()=>{}):simpanFile(blob,nama);return}
-  simpanFile(blob,nama);
-  hs.innerHTML=`${gagal}<p class="msg ok">✓ ${F.length} PDF masuk ke folder Unduhan laptop ini${satu?'':' dalam satu file ZIP'}.</p><button type="button" class="lnk3" data-ul>Unduh lagi</button>`;
+async function unduhHasil(m,n,dok,t,hs,catat){
+ const F=[];for(let i=0;i<dok.length;i++){t.textContent=`Membuat ${i+1} dari ${dok.length}…`;await new Promise(z=>setTimeout(z,20));F.push([nmDok(dok[i],n),(await ambilPdf(m,n,dok[i])).slice(0)])}
+ const satu=F.length===1,nama=satu?F[0][0]:nmFile('DPP '+n).slice(0,120)+'.zip',blob=satu?new Blob([F[0][1]],{type:'application/pdf'}):buatZip(F);
+ if(diHP()){const fs=F.map(([a,b])=>new File([b],a,{type:'application/pdf'})),bisa=navigator.canShare&&navigator.canShare({files:fs});
+  hs.innerHTML=`<p class="msg ok">${F.length} PDF siap.</p><button type="button" class="pri" data-ul>Simpan ke HP</button>`;
+  hs.querySelector('[data-ul]').onclick=()=>bisa?navigator.share({files:fs}).catch(()=>{}):simpanFile(blob,nama)}
+ else{simpanFile(blob,nama);
+  hs.innerHTML=`<p class="msg ok">✓ ${F.length} PDF masuk ke folder Unduhan laptop ini${satu?'':' dalam satu file ZIP'}.</p><button type="button" class="lnk3" data-ul>Unduh lagi</button>`;
   hs.querySelector('[data-ul]').onclick=()=>simpanFile(blob,nama)}
- catch(e){ulang(e.message)}}
-async function tampilBerkas(m,n,paksa,buka){
- const key=m+'|'+n,box=()=>$('#gBerkas');const c=BK[key];
- const gambar=()=>{const b=box();if(!b)return;const x=BK[key];if(!x)return;
-  if(x.err&&S.gStat&&!S.gStat.terhubung){b.innerHTML='';return}
-  if(x.err){b.innerHTML=`<p class="note">Daftar hasil ekspor tidak bisa dimuat: ${esc(x.err)} <button type="button" class="lnk3" id="bkUlang">Coba lagi</button></p>`;$('#bkUlang').onclick=()=>tampilBerkas(m,n,true);return}
-  if(!x.list){b.innerHTML='<p class="note">Memeriksa hasil ekspor di Drive…</p>';return}
-  const nmD=[...document.querySelectorAll('.ldr')].map(e=>norm(e.querySelector('b').textContent)),sisa=[];
-  document.querySelectorAll('[data-dks]').forEach(e=>e.textContent='Belum diekspor');
-  x.list.forEach((f,i)=>{const a=nmD.indexOf(norm(f.dok));if(a<0){sisa.push([f,i]);return}
-   document.querySelector(`[data-dks="${a}"]`).textContent='Diekspor '+wktB(f.at);const l=document.querySelector(`[data-dkl="${a}"]`);l.hidden=false;l.onclick=()=>lihatPdf(m,n,x.list,i)});
-  b.innerHTML=(sisa.length?`<h3 class="rh3">Berkas lain (${sisa.length})</h3><div class="bkl">${sisa.map(([f,i])=>`<button type="button" class="bk1" data-bk="${i}"><span class="bki">PDF</span><span class="bkn"><b>${esc(f.dok)}</b><small>${wktB(f.at)}${f.size?' · '+ukr(f.size):''}</small></span><span class="bkp">Lihat</span></button>`).join('')}</div>`:'');
-  b.querySelectorAll('[data-bk]').forEach(e=>e.onclick=()=>lihatPdf(m,n,x.list,+e.dataset.bk))};
- if(c&&!paksa&&(c.list||c.p)&&Date.now()-c.t<120000){gambar();if(c.p)c.p.then(gambar);return}
- BK[key]={t:Date.now(),list:c&&c.list};gambar();
- const pr=gapi(m,'berkasDaftar',[n]).then(l=>{BK[key]={t:Date.now(),list:l||[]}},e=>{BK[key]={t:0,err:e.message==='belum_terhubung'?'Google belum terhubung':e.message}});
- BK[key].p=pr;await pr;gambar();
- if(buka&&buka.length){const L=BK[key].list||[],i=L.findIndex(f=>buka.some(d=>norm(d)===norm(f.dok)));if(i>=0)lihatPdf(m,n,L,i)}}
+ if(!ro())await catat()}
+/* ---------- Mesin cetak: dokumen dibuat di perangkat ini, tanpa Google ---------- */
+const nmDok=(d,n)=>nmFile(d+' '+n)+'.pdf';
+const CT={};let ctKunci=null,ctPdf=null;
+const VCT='85b88fb4';
+function muatSkrip(u){return new Promise((r,j)=>{const x=document.createElement('script');x.src=u;x.onload=r;x.onerror=()=>j(new Error('Pembuat PDF gagal dimuat. Periksa koneksi.'));document.head.appendChild(x)})}
+function muatJsPdf(){if(window.jspdf)return Promise.resolve();return ctPdf||(ctPdf=muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(e=>{ctPdf=null;throw e}))}
+function muatTemplat(m){return CT[m]||(CT[m]=(async()=>{
+ const [kj,b]=await Promise.all([ctKunci||(ctKunci=lpRpc('lpse_cetak_kunci',{}).then(a=>a.kunci).catch(e=>{ctKunci=null;throw e})),fetch('cetak-'+m+'.bin?v='+VCT).then(r=>{if(!r.ok)throw new Error('Template dokumen gagal dimuat');return r.arrayBuffer()},()=>{throw new Error('Tidak ada koneksi internet')})]);
+ const kk=await crypto.subtle.importKey('raw',Uint8Array.from(atob(kj),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(m)},kk,b.slice(12));
+ return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())})().catch(e=>{delete CT[m];throw e}))}
+const RMJB={fisik:'fsk',perencanaan:'prc',pengawasan:'pws'};
+async function tabelRumus(m){const j=RMJB[m];S.rmT=S.rmT||{};if(!S.rmT[j])S.rmT[j]=await rmTabel(RMJ[j]);if(!S.rmT[j])throw new Error('Tabel acuan rumus belum ada');return S.rmT[j]}
+async function hitungCetak(m,r){const T=await tabelRumus(m);const x={...r,hps:num(r.hps),pagu:num(r.pagu)};if(m==='fisik'&&!r.pemeliharaan)x.pemeliharaan=pemOf(r)||'';const ks=rupSpj(r.nama,RMJB[m]);if(ks)x.rup=ks;
+ return{r:x,h:DppRumus[m]({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat,pagu:x.pagu,masa:r.masa},T).nilai}}
+/* hal yang perlu diketahui sebelum mencetak */
+async function kurangCetak(m,r,dok){const {r:x,h}=await hitungCetak(m,r),a=[],ko=v=>!String(v??'').trim()||kos(v);
+ const L=[['tanggal MDP',r.tanggal],['HPS',x.hps||''],['masa pelaksanaan',r.masa],['kode RUP',x.rup],['MAK',r.mak],['lokasi',r.lokasi],['SBU',r.sbu],['nomor MDP',r.mdp]];
+ if(m==='fisik')L.push(['uraian pekerjaan',(r.uraian||[]).join('')],['peralatan',(r.alat||[]).join('')]);
+ const k=L.filter(q=>ko(q[1])).map(q=>q[0]);if(k.length)a.push('Belum diisi: '+k.join(', ')+'.');
+ if(x.pagu&&x.hps>x.pagu)a.push('HPS Rp'+rib(x.hps)+' melebihi pagu Rp'+rib(x.pagu)+'.');
+ if(m==='pengawasan'&&dok.some(d=>/^hps$/i.test(d))&&x.hps){const t=LpseCetak.susun(m,'HPS',x,h,{},DppRumus).I46;if(t!==x.hps)a.push(typeof t==='number'?`Jumlah rincian di dokumen HPS Rp${rib(t)} tidak sama dengan HPS paket Rp${rib(x.hps)}${x.pagu&&t>x.pagu?' dan melebihi pagu':''}.`:'Rincian HPS paket ini belum ada di tabel tarif.')}
+ return a}
+const rib=n=>Number(n).toLocaleString('id-ID');
+async function buatPdf(m,n,dok){const [Q]=await Promise.all([muatTemplat(m),muatJsPdf()]);const r0=dpp(m).DC[nm2(n)];if(!r0)throw new Error('Isian paket belum dimuat');
+ const {r,h}=await hitungCetak(m,r0),lb=LpseCetak.namaLembar(m,dok,r.pagu),T=Q.T[lb];if(!T)throw new Error('Template '+dok+' belum ada');
+ const vt={};T.X.forEach(c=>{if(c[3]&&c[3].f&&typeof c[3].v==='string')vt[c[3].f]=c[3].v});
+ const isi=LpseCetak.susun(m,lb,r,h,{pejabat:(S.lpV[lpKey(m,n)]||{}).pejabat||Q.pejabat,pengalaman:Q.pengalaman,tahun:2026,v:(a,x)=>(vt[a]||'').replace('{N}',x)},DppRumus);
+ const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true});LpseCetak.pasangFont(doc,Q.F);doc.setProperties({title:dok+' '+n});
+ new LpseCetak.Mesin(doc).lembar(T,isi,{mt:.79,mb:.99,ml:1.19,mr:.79,pertama:true,nomor:/^MDP/.test(lb),satu:/^(URAIAN SINGKAT|NOTA DINAS|HPS|BOQ)$/.test(lb)});return doc.output('arraybuffer')}
+const PDFC=new Map();
+async function ambilPdf(m,n,dok){const r=dpp(m).DC[nm2(n)],kk=[m,n,dok,(S.lpV[lpKey(m,n)]||{}).pejabat,JSON.stringify(r)].join('|');
+ if(PDFC.has(kk))return PDFC.get(kk);const b=await buatPdf(m,n,dok);if(PDFC.size>8)PDFC.delete(PDFC.keys().next().value);PDFC.set(kk,b);return b}
+/* keterangan "Diekspor" dan tombol Lihat di tiap dokumen */
+function tampilBerkas(m,n){const E=(S.lpV[lpKey(m,n)]||{}).ekspor||{},L=((dpp(m).D||{}).dokumen||[]).map(d=>({id:d,dok:d,nama:nmDok(d,n)}));
+ L.forEach((f,i)=>{const a=document.querySelector(`[data-dks="${i}"]`),l=document.querySelector(`[data-dkl="${i}"]`);if(!a||!l)return;const e=E[f.dok];a.textContent=e?'Diekspor '+wktB(e.at)+(e.oleh?' · '+String(e.oleh).split(/[ ,]/)[0]:''):'Belum diekspor';l.hidden=false;l.onclick=()=>lihatPdf(m,n,L,i)})}
 let pdfjsP=null;function muatPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
  const V='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
  pdfjsP=new Promise((r,j)=>{const s=document.createElement('script');s.src=V+'pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js';r(window.pdfjsLib)};s.onerror=()=>{pdfjsP=null;j(new Error('Penampil PDF gagal dimuat — periksa koneksi.'))};document.head.appendChild(s)});return pdfjsP}
-const PDFC=new Map();
-async function ambilPdf(m,n,id){
- if(PDFC.has(id))return PDFC.get(id);
- const r=await fetch(SB+'/functions/v1/dpp',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({token:S.tok,mode:m,fn:'berkasUnduh',args:[n,id]})}).catch(()=>{throw new Error('Tidak ada koneksi internet')});
- if(!r.ok||!/pdf/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(j.error==='sesi_habis')keluar(true);throw new Error(j.error||('Gagal ('+r.status+')'))}
- const b=await r.arrayBuffer();if(PDFC.size>6)PDFC.delete(PDFC.keys().next().value);PDFC.set(id,b);return b}
 function lihatPdf(m,n,L,i0){
  let o=$('#pdo');if(!o){o=document.createElement('div');o.id='pdo';document.body.appendChild(o)}
  const V={i:i0,z:1,doc:null,tok:0,buf:null};
@@ -1259,7 +1263,7 @@ function lihatPdf(m,n,L,i0){
  async function buka(i){V.i=i;V.tok++;const tk=V.tok,f=L[i];$('#pdJ').textContent=f.dok;
   o.querySelectorAll('[data-pi]').forEach(b=>b.classList.toggle('on',+b.dataset.pi===i));const ab=o.querySelector(`[data-pi="${i}"]`);ab&&ab.scrollIntoView({block:'nearest',inline:'center'});
   if(V.doc){V.doc.destroy();V.doc=null}V.z=1;inn.style.width=lebar()+'px';$('#pdZ').textContent='100%';sc.scrollTop=0;sc.scrollLeft=0;
-  inn.innerHTML='<p class="pdm">Memuat dokumen…</p>';
+  inn.innerHTML='<p class="pdm">Membuat dokumen…</p>';
   try{const [lib,buf]=await Promise.all([muatPdfjs(),ambilPdf(m,n,f.id)]);if(tk!==V.tok)return;V.buf=buf;
    const d=await lib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;if(tk!==V.tok){d.destroy();return}V.doc=d;
    let h='';for(let p=1;p<=d.numPages;p++){const pg=await d.getPage(p),v=pg.getViewport({scale:1});h+=`<div class="pdp" style="aspect-ratio:${v.width}/${v.height}"><canvas data-p="${p}"></canvas></div><div class="pdn">Halaman ${p} dari ${d.numPages}</div>`}
