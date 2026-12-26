@@ -52,7 +52,9 @@ function hitung(baris,t){
   if(p.prc&&!p.sbuPrc)p.cek.push('Nilai perencanaan tidak ada di daftar SBU SIPD');if(p.pws&&!p.sbuPws)p.cek.push('Nilai pengawasan tidak ada di daftar SBU SIPD');
   if(p.fisik<=0)p.cek.push('Pagu habis sebelum fisik');p.sudahInput=!!(p.asli.sudah||{})[t];p.nilaiSipd=(p.asli.nilai||{})[t];p.metode=p.fisik>4e8?'Tender':'PL'}
  const nm={};for(const p of P){const k=kc(p.nama).replace(/\s+/g,' ').trim();if(nm[k]){p.cek.push('Nama paket ganda');nm[k].cek.includes('Nama paket ganda')||nm[k].cek.push('Nama paket ganda')}else nm[k]=p}
- return {t,P,PM,A,set,luar,ap,apJ,simbgJ,desaPerdin,hn,jml,jl,total:jml+jl,paguSub,selisih:paguSub?paguSub-jml-jl:null}}
+ /* AP yang tidak memotong fisik paket (tanpa kaitan atau Pengelompokan Belanja) ikut menambah total sub kegiatan */
+ const sisaAP=apJ-P.reduce((a,p)=>a+p.ap,0),apLepas=sisaAP<1?0:Math.round(sisaAP),total=jml+jl+apLepas;
+ return {t,P,PM,A,set,luar,ap,apJ,apLepas,simbgJ,desaPerdin,hn,jml,jl,total,paguSub,selisih:paguSub?paguSub-total:null}}
 /* beda satu tahap terhadap tahap sebelumnya */
 function beda(baris,t){const i=TAHAP.findIndex(x=>x[0]===t);if(i<1)return[];const a=hitung(baris,TAHAP[i-1][0]).P,b=hitung(baris,t).P,O=[];
  for(const p of b){const q=a.find(x=>x.id===p.id);if(!q)O.push({p,j:'Paket baru',s:p.pagu});else{const L=[];if(q.nama.trim()!==p.nama.trim())L.push('ganti nama');if(p.pagu>q.pagu)L.push('pagu naik');if(p.pagu<q.pagu)L.push('pagu turun');if(L.length)O.push({p,q,j:L.join(', ').replace(/^./,c=>c.toUpperCase()),s:p.pagu-q.pagu})}}
