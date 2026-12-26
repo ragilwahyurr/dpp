@@ -282,8 +282,11 @@ function ikatUbah(p){
  $$('.asbbox').forEach(b=>{const j=b.dataset.j,sl=$('select',b),tk=$('input',b),L=j==='asb'?H.A.asbs:H.A.sbus,sim=()=>{const h=angka(tk.value),a=h?null:L.find(x=>x.kode===sl.value);if(!h&&!a)return toast(`Pilih ${j==='asb'?'ASB':'SBU'} atau ketik harga dulu`);sibuk(async()=>{await cepat(p,j==='asb'?{asb:h||+a.harga,asbKode:a?a.kode:null}:{['j'+j]:h||+a.harga},(j==='asb'?'ASB':'SBU')+' disimpan · volume fisik disesuaikan')})};
   $('.sm',b).onclick=sim;tk.onkeydown=e=>{if(e.key==='Enter')sim()};$('.rs',b).onclick=()=>sibuk(()=>cepat(p,j==='asb'?{asb:null,asbKode:null}:{['j'+j]:null},(j==='asb'?'ASB':'SBU')+' kembali otomatis'))})}
 /* ---------- panel samping: jendela sempit di sebelah web SIPD, khusus menyalin dan menandai selesai ---------- */
+/* keluar dari layar penuh (tombol hijau di Mac, atau tombol pulihkan di Windows) berarti ingin panel; kembali ke layar penuh, tampilannya penuh lagi */
+const mentok=()=>outerWidth>=screen.width-2&&outerHeight>=screen.availHeight-40;let dikecil=false,tadiM=mentok();try{dikecil=!tadiM&&sessionStorage.getItem('sipd_kecil')==='1'}catch(e){}
+addEventListener('resize',()=>{if(!matchMedia('(pointer:fine)').matches)return;const m=mentok();if(m===tadiM)return;tadiM=m;dikecil=!m;try{sessionStorage.setItem('sipd_kecil',dikecil?'1':'0')}catch(e){}});
 /* panel muncul bila jendelanya sempit, atau jelas dikecilkan dari lebar layar; HP memakai tampilannya sendiri */
-const iniHP=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600,panelOn=()=>S.tab==='paket'&&!iniHP()&&(innerWidth<1100||innerWidth<1300&&outerWidth>0&&outerWidth<screen.availWidth*.78);
+const iniHP=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600,panelOn=()=>S.tab==='paket'&&!iniHP()&&(dikecil||innerWidth<1100||innerWidth<1300&&outerWidth>0&&outerWidth<screen.availWidth*.78);
 const ikatOk=(p,semua)=>{const o=$('#bOk');if(o)o.onclick=()=>tandai(p,()=>{S.pj='fisik';if(!S.tampil){const n=semua.slice(semua.indexOf(p)+1).find(x=>!x.sudahInput);ganti(n?n.id:null)}},()=>S.buka=p.id,S.tampil?'Paket disimpan':'Paket disimpan · disembunyikan dari daftar','Paket dimunculkan lagi di daftar')};
 /* tanda sudah disalin, dipakai bersama tampilan penuh dan panel; gugur sendiri bila nilainya berubah */
 let TD={},akhirS='';const bacaTD=()=>{try{TD=JSON.parse(ls.g('sipd_salin'))||{}}catch(e){TD={}}};bacaTD();
