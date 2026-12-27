@@ -385,7 +385,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 #dkw{position:fixed;inset:0;z-index:2147483100;background:transparent}#dkw iframe{width:100%;height:100%;border:0;background:transparent;color-scheme:light}html.dkon{overflow:hidden}
 .adf>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:10px;border:1px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;list-style:none;background:#fff}.adf>summary::-webkit-details-marker{display:none}.adf[open]>summary{display:none}
 .dklk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}.dklk>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dklk small{color:var(--mute);font-size:12.5px}.dklk .r{margin-left:auto;font-size:17px;color:var(--navy)}.dklk .dkbr{margin-top:8px}
-.dkm{white-space:nowrap}.dkadd>.card{background:#f4f7fc;border:0;box-shadow:none;border-radius:12px;padding:12px 14px;margin:6px 0 10px}.dkadd>.card h2{font-size:15px}.dkadd>.card h2::before{display:none}
+.dkm{white-space:nowrap}.dkadd>.card{background:#f4f7fc;border:0;box-shadow:none;border-radius:12px;padding:12px 14px;margin:6px 0 10px}.dkadd>.card{background:#fff;border:1px solid #d3dbec;margin:0 0 14px}.dkadd>.card h2{font-size:15px}.dkadd>.card h2::before{display:none}
 .dkw{color:#b42318!important;font-weight:600}.dkwb{background:#fdecea;color:#7a1c12;margin-top:10px}.dkwb .lnk3{margin-left:4px}
 #dkK{border:0;border-radius:18px;padding:20px;width:min(520px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#0f1e3d);box-shadow:0 20px 60px #0f1e3d55}
 #dkK::backdrop{background:#0f1e3d99}#dkK h2{margin:0;font-size:19px;line-height:1.25}#dkK p{margin:2px 0 0;color:var(--mute);font-size:14px}
@@ -518,7 +518,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798375354';</script>
+<script>window.MON_BUILD='1798376568';</script>
 
 <script>
 {
@@ -1533,12 +1533,12 @@ function dokProg(k){
  <section class="dqk"><h2>Dokumen ${DQT[th].toLowerCase()}<span>${th===1&&X.last?'Minggu ke-'+X.last.minggu:sel(P)+' dari '+P.length+' selesai'}</span></h2>${P.map(o=>dqBaris(k,X,o,++no,key)).join('')}</section>
  ${adL?adHtml(k):''}${S.dql===k.id&&telat?`<section class="dqk"><h2>Dokumen keterlambatan</h2>${late.map((o,i)=>dqBaris(k,X,o,i+1,key)).join('')}</section>`:''}
  ${adB||telat?`<div class="dqp">${adB?`<div><span><b>Adendum kontrak</b>Bila pekerjaan, nilai, atau waktu berubah</span><button type="button" data-adb="0">Buat</button></div>`:''}${telat?`<div class="${Lt?'m':''}"><span><b>Keterlambatan</b>${Lt?'Deviasi −'+f2(Math.abs(X.dev))+'%, buat surat teguran':'Teguran, SCM, dan SP bila deviasi −5% atau lebih'}</span><button type="button" data-dql>${S.dql===k.id?'Tutup':'Buka'}</button></div>`:''}</div>`:''}
- ${luar||S.dqu===k.id?`<div class="dkadd">${addHtml(k)}</div>`:!RO&&X.sp.noSPK&&!X.ph?'<button type="button" class="dkl" data-dqu>Catat adendum yang dibuat di luar aplikasi</button>':''}`}
+ ${luar||!RO&&X.sp.noSPK&&!X.ph?`<div class="dqp"><div><span><b>Adendum di luar aplikasi</b>${luar?luar+' adendum tercatat':'Belum ada yang dicatat'}</span><button type="button" data-dqu aria-expanded="${S.dqu===k.id}">${S.dqu===k.id?'Sembunyikan':'Tampilkan'}</button></div></div>${S.dqu===k.id?`<div class="dkadd">${addHtml(k)}</div>`:''}`:''}`}
 function pasangDq(k){const v=$('#view'),re=()=>{const y=scrollY;render();scrollTo(0,y)};
  v.querySelectorAll('[data-dqt]').forEach(b=>b.onclick=()=>{S.dqt={k:k.id,n:+b.dataset.dqt};S.dqo=null;S.kbF=null;re()});
  v.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')==='true';S.dqo={k:k.id,key:on?'':b.dataset.dq};S.kbF=null;re();const n=v.querySelector(`[data-dq="${b.dataset.dq}"]`);if(n)n.focus({preventScroll:true})});
  const l=v.querySelector('[data-dql]');if(l)l.onclick=()=>{S.dql=S.dql===k.id?'':k.id;S.dqo=null;re()};
- const u=v.querySelector('[data-dqu]');if(u)u.onclick=()=>{S.dqu=k.id;S.adOpen=true;re()}}
+ const u=v.querySelector('[data-dqu]');if(u)u.onclick=()=>{const on=S.dqu===k.id;S.dqu=on?'':k.id;S.adOpen=!on&&!((D(k.id).prg||{}).addendum||[]).length;re();const n=v.querySelector('[data-dqu]');if(n)n.focus({preventScroll:true})}}
 
 /* isian yang bisa dijawab aplikasi: pre = data dari Kontrak & SPJ, Progress, dan dokumen sebelumnya; tpl = kalimat baku yang boleh diubah */
 const RUANG='Ruang Rapat Bidang Cipta Karya',hkj=(d,m)=>{if(!d)return null;let r=new Date(d);while(r.getDay()%6===0)r=DK.add(r,m||1);return r},noTg=(n,t)=>n&&t?'Nomor '+n+' tanggal '+tglP(t):'';
@@ -1779,13 +1779,12 @@ const adJL=a=>(Array.isArray(a.jenis)?a.jenis:[a.jenis]).filter(Boolean).map(x=>
 function admOto(k){const d=D(k.id),p=d.prg||{},pc=(d.pcm||{}).pcm||{},sp=(typeof spjOf==='function'?spjOf(k,'fsk'):{})||{};
  const kb=sp.kb||{};return {spmk:!!(p.tgl_spmk||sp.noSPMK),lokasi:(kb.spl||{}).st==='kirim',pcm:!!(pc.no||pc.tgl)||(kb.pcm||{}).st==='kirim',mc0:(kb.mc0||{}).st==='kirim',pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length||(sp.ad||[]).some(a=>a.st==='ttd')}}
 function addHtml(k){const A=(D(k.id).prg||{}).addendum||[],f=S.adD||(S.adD={no:'',tgl:today(),jenis:'waktu',nilai:'',selesai:'',uraian:''});
- return `<div class="card" id="adCard"><h2>Adendum di luar aplikasi<span class="r muted">${A.length}</span></h2>
+ return `<div class="card" id="adCard">
  ${A.length?A.map((x,j)=>`<div class="tmi"><div class="tmi1"><b style="color:var(--navy)">${esc(x.no||'Addendum '+(j+1))}</b><small class="muted">${esc(tgl(x.tgl))}${x.oleh?' · '+esc(x.oleh):''}</small></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${adJL(x).map(l=>`<span class="tmc">${esc(l)}</span>`).join('')}</div>
   ${x.uraian?`<p>${esc(x.uraian)}</p>`:''}${+x.nilai?`<p class="muted" style="margin:4px 0 0">Nilai kontrak menjadi <b>${rp(+x.nilai)}</b></p>`:''}${x.selesai?`<p class="muted" style="margin:4px 0 0">Tanggal akhir pelaksanaan menjadi <b>${esc(tgl(x.selesai))}</b></p>`:''}
-  ${ro()?'':`<div class="tma"><button type="button" class="lnk3 del" data-adx="${j}">Hapus</button></div>`}</div>`).join(''):'<p class="muted">Belum ada yang dicatat.</p>'}
- ${ro()?'':`<details class="adf" ${S.adOpen?'open':''}><summary>+ Catat adendum di luar aplikasi</summary><div style="border-top:1px solid #e3e9f5;margin-top:12px;padding-top:12px"><b style="color:var(--navy);font-size:14px">Catat addendum / CCO baru</b>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><label class="f"><span>Nomor addendum / CCO</span><input class="in" data-af="no" value="${esc(f.no)}" placeholder="mis. 01/ADD/CK/2026"></label><label class="f"><span>Tanggal</span><input class="in" type="date" data-af="tgl" value="${esc(f.tgl)}"></label></div>
+  ${ro()?'':`<div class="tma"><button type="button" class="lnk3 del" data-adx="${j}">Hapus</button></div>`}</div>`).join(''):''}
+ ${ro()?'':`<details class="adf" ${S.adOpen?'open':''}><summary>+ Catat adendum</summary><div${A.length?' style="margin-top:12px"':''}><div class="grid" style="grid-template-columns:1fr 1fr"><label class="f"><span>Nomor addendum / CCO</span><input class="in" data-af="no" value="${esc(f.no)}" placeholder="01/ADD/2026"></label><label class="f"><span>Tanggal</span><input class="in" type="date" data-af="tgl" value="${esc(f.tgl)}"></label></div>
   <div class="f" style="margin-top:10px"><span>Jenis perubahan</span><div class="tmk">${AD_J.map(([v,l])=>`<button type="button" data-aj="${v}" aria-pressed="${f.jenis===v}">${l}</button>`).join('')}</div></div>
   ${f.jenis==='nilai'?`<label class="f" style="margin-top:10px"><span>Nilai kontrak baru (Rp)</span><input class="in" inputmode="numeric" data-af="nilai" value="${esc(f.nilai)}" placeholder="mis. 185000000"></label>`:''}
   ${f.jenis==='waktu'?`<label class="f" style="margin-top:10px"><span>Tanggal akhir pelaksanaan (setelah addendum)</span><input class="in" type="date" data-af="selesai" value="${esc(f.selesai)}"></label>`:''}
