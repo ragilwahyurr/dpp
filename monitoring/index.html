@@ -267,7 +267,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798362305';</script>
+<script>window.MON_BUILD='1798367312';</script>
 
 <script>
 {
@@ -505,13 +505,15 @@ const SC_ADM=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat
 const SC_ST={aman:['Aman','#0b7a43','#e3f6ea'],warn:['Peringatan','#c76a00','#fff3d6'],scm:['Kritis / SCM','#b3261e','#fde8e7'],nol:['Belum ada progress','#55658a','#eef2f9'],pho:['Selesai (PHO)','#0b7a43','#e3f6ea']};
 function scSpj(k){return (S.spjR||{})[norm(k.nama)]||null}
 function scAdm(k,x){const d=D(k.id),p=d.prg||{},a=p.adm||{},sj=scSpj(k)||{},pc=(d.pcm||{}).pcm||{};
- const kb=sj.kb||{},auto={spmk:!!(p.tgl_spmk||sj.noSPMK),lokasi:(kb.spl||{}).st==='kirim',pcm:!!(pc.no||pc.tgl)||(kb.pcm||{}).st==='kirim',mc0:(kb.mc0||{}).st==='kirim',pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length};
+ const kb=sj.kb||{},auto={spmk:!!(p.tgl_spmk||sj.noSPMK),lokasi:(kb.spl||{}).st==='kirim',pcm:!!(pc.no||pc.tgl)||(kb.pcm||{}).st==='kirim',mc0:(kb.mc0||{}).st==='kirim',pho:!!(p.pho||{}).ok,add:!!scAdd(k).length};
  return SC_ADM.map(([id,l])=>({id,l,ok:a[id]!=null?!!a[id]:!!auto[id],auto:a[id]==null&&!!auto[id]}))}
+/* adendum yang sudah ditandatangani di Kontrak & SPJ + catatan lama */
+const scAdd=k=>{const p=D(k.id).prg||{},sj=scSpj(k)||{};return[...(p.addendum||[]),...(sj.ad||[]).filter(a=>a.st==='ttd').map(a=>({no:(a.no||{}).add||'Adendum ke-'+a.ke,tgl:a.isi.tglAd,jenis:[{cco:'item',waktu:'waktu',kesempatan:'Pemberian kesempatan'}[a.isi.jenis]],uraian:a.isi.justek,nilai:a.hit.baru!==a.hit.kini?String(a.hit.baru):'',selesai:a.hit.selesai!==a.hit.selesai0?a.hit.selesai:''}))]};
 function scInfo(k){
  const d=D(k.id),p=d.prg||{},e=prog(k),l=e[e.length-1],pho=!!(p.pho||{}).ok,sj=scSpj(k),f=d.fsk||{};
  const nilai0=num(f.nilai)||(k.sub.fsk&&k.sub.fsk.nilai)||num(sj&&sj.nilai)||0;
  const ren=pho?100:l&&pct2(l.rencana)!=null?+l.rencana:null,real=pho?100:l?+l.realisasi:null,dev=ren!=null&&real!=null?real-ren:null;
- const AD=(p.addendum||[]),adN=[...AD].reverse().find(a=>num(a.nilai)),adS=[...AD].reverse().find(a=>a.selesai);
+ const AD=scAdd(k),adN=[...AD].reverse().find(a=>num(a.nilai)),adS=[...AD].reverse().find(a=>a.selesai);
  let akhir=(adS&&adS.selesai)||sj&&sj.tglSelesai||'';if(!akhir&&p.tgl_spmk&&p.durasi){const [y,m,dd]=p.tgl_spmk.split('-').map(Number),t=new Date(y,m-1,dd+ +p.durasi-1);akhir=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
  const sisa=akhir?-hari(akhir):null;
  const kl=pho?{st:'pho'}:scKlas(ren,dev,akhir,sisa),st=kl.st;
@@ -659,11 +661,11 @@ function scAuto(i,M){const RM=['I','II','III'],dv=i.dev!=null?`Deviasi ${scF(i.d
 function vScDet(id){
  const k=S.byId[id];if(!k){S.scDet=null;return vDashSC()}
  const i=scInfo(k),sj=scSpj(k)||{},p=D(id).prg||{},t=S.scTab||'kurva',w=scBoleh();
- const mulai=p.tgl_spmk||sj.tglSPMK||sj.tglSPK||'',ad=(p.addendum||[]).slice(-1)[0];
+ const mulai=p.tgl_spmk||sj.tglSPMK||sj.tglSPK||'',AL=scAdd(k),ad=AL.slice(-1)[0];
  const head=`<button type="button" class="scback" id="scBack"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.tab==='paket'?'Kembali ke Daftar Paket':'Kembali ke Dashboard'}</button>
  <section class="card scdh"><div class="scdh1"><div class="scdhL"><div class="sck1" style="justify-content:flex-start"><span class="sctag b">${(k.sub.fsk||{}).metode?'Fisik '+esc(k.sub.fsk.metode):'Fisik'}</span>${scBadge(i)}${i.kl&&i.kl.per?`<span class="sctag r">SCM periode ${i.kl.per}</span>`:''}</div>
   <h1>${esc(k.nama)}</h1>
-  <p>No. Kontrak: <b>${esc(sj.noSPK||'belum tercatat')}</b>${sj.tglSPK?` (${esc(scTgl(sj.tglSPK))})`:''}${ad?` · <b>${(p.addendum||[]).length} addendum</b>`:''}</p>
+  <p>No. Kontrak: <b>${esc(sj.noSPK||'belum tercatat')}</b>${sj.tglSPK?` (${esc(scTgl(sj.tglSPK))})`:''}${ad?` · <b>${AL.length} adendum</b>`:''}</p>
   <p>Lokasi: ${esc(i.lok||'–')} • Penyedia: ${esc(i.peny||'–')}</p>
   <p>Pelaksanaan: ${esc(scTgl(mulai))} s/d ${esc(scTgl(i.akhir))}${i.sisa!=null&&!i.pho?` · ${i.sisa<0?'lewat '+(-i.sisa)+' hari':'sisa '+i.sisa+' hari'}`:''}</p></div>
   <div class="scnk"><small>Nilai kontrak${ad&&num(ad.nilai)?' (addendum)':''}</small><b>${i.nilai?rp(i.nilai):'–'}</b><span>Realisasi ${i.real!=null?scF(i.real)+'%':'–'} / Rencana ${i.ren!=null?scF(i.ren)+'%':'–'}</span></div></div>
@@ -686,7 +688,7 @@ function vScDet(id){
    <div class="scfk2">${[['Realisasi fisik',i.real||0,'#1a56db'],['Keuangan cair (SP2D)',tm.a?tm.cair/tm.a*100:0,'#0f9d58']].map(([a,b,c])=>`<div class="scfk"><span>${a}<b>${scF(b)}%</b></span><span class="scab"><i style="width:${Math.min(100,b)}%;background:${c}"></i></span></div>`).join('')}</div>
    <p class="note">Jadwal termin dan status diambil dari aplikasi Kontrak &amp; SPJ (ubah di sana). Pembayaran dihitung cair hanya bila tanggal SP2D sudah diisi di sana. Tahap sebelumnya yang belum punya SP2D ditandai "Belum ada SP2D". Uang muka dipotong kembali dari pembayaran termin. ${tm.td?`Jaminan pemeliharaan ${scF(tm.jp)}% ditahan setiap pembayaran dan dikembalikan saat pelunasan.`:''}${tm.a&&i.real!=null&&(tm.cair+tm.lalu)/tm.a*100>i.real+0.01?' <b style="color:var(--bad)">Pembayaran melebihi realisasi fisik!</b>':''}</p></section>`
   :`<section class="card scc"><h2 class="sch">Termin Pembayaran / Keuangan</h2><p class="muted">Paket ini belum ada di aplikasi Kontrak &amp; SPJ, jadi jadwal termin belum bisa ditampilkan.</p></section>`}
- if(t==='add'){const A=p.addendum||[];
+ if(t==='add'){const A=AL;
   body=`<section class="card scc" style="margin-top:14px"><h2 class="sch">Riwayat Addendum / CCO<span class="r muted">${A.length}</span></h2>
    ${A.length?A.map((a,j)=>`<div class="scadd"><div class="sctm1"><b>${esc(a.no||'Addendum '+(j+1))}</b><b class="muted">${esc(scTgl(a.tgl))}</b></div><div class="scjn">${scAdjL(a).map(x=>`<span class="sctag b">${esc(x)}</span>`).join('')}</div>
     ${a.uraian?`<p>${esc(a.uraian)}</p>`:''}${num(a.nilai)?`<p class="muted">Nilai kontrak menjadi <b>${rp(num(a.nilai))}</b></p>`:''}${a.selesai?`<p class="muted">Tanggal akhir pelaksanaan menjadi <b>${esc(scTgl(a.selesai))}</b></p>`:''}</div>`).join(''):'<p class="muted">Belum ada addendum / CCO.</p>'}
