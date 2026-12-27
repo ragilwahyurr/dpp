@@ -38,7 +38,7 @@ async function buka(k){const A=window.SPJ,p=A.P();let[j,l,pre='']=J[k];if(k==='n
  const L=r.calon.map(([kd,n,tgl,u,t])=>({no:no(kd,n),tgl,u,t,s:mirip(C.u,u)})).filter(x=>x.s>=.72&&(!C.pre||x.u.startsWith(C.pre))).sort((a,b)=>(b.s-a.s)||(a.tgl<b.tgl?1:-1)).slice(0,4);C.L=L;
  const nrm=v=>{const m=v.match(/^(\d+)(?:\.0*(\d+))?$/);return m?no(+m[1],+(m[2]||0)):v},kini=nrm(C.kini),cocok=L.find(x=>x.no===kini);let s='';
  if(C.kini){const z=r.isi&&r.isi[0];s=cocok?(cocok.tgl===C.tgl?`<p class="w o">Nomor ${esc(C.kini)} sudah tercatat di buku nomor untuk paket ini.</p>`:`<p class="w">Nomor ${esc(C.kini)} di buku nomor bertanggal ${tg(cocok.tgl)}, berbeda dengan tanggal di sini.</p>`):z?`<p class="w e">Nomor ${esc(C.kini)} di buku nomor dipakai untuk: ${esc(z.j)} ${esc(z.u)}${z.t?' ('+esc(z.t)+')':''}${z.x?', sudah dibatalkan':''}. Periksa lagi.</p>`:`<p class="w">Nomor ${esc(C.kini)} belum ada di buku nomor.</p>`}
- const R=L.filter(x=>x.no!==kini||x.tgl!==C.tgl);
+ /* tanggal dokumen lapangan hanya diubah tim teknis */const R=L.filter(x=>(x.no!==kini||x.tgl!==C.tgl)&&(x.tgl===C.tgl||C.mode!=='fsk'||!['noSPL','noPCM','noMC0'].includes(C.k)));
  if(R.length)s+=`<p style="margin-top:12px"><strong>Sudah tercatat untuk paket ini</strong></p>${R.map(x=>`<div class="r"><b>${x.no}</b>${tg(x.tgl)}<br>${esc(x.u)}<br>${esc(x.t)}<button type="button" data-pk="${L.indexOf(x)}"${C.kini?'':' class="pri"'}>${x.tgl===C.tgl?'Pakai nomor ini':'Pakai, tanggal ikut menjadi '+tg(x.tgl,0)}</button></div>`).join('')}`;
  if(r.kode==null)s+='<p class="w">Tanggal ini hari libur, atau kode harinya belum diatur. Ganti tanggalnya untuk mengambil nomor baru.</p>';
  else if(!C.t)s+='<p class="w">Isi nama perusahaan penyedia dulu untuk mengambil nomor baru.</p>';

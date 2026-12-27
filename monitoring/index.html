@@ -263,7 +263,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798327652';</script>
+<script>window.MON_BUILD='1798332964';</script>
 
 <script>
 {
@@ -501,7 +501,7 @@ const SC_ADM=[['spmk','SPMK'],['lokasi','BA Penyerahan Lokasi'],['pcm','BA Rapat
 const SC_ST={aman:['Aman','#0b7a43','#e3f6ea'],warn:['Peringatan','#c76a00','#fff3d6'],scm:['Kritis / SCM','#b3261e','#fde8e7'],nol:['Belum ada progress','#55658a','#eef2f9'],pho:['Selesai (PHO)','#0b7a43','#e3f6ea']};
 function scSpj(k){return (S.spjR||{})[norm(k.nama)]||null}
 function scAdm(k,x){const d=D(k.id),p=d.prg||{},a=p.adm||{},sj=scSpj(k)||{},pc=(d.pcm||{}).pcm||{};
- const auto={spmk:!!(p.tgl_spmk||sj.tglSPMK),pcm:!!(pc.no||pc.tgl),pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length};
+ const kb=sj.kb||{},auto={spmk:!!(p.tgl_spmk||sj.noSPMK),lokasi:(kb.spl||{}).st==='kirim',pcm:!!(pc.no||pc.tgl)||(kb.pcm||{}).st==='kirim',mc0:(kb.mc0||{}).st==='kirim',pho:!!(p.pho||{}).ok,add:!!(p.addendum||[]).length};
  return SC_ADM.map(([id,l])=>({id,l,ok:a[id]!=null?!!a[id]:!!auto[id],auto:a[id]==null&&!!auto[id]}))}
 function scInfo(k){
  const d=D(k.id),p=d.prg||{},e=prog(k),l=e[e.length-1],pho=!!(p.pho||{}).ok,sj=scSpj(k),f=d.fsk||{};
@@ -1090,7 +1090,7 @@ async function simpan(k,j,v,info,btn){
 }
 
 /* ---------- Pengguna (pengelola) ---------- */
-const MENU=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Pengawasan'],['dash','Ringkasan gaya Monitoring'],['pcm','PCM & IPP'],['tugas','Penugasan paket (atur admin, pejabat, tim teknis)']];
+const MENU=[['ring','Ringkasan'],['lpse','LPSE'],['ver','Asistensi'],['prog','Pengawasan'],['dash','Ringkasan gaya Monitoring'],['pcm','Izin Pelaksanaan (IPP)'],['tugas','Penugasan paket (atur admin, pejabat, tim teknis)']];
 const menuTxt=m=>m==null?'Semua menu dasar':!m.length?'Tidak ada (Monitoring saja)':m.map(x=>(MENU.find(y=>y[0]===x)||[,x])[1]).join(', ');
 function vUser(){
  const pr={atasan:'Atasan (hanya lihat)',pengelola:'Pengelola',anggota:'Anggota tim'},akt=S.users.filter(u=>u.aktif).length;
