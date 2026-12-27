@@ -132,7 +132,7 @@ details.ac[open]>summary{margin-bottom:12px}
 .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:8px}.row2 .btn{min-height:38px;font-size:14px;padding:6px 12px}
 .ps{flex:1 1 220px}.ps summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:600;min-height:38px;display:flex;align-items:center}.ps textarea{min-height:90px;margin:6px 0}
 @media(min-width:981px){.apv{position:sticky;top:12px}}
-.aact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}.aact .btn{flex:1 1 130px;min-height:46px;padding:10px 18px}.aact .pp{flex:0 0 auto;gap:8px;margin-left:2px}.aact .pp select{min-width:88px;min-height:46px}#tplDlg .tdh{margin-bottom:14px}#tplDlg .aact{margin:16px 0 14px}#tplDlg:not(.hasf) .aact{margin-top:4px}@media(min-width:980px){#tplDlg.hasf .aact{margin-top:0}}#tplDlg.hasf #tplPrev{margin-top:0}.btn.navy{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pkb{padding-top:16px!important;padding-bottom:0!important}.pkb .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center}.pkb p{grid-column:1/-1;margin:0}.pkb p:empty{display:none}@media(max-width:640px){.pkb .card{grid-template-columns:minmax(0,1fr)}}.aact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}.aact .btn{flex:1 1 130px;min-height:46px;padding:10px 18px}.aact .pp{flex:0 0 auto;gap:8px;margin-left:2px}.aact .pp select{min-width:88px;min-height:46px}#tplDlg .tdh{margin-bottom:14px}#tplDlg .aact{margin:16px 0 14px}#tplDlg:not(.hasf) .aact{margin-top:4px}@media(min-width:980px){#tplDlg.hasf .aact{margin-top:0}}#tplDlg.hasf #tplPrev{margin-top:0}.btn.navy{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pp{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.pp select{width:auto;min-height:44px}
 .amsg{font-size:14px;color:var(--acc);margin:8px 0 0}.amsg:empty{display:none}
 .asum{margin:10px 0 0;background:var(--zone);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--acc);font-weight:600}
@@ -181,6 +181,7 @@ details.rkd>summary{cursor:pointer;font:600 15px Inter,system-ui,sans-serif;colo
 <div class="hmodes modes" role="tablist" aria-label="Menu"><button type="button" role="tab" data-m="ana">Analisis masalah</button><button type="button" role="tab" data-m="adm">Dokumen adendum</button><button type="button" role="tab" data-m="lib">Contoh dokumen</button></div>
 </div></header>
 
+<section class="band pkb" id="pkb" hidden><div class="wrap card"><label for="pkpil" class="tl">Paket tender</label><select id="pkpil"></select><p id="pkinf" class="mute"></p></div></section>
 <nav class="topics band" aria-label="Topik"><div class="wrap card" id="nav"></div></nav>
 
 <main class="band ana" style="padding-top:0"><div class="wrap tool">
@@ -623,7 +624,7 @@ let ISI={};try{ISI=JSON.parse(localStorage.getItem('pk-isi')||'{}')}catch(e){}
 function compute(){const m=M.find(x=>x.id===cur);let v;try{v=$('#f').children.length?readForm():vals(m)}catch(e){v=vals(m)}vis(m,v);
 let r;try{r=m.run(v)}catch(e){r={s:'warn',v:'Periksa isian',sub:String(e.message),steps:[],docs:[],basis:[]}}
 last={m,v,r};const b=lab[r.s];m.f.forEach(x=>{const fe=$('#f .fld[data-k="'+x.k+'"]');if(!fe)return;let c=fe.querySelector('.cek');const ck=r.chk&&r.chk[x.k];if(!ck){c&&c.remove();return}if(!c){c=document.createElement('p');c.className='cek';c.setAttribute('aria-live','polite');fe.appendChild(c)}c.className='cek '+ck[0];c.textContent=ck[1]});window.__lastTG=[m,v,r];setTimeout(()=>window.TGrender&&window.TGrender(m,v,r),0);
-const cth=!ISI[cur]&&m.f.some(x=>x.d!=null&&x.t!=='sel'&&x.t!=='yn'&&x.t!=='seg')?'<div class="note"><b>Ini contoh.</b> Angka di isian belum data paket Anda. Ganti dulu sebelum hasilnya dipakai.</div>':'';
+const cth=!ISI[cur]&&m.f.some(x=>x.d!=null&&x.t!=='sel'&&x.t!=='yn'&&x.t!=='seg')?`<div class="note">${window.PKNM?'<b>Sebagian masih contoh.</b> Data kontrak sudah dari paket yang dipilih. Periksa angka lainnya sebelum hasilnya dipakai.':'<b>Ini contoh.</b> Angka di isian belum data paket Anda. Ganti dulu sebelum hasilnya dipakai.'}</div>`:'';
 const eraN=era==='lama'?'<div class="note red">Kontrak ditandatangani sebelum Perlem LKPP 3/2026 berlaku: kontrak tetap berlaku sampai berakhir dan mengacu pada aturan lama (Perlem LKPP 12/2021 jo. 4/2024) serta isi SSUK/SSKK. Gunakan hasil ini sebagai pembanding, lalu cocokkan pasal kontrak Anda.</div>':'';
 $('#res').innerHTML=`<span class="badge ${b[0]}">${b[1]}</span><div class="verdict">${esc(r.v)}</div><p class="mute">${esc(r.sub||'')}</p>${cth}${eraN}
 ${r.fig&&r.fig.length?`<div class="figs">${r.fig.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>`:''}${r.viz||''}
@@ -652,6 +653,8 @@ const drawRef=q=>{q=(q||'').toLowerCase();tb.innerHTML=REF.filter(r=>!q||r.join(
 $('#cari').addEventListener('input',e=>drawRef(e.target.value));drawRef('');
 
 const route=()=>{const h=location.hash.slice(1);if(h==='rancangan'){location.replace('../sskk/');return}const md=h==='adendum'?'adm':h==='contoh'?'lib':'ana',adm=md==='adm';document.body.classList.toggle('adm',adm);document.body.classList.toggle('ts',md==='ts');document.body.classList.toggle('lib',md==='lib');document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===md)));if(adm){window.ADMshow&&window.ADMshow();return}if(md==='lib')return;cur=M.some(m=>m.id===h)?h:(M.some(m=>m.id===cur)?cur:'kritis');renderForm()};
+/* data paket yang dipilih -> isian analisis */
+window.ANAisi=o=>{Object.entries(o).forEach(([id,v])=>{const m=M.find(x=>x.id===id);if(m)st[id]={...vals(m),...Object.fromEntries(Object.entries(v).filter(([k,x])=>x!=null&&x!==''))}});save();renderForm()};
 window.addEventListener('hashchange',route);route();
 }
 </script>
@@ -1067,7 +1070,8 @@ async function dl(kind,btn){const msg=$('#amsg');if(!DOC)return;let data;try{dat
  const d=await getDL();if(!d){msg.textContent='Unduhan tidak tersedia di tampilan ini. Buka aplikasi ini di claude.ai pada browser atau aplikasi Claude di komputer.';return}
  const lab=btn.textContent;btn.disabled=true;try{await d.save({filename:fname(kind),data});msg.textContent=(kind==='pdf'?'PDF':'File Word')+' disimpan.'}catch(e){msg.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':e&&e.code==='host_unavailable'?'Aplikasi ini tidak bisa menyimpan file; buka di browser atau komputer.':'Unduhan gagal ('+(e&&e.code||'error')+').'}finally{btn.disabled=false;btn.textContent=lab}}
 $('#aty').innerHTML=TY.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
-window.ADMshow=()=>{renderForm()};window.ADMC=AS.C;window.ADMsave=save;
+window.ADMshow=()=>{renderForm()};
+window.ADMisi=(o,baru)=>{if(baru)['noAd','tglAd','adSeb'].forEach(k=>AS.C[k]='');Object.entries(o).forEach(([k,v])=>{if(v!=null&&v!=='')AS.C[k]=String(v);else if(baru)AS.C[k]=''});if($('#acf').children.length)renderForm();else save()};window.ADMC=AS.C;window.ADMsave=save;
 }
 
 
@@ -1622,5 +1626,17 @@ scan(document);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(
 const luar=t=>pop&&!pop.contains(t)&&!(t.closest&&t.closest('.dd'));document.addEventListener('click',e=>{if(luar(e.target))close()});addEventListener('resize',()=>pop&&place());addEventListener('scroll',e=>{if(luar(e.target))close()},true);
 })();
 </script>
+<script>/* paket tender berkontrak dari Kontrak & SPJ dan Rancangan Kontrak */
+(function(){const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
+ const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},t=lg('mj_tok');if(!/^[0-9a-f-]{36}$/i.test(t||'')||/[?&]embed=1/.test(location.search))return;
+ const $=q=>document.querySelector(q),n=x=>+String(x??'').replace(/\D/g,'')||0,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let L=[];
+ const hari=(a,b)=>a&&b?Math.round((Date.parse(b)-Date.parse(a))/864e5)+1:0;
+ function isi(p,baru){window.PKNM=p.paket;const k=p.rk||{},nl=n(p.nilai),pre=nl?String(Math.round(nl/1.11)):'',ms=n(p.masa)||n(k.masa)||hari(p.mulai,p.selesai)||'',jm=k.jamak;
+  window.ADMisi&&ADMisi({paket:p.paket,noKontrak:p.noKontrak,tglKontrak:p.tglKontrak,nilaiAwal:nl?nl.toLocaleString('id-ID'):'',masa:ms,mulai:p.mulai,pyPt:p.pyPt,pyNama:p.pyNama,pyJab:p.pyJab||'Direktur',pyAlamat:p.pyAlamat},baru);
+  window.ANAisi&&ANAisi({kesempatan:{nilai:pre,parsial:k.denda?(k.denda==='bagian'?'ya':'tidak'):''},cco:{awal:nl||''},uangmuka:{kual:k.kual,nilai:nl||'',jamak:jm},jaminan:{hps:n(p.hps)||n(k.hps)||'',kon:nl||''},bayar:{nilai:nl||''},serah:{nilai:nl||''},eskalasi:{jamak:jm,jenis:k.jenis?(k.jenis==='lumsum'?'ls':'hs'):'',bln:ms?Math.ceil(ms/30):''},pengawas:{kons:ms},awal:{bahp:p.tglBahp,sppbj:p.tglSppbj,ttd:p.tglKontrak,lok:p.tglSpl,spmk:p.mulai}});ls('pk-paket',JSON.stringify({id:p.id,s:JSON.stringify(p)}))}
+ const info=p=>{const k=p&&p.rk;$('#pkinf').textContent=k?`SSKK: denda 1‰ dari harga ${k.denda==='bagian'?'bagian kontrak':'kontrak'}, kesempatan paling lama ${n(k.kes)||50} hari, uang muka ${k.um||0}%, pemeliharaan ${n(k.pml)} hari`:''};
+ (async()=>{try{const r=await fetch(SB+'/rest/v1/rpc/pk_kontrak',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});if(!r.ok)return;L=await r.json();if(!L.length)return;
+  let c={};try{c=JSON.parse(lg('pk-paket')||'{}')}catch(e){}const s=$('#pkpil'),p=L.find(x=>x.id===c.id);s.innerHTML='<option value="">Pilih paket</option>'+L.map(x=>`<option value="${esc(x.id)}"${x===p?' selected':''}>${esc(x.paket)}</option>`).join('');$('#pkb').hidden=false;if(p){window.PKNM=p.paket;if(JSON.stringify(p)!==c.s)isi(p,false);info(p)}
+  s.onchange=()=>{const q=L.find(x=>x.id===s.value);if(q)isi(q,true);else{ls('pk-paket','{}');window.PKNM=''}info(q)}}catch(e){}})()})();</script>
 </body>
 </html>
