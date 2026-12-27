@@ -440,7 +440,7 @@ html.lihat body>*:not(#lhv):not(#host){display:none!important}#lhv{position:fixe
 .klmp{border-top:1px solid #e3e8f2!important;margin:0 -18px -18px!important;padding:4px 18px!important}.klmp summary{gap:12px}.klmp .kcnt{margin:0 0 0 auto!important;font-size:13.5px}.klmp summary::after{margin-left:0!important}.klmp[open]{padding-bottom:12px!important}
 @media(max-width:999px){.dx{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#view .dxb.k{padding:7px 8px}.dxg{margin:4px -14px 0}.dxj{padding:7px 14px}.dxc{padding:0 10px 0 14px}.dxr{padding-right:14px}.dxn small{display:none}.dxs{min-width:0}.dxl,.dxm{flex-wrap:wrap}.dxl .dxb,.dxm .dxb{width:100%}.dxl div,.dxm span{flex:1 0 100%}.klmp{margin:0 -14px -14px!important;padding:4px 14px!important}.klmp b{font-size:13.5px}}
 </style></head><body><script src="../meja/kembali.js?v=9"></script><div id="app"></div><div id="host" aria-hidden="true"></div><script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script>/* data paket, pejabat, dan NIP tidak ditanam di halaman; dimuat dari server setelah masuk *//* mode pratinjau dokumen untuk Tim Teknis: tanpa masuk, tidak menulis apa pun */window.SPJ_LIHAT=parent!==window&&/[?&]lihat=1/.test(location.search);if(window.SPJ_LIHAT){document.documentElement.classList.add('lihat');Storage.prototype.setItem=()=>{};Storage.prototype.removeItem=()=>{}}window.SPJ_BW=null;try{window.SPJ_BW=JSON.parse(localStorage.getItem('spj-bawaan-v1')||'null')}catch(e){}window.SPJ_PPK=(window.SPJ_BW&&window.SPJ_BW.ppk)||[];</script>
-<script>window.SPJ_BUILD='1798332964';</script>
+<script>window.SPJ_BUILD='1798336052';</script>
 <script>window.SPJ_ADMMAP=(window.SPJ_BW&&window.SPJ_BW.adm)||{};</script>
 <style id="spjcss">
 /* SPJ Terintegrasi — lapisan login, bar pengguna, dashboard atasan (senada map SPJ biru-kuning) */
@@ -635,6 +635,8 @@ D.addEventListener('visibilitychange',()=>{if(!D.hidden&&SES){poll(false);if(Dat
 let SUMB=null,SUMB_AT=null,sumbFirst=true;
 /* nilai kontrak, team leader, dan perusahaan dari isian Kontrak di LPSE (Tim Teknis) */
 let LPKT=0;async function muatLpk(){LPKT=Date.now();try{const a=await rpc('spj_lpse_kontrak',{p_token:SES.token});if(Array.isArray(a)&&a.length){const lama=JSON.stringify(window.SPJ_LPK||0);window.SPJ_LPK=a;return JSON.stringify(a)!==lama}}catch(e){}return false}
+/* isian SSKK tender dari Pengendalian Kontrak */
+async function muatSskk(){try{const a=await rpc('spj_sskk',{p_token:SES.token});if(a&&typeof a==='object'){window.SPJ_SSKK=a;if(Object.keys(a).length&&window.SPJ)SPJ.segarSskk()}}catch(e){}}
 async function sumber(){if(SUMB)return SUMB;const [r]=await Promise.all([rpc('spj_sumber_ambil',{p_token:SES.token}),muatLpk()]);SUMB=r||null;if(SUMB&&SUMB.data&&SUMB.data.ranges){const pp=SUMB.data.ranges['paket pekerjaan!C2:K300'];if(Array.isArray(pp))window.SPJ_PPK=pp.map(x=>[x[0]||'',x[8]||''])}return SUMB}
 const MCPX={async callTool(sv,tl,inp){if(sv==='Google Sheets'&&tl==='get_values'){const d=await sumber();const v=d&&d.data&&d.data.ranges&&d.data.ranges[inp.range];if(!Array.isArray(v)){const e=new Error('belum ada kiriman PROGRESS');e.code='unavailable';throw e}return {values:v}}const e=new Error('tidak tersedia');e.code='unavailable';throw e}};
 const MANUAL={'spkt polres paser':'Malta','fasilitas pengkalan kodam':'Rizki','kejaksaan tinggi kaltim':'Rizki','perpustakaan dan ruang multimedia kawasan sekolah terpadu polda':'Malta','kantor bkpsdm':'Malta','kajian teknis siring sungai kendilo':'Malta','daya pln dan meteran lapangan sepatu roda':'Daffa','lapangan bola yusriansyah':'Malta'};
@@ -701,7 +703,7 @@ async function muatBawaan(){const b=window.SPJ_BW,r=await rpc('spj_bawaan',{p_to
 async function bawaanPertama(){const o=D.createElement('div');o.className='ov2';o.innerHTML='<div class="lgc" role="status"><header><b>Dokumen Kontrak &amp; SPJ (MC)</b></header><p style="padding:18px 22px;margin:0">Memuat data paket…</p></div>';D.body.appendChild(o);
  try{await muatBawaan();let l=null;try{l=JSON.parse(localStorage.getItem(LSK)||'null')}catch(e){}if(!(l&&l.set&&l.set.kpaNip))localStorage.removeItem(LSK);location.reload()}
  catch(e){const p=o.querySelector('p');p.textContent=/quota|storage|insecure/i.test(e.name+e.message)?'Penyimpanan browser penuh atau diblokir, jadi data belum bisa dibuka. Coba di browser lain.':'Data belum bisa dimuat. Periksa koneksi internet. ';const b=D.createElement('button');b.type='button';b.textContent='Coba lagi';b.style.marginTop='10px';b.onclick=()=>location.reload();p.appendChild(D.createElement('br'));p.appendChild(b)}}
-function masuk(){if(!window.SPJ_BW){bawaanPertama();return}muatBawaan().catch(()=>{});bar();window.SPJ_SES={peran:SES.peran,nama:SES.nama};muatTugasSpj();['admin','atasan','pengelola'].forEach(r=>D.body.classList.toggle('role-'+r,SES.peran===r));
+function masuk(){if(!window.SPJ_BW){bawaanPertama();return}muatBawaan().catch(()=>{});bar();window.SPJ_SES={peran:SES.peran,nama:SES.nama};muatTugasSpj();muatSskk();['admin','atasan','pengelola'].forEach(r=>D.body.classList.toggle('role-'+r,SES.peran===r));
  if(SES.peran==='admin'){try{localStorage.setItem('spj-admin',SES.nama)}catch(e){}
   const pasang=()=>{const A=window.SPJ;if(!A){setTimeout(pasang,50);return}A.setAdm(SES.nama);const it=A.pkItems();if(!it.all.some(i=>i.k===A.S.cur)){const f=it.act[0]||it.all[0];if(f){A.S.cur=f.k;A.touch(false)}}A.view();A.pkBtn()};pasang()}
  gate();if(SES.peran!=='admin')setTimeout(()=>openDash(),300)}
@@ -1151,7 +1153,7 @@ const kbDok=(()=>{const C=new Map();return L=>{let c=C.get(L);if(!c)C.set(L,c=[L
 /* paket fisik: penyerahan lapangan, PCM, dan MC-0 diisi tim teknis; admin mengambil nomor dan mencetak */
 const KBD={kspmk:'spmk',kspmkk:'spmk',kspl:'spl',kpcm:'pcm',kmc0:'mc0'},TTF={kspl:['noSPL','tglSPL'],kpcm:['noPCM','tglPCM'],kmc0:['noMC0','tglMC0']};
 const kbS=(p,k)=>((p&&p._kb)||{})[KBD[k]]||{},ttTunggu=(p,k)=>M()==='fsk'&&!!TTF[k]&&kbS(p,k).st!=='kirim';
-const kbTim=p=>(window.SPJ_TIM||{})[String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,'')]||'';
+const kbKun=p=>String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,''),kbTim=p=>(window.SPJ_TIM||{})[kbKun(p)]||'';
 const kbReq=(L,p)=>!KV()?L:!S.kb?L.filter(k=>!LTF.has(k)):M()!=='fsk'?L:L.filter(k=>!['tglPCM','noPCM','noSPL'].includes(k)).concat(['kspl','kpcm',...(KTD(p)?['kmc0']:[])].filter(k=>!ttTunggu(p,k)).map(k=>TTF[k][0]));
 const kbChip=(p,k)=>{const x=kbS(p,k),t=TTF[k],[c,l]=ttTunggu(p,k)?['w',x.st==='kembali'?'Dikembalikan ke tim teknis':'Menunggu tim teknis']:x.cetak?x.ulang?['w','Perlu dicetak ulang']:['g','✓ Sudah dicetak']:t&&M()==='fsk'?String(p[t[0]]||'').trim()?['g','✓ Siap dicetak']:['w','Ambil nomor dulu']:['',''];return l?`<span class="cp ${c}">${l}</span>`:''};
 const kbTg=v=>{const d=pd(v);return d?`${HARI[d.getDay()]}, ${tgl(v)}`:''};
@@ -1162,6 +1164,11 @@ function kbHead(p){const L=DOCS.map(d=>d[0]),sp=L.filter(k=>!ttTunggu(p,k)&&!kos
 async function kbCetak(ks){if(!KB()||!window.SPJKB||!window.SPJKB.bisa())return;const p=P(),d=[...new Set(ks.map(k=>KBD[k]).filter(Boolean))];if(!d.length)return;try{if(pend.size)await flush();const r=await window.SPJKB.cetak(dbId(p),d);p._kb=r;touch(false);if(tab==='pdf'&&KB()&&P()===p&&$('#dxa')){const t=$('#prog')?$('#prog').textContent:'';$('#dxa').innerHTML=pdfKiri();if($('#prog'))$('#prog').textContent=t}}catch(e){const g=$('#prog');if(g)g.textContent+=' Tanda sudah dicetak belum tersimpan, periksa internet.'}}
 /* di Kontrak awal, tanggal dokumen berjalan tidak ikut diperiksa */
 const kbP=p=>KV()&&!S.kb&&p?Object.assign({},p,{noSPL:'',tglSPL:'',noPCM:'',tglPCM:'',noMC0:'',tglMC0:''}):p;
+/* SSKK tender -> isian kontrak yang sama */
+const skIsi=p=>{const x=M()==='fsk'&&KTD(p)?(window.SPJ_SSKK||{})[kbKun(p)]:null;if(!x)return null;const n=v=>{const t=String(v??'').replace(/[^\d.,]/g,'');return +(t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t)||0},o={jenisK:{lumsum:'Lumsum',satuan:'Harga Satuan',gabung:'Gabungan Harga Satuan dan Lumsum'}[x.jenis],caraByr:'Termin',umAda:n(x.um)>0?'ada':'tidak'};if(n(x.um)>0)o.umPersen=n(x.um);if(n(x.umur))o.umurK=n(x.umur);if(n(x.masa))o.wkt=n(x.masa);if([90,180,365].includes(n(x.pml)))o.pml=String(n(x.pml));if(n(x.hps))o.hps=n(x.hps);o.sengketa=x.sengketa==='arb'?'Arbitrase':'Pengadilan Negeri Tanah Grogot';Object.keys(o).forEach(k=>o[k]==null&&delete o[k]);return o};
+const SKL={jenisK:'jenis kontrak',caraByr:'cara pembayaran',umAda:'uang muka',umPersen:'besar uang muka',umurK:'umur konstruksi',wkt:'masa pelaksanaan',pml:'masa pemeliharaan',hps:'HPS',sengketa:'penyelesaian sengketa'};
+const skBeda=p=>{const o=skIsi(p);return o?Object.keys(o).filter(k=>String(p[k]??'')!==String(o[k])):[]};
+function skBox(){const p=P(),o=skIsi(p);if(!o)return'';const b=skBeda(p);return b.length?`<div class="kinfo">📄 <span><b>SSKK tender paket ini sudah ada.</b> Belum sama: ${b.map(k=>SKL[k]).join(', ')}.</span><button type="button" data-act="skisi">Isi dari SSKK tender</button></div>`:'<div class="kinfo">📄 <span><b>✓ Sama dengan SSKK tender</b></span></div>'}
 const kbFp=L=>S.kb?L:L.filter(x=>x[1]!=='PCM').map(([h,f])=>[h,Array.isArray(f)?f.filter(([k])=>!LTF.has(k)).map(x=>x[0]==='tglSPMK'?['tglSPMK','Tanggal mulai kerja','date']:x):f]);
 let FPA=null;
 function kbSync(){FPA=FP;DOCS=kbDok(DOCS);FP=kbFp(FP)}
@@ -1866,7 +1873,7 @@ function lkK(){const p=P()||{},sp=progOf(p.key),kunci=k=>DPAF.includes(k)&&p._dp
  const xp=cari(pr),ur={noUndPL:0,noPnw:1,noBAHP:2},Lp=xp?[...xp[1]].sort((a,b)=>(ur[a[0]]??9)-(ur[b[0]]??9)):[],lepas=Lp.filter(([k])=>!/^(no|tgl)/.test(k)),Ln=cari(no)[1],lain=Ln.filter(([k])=>!/^no/.test(k)&&!(k.startsWith('tgl')&&Ln.some(f=>f[0]==='no'+k.slice(3))));
  const s3=(xp?`<section class="card"><h2>${xp[0]}<span class="cnt"></span></h2>${lepas.length?`<div class="grid" style="margin-bottom:28px">${lepas.map(f=>field('pk',f)).join('')}</div>`:''}${dokT(Lp)}</section>`:'')+`<section class="card"><h2>${spk}<span class="cnt"></span></h2>${dokT(Ln)}</section>`+(lain.length?`<section class="card"><h2>Waktu pelaksanaan<span class="cnt"></span></h2><div class="grid">${lain.map(f=>field('pk',f)).join('')}</div></section>`:'');
  const sisa=FP.filter(([h])=>![id,rk,pr,no].some(x=>x.test(h))),kn=x=>['LKP','DTG','ISK'].includes(x[1]),A=sisa.filter(x=>!kn(x)).map(x=>sect('pk',x)).join(''),Z=sisa.filter(kn).map(x=>sect('pk',x)).join('');
- return seg+lkRak([s1,s2,s3,A&&Z?`<div class="lk2"><div>${A}</div><div>${Z}</div></div>`:A+Z])}
+ return seg+lkRak([s1,s2,s3,skBox()+(A&&Z?`<div class="lk2"><div>${A}</div><div>${Z}</div></div>`:A+Z)])}
 /* status tiap langkah dan ringkasan di kanan */
 function lkStat(){const nv=$('#lknav');if(!nv)return;const p=P();let k=0,b=null;try{b=bayar(p);k=b.k}catch(e){}let kos=0;
  $$('.lkp').forEach((l,i)=>{const n=l.querySelectorAll('.miss,.req0').length,e=l.querySelectorAll('.fbad').length,nol=!KV()&&i===2&&!(k>0),B=nv.children[i];kos+=n;const ada=!n&&!e&&!nol;B.className=e?'salah':ada?'ada':'';B.querySelector('em').textContent=ada?'✓':i+1;B.querySelector('small').textContent=n?`${n} belum diisi`:e?'Ada yang perlu diperiksa':nol?'Belum terhitung':'Lengkap';B.setAttribute('aria-label',`Langkah ${i+1}, ${LKN()[i]}: ${B.querySelector('small').textContent}`)});
@@ -2020,6 +2027,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  else if(a==='padd'){(P().personil||(P().personil=[])).push({nama:'',jab:'',bln:'',gaji:''});touch();const y=scrollY;view();scrollTo(0,y)}
  else if(a==='pdel'){P().personil.splice(+b.dataset.i,1);touch();const y=scrollY;view();scrollTo(0,y)}
  else if(a==='fv'){const kb=b.dataset.kb==='1',ganti=b.dataset.v==='kontrak'&&!!S.kb!==kb;if(ganti)S.kb=kb;if(b.dataset.v===(KV()?'kontrak':'spj')){if(ganti){touch(false);view();scrollTo({top:0})}}else setFv(b.dataset.v)}
+ else if(a==='skisi'){const p=P(),o=skIsi(p)||{};if(kAuto){Object.assign(p,o);const f=Object.keys(o).concat(kAuto(p,'wkt'),'kIsi');p.kIsi=1;queueRec(p,f);touch();const y=scrollY;view();scrollTo(0,y)}}
  else if(a==='kbk'){S._kbk=b.dataset.k;const y=scrollY;view();scrollTo(0,y);const t=$('#kbkT');if(t)t.focus({preventScroll:true})}
  else if(a==='kbkx'){S._kbk='';const y=scrollY;view();scrollTo(0,y)}
  else if(a==='kbkok'){const t=$('#kbkT').value.trim(),E=$('#kbkE'),p=P(),k=b.dataset.k;if(!t){E.textContent='Tulis dulu yang perlu dibetulkan.';$('#kbkT').focus();return}b.disabled=true;try{p._kb=await window.SPJKB.kembali(dbId(p),KBD[k],t);S._kbk='';touch(false);const y=scrollY;view();scrollTo(0,y)}catch(e){b.disabled=false;E.textContent=/bukan_paket/.test(e.message)?'Paket ini dipegang admin lain.':'Belum terkirim. Periksa internet lalu coba lagi.'}}
@@ -2143,7 +2151,7 @@ if(window.SPJ_LIHAT){const V=D.createElement('div');V.id='lhv';V.innerHTML='<hea
   try{const set=Object.assign({},DEF,m.set||{});['rekanan','rekKon'].forEach(k=>set[k]=[]);['tim','timPws','timA','timB','timFsk','astFsk','astFskPL'].forEach(k=>{if(!Array.isArray(set[k]))set[k]=structuredClone(DEF[k])});S.set=set;S.src={paket:[],dpa:[],kontrak:[],lpk:[],lists:{prc:[],pws:[],fsk:[]}};
    S.pk=[m.paket,...(m.lain||[])].map(x=>Object.assign(structuredClone(BLANK),x,{touched:true}));S.mode='fsk';S.cur=m.paket.key;S.fv='kontrak';S.kb=LTD.has(m.k);applyMode();syncF();const pg=await render(P(),[m.k]);isi.innerHTML='';pg.forEach(g=>{const w=D.createElement('div');w.className='lp';w.appendChild(g);isi.appendChild(w)});pas();V.scrollTop=0;V.querySelector('button').focus()}
   catch(er){isi.innerHTML='<p>Dokumen belum bisa ditampilkan. Tutup lalu coba lagi.</p>'}});parent.postMessage({t:'lhsiap'},location.origin)}
-window.SPJ={get S(){return S},segarLpk:()=>{S.src.lpk=window.SPJ_LPK;updHints()},P,setVal,stTxt,dbId,setMode,M,view,touch,pkBtn,dpaList,norm,pkItems,syncSrc,setAdm:v=>{ADM=v;try{localStorage.setItem('spj-admin',v)}catch(e){}}};
+window.SPJ={get S(){return S},segarSskk:()=>{if(KV()&&!busy()){const y=scrollY;view();scrollTo(0,y)}},segarLpk:()=>{S.src.lpk=window.SPJ_LPK;updHints()},P,setVal,stTxt,dbId,setMode,M,view,touch,pkBtn,dpaList,norm,pkItems,syncSrc,setAdm:v=>{ADM=v;try{localStorage.setItem('spj-admin',v)}catch(e){}}};
 (async()=>{try{if(window.claude&&window.claude.use){const u=n=>window.claude.use(n).catch(()=>null);[ART,DL,MCP,DB,USR]=await Promise.all(['artifact','downloads','mcp','db','user'].map(u));if(USR)UID=await USR.id()}}catch(e){}if(DB){startDB()}stat();if(MCP)syncSrc(false)})();
 }
 </script></body></html>
