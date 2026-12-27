@@ -49,6 +49,8 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
     var bk=!!q.s[3],Wb=W;if(!bk&&q.x[3].f&&q.s[1]!=='center'&&q.s[1]!=='right'){bk=true;var e=g[3];while(e<X.length-1&&!penuh[x[0]+','+(e+1)])e++;Wb=X[e]-X[g[1]-1]-2*PADX}q.L=me.baris(q.run,Wb,bk);q.h=0;q.L.forEach(function(l){q.h+=l.h*LH})});
   sel.forEach(function(q){if(!q.run||!tg[q.g[0]-1]||q.s[5])return;if(q.g[0]===q.g[2]){var r=q.g[0]-1;tg[r]=Math.max(tg[r],q.h+2*PADY)}});
   sel.forEach(function(q){if(!q.run||q.g[0]===q.g[2]||q.s[5])return;var a=0,z=0;for(var r=q.g[0];r<=q.g[2];r++){a+=tg[r-1];if(tg[r-1]&&!(T.G&&T.G[r]))z=r}if(z&&a&&q.h+2*PADY>a+1)tg[z-1]+=q.h+2*PADY-a});
+  // kop dinas menggantikan baris-baris pertama
+  var KD=typeof KopDinas!=='undefined'?KopDinas:null;if(T.K&&!KD)throw new Error('Kop dinas belum termuat. Muat ulang halaman.');var kD=T.K&&KD.susun(av),kA=k,mlA=ml;if(kD){for(var kb=1;kb<T.K;kb++)tg[kb]=0;tg[0]=(kD.h+kD.gap)/k}
   // dokumen satu halaman: bila nama paket panjang membuatnya lewat sedikit, seluruh isi diperkecil supaya tanda tangan tidak terpisah
   if(o.satu){var tt0=tg.reduce(function(a,b){return a+b},0);if(tt0*k>H&&tt0*k<H*1.2){var k2=H/(tt0+.5);ml+=tot*PT*(k-k2)/2;k=k2}}
   // pembagian halaman
@@ -75,6 +77,8 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
     ke(+a[0]);doc.setDrawColor.apply(doc,hex(a[4]));doc.setLineWidth(+a[3]*PT*k);doc.setLineCap(2);var t=+a[2];z.forEach(function(s){if(a[1]==='h')doc.line(Xk(s[0]),mt+t*k,Xk(s[1]),mt+t*k);else doc.line(Xk(t),mt+s[0]*k,Xk(t),mt+s[1]*k)})});
   // gambar
   (T.I||[]).forEach(function(g){var r=g.r-1;if(r>=tg.length)r=tg.length-1;ke(hal[r]);doc.addImage(g.d,'PNG',Xk(X[g.c-1]+g.dx*PT),Yk(r)+g.dy*PT*k,g.w*PT*k,g.h*PT*k,g.a||undefined,'FAST')});
+  if(kD){var kz=k/kA,kx=o.ml*72+av*(1-kz)/2,L0=kD.logo;ke(0);doc.addImage(KD.src,'JPEG',kx+L0.x*kz,mt+L0.y*kz,L0.w*kz,L0.h*kz,'kop','FAST');doc.setTextColor(0,0,0);doc.setDrawColor(0,0,0);doc.setLineCap(0);
+    kD.teks.forEach(function(t){doc.setFont(t.b?'A1':'A0','normal');doc.setFontSize(t.z*kz);doc.text(t.s,kx+t.x*kz,mt+t.y*kz)});kD.garis.forEach(function(g){doc.setLineWidth(g.w*kz);doc.line(kx,mt+g.y*kz,kx+av*kz,mt+g.y*kz)})}
   // teks
   var tulis=function(l,x,yy,W,ha){var px=ha==='center'?x+(W-l.w)/2:ha==='right'?x+W-l.w:x;var bl=yy+l.h*(LH-1.117)/2+l.h*.905;
     var i=0;while(i<l.x.length){var a=l.x[i],s=a.t,w=a.w,j=i+1;while(j<l.x.length&&l.x[j].f===a.f){s+=l.x[j].t;w+=l.x[j].w;j++}

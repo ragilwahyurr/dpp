@@ -489,7 +489,7 @@ main{max-width:none;padding:0;margin:0}
 .ipl{display:grid;gap:8px;margin-bottom:12px}#view .ipl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #d3dbec;border-radius:10px;padding:10px 12px;min-height:52px;font-weight:600}.ipl small{display:block;font-weight:500;font-size:13.5px;color:#55658a}.ipl em{flex:none;font-style:normal;font-size:13px;font-weight:600;color:#0b6b3c}.ipl em.x{color:#a5281b}.ipl em.w{color:#8a5200}
 @media(max-width:899px){#phT{border-bottom:4px solid var(--acc)}#tablist button[aria-selected=true]{background:#fff}#tablist button:active{background:#fff9e8}}
 </style>
-</head><body><script src="../meja/kembali.js?v=9"></script><script src="rumus.js?v=2"></script><script src="cetak.js?v=35bdbb22"></script><script src="dokumen.js?v=e0602604"></script>
+</head><body><script src="../meja/kembali.js?v=9"></script><script src="rumus.js?v=2"></script><script src="../meja/kop.js?v=45b322bf"></script><script src="cetak.js?v=585b8ab7"></script><script src="dokumen.js?v=cfbd6ca9"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -518,7 +518,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798376568';</script>
+<script>window.MON_BUILD='1798377321';</script>
 
 <script>
 {
@@ -1862,7 +1862,7 @@ function pasangPcm(k){
 }
 /* ---- dokumen: lembar F4 seperti aplikasi Kontrak & SPJ ---- */
 const PGW=816,PGH=1248,PGP=[56,64,52,84],PGIN=PGH-PGP[0]-PGP[2];
-const kop=()=>`<div class="kop"><img src="logo-paser.png" alt=""><div class="kt"><div class="k1">${PCM_KOP.l1}</div><div class="k2">${PCM_KOP.l2}</div><div class="k3">${PCM_KOP.l3}</div><div class="k4">TANA PASER</div></div><div style="width:74px"></div></div><div class="kopl"></div>`;
+const kop=()=>KopDinas.html();
 const ttd=(at,nama,sub)=>`<div class="ttd"><div>${at}</div><div class="sp"></div><div class="u">${esc(nama||'……………………………')}</div>${sub?`<div>${sub}</div>`:''}</div>`;
 const kvt=rows=>`<table class="kv">${rows.map(([a,b])=>`<tr><td class="l">${a}</td><td class="c">:</td><td>${b}</td></tr>`).join('')}</table>`;
 /* blok-blok dipecah ke halaman; {p:1} = mulai halaman baru */
