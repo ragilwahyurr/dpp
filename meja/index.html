@@ -121,7 +121,10 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;
    if(!wajib)$('#d').close();await buka(wajib?'PIN baru tersimpan. Pakai PIN ini di semua aplikasi.':'PIN berhasil diganti.')}catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else E(x.message)}finally{b.disabled=false}}}
 
 /* ---- meja ---- */
-async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();pasang(aku.sesi);ls.s('mj_aku',JSON.stringify({t:tok,a:aku}));siapkan();
+async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();
+  /* ada aplikasi yang belum dikenal halaman ini: halamannya versi lama, ambil yang terbaru sekali */
+  try{const br=aku.app.filter(k=>!APP.some(a=>a[0]===k)).join();if(br&&sessionStorage.getItem('mj_baru')!==br){sessionStorage.setItem('mj_baru',br);pasang(aku.sesi);location.replace(location.pathname+'?v='+Date.now()+(KE?'&ke='+encodeURIComponent(KE):''));return}}catch(e){}
+  pasang(aku.sesi);ls.s('mj_aku',JSON.stringify({t:tok,a:aku}));siapkan();
   if(diam&&!KE&&JSON.stringify(aku)===lama){if(hal==='meja')muatDok();return}
   if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&aku.app.includes(a[0])&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
   if(!diam||hal==='meja')meja(info)}
@@ -207,10 +210,10 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
   try{const r=await rpc('mj_kelola',{p_token:tok,p_id:a.id||null,p_data:p});if(r.error)return E(salah(r));$('#d').close();kelola(p.nama+' tersimpan.'+(pin?' PIN sementara: '+pin:''))}catch(x){E(x.message)}finally{b.disabled=false}}}
 
 /* kembali dari aplikasi: pastikan sesi masih berlaku */
-const segar=()=>{if(tok&&hal==='meja'&&!$('#d').open&&Date.now()-akhir>3000)buka('',true)};
+let usang=false;const segar=()=>{if(usang&&hal==='meja'&&!$('#d').open&&!dmSibuk){location.reload();return}if(tok&&hal==='meja'&&!$('#d').open&&Date.now()-akhir>3000)buka('',true)};
 addEventListener('pageshow',e=>{if(e.persisted)segar()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)segar()});
 if('serviceWorker' in navigator){let sentuh=false;const t0=Date.now();['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{sentuh=true},{once:true,capture:true}));
- navigator.serviceWorker.register('../sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='halaman-baru'&&!sentuh&&Date.now()-t0<8000)location.reload()})}
+ navigator.serviceWorker.register('../sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.t!=='halaman-baru')return;if(!sentuh&&Date.now()-t0<8000)location.reload();else usang=true})}
 if(!tok)masuk();else{let c=null;try{c=JSON.parse(ls.g('mj_aku'))}catch(e){}
  if(!KE&&c&&c.t===tok&&c.a&&c.a.app){aku=c.a;pasang(aku.sesi);meja();buka('',true)}else buka()}
 </script><script src="pilihan.js?v=2"></script>
