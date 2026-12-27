@@ -21,6 +21,10 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .schd h1{margin:0;font:800 22px/1.2 Inter,sans-serif;color:var(--ink)}.schd p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
 .scact{display:flex;gap:8px}.scact button{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:40px;border-radius:10px}.scact .scdk{background:#223468;border-color:#223468;color:#fff}
 .sctot{font-size:15px;font-weight:600;color:var(--mute)}.scsisa{display:block;margin-bottom:3px;color:var(--ink)!important;font-weight:600}.scsisa em{font-style:normal;color:#c76a00}
+.sckpi.skk{grid-template-columns:repeat(3,1fr)}.skl{padding:0!important;overflow:hidden}.skr{display:grid;grid-template-columns:minmax(0,1fr) 250px 190px 128px;gap:6px 18px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}.skr:first-child{border-top:0}.skr b{display:block;font-size:15px;line-height:1.35}.skr small{color:var(--mute);font-size:13px}.skr .skh{display:inline-block;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:600;background:#eef1f7;color:#55658a}.skh.s1{background:#e3e9f6!important;color:#223468!important}.skh.s2{background:#e2f5ea!important;color:#0a5a33!important}.skh.s3{background:#fdecea!important;color:#8f1b12!important}.skr div small{display:block;margin-top:3px}.skr button{min-height:44px;white-space:nowrap}
+.skx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--navy)}.skx summary::after{content:"Lihat";margin-left:auto;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}.skx[open] summary::after{content:"Tutup"}
+#skw{position:fixed;inset:0;z-index:80;background:#eaeef8;display:flex;flex-direction:column}#skw[hidden]{display:none}#skw>div{display:flex;align-items:center;gap:14px;background:#223468;color:#fff;padding:10px 16px}#skw>div b{flex:1;min-width:0;font-size:15px;line-height:1.3}#skw>div button{flex:none;min-height:44px;background:#fff;color:#223468}#skw iframe{flex:1;border:0;width:100%}
+@media(max-width:900px){.skr{grid-template-columns:minmax(0,1fr) auto}.skr>div:first-child,.skr>div:nth-child(2){grid-column:1/-1}}@media(max-width:560px){.skk{gap:8px!important;grid-template-columns:repeat(3,1fr)!important}.skk small{font-size:11px!important;letter-spacing:0!important}.skr{padding:14px}}
 .sckpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
 .sckpi>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px #22346812}
 .sckpi small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
@@ -263,7 +267,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798332964';</script>
+<script>window.MON_BUILD='1798337583';</script>
 
 <script>
 {
@@ -436,10 +440,10 @@ async function mulai(){
  if(S.me.wajib_ganti&&!ls.get('mon_kl'))formPin(true);if(ls.get('mon_kl'))S.me.wajib_ganti=false;
  clearInterval(S.timer);S.timer=setInterval(async()=>{if(document.hidden)return;try{if(await tarik()&&$('#det').hidden&&$('#mod').hidden)render()}catch(e){$('#sync').textContent='Gagal sinkron'}},20000);
 }
-const TABS=[['dash','Dashboard'],['kinerja','Kinerja'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
+const TABS=[['dash','Dashboard'],['kinerja','Kinerja'],['sskk','SSKK tender'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
 function tabs(){
  const emb=document.body.classList.contains('embed');
- const T=TABS.filter(t=>t[0]==='dash'||(t[0]==='kinerja'&&!emb));
+ const T=TABS.filter(t=>t[0]==='dash'||(['kinerja','sskk'].includes(t[0])&&!emb));
  if(!T.find(t=>t[0]===S.tab))S.tab='dash';
  const tb=$('#tabs');if(tb)tb.hidden=T.length<2;
  $('#tablist').innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('');
@@ -449,7 +453,7 @@ $('#bOut').onclick=()=>keluar();$('#bPin').onclick=()=>formPin(false);
 $('#bRef').onclick=async()=>{try{await muat();render();toast('Data dimuat ulang')}catch(e){toast(e.message,1)}};
 $('#mod').onclick=e=>{if(e.target.id==='mod'&&!(S.me&&S.me.wajib_ganti))tutupModal()};
 
-function render(){({dash:vDash,kinerja:vKinerja,paket:vPaketSC,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
+function render(){({dash:vDash,kinerja:vKinerja,sskk:vSskk,paket:vPaketSC,lpse:vLpse,ver:vVer,prog:vProg,kons:vKons,user:vUser}[S.tab]||vDash)()}
 function bukaFilter(th){S.tab='paket';S.f={q:'',th,pj:'',met:''};tabs();render();scrollTo(0,0)}
 
 /* ---------- Dashboard ---------- */
@@ -740,6 +744,25 @@ const spjTh=x=>x.sp2d?'sp2d':x.spm?'spm':(x.spp||['diajukan','lanjut','cair'].in
 async function muatKin(paksa){if((S.kin&&!paksa)||S.kinL)return;S.kinL=1;try{S.kin=await rpc('mon_kinerja',{p_token:S.tok});S.kinAt=Date.now()}catch(e){S.kin={tim:[],admin:[],err:e.message}}S.kinL=0;if(S.tab==='kinerja')render()}
 const kinTgl=t=>{if(!t)return 'belum pernah';const h=Math.floor((Date.now()-Date.parse(t))/864e5);return h<=0?'hari ini':h===1?'kemarin':h+' hari lalu'};
 const kinNm=s=>String(s||'').toLowerCase().replace(/,.*$/,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+/* ---------- SSKK tender (diisi admin di aplikasi SSKK Tender) ---------- */
+async function skMuat(){if(S.skL)return;S.skL=1;try{const r=await rpc('mon_sskk',{p_token:S.tok}),b=JSON.stringify(r)!==JSON.stringify(S.sk);S.sk=r||[];S.skE='';S.skAt=Date.now();S.skL=0;if(b&&S.tab==='sskk'&&menganggur())render()}
+ catch(e){S.skL=0;S.skAt=Date.now();S.skE=/tanpa_akses/.test(e.message)?'Akun ini belum bisa melihat SSKK tender.':e.message;if(!S.sk&&S.tab==='sskk')render()}}
+setInterval(()=>{if(S.tok&&S.tab==='sskk'&&!document.hidden)skMuat()},30000);
+const SKJ={lumsum:'Lumsum',satuan:'Harga satuan',gabung:'Gabungan'};
+function vSskk(){if(!S.sk||Date.now()-(S.skAt||0)>15000)skMuat();
+ const kep='<div class="schd"><div><h1>SSKK tender</h1></div></div>';if(!S.sk){$('#view').innerHTML=kep+`<div class="card muted">${esc(S.skE||'Memuat SSKK tender…')}</div>`;return}
+ const st=p=>p.n==null?0:p.salah?3:p.n>=13?2:1,A=S.sk.filter(p=>!p.kontrak||p.n!=null).sort((a,b)=>[3,1,0,2][st(a)]-[3,1,0,2][st(b)]),B=S.sk.filter(p=>p.kontrak&&p.n==null),jml=f=>A.filter(f).length;
+ const baris=p=>{const t=st(p);return`<div class="skr"><div><b>${esc(p.nama)}</b><small>Pagu ${rp(num(p.pagu))}</small></div><div>${t?`${SKJ[p.jenis]||'–'}, ${esc(p.masa||'–')} hari<small>Uang muka ${esc(String(p.um??'–'))}%</small>`:''}</div><div><span class="skh s${t}">${t===0?'Belum diisi':t===3?p.salah+' perlu dibetulkan':t===2?'✓ Lengkap':`Terisi ${p.n} dari 13`}</span>${t?`<small>${esc(String(p.oleh||'').split(',')[0])}, ${esc(tgl(String(p.at||'').slice(0,10)))}</small>`:''}</div>${t?`<button type="button" class="pri" data-skl="${esc(p.id)}">Lihat SSKK</button>`:'<span></span>'}</div>`};
+ $('#view').innerHTML=kep+`<div class="sckpi skk"><div><small>Lengkap</small><b style="color:var(--ok)">${jml(p=>st(p)===2)}</b></div><div><small>Sedang diisi</small><b>${jml(p=>[1,3].includes(st(p)))}</b></div><div><small>Belum diisi</small><b>${jml(p=>!st(p))}</b></div></div>
+ <div class="card skl">${A.map(baris).join('')||'<div class="skr">Semua paket tender sudah berkontrak.</div>'}</div>${B.length?`<details class="card skx"><summary>${B.length} paket sudah berkontrak tanpa SSKK di aplikasi</summary>${B.map(p=>`<p>${esc(p.nama)}</p>`).join('')}</details>`:''}`;
+ $('#view').querySelectorAll('[data-skl]').forEach(b=>b.onclick=()=>skLihat(b))}
+let skP=null,skSiap=false;const skKirim=()=>{const f=$('#skw iframe');if(skP&&skSiap&&f)f.contentWindow.postMessage(skP,location.origin)};
+function skTutup(){const w=$('#skw');if(w){w.remove();document.body.style.overflow='';skP=null;skSiap=false}}
+async function skLihat(b){const l=b.textContent;b.disabled=true;b.textContent='Membuka…';try{const r=await rpc('mon_sskk_lihat',{p_token:S.tok,p_id:b.dataset.skl});if(!r)throw Error('SSKK paket ini tidak ditemukan.');
+  skTutup();skP={t:'sskk',data:r.data};const w=document.createElement('div');w.id='skw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','SSKK '+r.nama);w.innerHTML=`<div><b>${esc(r.nama)}</b><button type="button">Tutup</button></div><iframe title="SSKK" src="../sskk/?lihat=1"></iframe>`;document.body.append(w);document.body.style.overflow='hidden';w.querySelector('button').onclick=skTutup;w.querySelector('button').focus()}
+ catch(e){toast(e.message,1)}b.disabled=false;b.textContent=l}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.t==='sskk-siap'){skSiap=true;skKirim()}if(e.data.t==='sskk-tutup')skTutup()});
+addEventListener('keydown',e=>{if(e.key==='Escape')skTutup()});
 function vKinerja(){
  if(!S.kin||S.kinAt&&Date.now()-S.kinAt>120000)muatKin(!!S.kin);
  const sub=S.kinTab||'tim',K=S.kin,now=new Date(),d0=new Date(now-6*864e5),fm=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
