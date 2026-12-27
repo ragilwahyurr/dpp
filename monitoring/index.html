@@ -267,7 +267,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798340220';</script>
+<script>window.MON_BUILD='1798362305';</script>
 
 <script>
 {
@@ -751,8 +751,8 @@ setInterval(()=>{if(S.tok&&S.tab==='sskk'&&!document.hidden)skMuat()},30000);
 const SKJ={lumsum:'Lumsum',satuan:'Harga satuan',gabung:'Gabungan'};
 function vSskk(){if(!S.sk||Date.now()-(S.skAt||0)>15000)skMuat();
  const kep='<div class="schd"><div><h1>Rancangan kontrak</h1></div></div>';if(!S.sk){$('#view').innerHTML=kep+`<div class="card muted">${esc(S.skE||'Memuat rancangan kontrak…')}</div>`;return}
- const st=p=>p.n==null?0:p.salah?3:p.n>=19?2:1,A=S.sk.filter(p=>!p.kontrak||p.n!=null).sort((a,b)=>[3,1,0,2][st(a)]-[3,1,0,2][st(b)]),B=S.sk.filter(p=>p.kontrak&&p.n==null),jml=f=>A.filter(f).length;
- const baris=p=>{const t=st(p);return`<div class="skr"><div><b>${esc(p.nama)}</b><small>Pagu ${rp(num(p.pagu))}</small></div><div>${t?`${SKJ[p.jenis]||'–'}, ${esc(p.masa||'–')} hari<small>Uang muka ${esc(String(p.um??'–'))}%</small>`:''}</div><div><span class="skh s${t}">${t===0?'Belum diisi':t===3?p.salah+' perlu dibetulkan':t===2?'✓ Lengkap':`Terisi ${p.n} dari 19`}</span>${t?`<small>${esc(String(p.oleh||'').split(',')[0])}, ${esc(tgl(String(p.at||'').slice(0,10)))}</small>`:''}</div>${t?`<button type="button" class="pri" data-skl="${esc(p.id)}">Lihat rancangan</button>`:'<span></span>'}</div>`};
+ const st=p=>p.n==null?0:p.salah?3:p.n>=20?2:1,A=S.sk.filter(p=>!p.kontrak||p.n!=null).sort((a,b)=>[3,1,0,2][st(a)]-[3,1,0,2][st(b)]),B=S.sk.filter(p=>p.kontrak&&p.n==null),jml=f=>A.filter(f).length;
+ const baris=p=>{const t=st(p);return`<div class="skr"><div><b>${esc(p.nama)}</b><small>Pagu ${rp(num(p.pagu))}</small></div><div>${t?`${SKJ[p.jenis]||'–'}, ${esc(p.masa||'–')} hari<small>Uang muka ${esc(String(p.um??'–'))}%</small>`:''}</div><div><span class="skh s${t}">${t===0?'Belum diisi':t===3?p.salah+' perlu dibetulkan':t===2?'✓ Lengkap':`Terisi ${p.n} dari 20`}</span>${t?`<small>${esc(String(p.oleh||'').split(',')[0])}, ${esc(tgl(String(p.at||'').slice(0,10)))}</small>`:''}</div>${t?`<button type="button" class="pri" data-skl="${esc(p.id)}">Lihat rancangan</button>`:'<span></span>'}</div>`};
  $('#view').innerHTML=kep+`<div class="sckpi skk"><div><small>Lengkap</small><b style="color:var(--ok)">${jml(p=>st(p)===2)}</b></div><div><small>Sedang diisi</small><b>${jml(p=>[1,3].includes(st(p)))}</b></div><div><small>Belum diisi</small><b>${jml(p=>!st(p))}</b></div></div>
  <div class="card skl">${A.map(baris).join('')||'<div class="skr">Semua paket tender sudah berkontrak.</div>'}</div>${B.length?`<details class="card skx"><summary>${B.length} paket sudah berkontrak tanpa rancangan di aplikasi</summary>${B.map(p=>`<p>${esc(p.nama)}</p>`).join('')}</details>`:''}`;
  $('#view').querySelectorAll('[data-skl]').forEach(b=>b.onclick=()=>skLihat(b))}
