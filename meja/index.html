@@ -51,7 +51,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}button,a,select,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{opacity:.75}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
-</style></head><body>
+#d textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1px solid #c8d3ea;border-radius:10px;resize:vertical;color:inherit;background:#fff}#d .wa{background:#1fa855;border-color:#1fa855;color:#fff}#d .wa:hover{background:#198a46}</style></head><body>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
@@ -192,6 +192,14 @@ async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memu
  <p class="mute" style="margin-top:14px">Orang yang sudah pernah dibuka aksesnya hanya bisa masuk dengan PIN Meja Kerja. PIN lama di tiap aplikasi tidak berlaku lagi untuknya.</p>`;
  $('#kB').onclick=()=>buka();$('#kT').onclick=()=>ubah(null);
  $('.akun').onclick=e=>{const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
+/* link Meja Kerja untuk dikirim ke orangnya, dengan PIN sementara bila baru dibuat */
+function kirimLink(p,pin,judul){const u=new URL('./',location.href.split(/[?#]/)[0]).href,ap=APP.filter(x=>p.app.includes(x[0])).map(x=>'- '+nmApp(x[0]));
+ const t=`Halo ${p.nama},\n\nIni link Meja Kerja Bidang Cipta Karya:\n${u}\n\nPilih nama Anda, lalu masukkan ${pin?`PIN sementara ${pin}. Setelah itu buat PIN baru Anda sendiri.`:p.masuk?'PIN Anda.':'PIN yang biasa Anda pakai. Setelah itu buat satu PIN baru.'}${ap.length?'\n\nAplikasi Anda:\n'+ap.join('\n'):''}`;
+ $('#d').innerHTML=`<h2>${esc(judul||'Kirim link')}</h2><form id="fL"><label class="f">Pesan untuk ${esc(p.nama)}<textarea id="lT" rows="${Math.min(14,t.split('\n').length+3)}">${esc(t)}</textarea></label>${pin?'<p class="mute" style="margin:0">PIN sementara hanya tampil sekali. Kirim langsung ke orangnya, jangan ke grup.</p>':''}
+ <button type="button" class="wa" id="lW">Kirim lewat WhatsApp</button><button type="button" id="lS">Salin pesan</button><button type="button" id="lB">Selesai</button></form>`;
+ if(!$('#d').open)$('#d').showModal();$('#lW').focus();$('#fL').onsubmit=e=>e.preventDefault();$('#lB').onclick=()=>$('#d').close();
+ $('#lW').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#lT').value),'_blank','noopener');
+ $('#lS').onclick=async e=>{const b=e.currentTarget,x=$('#lT');let ok=false;try{await navigator.clipboard.writeText(x.value);ok=true}catch(y){x.select();try{ok=document.execCommand('copy')}catch(z){}}b.textContent=ok?'✓ Tersalin':'Blok pesannya, lalu salin';setTimeout(()=>{if(b.isConnected)b.textContent='Salin pesan'},1800)}}
 function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'anggota'};let pin='';
  const sel=(q,f,l)=>`<label class="f">${l}<select id="${f}"><option value="">${f==='mon_id'?'Otomatis — pakai akun bernama sama, atau buat baru':'Otomatis — pakai akun bernama sama'}</option>${(D[q]||[]).filter(x=>x.id===a[f]||!D.akun.some(y=>y[f]===x.id)).map(x=>`<option value="${x.id}" ${x.id===a[f]?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>`;
  $('#d').innerHTML=`<h2>${baru?'Tambah orang':esc(a.nama)}</h2><form id="fA">
@@ -200,16 +208,16 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
  <label class="ck"><input type="checkbox" id="aP" ${a.peran==='pengelola'?'checked':''}><span>Pengelola, bisa mengatur pengguna</span></label>
  <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
  <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Tim Teknis & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
- <div><button type="button" id="aR">Buat PIN sementara</button><p id="aQ" hidden style="margin-top:8px"></p></div>
+  <div><button type="button" id="aR">Buat PIN sementara</button>${a.id&&a.aktif?' <button type="button" id="aK">Kirim link</button>':''}<p id="aQ" hidden style="margin-top:8px"></p></div>
  ${a.id&&D.link.includes(a.id)?'<div id="aL"><p class="mute" style="margin:0 0 8px">Orang ini punya link Monitoring yang bisa dibuka tanpa PIN.</p><button type="button" id="aLc">Cabut link masuk</button></div>':''}
  <p class="mute" style="margin:0">Biarkan "Otomatis" bila belum punya akun di aplikasinya. Akun Tim Teknis &amp; Monitoring dibuat dengan nama, jabatan dan PIN yang sama dengan Meja Kerja.</p>
  <p class="err" id="aE" role="alert" hidden></p><button class="pri">Simpan</button><button type="button" id="aB">Batal</button></form>`;
- $('#d').showModal();$('#aB').onclick=()=>$('#d').close();
+ $('#d').showModal();$('#aB').onclick=()=>$('#d').close();if($('#aK'))$('#aK').onclick=()=>kirimLink(a,'');
  if($('#aLc'))$('#aLc').onclick=async()=>{if(!confirm('Cabut link masuk '+a.nama+'? Link lama tidak bisa dipakai lagi, dan perangkat yang masuk lewat link itu akan keluar.'))return;try{const r=await rpc('mj_cabut_link',{p_token:tok,p_id:a.id});if(r.error)throw Error(salah(r));D.link=D.link.filter(x=>x!==a.id);$('#aL').innerHTML='<p class="mute" style="margin:0">Link masuk sudah dicabut.</p>'}catch(x){$('#aE').textContent=x.message;$('#aE').hidden=false}};
  $('#aR').onclick=()=>{const n=new Uint32Array(1);crypto.getRandomValues(n);pin=String(n[0]%1000000).padStart(6,'0');$('#aQ').hidden=false;$('#aQ').innerHTML=`<span class="pinb">${pin}</span><br><span class="mute">Berlaku setelah Simpan. Catat sekarang, karena tidak ditampilkan lagi.</span>`};
  $('#fA').onsubmit=async e=>{e.preventDefault();const b=$('#fA .pri'),E=m=>{$('#aE').textContent=m;$('#aE').hidden=!m};b.disabled=true;E('');
   const p={nama:$('#aN').value,jabatan:$('#aJ').value,aktif:$('#aA').checked,peran:$('#aP').checked?'pengelola':'anggota',app:[...document.querySelectorAll('[name=app]:checked')].map(x=>x.value),spj_id:$('#spj_id').value,mon_id:$('#mon_id').value,sn_id:$('#sn_id').value,pin};
-  try{const r=await rpc('mj_kelola',{p_token:tok,p_id:a.id||null,p_data:p});if(r.error)return E(salah(r));$('#d').close();kelola(p.nama+' tersimpan.'+(pin?' PIN sementara: '+pin:''))}catch(x){E(x.message)}finally{b.disabled=false}}}
+  try{const r=await rpc('mj_kelola',{p_token:tok,p_id:a.id||null,p_data:p});if(r.error)return E(salah(r));$('#d').close();await kelola(p.nama+' tersimpan.');if(p.aktif&&hal==='kelola')kirimLink({...p,masuk:a.masuk},pin,p.nama+' tersimpan')}catch(x){E(x.message)}finally{b.disabled=false}}}
 
 /* kembali dari aplikasi: pastikan sesi masih berlaku */
 let usang=false;const segar=()=>{if(usang&&hal==='meja'&&!$('#d').open&&!dmSibuk){location.reload();return}if(tok&&hal==='meja'&&!$('#d').open&&Date.now()-akhir>3000)buka('',true)};
