@@ -9,7 +9,7 @@ if(!(window.claude&&window.claude.use))window.claude={use:async k=>k!=='download
  a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
 </script>
 <meta name="color-scheme" content="light">
-<meta charset="utf-8"><script src="../meja/tahun.js?v=8391e127"></script>
+<meta charset="utf-8"><script src="../meja/tahun.js?v=7856c453"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rancangan Kontrak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -661,7 +661,7 @@ function calc(){const masa=num(R.masa),pml=num(R.pml),akhir=R.mulai&&masa?addD(R
 
 /* ---------- pemeriksaan klausul ---------- */
 function checks(K){const out=[],ok=t=>out.push(['ok',t]),w=t=>out.push(['warn',t]),bad=t=>out.push(['bad',t]);
- if(JNW())checksW(K,ok,w,bad);else{if(R.jenisPek==='baru'&&R.jenis!=='lumsum')w('Bila bangunan ini gedung negara, pembangunan baru, perluasan, atau lanjutannya diwajibkan lumsum (Permen PUPR 22/2018 Pasal 39 ayat (3) huruf d). Siapkan dasar pemilihan harga satuan dari PPK.');else ok(`Jenis kontrak ${R.jenis==='lumsum'?'lumsum':R.jenis==='satuan'?'harga satuan':'gabungan'} sesuai jenis pekerjaan.`);
+ if(JNW())checksW(K,ok,w,bad);else{const JRG=!!window.MjTahun&&MjTahun.kel==='jaringan';if(!JRG&&R.jenisPek==='baru'&&R.jenis!=='lumsum')w('Bila bangunan ini gedung negara, pembangunan baru, perluasan, atau lanjutannya diwajibkan lumsum (Permen PUPR 22/2018 Pasal 39 ayat (3) huruf d). Siapkan dasar pemilihan harga satuan dari PPK.');else ok(`Jenis kontrak ${R.jenis==='lumsum'?'lumsum':R.jenis==='satuan'?'harga satuan':'gabungan'} sesuai jenis pekerjaan.`);
  const b=umBand();if(b.min&&K.um<b.min)w(`Uang muka ${fv(K.um,0)}% di bawah ketentuan: ${b.t}.`);else if(b.max&&K.um>b.max)bad(`Uang muka ${fv(K.um,0)}% melebihi ketentuan: ${b.t}.`);else ok(`Uang muka ${fv(K.um,0)}% sesuai ketentuan: ${b.t}.`)}
  if(!R.mulai)w('Isi rencana tanggal SPMK supaya jadwal akhir masa pelaksanaan dan masa pemeliharaan bisa diperiksa.');
  else{const sisa=dd(K.akhir,K.batas);
@@ -669,7 +669,7 @@ function checks(K){const out=[],ok=t=>out.push(['ok',t]),w=t=>out.push(['warn',t
   else if(sisa!==null&&sisa<0)bad(`Masa pelaksanaan berakhir ${tgl(K.akhir)}, setelah batas pengajuan pembayaran ${tgl(K.batas)}. Termin terakhir hampir pasti tidak terbayar tahun ini.`);
   else if(sisa!==null&&sisa<30)w(`Hanya ada ${sisa} hari antara akhir masa pelaksanaan (${tgl(K.akhir)}) dan batas pembayaran (${tgl(K.batas)}). Keterlambatan atau kesempatan (s.d. 50 hari) tidak akan tertampung; majukan SPMK atau perpendek masa.`);
   else if(sisa!==null&&sisa<50)ok(`Ada cadangan ${sisa} hari antara akhir masa pelaksanaan (${tgl(K.akhir)}) dan batas pembayaran (${tgl(K.batas)}).`);else if(sisa!==null)ok(`Ada cadangan ${sisa} hari antara akhir masa pelaksanaan (${tgl(K.akhir)}) dan batas pembayaran (${tgl(K.batas)}), cukup untuk pemberian kesempatan bila diperlukan.`)}
- if(!JNW()){if(K.pml<180)w(`Masa pemeliharaan ${K.pml} hari, di bawah 6 bulan yang menjadi ketentuan umum BGN (Permen PUPR 22/2018 Pasal 54 ayat (3)).`);else ok(`Masa pemeliharaan ${hk(K.pml)}.`);
+ if(!JNW()){if(K.pml<180&&!(window.MjTahun&&MjTahun.kel==='jaringan'))w(`Masa pemeliharaan ${K.pml} hari, di bawah 6 bulan yang menjadi ketentuan umum BGN (Permen PUPR 22/2018 Pasal 54 ayat (3)).`);else ok(`Masa pemeliharaan ${hk(K.pml)}.`);
  if(K.fho&&K.fhoNext&&K.ret==='retensi')w(`Serah terima akhir jatuh pada ${tgl(K.fho)} (tahun anggaran berikutnya). Retensi tidak bisa dibayar tahun ini kecuali penyedia menyerahkan jaminan pemeliharaan; pertimbangkan memilih jaminan pemeliharaan.`);
  else if(K.fho)ok(`Serah terima akhir sekitar ${tgl(K.fho)}; dipakai ${K.ret==='jaminan'?'jaminan pemeliharaan 5%':'retensi 5%'}.`);
  if(!K.TR.length)bad('Isi tahapan pembayaran (termin).');else{

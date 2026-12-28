@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><script src="../meja/tahun.js?v=8391e127"></script>
+<html lang="id"><head><meta charset="utf-8"><script src="../meja/tahun.js?v=7856c453"></script>
 <meta name="color-scheme" content="light only">
 <title>Daftar Paket Cipta Karya</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -57,7 +57,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 @media(max-width:560px){.cari{grid-template-columns:1fr}.daf .r{grid-row:auto;grid-column:1;text-align:left;font-size:14.5px}.daf .r small{display:inline;margin-left:6px}}
 </style></head><body>
 <script src="../meja/kembali.js?v=80b18711"></script><script src="../meja/akun.js?v=ce42bb74"></script>
-<header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
+<script src="../meja/jaringan.js?v=6ad9d005"></script><header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v"><p class="mute" role="status">Memuat daftar paket…</p></main>
 <dialog id="d"></dialog><div id="toast" role="status" hidden></div>
 <script>
@@ -65,6 +65,7 @@ const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tok=(()=>{try{return localStorage.getItem('mj_tok')}catch(e){return null}})();
 const rp=n=>n==null||n===''?'–':'Rp '+Math.round(+n).toLocaleString('id-ID'),ang=s=>{const d=String(s||'').replace(/\D/g,'');return d?+d:null};
+const JRG=!!window.JAR&&JAR.aktif;
 const TA=window.MjTahun?MjTahun.t:2026,JN={fsk:'Fisik',prc:'Perencanaan',pws:'Pengawasan'};
 const PER=40;let D=null,F={q:'',j:'',f:'aktif',n:PER},awal='';
 const kePintu=()=>location.replace('../meja/?ke=paket');
@@ -82,9 +83,9 @@ async function muat(){let c=null;try{c=JSON.parse(localStorage.getItem('paket_ca
 /* rancangan kontrak paket tender */
 const rkOf=p=>(p.jenis==='fsk'&&/tender/i.test(p.metode||'')||p.jenis==='pws'&&/seleksi/i.test(p.metode||''))&&D.rk?D.rk[(p.jenis==='pws'?'pws:':'')+String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,'')]:null,rkT=x=>x.salah?x.salah+' perlu dibetulkan':x.n>=20?'lengkap':`terisi ${x.n} dari 20`;
 const SAR=[['aktif','Aktif',p=>p.aktif],['cek','Perlu diperiksa',p=>p.cek.length&&(p.aktif||!p.cek.every(c=>['pagu_nol','tidak_di_dpa','spk_tahun_lalu'].includes(c)))],['tim','Belum ada tim teknis',p=>p.aktif&&!p.tim],['off','Tidak aktif',p=>!p.aktif]];
-const cocok=()=>{const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),s=SAR.find(x=>x[0]===F.f)[2];return D.paket.filter(p=>s(p)&&(!F.j||p.jenis===F.j)&&(!w.length||(t=>w.every(x=>t.includes(x)))([p.kode,p.nama,p.penyedia,p.admin,p.pejabat,p.tim].join(' ').toLowerCase())))};
+const cocok=()=>{const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),s=SAR.find(x=>x[0]===F.f)[2];return D.paket.filter(p=>s(p)&&(!F.j||p.jenis===F.j)&&(!w.length||(t=>w.every(x=>t.includes(x)))([p.kode,p.nama,JRG?JAR.prog(p.sub):'',p.penyedia,p.admin,p.pejabat,p.tim].join(' ').toLowerCase())))};
 function layar(){
- $('#v').innerHTML=`<div class="kpl"><div><h2>Daftar Paket ${TA}</h2><p class="mute">Satu daftar untuk semua paket. Ketuk paket untuk melihat atau memperbaiki.</p></div><div class="aksi"><button id="bX">Unduh Excel</button><button class="pri" id="bT">Tambah paket</button></div></div>
+ $('#v').innerHTML=`<div class="kpl"><div><h2>Daftar Paket ${JRG?'Jaringan ':''}${TA}</h2><p class="mute">Satu daftar untuk semua paket. Ketuk paket untuk melihat atau memperbaiki.</p></div><div class="aksi"><button id="bX">Unduh Excel</button><button class="pri" id="bT">Tambah paket</button></div></div>
  <div class="alat"><div class="cari"><input type="search" id="q" aria-label="Cari paket" placeholder="Cari paket, penyedia, atau admin" value="${esc(F.q)}"><select id="sJ" aria-label="Jenis paket">${[['','Semua jenis'],...Object.entries(JN)].map(([v,l])=>`<option value="${v}" ${F.j===v?'selected':''}>${l}</option>`).join('')}</select></div>
  <div class="seg" id="sF" role="group" aria-label="Saring"></div></div><div id="L"></div>`;
  $('#q').oninput=e=>{F.q=e.target.value;F.n=PER;daftar()};$('#bT').onclick=()=>buka(null);$('#bX').onclick=unduh;
@@ -93,7 +94,7 @@ function layar(){
 function daftar(){
  $('#sF').innerHTML=SAR.map(([v,l,f])=>`<button type="button" data-v="${v}" aria-pressed="${F.f===v}">${l}<b>${D.paket.filter(f).length}</b></button>`).join('');
  const A=cocok();
- $('#L').innerHTML=A.length?`<p class="mute" role="status" style="margin-bottom:8px">${A.length} paket, pagu ${rp(A.reduce((a,p)=>a+(+p.pagu||0),0))}</p><ul class="daf">${A.slice(0,F.n).map(p=>`<li class="${p.aktif?'':'mati'}"><button type="button" data-i="${p.id}"><span class="n">${esc(p.nama)}</span><span class="r">${rp(p.pagu)}<small>pagu</small></span><span class="k">${esc([p.kode,p.metode,p.admin?'Admin '+p.admin:'Belum ada admin',p.tim?'Tim '+p.tim.split(',')[0]:'',p.penyedia,rkOf(p)?'Rancangan kontrak '+rkT(rkOf(p)):''].filter(Boolean).join(' · '))}</span>${p.cek.length?`<span class="p">${esc(p.cek.map(kata).join('. '))}</span>`:''}</button></li>`).join('')}</ul>${A.length>F.n?`<button class="lagi" id="bL">Tampilkan ${Math.min(PER,A.length-F.n)} lagi</button>`:''}`
+ $('#L').innerHTML=A.length?`<p class="mute" role="status" style="margin-bottom:8px">${A.length} paket, pagu ${rp(A.reduce((a,p)=>a+(+p.pagu||0),0))}</p><ul class="daf">${A.slice(0,F.n).map(p=>`<li class="${p.aktif?'':'mati'}"><button type="button" data-i="${p.id}"><span class="n">${esc(p.nama)}</span><span class="r">${rp(p.pagu)}<small>pagu</small></span><span class="k">${esc([p.kode,JRG?JAR.prog(p.sub):'',p.metode,p.admin?'Admin '+p.admin:'Belum ada admin',p.tim?'Tim '+p.tim.split(',')[0]:'',p.penyedia,rkOf(p)?'Rancangan kontrak '+rkT(rkOf(p)):''].filter(Boolean).join(' · '))}</span>${p.cek.length?`<span class="p">${esc(p.cek.map(kata).join('. '))}</span>`:''}</button></li>`).join('')}</ul>${A.length>F.n?`<button class="lagi" id="bL">Tampilkan ${Math.min(PER,A.length-F.n)} lagi</button>`:''}`
   :`<div class="daf kosong">${F.f==='cek'&&!F.q&&!F.j?'Tidak ada lagi yang perlu diperiksa.':!D.paket.length?'Belum ada paket '+TA+'.':'Tidak ada paket yang cocok. Coba kata lain atau ubah saringan.'}</div>`;
  const d=$('.daf');if(d&&A.length)d.onclick=e=>{const b=e.target.closest('[data-i]');if(b)buka(D.paket.find(p=>p.id===+b.dataset.i))};
  if($('#bL'))$('#bL').onclick=()=>{F.n+=PER;daftar()}}
@@ -109,6 +110,7 @@ function buka(p){const b=!p;p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d')
  ${b?`<label class="f">Jenis paket<select id="iJ">${Object.entries(JN).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>`:''}
  <label class="f">Nama paket<textarea id="iN" maxlength="400" required>${esc(p.nama)}</textarea>${b?'<small>Tulis sama persis dengan DPA.</small>':''}</label>
  <div class="dua"><label class="f">Pagu (Rp)<input id="iPg" data-rp inputmode="numeric" value="${p.pagu!=null?Math.round(p.pagu).toLocaleString('id-ID'):''}"></label><label class="f">Metode<select id="iM"><option value="">Belum ditentukan</option>${['PL','Tender','Seleksi'].concat(p.metode&&!['PL','Tender','Seleksi'].includes(p.metode)?[p.metode]:[]).map(x=>`<option ${x===p.metode?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>
+ ${JRG?`<label class="f">Sub kegiatan<select id="iSk"><option value="">Belum ditentukan</option>${Object.entries(JAR.kode).map(([k,n])=>`<option value="${k}" ${p.sub===k?'selected':''}>${JAR.prog(k)}: ${esc(n)}</option>`).join('')}</select></label>`:''}
  <label class="f">Kode rekening<input id="iR" value="${esc(p.kode_rek)}"></label>
  <fieldset style="display:grid;gap:12px;padding-bottom:14px"><legend>Petugas</legend><p class="mute">Berlaku untuk perencanaan, fisik, dan pengawasan kegiatan ini, dan langsung dipakai Kontrak &amp; SPJ serta Tim Teknis.</p>
  <div class="dua"><label class="f">Admin${pilih('iA',D.admin,p.admin)}</label><label class="f">Pejabat pengadaan${pilih('iPj',D.orang,p.pejabat)}</label><label class="f">Tim teknis${pilih('iT',D.orang,p.tim)}</label></div></fieldset>
@@ -125,7 +127,7 @@ function buka(p){const b=!p;p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d')
  d.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{const t=$('#'+x.dataset.set);t.value=x.dataset.set==='iNi'?(+x.dataset.val).toLocaleString('id-ID'):x.dataset.val;$('#iB').checked=true;d.querySelectorAll(`[data-set=${x.dataset.set}]`).forEach(y=>{y.style.borderColor=y===x?'var(--navy)':'';y.style.fontWeight=y===x?'700':''})});
  if($('#rw'))$('#rw').ontoggle=async e=>{if(!e.target.open||e.target.dataset.ok)return;e.target.dataset.ok=1;try{const R=await rpc('ip_riwayat',{p_id:p.id});$('#rw p').outerHTML=R.length?`<ul class="riw">${R.map(r=>`<li><b>${esc(r.oleh)}</b>, ${wkt(r.at)}<br>${esc(beda(r))}</li>`).join('')}</ul>`:'<p class="mute">Belum pernah diubah lewat layar ini.</p>'}catch(x){$('#rw p').textContent=x.message}};
  $('#f').onsubmit=async ev=>{ev.preventDefault();const E=m=>{$('#e').textContent=m;$('#e').hidden=!m;if(m)$('#e').scrollIntoView({block:'center'})},s=$('#f .pri');
-  const o={jenis:b?$('#iJ').value:p.jenis,nama:$('#iN').value,pagu:ang($('#iPg').value),metode:$('#iM').value,kode_rek:$('#iR').value,admin:$('#iA').value,pejabat:$('#iPj').value,tim:$('#iT').value,penyedia:$('#iPy').value,nilai:ang($('#iNi').value),team_leader:$('#iTl').value,aktif:$('#iAk').checked,beres:!!($('#iB')&&$('#iB').checked)};
+  const o={jenis:b?$('#iJ').value:p.jenis,nama:$('#iN').value,pagu:ang($('#iPg').value),metode:$('#iM').value,kode_rek:$('#iR').value,admin:$('#iA').value,pejabat:$('#iPj').value,tim:$('#iT').value,penyedia:$('#iPy').value,nilai:ang($('#iNi').value),team_leader:$('#iTl').value,aktif:$('#iAk').checked,beres:!!($('#iB')&&$('#iB').checked)};if(JRG)o.sub=$('#iSk').value;
   if(o.nilai&&o.pagu&&o.nilai>o.pagu&&!confirm(`Nilai kontrak ${rp(o.nilai)} melebihi pagu ${rp(o.pagu)}. Tetap simpan?`))return;
   s.disabled=true;E('');try{const r=await rpc('ip_simpan',{p_id:p.id||null,p_data:o,p_v:p.v||null});
    if(r.error)return E({nama_kosong:'Nama paket belum diisi lengkap.',angka_salah:'Angka tidak boleh minus.',jenis_kosong:'Pilih jenis paket.',sudah_ada:`Paket dengan nama itu sudah ada (${r.kode}).`,berubah:`Paket ini baru saja berubah${r.oleh?' oleh '+r.oleh:''}. Tutup, muat ulang halaman, lalu isi lagi.`,tidak_ada:'Paket tidak ditemukan.'}[r.error]||'Gagal menyimpan. Coba lagi.');
@@ -134,7 +136,7 @@ const wkt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hou
 const NK={nama:'Nama',pagu:'Pagu',kode_rek:'Kode rekening',metode:'Metode',admin:'Admin',pejabat:'Pejabat',tim:'Tim teknis',penyedia:'Penyedia',nilai:'Nilai',team_leader:'Team leader',aktif:'Aktif'};
 function beda(r){if(!r.dari)return'Paket ditambahkan';const f=(k,v)=>v==null||v===''?'kosong':k==='pagu'||k==='nilai'?rp(v):k==='aktif'?(v?'ya':'tidak'):v;const L=Object.keys(NK).filter(k=>String(r.dari[k]??'')!==String(r.jadi[k]??'')).map(k=>`${NK[k]}: ${f(k,r.dari[k])} → ${f(k,r.jadi[k])}`);return L.join('; ')||'Ditandai sudah diperiksa'}
 /* .xlsx sederhana tanpa pustaka luar */
-function unduh(){const K=[['Kode','kode',13],['Jenis',p=>JN[p.jenis],14],['Nama paket','nama',70],['Pagu','pagu',17],['Metode','metode',10],['Kode rekening','kode_rek',22],['Admin','admin',14],['Pejabat pengadaan','pejabat',26],['Tim teknis','tim',26],['Penyedia','penyedia',34],['Nilai kontrak','nilai',17],['Team leader','team_leader',26],['Aktif',p=>p.aktif?'Ya':'Tidak',8],['Perlu diperiksa',p=>p.cek.map(kata).join('. '),50]];
+function unduh(){const K=[['Kode','kode',13],['Jenis',p=>JN[p.jenis],14],['Nama paket','nama',70],['Pagu','pagu',17],['Metode','metode',10],...(JRG?[['Program',p=>JAR.prog(p.sub),16],['Sub kegiatan',p=>JAR.kode[p.sub]||'',60],['Sumber dana',p=>p.dana||'',18]]:[]),['Kode rekening','kode_rek',22],['Admin','admin',14],['Pejabat pengadaan','pejabat',26],['Tim teknis','tim',26],['Penyedia','penyedia',34],['Nilai kontrak','nilai',17],['Team leader','team_leader',26],['Aktif',p=>p.aktif?'Ya':'Tidak',8],['Perlu diperiksa',p=>p.cek.map(kata).join('. '),50]];
  const A=cocok(),kol=i=>String.fromCharCode(65+i),x=s=>esc(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')),M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',T='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/';
  const sel=(v,c,r,s)=>v==null||v===''?`<c r="${kol(c)}${r}"${s?` s="${s}"`:''}/>`:typeof v==='number'?`<c r="${kol(c)}${r}" s="2"><v>${v}</v></c>`:`<c r="${kol(c)}${r}" t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
  const rows=[`<row r="1">${K.map((k,i)=>sel(k[0],i,1,1)).join('')}</row>`,...A.map((p,n)=>`<row r="${n+2}">${K.map((k,i)=>{let v=typeof k[1]==='function'?k[1](p):p[k[1]];if(['pagu','nilai'].includes(k[1])&&v!=null)v=+v;return sel(v,i,n+2)}).join('')}</row>`)];
