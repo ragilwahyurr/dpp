@@ -463,6 +463,9 @@ main{max-width:none;padding:0;margin:0}
  .lsp{gap:6px}.lsp button{flex-direction:column;text-align:center;gap:4px;padding:9px 4px}.lsp small{display:block}
 }
 @media(max-width:560px){.brand small{display:none}.lp .f:has(input[data-kt]:not([data-rp]):not([readonly])){grid-column:1/-1}.kpl{grid-template-columns:1fr}.lp .grid.g22{gap:10px}.dkr>button,.dka{flex:1 1 auto;justify-content:center}}
+
+.lpg{padding:0!important;overflow:hidden}#view .lpg>h2:first-child{margin:0}.lpgi{padding:16px 18px;border-top:1px solid #e3e8f2}.lpg h2+.lpgi{border-top:0}.lpgh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lpgh b{font-size:16px}.lpgh em{font-style:normal;font-weight:600;font-size:14px;text-align:right}.lpgh .g{color:#0b6b3c}.lpgh .w{color:#8a5200}.lpgh .b{color:#b3261e}.lpgi p{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.lpgi .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lpgi ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;padding:0}.lpgi li{position:relative;text-align:center;font-size:13px;color:var(--mute);padding-top:30px}.lpgi li i{position:absolute;top:0;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #c3cfe8;display:grid;place-items:center;z-index:1;box-sizing:border-box}.lpgi li svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lpgi li+li::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:#c3cfe8}.lpgi .d i{background:#107c41;border-color:#107c41}.lpgi .d+li.d::before,.lpgi .d+li.n::before{background:#107c41}.lpgi .n i{background:var(--acc);border-color:var(--acc)}.lpgi .d,.lpgi .n{color:var(--ink);font-weight:600}
 </style><style>/* warna dan efek disamakan dengan Kontrak & SPJ */
 :root,:root[data-theme=light],:root[data-theme=dark]{--bg:#eaeef8}
 .top{border-bottom:4px solid var(--acc)!important}
@@ -527,7 +530,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798470447';</script>
+<script>window.MON_BUILD='1798471692';</script>
 
 <script>
 {
@@ -715,14 +718,16 @@ const hanyaUmum=()=>!tabOk().some(t=>!UMUM(t[0]));
 function awal(){const h=hanyaUmum();$('#phB').hidden=h;if(h){S.tab=tabOk()[0][0];setLv('isi')}else setLv('list')}
 const sibuk=()=>!!document.querySelector('.kpan:not([hidden])');
 const tutupKp=()=>document.querySelectorAll('.kpan').forEach(x=>x.hidden=true);
-const bolehTab=t=>{const m=S.me&&S.me.menu;if(t==='ring'&&(m||[]).includes('dash'))return true;if(t==='dok')return bolehTab('prog');if(t==='pcm')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('pcm'));if(t==='tugas')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('tugas'));return m==null||m.includes(t)};
+/* mengisi LPSE hanya untuk akun yang punya menunya; tim teknis lain melihat progressnya saja */
+const isiLp=()=>{const m=S.me&&S.me.menu;return m==null||m.includes('lpse')};
+const bolehTab=t=>{const m=S.me&&S.me.menu;if(t==='lpse'&&(m||[]).some(x=>x==='ver'||x==='prog'))return true;if(t==='ring'&&(m||[]).includes('dash'))return true;if(t==='dok')return bolehTab('prog');if(t==='pcm')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('pcm'));if(t==='tugas')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('tugas'));return m==null||m.includes(t)};
 const tabOk=()=>TABS.filter(t=>bolehTab(t[0]));
 const kataNama=s=>String(s||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>2);
 const pjbSaya=(k,j)=>{const p=String((k.sub[j]||{}).pejabat||'').toLowerCase().trim();if(!p)return false;const w=kataNama(S.me.nama);return p.split(/\s+/).every(x=>w.includes(x))};
 const lpSemua=()=>S.me.peran==='atasan'||(S.me.peran==='pengelola'&&!S.mine);
 const samaNm=(a,b)=>{const n=x=>String(x||'').toLowerCase().replace(/,.*/,'').replace(/[^a-z]/g,'');return !!n(a)&&n(a)===n(b)};
 const milikSaya=k=>pj(k)===S.me.nama||timJar(k).some(m=>samaNm(m.nama,S.me.nama))||['prc','fsk','pws'].some(j=>k.sub[j]&&pjbSaya(k,j));
-const subLpse=k=>['prc','fsk','pws'].filter(j=>k.sub[j]&&(lpSemua()||(S.me.peran==='pengelola'&&S.tab==='lpse')||pjbSaya(k,j)));
+const subLpse=k=>['prc','fsk','pws'].filter(j=>k.sub[j]&&isiLp()&&(lpSemua()||(S.me.peran==='pengelola'&&S.tab==='lpse')||pjbSaya(k,j)));
 function terapkanAs(){S.meAsli=S.me;const id=S.asliPeng()?ls.get('kj_as'):'';const u=id&&S.users.find(x=>x.id===id&&x.id!==S.me.id);
  if(u)S.me={...S.meAsli,id:u.id,nama:u.nama,menu:u.menu,peran:u.peran,jabatan:u.jabatan,wajib_ganti:false,_as:true};else ls.set('kj_as','')}
 S.asliPeng=()=>(S.meAsli||S.me)&&(S.meAsli||S.me).peran==='pengelola';
@@ -803,13 +808,13 @@ function isiPilih(){
 const pilW=x=>x.sisa==null?`<span class="pl">${esc(x.t==='lak'?'Pelaksanaan':THL[x.t])}</span>`:x.sisa<0?`<span class="pl b">Lewat ${-x.sisa} hari</span>`:`<span class="pl ${x.sisa<=14?'w':''}">Sisa ${x.sisa} hari</span>`;
 /* progres LPSE per paket: dihitung dari isian Persiapan dan Kontrak tiap pengadaan (perencanaan, fisik, pengawasan) */
 S.lpP=null;S.lpXm=null;
-async function muatLpP(){if(S.lpPL||!S.tok||Date.now()-(S.lpPAt||0)<60000)return;S.lpPL=1;try{const a=await rpc('lpse_progres',{p_token:S.tok});if(a&&!a.error){const o={};Object.entries(a).forEach(([m,x])=>o[m]={D:{hps:x.hps,kontrak:x.kontrak||[],paket:(x.isi||[]).map(r=>({n:r.nama}))},R:Object.fromEntries((x.isi||[]).map(r=>[nm2(r.nama),{...r,pemeliharaan:r.pemeliharaan||(JRG?'':'otomatis')}]))});S.lpP=o;S.lpXm=null}}catch(e){}S.lpPL=0;S.lpPAt=Date.now();if(S.me&&S.K.length)isiPilih()}
+async function muatLpP(){if(S.lpPL||!S.tok||Date.now()-(S.lpPAt||0)<60000)return;S.lpPL=1;try{const a=await rpc('lpse_progres',{p_token:S.tok});if(a&&!a.error){const o={};Object.entries(a).forEach(([m,x])=>o[m]={D:{hps:x.hps,kontrak:x.kontrak||[],paket:(x.isi||[]).map(r=>({n:r.nama}))},R:Object.fromEntries((x.isi||[]).map(r=>[nm2(r.nama),{...r,pemeliharaan:r.pemeliharaan||(JRG?'':'otomatis')}]))});S.lpP=o;S.lpXm=null}}catch(e){}S.lpPL=0;S.lpPAt=Date.now();if(S.me&&S.K.length){isiPilih();if(S.tab==='lpse'&&$('#view .lpgt'))render()}}
 function lpX(k){if(!S.lpP)return null;if(!S.lpXm){S.lpXm={};S.lpDC={};Object.keys(S.lpP).forEach(m=>S.lpDC[m]=dpp(m).DC)}
  if(S.lpXm[k.id])return S.lpXm[k.id];
  const L=['prc','fsk','pws'].filter(j=>k.sub[j]).map(j=>{const m=DM[j],P=S.lpP[m],p=P&&cariPk(P.D,k),sp=S.spjK?spjOf(k,j):{};
-  if(!p)return{j,ok:!!(sp&&sp.noSPK),t:'belum kontrak'};
+  if(!p)return{j,ok:!!(sp&&sp.noSPK),t:'belum kontrak'};const eks=!!(P.R[nm2(p.n)]||{}).ekspor;
   let r=S.lpV[lpKey(m,p.n)]&&S.lpDC[m][nm2(p.n)]||P.R[nm2(p.n)];if(j==='fsk'&&!JRG&&!pemOf(r)&&!(S.rmT&&S.rmT.fsk))r={...r,pemeliharaan:'otomatis'};
-  const q=lpKurang(r,j,P.D);return{j,ok:!q.siap.length&&!q.kontrak.length,t:q.siap.length?'persiapan kurang '+q.siap.length:q.kontrak.length===q.nK?'belum kontrak':'kontrak kurang '+q.kontrak.length}});
+  const q=lpKurang(r,j,P.D);return{j,q,eks,ok:!q.siap.length&&!q.kontrak.length,t:q.siap.length?'persiapan kurang '+q.siap.length:q.kontrak.length===q.nK?'belum kontrak':'kontrak kurang '+q.kontrak.length}});
  return S.lpXm[k.id]={L,n:L.filter(x=>x.ok).length}}
 function lpBar(k){const x=lpX(k);if(!x||!x.L.length)return'';if(x.n===x.L.length)return'<small class="lpk"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>LPSE<span class="vh"> selesai</span></i></small>';
  const b=x.L.find(y=>!y.ok);return`<small class="lpt"><b>LPSE ${x.n}/${x.L.length}</b> · ${JENIS[b.j]} ${b.t}</small>`}
@@ -846,7 +851,7 @@ function tahapan(k){
  return L}
 function tabs(){
  const k=cur(),um=UMUM(S.tab),hp=iniHP(),T=k&&!um?tahapan(k):[];
- if(!um&&k&&!T.some(t=>t[0]===S.tab))S.tab=T.length?(T.find(t=>t[0]===(tahap(k)==='lak'?'prog':'lpse'))||T[0])[0]:'';
+ if(!um&&k&&!T.some(t=>t[0]===S.tab))S.tab=T.length?(T.find(t=>t[0]===(tahap(k)==='lak'?'prog':isiLp()?'lpse':'ver'))||T[0])[0]:'';
  document.body.dataset.lv=S.lv;$('#wadah').classList.toggle('umum',um);
  $('#akB').textContent=String(S.me.nama||'').replace(/,.*/,'').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'–';
  tulis($('#akG'),tabOk().filter(t=>UMUM(t[0])).map(t=>`<button type="button" class="akl" data-g="${t[0]}">${t[0]==='ring'?'Rekap semua paket':'Penugasan paket'}</button>`).join('')+(S.asliPeng()&&!S.me._as?`<button type="button" class="akl" data-gh>Sambungan Google${S.gStat&&!S.gStat.terhubung?'<span class="pl b" style="margin-left:auto">Terputus</span>':''}</button>`:''));
@@ -1060,9 +1065,26 @@ async function rmTabel(jenis){S.rmP=S.rmP||{};if(!S.rmP[jenis])S.rmP[jenis]=(asy
 /* tabel hitungan (RUP, MAK, SBU, HPS) dimuat diam-diam dari database aplikasi */
 function siapRumus(j){S.rmT=S.rmT||{};S.rmL=S.rmL||{};if(!window.DppRumus||S.rmT[j]!==undefined||S.rmL[j])return;S.rmL[j]=1;
  rmTabel(RMJ[j]).then(t=>{S.rmT[j]=t||null;S.rmL[j]=0;const ae=document.activeElement;if(j==='fsk'&&S.tab==='lpse'&&!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render()}).catch(()=>{S.rmL[j]=0;S.rmT[j]=null})}
+/* Progress LPSE untuk yang bukan pejabat pengadaan paket ini: hanya dilihat. Tahapnya sama dengan status di Monitoring. */
+const LPG=['Persiapan','Dokumen','Tayang','Kontrak'];
+function lpgJ(k,j){const s=k.sub[j],x=(lpX(k)||{L:[]}).L.find(y=>y.j===j)||{},q=x.q,st=stp(k,j)||'',sp=S.spjK?spjOf(k,j):{},kon=st==='kontrak'||!!sp.noSPK,tdr=/tender|seleksi/i.test(s.metode||'');
+ let n,t,c='w',kr=[];
+ const rk=tdr&&S.rk?S.rk[(j==='pws'?'pws:':'')+norm(k.nama).replace(/ /g,'')]:null,siap=tdr?!!rk&&rk.n>=20&&!rk.salah:!!q&&!q.siap.length,dok=st==='upload'||!!x.eks||!!(D(k.id)[j]||{}).ekspor;
+ if(q&&!kon)kr=q.siap.slice();
+ if(kon){n=4;t='Kontrak';c='g'}else if(st==='gagal'){n=2;t='Gagal, diulang';c='b'}else if(st==='tayang'){n=3;t='Menunggu kontrak'}else if(dok){n=2;t='Menunggu tayang'}
+ else if(siap){n=1;t=tdr?'Menunggu dokumen':'Dokumen belum diekspor'}
+ else{n=0;t=tdr?(rk?`Rancangan kontrak terisi ${rk.n} dari 20`:'Rancangan kontrak belum dibuat'):!q?'Belum disiapkan':kr.length===1?'Kurang '+kr[0]:'Persiapan kurang '+kr.length}
+ if(kr.length===1&&!n)kr=[];
+ const pt=kataNama(s.pejabat).length?s.pejabat:'',u=pt&&S.users.find(u=>{const w=kataNama(u.nama);return kataNama(pt).every(y=>w.includes(y))}),nl=num(s.nilai)||num(sp.nilai)||num((D(k.id)[j]||{}).nilai),py=penyedia(k,j);
+ return{j,n,t,c,kr,ket:[tdr?'Lewat '+String(s.metode).toLowerCase():pt?'Pejabat pengadaan '+(u?u.nama:pt):'Pejabat pengadaan belum ditunjuk',kon&&py?py+(nl?', '+rp(nl):''):''].filter(Boolean)}}
+function vLpg(k){muatLpP();const js=['prc','fsk','pws'].filter(j=>k.sub[j]);if(js.some(j=>/tender|seleksi/i.test(k.sub[j].metode||'')))muatRk();
+ if(!S.lpP&&!S.lpPAt)return'<div class="lpsk lpgt" aria-label="Memuat progress LPSE"><div class="t"></div><div class="t"></div></div>';
+ const L=js.map(j=>lpgJ(k,j)),ck='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>';
+ return`<section class="card lpg lpgt"><h2>Progress LPSE<span class="r">${L.filter(x=>x.n===4).length} dari ${L.length} sudah kontrak</span></h2>${L.map(x=>`<div class="lpgi"><div class="lpgh"><b>${JENIS[x.j]}</b><em class="${x.c}">${esc(x.t)}</em></div>
+  <ol>${LPG.map((t,i)=>`<li class="${i<x.n?'d':i===x.n?'n':''}"${i===x.n?' aria-current="step"':''}><i>${i<x.n?ck:''}</i>${t}<span class="vh">${i<x.n?' selesai':i===x.n?' sekarang':' belum'}</span></li>`).join('')}</ol><p>${x.ket.map(esc).join('<br>')}${x.kr.length?`<br>Belum diisi: ${esc(x.kr.join(', '))}`:''}</p></div>`).join('')}</section>`}
 function vLpse(k){
  const js=subLpse(k);
- if(!js.length){$('#view').innerHTML=`<div class="card empty"><p>${['prc','fsk','pws'].some(j=>k.sub[j])?'Anda bukan pejabat pengadaan untuk paket ini.':'Paket ini tidak punya pengadaan di DPA.'}</p></div>`;return}
+ if(!js.length){$('#view').innerHTML=['prc','fsk','pws'].some(j=>k.sub[j])?vLpg(k):'<div class="card empty"><p>Paket ini tidak punya pengadaan di DPA.</p></div>';return}
  if(!js.includes(S.dj))S.dj=js.find(j=>stp(k,j)!=='kontrak')||js[0];
  const j=S.dj,m=DM[j],st=dpp(m),p=cariPk(st.D,k),r=p&&st.DC[nm2(p.n)];
  const seg=`<div class="jseg">${js.map(x=>`<button type="button" data-dj="${x}" aria-pressed="${x===j}"><b>${JENIS[x]}</b><small>${esc(SPL[stp(k,x)||''])}${k.sub[x].metode?' · '+esc(k.sub[x].metode):''}</small></button>`).join('')}</div>`;
@@ -1151,7 +1173,7 @@ const lpKey=(m,n)=>m+'|'+kcK(n);
 async function lpRpc(fn,a){const r=await rpc(fn,{p_token:S.tok,...a});if(r&&r.error)throw new Error({tanpa_akses_lpse:'Akun ini tidak punya akses LPSE',hanya_lihat:'Akun ini hanya bisa melihat',paket_tidak_ada:'Paket ini belum ada di data LPSE',isian_salah:'Isian tidak dikenali',admin_tidak_ada:'Akun admin itu tidak aktif',terlalu_sering:'Terlalu banyak kiriman dalam satu jam'}[r.error]||r.error);return r||{}}
 function lpTaruh(m,n,a){if(!a||!a.r)return;{const z=S.lpV[lpKey(m,n)]||{};S.lpV[lpKey(m,n)]={v:a.v,tunda:a.tunda||{},ekspor:'ekspor' in a?a.ekspor||{}:z.ekspor||{},pejabat:'pejabat' in a?a.pejabat:z.pejabat}}const st=dpp(m);st.DC[nm2(n)]=a.r;dppSimpan(m,st);S.lpXm=null;clearTimeout(S.lpXt);S.lpXt=setTimeout(()=>{if(S.me&&S.K.length)isiPilih()},150)}
 const lpTunda=(m,n)=>Object.keys((S.lpV[lpKey(m,n)]||{}).tunda||{}).length;
-async function lpSemuaMuat(){if(!S.me||!bolehTab('lpse'))return;for(const m of['fisik','perencanaan','pengawasan']){try{const a=await lpRpc('lpse_semua',{p_mode:m}),st=dpp(m);if(a.D)st.D=a.D;
+async function lpSemuaMuat(){if(!S.me||!isiLp())return;for(const m of['fisik','perencanaan','pengawasan']){try{const a=await lpRpc('lpse_semua',{p_mode:m}),st=dpp(m);if(a.D)st.D=a.D;
   (a.isi||[]).forEach(x=>{if(!x.r||!x.r.nama)return;const y=lpKey(m,x.r.nama);if(S.lpV[y]&&S.lpV[y].v>=x.v)return;S.lpV[y]={v:x.v,tunda:x.tunda||{},ekspor:x.ekspor||{},pejabat:x.pejabat};st.DC[nm2(x.r.nama)]=x.r});dppSimpan(m,st)}catch(e){return}}S.lpXm=null;
  S.rmT=S.rmT||{};for(const j of['fsk','prc','pws'])if(!S.rmT[j])try{S.rmT[j]=await rmTabel(RMJ[j])||null}catch(e){}
  if(S.tab==='lpse'&&$('#view .lpsk'))render()}
