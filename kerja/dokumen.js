@@ -39,7 +39,7 @@ function muatTemplat(m,minta){return CT[m]||(CT[m]=(async()=>{
 async function cetak(m,{r,h,pejabat},dok,minta){const [Q]=await Promise.all([muatTemplat(m,minta),muatJsPdf()]);
  const lb=LpseCetak.namaLembar(m,dok,r.pagu),T=Q.T[lb];if(!T)throw new Error('Template '+dok+' belum ada');
  const vt={};T.X.forEach(c=>{if(c[3]&&c[3].f&&typeof c[3].v==='string')vt[c[3].f]=c[3].v});
- const isi=LpseCetak.susun(m,lb,r,h,{pejabat:pejabat||Q.pejabat,pengalaman:Q.pengalaman,tahun:2026,v:(a,x)=>(vt[a]||'').replace('{N}',x)},DppRumus);
+ const isi=LpseCetak.susun(m,lb,r,h,{pejabat:pejabat||Q.pejabat,pengalaman:Q.pengalaman,tahun:window.MjTahun?MjTahun.t:2026,v:(a,x)=>(vt[a]||'').replace('{N}',x)},DppRumus);
  const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true});LpseCetak.pasangFont(doc,Q.F);doc.setProperties({title:dok+' '+r.nama});
  new LpseCetak.Mesin(doc).lembar(T,isi,{mt:.79,mb:.99,ml:1.19,mr:.79,pertama:true,nomor:/^MDP/.test(lb),satu:/^(URAIAN SINGKAT|NOTA DINAS|HPS|BOQ)$/.test(lb)});return doc.output('arraybuffer')}
 /* beberapa dokumen menjadi satu unduhan */
