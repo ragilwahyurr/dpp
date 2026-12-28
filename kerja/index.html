@@ -527,7 +527,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798454421';</script>
+<script>window.MON_BUILD='1798470447';</script>
 
 <script>
 {
@@ -777,6 +777,7 @@ const timJar=k=>JRG&&S.jt&&k.skg&&k.sub.fsk?(S.jt[JAR.tim(k.skg,k.sub.fsk.pagu)]
 async function muatJt(){if(!JRG||S.jtL||!S.tok)return;S.jtL=1;try{const r=await rpc('pk_pptk',{p_token:S.tok});S.jt=Object.assign({},r&&r.tim,{ppk:r&&r.ppk&&r.ppk.nama,pptk:r&&r.pptk&&r.pptk.nama});if(S.me)tabs()}catch(e){S.jtL=0}}
 function kartuJar(k){if(!JRG||!k||!k.skg)return'';muatJt();const j=S.jt||{},o=L=>(L||[]).map(m=>esc(String(m.nama).split(',')[0])+(/^ketua$/i.test(m.jab||'')?' (ketua)':'')).join(', '),b=(a,v)=>v?`<dt>${a}</dt><dd>${v}</dd>`:'';
  return `<details class="jrk"${S.jkB?' open':''}><summary>${esc(JAR.prog(k.skg))}<span>${esc(JAR.kode[k.skg]||'')}</span></summary><dl>${b('Kode',esc(k.skg))}${b('Sumber dana',esc(k.dana))}${b('PPK',esc(j.ppk||''))}${b('PPTK',esc(j.pptk||''))}${b('Tim teknis',o(timJar(k)))}${b('Tim PHO/FHO',o(j.pho))}</dl></details>`}
+const lpEks=(E,k)=>JRG?{...E,opsiUraian:['PEKERJAAN SISTEM MANAJEMEN KESELAMATAN KONSTRUKSI',...tahapK(k)]}:E;
 const tahapK=k=>JRG&&k?JAR.tahap(k.nama,k.skg):TAHAPK;
 
 function bukaPilih(){if(iniHP())keLv('list');else $('#pkq').focus()}
@@ -802,12 +803,12 @@ function isiPilih(){
 const pilW=x=>x.sisa==null?`<span class="pl">${esc(x.t==='lak'?'Pelaksanaan':THL[x.t])}</span>`:x.sisa<0?`<span class="pl b">Lewat ${-x.sisa} hari</span>`:`<span class="pl ${x.sisa<=14?'w':''}">Sisa ${x.sisa} hari</span>`;
 /* progres LPSE per paket: dihitung dari isian Persiapan dan Kontrak tiap pengadaan (perencanaan, fisik, pengawasan) */
 S.lpP=null;S.lpXm=null;
-async function muatLpP(){if(S.lpPL||!S.tok||Date.now()-(S.lpPAt||0)<60000)return;S.lpPL=1;try{const a=await rpc('lpse_progres',{p_token:S.tok});if(a&&!a.error){const o={};Object.entries(a).forEach(([m,x])=>o[m]={D:{hps:x.hps,kontrak:x.kontrak||[],paket:(x.isi||[]).map(r=>({n:r.nama}))},R:Object.fromEntries((x.isi||[]).map(r=>[nm2(r.nama),{...r,pemeliharaan:r.pemeliharaan||'otomatis'}]))});S.lpP=o;S.lpXm=null}}catch(e){}S.lpPL=0;S.lpPAt=Date.now();if(S.me&&S.K.length)isiPilih()}
+async function muatLpP(){if(S.lpPL||!S.tok||Date.now()-(S.lpPAt||0)<60000)return;S.lpPL=1;try{const a=await rpc('lpse_progres',{p_token:S.tok});if(a&&!a.error){const o={};Object.entries(a).forEach(([m,x])=>o[m]={D:{hps:x.hps,kontrak:x.kontrak||[],paket:(x.isi||[]).map(r=>({n:r.nama}))},R:Object.fromEntries((x.isi||[]).map(r=>[nm2(r.nama),{...r,pemeliharaan:r.pemeliharaan||(JRG?'':'otomatis')}]))});S.lpP=o;S.lpXm=null}}catch(e){}S.lpPL=0;S.lpPAt=Date.now();if(S.me&&S.K.length)isiPilih()}
 function lpX(k){if(!S.lpP)return null;if(!S.lpXm){S.lpXm={};S.lpDC={};Object.keys(S.lpP).forEach(m=>S.lpDC[m]=dpp(m).DC)}
  if(S.lpXm[k.id])return S.lpXm[k.id];
  const L=['prc','fsk','pws'].filter(j=>k.sub[j]).map(j=>{const m=DM[j],P=S.lpP[m],p=P&&cariPk(P.D,k),sp=S.spjK?spjOf(k,j):{};
   if(!p)return{j,ok:!!(sp&&sp.noSPK),t:'belum kontrak'};
-  let r=S.lpV[lpKey(m,p.n)]&&S.lpDC[m][nm2(p.n)]||P.R[nm2(p.n)];if(j==='fsk'&&!pemOf(r)&&!(S.rmT&&S.rmT.fsk))r={...r,pemeliharaan:'otomatis'};
+  let r=S.lpV[lpKey(m,p.n)]&&S.lpDC[m][nm2(p.n)]||P.R[nm2(p.n)];if(j==='fsk'&&!JRG&&!pemOf(r)&&!(S.rmT&&S.rmT.fsk))r={...r,pemeliharaan:'otomatis'};
   const q=lpKurang(r,j,P.D);return{j,ok:!q.siap.length&&!q.kontrak.length,t:q.siap.length?'persiapan kurang '+q.siap.length:q.kontrak.length===q.nK?'belum kontrak':'kontrak kurang '+q.kontrak.length}});
  return S.lpXm[k.id]={L,n:L.filter(x=>x.ok).length}}
 function lpBar(k){const x=lpX(k);if(!x||!x.L.length)return'';if(x.n===x.L.length)return'<small class="lpk"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>LPSE<span class="vh"> selesai</span></i></small>';
@@ -1034,7 +1035,7 @@ function dppSimpan(m,o){const DC={};Object.keys(o.DC||{}).slice(-120).forEach(k=
 function cariPk(D,k){if(!D)return null;const t=norm(k.nama);return D.paket.find(x=>norm(x.n)===t)||D.paket.find(x=>{const q=norm(x.n);return q&&(q.includes(t)||t.includes(q))})||null}
 const isPend=p=>/pendukung|inspector|drafter|surveyor|administrasi/i.test((p.jabatan||'')+' '+(p.keahlian||''));
 const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
-const pemHit=r=>{try{const T=S.rmT&&S.rmT.fsk;return T&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T).nilai.pemeliharaan:''}catch(e){return ''}};
+const pemHit=r=>{if(JRG)return'';try{const T=S.rmT&&S.rmT.fsk;return T&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T).nilai.pemeliharaan:''}catch(e){return ''}};
 const pemOf=r=>r.pemeliharaan!==undefined&&!kos(r.pemeliharaan)?r.pemeliharaan:pemHit(r);
 /* ketentuan paket tender dari aplikasi Rancangan Kontrak */
 async function muatRk(){if(S.rkL||(S.rk&&Date.now()-(S.rkAt||0)<60000))return;S.rkL=1;const lama=JSON.stringify(S.rk||null);try{S.rk=await rpc('mon_sskk_inti',{p_token:S.tok})||{}}catch(e){S.rk=S.rk||{}}S.rkAt=Date.now();S.rkL=0;
@@ -1069,7 +1070,7 @@ function vLpse(k){
   $('#view').innerHTML=seg+'<div class="lpsk" aria-label="Memuat data LPSE"><div><i></i><i></i></div><div class="t"></div><div class="t"></div></div>';
   if(!S.lpSeg['m'+k.id+j]||Date.now()-S.lpSeg['m'+k.id+j]>8000){S.lpSeg['m'+k.id+j]=Date.now();segarL(k,j)}return}
  if(!p){$('#view').innerHTML=seg+(iniTender(k)&&j==='fsk'?kartuRk(k)||`<div class="card empty">${!S.rk?'Memuat rancangan kontrak…':'Paket ini lewat tender. Rancangan kontraknya belum dibuat.'}</div>`:`<div class="card empty">Paket ini belum ada di data LPSE ${JENIS[j]}.</div>`);if(!S.lpSeg['x'+k.id+j]){S.lpSeg['x'+k.id+j]=1;segarL(k,j,true)}return}
- const D_=st.D,E=D_.ekstra||{};
+ const D_=st.D,E=lpEks(D_.ekstra||{},k);
  const ring=ringH(r,j);
  const pers=(r.personil||[]).map(x=>`<li><b>${esc(x.jabatan)}</b>${x.keahlian?`<span>${esc(x.keahlian)}</span>`:''}${x.pendidikan?`<small>${esc(x.pendidikan)}</small>`:''}</li>`).join('')||'<li class="muted">Belum ada personil di KAK</li>';
  const opsi=(D_.opsiMasa||[]).slice();if(r.masa&&!opsi.includes(r.masa))opsi.unshift(r.masa);
@@ -1088,11 +1089,12 @@ function vLpse(k){
   if(f.tipe==='nilai')return `<label class="f"><span>${esc(f.label)} (Rp)</span><input inputmode="numeric" data-kt="${f.k}" data-rp value="${num(v)?Number(num(v)).toLocaleString('id-ID'):''}" placeholder="contoh 17.205.000"></label>`;
   return `<label class="f"><span>${esc(f.label)}</span><input data-kt="${f.k}" value="${esc(v)}" placeholder="Nama personil"></label>`}).join('');
  const mx=E.maxUraian||15,ma=E.maxAlat||3,UL=(r.uraian||[]).filter(x=>String(x).trim()),AL=(r.alat||[]).filter(x=>String(x).trim());
- const urH=j==='fsk'?kotakPilih('ur','Uraian pekerjaan',UL,E.opsiUraian||[],mx,1)+kotakPilih('al','Peralatan',AL,E.opsiAlat||[],ma,0):'';
- const lk=[['Persiapan',L_.siap.length?'Kurang '+L_.siap.length:'Lengkap',!L_.siap.length],['Dokumen',(D_.dokumen||[]).length+' PDF',!!(p.ada||(D(k.id)[j]||{}).ekspor)],['Kontrak',L_.kontrak.length?(L_.kontrak.length===L_.nK?'Belum diisi':'Kurang '+L_.kontrak.length):'Lengkap',!L_.kontrak.length]];
+ const urH=j==='fsk'?kotakPilih('ur','Uraian pekerjaan',UL,E.opsiUraian||[],mx,1)+kotakPilih('al','Peralatan',AL,E.opsiAlat||[],ma,JRG):'';
+ const lk=[['Persiapan',L_.siap.length?'Kurang '+L_.siap.length:'Lengkap',!L_.siap.length],['Dokumen',JRG?'Belum tersedia':(D_.dokumen||[]).length+' PDF',!!(p.ada||(D(k.id)[j]||{}).ekspor)],['Kontrak',L_.kontrak.length?(L_.kontrak.length===L_.nK?'Belum diisi':'Kurang '+L_.kontrak.length):'Lengkap',!L_.kontrak.length]];
  const langk=`<div class="lsp" role="group" aria-label="Langkah pengisian">${lk.map(([a,b,ok],i)=>`<button type="button" data-ls="${i}" aria-pressed="${ls_===i}" class="${ok?'ok':''}"><i>${ok?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span></button>`).join('')}</div>`;
  const nd=(D_.dokumen||[]).length;
  const isi_=ls_===0?`<section class="card"><h2>Langkah 1 · Persiapan<span class="r svs" data-sv1 data-sv3>Tersimpan otomatis</span></h2><div class="grid g22">${isian}</div>${urH}</section><button type="button" class="pri lbar" data-ls="1">Lanjut ke Dokumen ›</button>`
+ :ls_===1&&JRG?`<section class="card"><h2>Langkah 2 · Dokumen</h2><p style="margin:0">Dokumen LPSE untuk paket Jaringan belum bisa dicetak dari aplikasi. Isian di Persiapan dan Kontrak tetap tersimpan.</p></section>${ro()?'':'<div class="lakh"><button type="button" data-ls="0">‹ Persiapan</button><button type="button" class="pri" data-ls="2">Lanjut ke Kontrak ›</button></div>'}`
  :ls_===1?`${L_.siap.length?`<div class="lwarn"><b>Belum diisi:</b> ${L_.siap.map(esc).join(', ')}. Dokumen bisa berisi tanda "-".</div>`:''}<section class="card"><h2>Langkah 2 · Pilih dokumen<span class="r" id="lNd">${nd} dipilih</span></h2>
   ${ro()?'':'<div class="lsm"><button type="button" id="lAll">Pilih semua</button><button type="button" id="lNone">Kosongkan</button></div>'}
   <div class="ldk">${(D_.dokumen||[]).map((x,i)=>`<div class="ldr"><label><input type="checkbox" data-dk="${i}" checked><span><b>${esc(x)}</b><small data-dks="${i}"></small></span></label><button type="button" data-dkl="${i}" hidden>Lihat</button></div>`).join('')}</div><div id="gBerkas" class="bks"></div>
@@ -1123,7 +1125,7 @@ function kotakPilih(id,judul,isi,opsi,maks,tulis){
  return `<div class="f kp" data-kp="${id}" data-mx="${maks}"><span>${judul} · ${pil.length?pil.length+' dipilih':'sampai '+maks}</span>
  <button type="button" class="kpb${pil.length?'':' kosong'}" aria-expanded="false"><span>${pil.length?esc(pil.map((x,i)=>{const t=id==='ur'?pendekP(x):rapiP(x);return i&&!/^[A-Z]{2}/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t}).join(', ')):'Belum dipilih'}</span></button>
  <div class="kpan" hidden><div class="kpl">${opsi.map(o=>baris(o,sd.has(nu(o)))).join('')}${lain.map(x=>baris(x,1)).join('')}</div>
- ${tulis?`<div class="kpt"><input class="in" placeholder="Tulis uraian lain" aria-label="Tulis uraian lain"><button type="button" data-kpt>Tambah</button></div>`:''}
+ ${tulis?`<div class="kpt"><input class="in" placeholder="${id==='ur'?'Tulis uraian lain':'Tulis alat lain'}" aria-label="${id==='ur'?'Tulis uraian lain':'Tulis alat lain'}"><button type="button" data-kpt>Tambah</button></div>`:''}
  <div class="kpa"><button type="button" data-kpx>Batal</button><button type="button" class="pri" data-kpok>Selesai</button></div></div></div>`}
 function pasangKotak(v,opsi,lama,simpanK){v.querySelectorAll('.kp').forEach(w=>{
  const id=w.dataset.kp,mx=+w.dataset.mx,b=w.querySelector('.kpb'),pn=w.querySelector('.kpan'),l=w.querySelector('.kpl'),ok=w.querySelector('[data-kpok]'),bk=l.innerHTML;
@@ -1200,7 +1202,7 @@ function pasangLpse(k){
  if(ro()||!v.querySelector('.lp'))return;
  const st=dpp(m),p=cariPk(st.D,k);
  const kirim=async(d,sel,teks)=>{const s=v.querySelector(sel)||v.querySelector('.svs')||document.createElement('span');s.textContent=teks||'Menyimpan…';
-  try{const tr={};if(d.sbu===''||d.pemeliharaan===''){const T=(S.rmT||{})[j],r0=st.DC[nm2(p.n)]||{};if(T&&window.DppRumus){const h=DppRumus[m]({nama:r0.nama||p.n,tanggal:r0.tanggal,uraian:r0.uraian,alat:r0.alat,pagu:num(r0.pagu),masa:r0.masa},T).nilai;if(h.sbu)tr.sbu=h.sbu;if(h.pemeliharaan)tr.pemeliharaan=h.pemeliharaan}}
+  try{const tr={};if(d.sbu===''||d.pemeliharaan===''){const T=(S.rmT||{})[j],r0=st.DC[nm2(p.n)]||{};if(T&&!JRG&&window.DppRumus){const h=DppRumus[m]({nama:r0.nama||p.n,tanggal:r0.tanggal,uraian:r0.uraian,alat:r0.alat,pagu:num(r0.pagu),masa:r0.masa},T).nilai;if(h.sbu)tr.sbu=h.sbu;if(h.pemeliharaan)tr.pemeliharaan=h.pemeliharaan}}
    const a=await (S.lpK=lpRpc('lpse_simpan',{p_mode:m,p_nama:p.n,p_ubah:d,p_turunan:tr})),r=a.r;lpTaruh(m,p.n,a);const st2=dpp(m);s.textContent='✓ Tersimpan';
    if(m==='fisik'&&(d.tanggal!=null||d.masa!=null)){const w=dpp('pengawasan');Object.keys(w.DC).forEach(x=>{if(tgKunci(x).replace(/^pengawasan/,'')===tgKunci(p.n))delete w.DC[x]});dppSimpan('pengawasan',w);delete S.lpSeg[k.id+'pws']}
    clearTimeout(S.lpT);S.lpT=setTimeout(()=>{const t0=lpTanda(m,k);return lpSinkron(m,p.n).then(()=>{if(lpTanda(m,k)===t0)return;const a=document.activeElement;if(!S.eks&&S.tab==='lpse'&&cur()===k&&S.dj===j&&!(a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}).catch(()=>{})},1500);
@@ -1214,13 +1216,13 @@ function pasangLpse(k){
   if(i.dataset.kt){if(i.hasAttribute('data-pt')){const x=(st.D.perusahaan||[]).find(y=>y[0]===i.value),n=$('#gNpwp');if(n)n.value=x?x[1]:''}
    kirim({kontrak:{[i.dataset.kt]:i.hasAttribute('data-rp')?String(num(i.value)||''):i.value}},'[data-sv2]');return}
   if(i.hasAttribute('data-dk'))hitDk()};
- const r00=st.DC[nm2(p.n)]||{},EX=(st.D||{}).ekstra||{};
+ const r00=st.DC[nm2(p.n)]||{},EX=lpEks((st.D||{}).ekstra||{},k);
  pasangKotak(v,id=>(id==='ur'?EX.opsiUraian:EX.opsiAlat)||[],id=>((id==='ur'?r00.uraian:r00.alat)||[]).filter(x=>String(x).trim()),(id,h,mx)=>{
   if(id==='ur'){r00.uraian=h;kirim({uraian:h},'[data-sv3]','Menyimpan uraian…')}else{const a=Array.from({length:mx},(_,i)=>h[i]||'');r00.alat=a;kirim({alat:a},'[data-sv3]','Menyimpan peralatan…')}});
  const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} PDF`:'Pilih dokumen';b.disabled=!n;$('#gKir').disabled=!n}if(t)t.textContent=n+' dipilih'};
  const sbuForm=()=>{const dd=$('#sbuDd');if(!dd)return;const r0=st.DC[nm2(p.n)]||{},cur0=kos(r0.sbu)?'':String(r0.sbu);
   const op=[...new Set(Object.values(st.DC||{}).map(x=>x&&x.sbu).filter(x=>x&&!kos(x)).map(String))].sort();
-  dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button><button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button><button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
+  dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button>${JRG?'':'<button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button>'}<button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
   const pl=$('#sbuPil');pl&&(pl.onchange=()=>{if(pl.value)$('#sbuTx').value=pl.value});$('#sbuTx').focus()};
  const sbuSimpan=async v0=>{const sv=v.querySelector('[data-sv0]');v.querySelectorAll('.sbuf button').forEach(b=>b.disabled=true);
   await kirim({sbu:v0},'[data-sv0]',v0?'Menyimpan SBU…':'Mengembalikan SBU otomatis…');
