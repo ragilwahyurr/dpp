@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id"><head><meta charset="utf-8"><script src="tahun.js?v=adcec741"></script>
 <meta name="color-scheme" content="light only">
 <title>Meja Kerja Cipta Karya</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -58,14 +58,14 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
 const APP=[
  ['spj','Kontrak & SPJ','Kontrak, kuitansi, MC, dan berita acara','../spj/','../spj/icon-192.png?v=4','spj'],
  ['kerja','Tim Teknis','','../kerja/','../timteknis/icon-192.png','mon'],
  ['monitoring','Monitoring Paket','Pantau paket dari LPSE sampai PHO','../monitoring/','../monitoring/icon-192.png','mon'],
  ['surat','Nomor Surat','Ambil dan catat nomor surat bidang','../surat/','../surat/icon-192.png','sn'],
  ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
- ['paket','Daftar Paket','Semua paket 2026: pagu, petugas, penyedia, dan nilai','../paket/','../paket/icon-192.png'],
+ ['paket','Daftar Paket','Semua paket: pagu, petugas, penyedia, dan nilai','../paket/','../paket/icon-192.png'],
  ['sipd','SIPD','Rencana anggaran 2027: hitung paket dan bantu input ke SIPD','../sipd/','../sipd/icon-192.png'],
  ['kontrak','Pengendalian Kontrak','Analisis masalah kontrak, adendum, dan contoh dokumen','../kontrak/','../kontrak/icon-192.png'],
  ['sskk','Rancangan Kontrak','Surat perjanjian dan SSKK paket tender','../sskk/','../sskk/icon-192.png?v=2'],

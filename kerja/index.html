@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id"><head><meta charset="utf-8"><script src="../meja/tahun.js?v=adcec741"></script>
 <meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tim Teknis</title>
 <meta name="claude:search" content="Aplikasi kerja tim teknis bidang Cipta Karya dalam satu tempat: pilih paket, siapkan dokumen pengadaan dan status LPSE, catat asistensi dan verifikasi konsultan, periksa RAB dan spesifikasi teknis, isi progress mingguan sampai PHO. Data langsung tampil di aplikasi monitoring atasan. Tampilan biru tua dengan pita kuning, nyaman di HP.">
 <link rel="icon" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="manifest.json?v=2"><meta name="theme-color" content="#223468">
@@ -411,7 +411,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 /* --- Tata letak: daftar paket di kiri, tahap paket di kanan --- */
 .top{padding:10px max(20px,env(safe-area-inset-left));position:relative;z-index:30}.row1{max-width:none;flex-wrap:nowrap}.brand{min-width:0}.mark{width:42px;height:42px}
 .who{flex-wrap:nowrap}.who .kj{background:#ffffff14;color:#fff;border:1px solid #ffffff55}
-#bOut{font-size:0!important}#bOut::after{content:"‹ Meja Kerja";font-size:13.5px}
+#bOut{font-size:0!important}#bOut::after{content:"‹ Meja Kerja";font-size:13.5px}@media(max-width:480px){#bOut::after{content:"‹ Meja"}}
 #akB{width:42px;min-width:42px;min-height:42px!important;padding:0!important;border-radius:50%;background:#3b4f8a!important;font-weight:700}
 #akm{position:absolute;right:20px;top:calc(100% + 6px);z-index:50;width:min(310px,calc(100vw - 28px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0f1e3d44;padding:14px;display:grid;gap:10px}
 #akm .chip{font-weight:600;font-size:15px}#akm .chip b{color:#7a5200}#akG{display:grid;gap:8px}.akl{display:flex;align-items:center;width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;text-align:left;text-decoration:none;color:var(--navy);background:#fff}.akl:hover{background:var(--field)}
@@ -519,7 +519,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798409769';</script>
+<script>window.MON_BUILD='1798421282';</script>
 
 <script>
 {
@@ -780,7 +780,7 @@ function isiPilih(){
  const ur=x=>x.sisa!=null?x.sisa:x.t==='lak'?5e3:x.t==='pho'?9e4:x.t==='ded'?8e4:1e4-TH.findIndex(t=>t[0]===x.t);
  const L=A.filter((SFL.find(x=>x[0]===SF)||SFL[0])[2]).sort((a,b)=>ur(a)-ur(b));
  const lain=S.mine&&base.length<S.K.length?`<button type="button" class="pkall" data-semua="1">Tampilkan semua paket (${S.K.length})</button>`:'';
- const Z=L.map(x=>[x.k.id,itemPaket(x)]);if(!Z.length)Z.push(['_0',`<p class="empty">${S.mine&&!base.length?'Belum ada paket atas nama Anda.':'Tidak ada paket yang cocok.'}</p>`]);if(lain)Z.push(['_1',lain]);rajut($('#pklist'),Z);tandaiP();
+ const Z=L.map(x=>[x.k.id,itemPaket(x)]);if(!Z.length)Z.push(['_0',`<p class="empty">${!S.K.length&&window.MjTahun?'Belum ada paket '+MjTahun.t+'.':S.mine&&!base.length?'Belum ada paket atas nama Anda.':'Tidak ada paket yang cocok.'}</p>`]);if(lain)Z.push(['_1',lain]);rajut($('#pklist'),Z);tandaiP();
 }
 const pilW=x=>x.sisa==null?`<span class="pl">${esc(x.t==='lak'?'Pelaksanaan':THL[x.t])}</span>`:x.sisa<0?`<span class="pl b">Lewat ${-x.sisa} hari</span>`:`<span class="pl ${x.sisa<=14?'w':''}">Sisa ${x.sisa} hari</span>`;
 /* progres LPSE per paket: dihitung dari isian Persiapan dan Kontrak tiap pengadaan (perencanaan, fisik, pengawasan) */

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id"><head><meta charset="utf-8"><script src="../meja/tahun.js?v=adcec741"></script>
 <meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monitoring Paket Cipta Karya</title><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#223468">
 <meta name="claude:search" content="Aplikasi web monitoring paket pekerjaan bidang Cipta Karya: pengadaan dan dokumen persiapan, proses LPSE, verifikasi RAB konsultan perencana, progress mingguan tim teknis sampai PHO. Pengguna masuk dengan nama dan PIN; atasan melihat dashboard. Tampilan biru tua dengan pita kuning, kartu putih, nyaman di HP.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -267,7 +267,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798367312';</script>
+<script>window.MON_BUILD='1798421282';</script>
 
 <script>
 {
@@ -599,7 +599,7 @@ function pasangSC(){
   S.scDD={m:[['','Semua',L.length]].concat(['PL','Tender'].filter(nM).map(v=>[v,v,nM(v)])),kec:ksOrd.map(c=>[c,c,ks[c]])};
   const R=L.filter(i=>(!f.m||i.met===f.m)&&(!f.kec||(i.kec||'Belum diketahui')===f.kec)&&(!f.st||(f.st==='aman'?['aman','pho'].includes(i.st):i.st===f.st))&&(!q||norm([i.k.nama,i.peny,i.lok].join(' ')).includes(q)));
   const o={scm:0,warn:1,nol:2,aman:3,pho:4};R.sort((a,b)=>(o[a.st]-o[b.st])||((a.dev??0)-(b.dev??0)));
-  $('#scN').textContent=`Menampilkan ${R.length} dari ${S.K.filter(k=>k.sub.fsk).length} total paket`;$('#scGrid').innerHTML=R.map(scKartu).join('')||'<div class="card muted">Tidak ada paket yang cocok.</div>';
+  $('#scN').textContent=`Menampilkan ${R.length} dari ${S.K.filter(k=>k.sub.fsk).length} total paket`;$('#scGrid').innerHTML=R.map(scKartu).join('')||`<div class="card muted">${window.MjTahun&&MjTahun.t!==2026&&!S.K.length?'Belum ada paket '+MjTahun.t+'.':'Tidak ada paket yang cocok.'}</div>`;
   document.querySelectorAll('[data-scf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scf===f.st))};
  gambar();
  const sq=$('#scQ');sq&&(sq.oninput=e=>{f.q=e.target.value;gambar()});
@@ -813,7 +813,7 @@ function vDashC(){
  const bx=(n,l,c,b)=>`<div class="dcb" style="--c:${c};--b:${b}"><b>${n}</b>${l}</div>`;
  const pct=v=>v!=null?scF(v)+'%':'–';
  return `<div class="dcw"><aside class="dcl">
- <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket fisik berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:'Semua paket fisik sudah berkontrak')+' · menurut Kontrak &amp; SPJ':'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><span class="dckr"><em>Realisasi fisik total</em><b>${pct(avgR)}</b></span><span>rencana ${pct(avgP)}</span></div>
+ <section class="dck"><small>KONSTRUKSI FISIK</small><div class="dckt"><b>${S.spjR?L.length:'…'}</b><span>/ ${tot} paket fisik berkontrak</span></div><div class="dcks">${S.spjR?(tot-L.length?`<em>${tot-L.length}</em> paket fisik belum berkontrak`:tot?'Semua paket fisik sudah berkontrak':'Belum ada paket fisik')+' · menurut Kontrak &amp; SPJ':'Memuat data Kontrak &amp; SPJ…'}</div><div class="dck1"><span class="dckr"><em>Realisasi fisik total</em><b>${pct(avgR)}</b></span><span>rencana ${pct(avgP)}</span></div>
   <div class="dckb"><u style="width:${Math.min(100,avgP||0)}%"></u><i style="width:${Math.min(100,avgR||0)}%"></i></div>
   <div class="dck2"><div>Nilai kontrak<b>Rp ${jt(nil)}</b></div><div>Keuangan cair (SP2D)<b>${kon?scF(cair/kon*100)+'%':S.spjR?'–':'…'}</b>${lalu?`<small class="dcl0">Rp ${jt(lalu)} termin lalu belum ada SP2D</small>`:''}</div><div>Sudah PHO<b>${cnt.pho} / ${L.length}</b></div><div>Kritis / Warn<b>${cnt.scm} / ${cnt.warn}</b></div></div></section>
  <section class="card dcs"><h2 class="sch">LPSE</h2><div class="dc3">${bx(lp.upload,'Upload','#8a5200','#fff8e1')}${bx(lp.tayang,'Tayang','#1a56db','#e5edff')}${bx(lp.kontrak,'Kontrak','#0b7a43','#e3f6ea')}</div><p class="muted">Gabungan perencanaan, fisik, dan pengawasan. ${lp.belum} lagi belum diproses di LPSE.</p></section>
@@ -891,7 +891,7 @@ function vPaket(){
   <p class="muted" id="fn"></p><div class="pk" id="pl"></div>`;
  const go=()=>{f.q=$('#fq').value;f.th=$('#fth').value;f.met=$('#fmet').value;f.pj=$('#fpj').value;
   const q=norm(f.q),L=S.K.filter(k=>(!q||norm(k.nama).includes(q))&&(!f.th||tahap(k)===f.th)&&(!f.met||(k.sub.fsk&&k.sub.fsk.metode===f.met))&&(!f.pj||(f.pj==='-'?!pj(k):pj(k)===f.pj)));
-  $('#fn').textContent=L.length+' kegiatan';$('#pl').innerHTML=L.map(k=>itemPaket(k)).join('')||'<p class="muted">Tidak ada paket yang cocok.</p>'};
+  $('#fn').textContent=L.length+' kegiatan';$('#pl').innerHTML=L.map(k=>itemPaket(k)).join('')||`<p class="muted">${window.MjTahun&&MjTahun.t!==2026&&!S.K.length?'Belum ada paket '+MjTahun.t+'.':'Tidak ada paket yang cocok.'}</p>`};
  ['#fq','#fth','#fmet','#fpj'].forEach(s=>$(s).addEventListener('input',go));go();
 }
 function vLpse(){

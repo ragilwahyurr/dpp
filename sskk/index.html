@@ -9,7 +9,7 @@ if(!(window.claude&&window.claude.use))window.claude={use:async k=>k!=='download
  a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
 </script>
 <meta name="color-scheme" content="light">
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../meja/tahun.js?v=adcec741"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rancangan Kontrak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -908,7 +908,7 @@ async function kirim(){clearTimeout(kirimT);kirimT=0;if(!PKT||!kotor)return;if(j
  jalan=false;gambarSt()}
 addEventListener('visibilitychange',()=>{if(document.hidden&&kotor)kirim()});
 const stat=p=>{const s=ISI[p.id];if(!s&&p.kunci==='lama')return'<small class="s0">Naskah lama</small>';if(!s)return'<small class="s0">Belum diisi</small>';const n=s.data._n||0,x=s.data._salah||0;return x?`<small class="s3">${x} perlu dibetulkan</small>`:n>=(RT.length+UT.length)?'<small class="s2">✓ Lengkap</small>':`<small class="s1">Terisi ${n} dari ${RT.length+UT.length}</small>`};
-function daftar(g,kep){const isi=q=>DP.filter(p=>!q||q.toLowerCase().split(/\s+/).every(w=>p.nama.toLowerCase().includes(w))).map(p=>`<button type="button" data-id="${esc(p.id)}"${PKT&&PKT.id===p.id?' aria-current="true"':''}${p.kunci==='lama'&&!ISI[p.id]?' disabled':''}><span><b>${esc(p.nama)}</b><small>Pagu Rp ${fmtRp(p.pagu)}${p.kontrak?' · Sudah kontrak':''}</small></span>${stat(p)}</button>`).join('')||'<p>Tidak ada paket yang cocok.</p>';
+function daftar(g,kep){const isi=q=>DP.filter(p=>!q||q.toLowerCase().split(/\s+/).every(w=>p.nama.toLowerCase().includes(w))).map(p=>`<button type="button" data-id="${esc(p.id)}"${PKT&&PKT.id===p.id?' aria-current="true"':''}${p.kunci==='lama'&&!ISI[p.id]?' disabled':''}><span><b>${esc(p.nama)}</b><small>Pagu Rp ${fmtRp(p.pagu)}${p.kontrak?' · Sudah kontrak':''}</small></span>${stat(p)}</button>`).join('')||`<p>${window.MjTahun&&MjTahun.t!==2026&&!DP.length?'Belum ada paket '+MjTahun.t+'.':'Tidak ada paket yang cocok.'}</p>`;
  g.innerHTML=`${kep}<div class="cr"><input type="search" placeholder="Cari nama paket" aria-label="Cari nama paket"></div><div class="ls">${isi('')}</div>`;g.querySelector('input').oninput=e=>{g.querySelector('.ls').innerHTML=isi(e.target.value.trim())};
  g.onclick=e=>{const b=e.target.closest('button');if(g.close&&(e.target===g||b&&'tutup'in b.dataset)){g.close();return}if(b&&b.dataset.id){g.close&&g.close();pakai(DP.find(p=>p.id===b.dataset.id)).then(()=>scrollTo(0,0))}}}
 function pilih(){const g=$('#rkdlg');daftar(g,'<header><h2 id="rkdlgT">Pilih paket tender</h2><button type="button" class="btx" data-tutup>Tutup</button></header>');g.showModal()}
