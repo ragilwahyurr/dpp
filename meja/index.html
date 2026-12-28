@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><script src="tahun.js?v=adcec741"></script>
+<html lang="id"><head><meta charset="utf-8"><script src="tahun.js?v=8391e127"></script>
 <meta name="color-scheme" content="light only">
 <title>Meja Kerja Cipta Karya</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -55,7 +55,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
-<script>
+<script src="akun.js?v=ce42bb74"></script><script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
@@ -90,7 +90,7 @@ function pasang(s){s=s||{};
 function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','sipd_cache','mj_aku','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null;DM=null;dmSemua=false;for(const k in DB_)delete DB_[k]}
 
 /* ---- masuk ---- */
-async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
+async function masuk(err){hal='masuk';akunMenu();if($('#d').open)$('#d').close();
  $('#v').innerHTML=`<section class="kotak"><h2>Masuk</h2><p class="mute">Satu akun untuk semua aplikasi Anda.</p>
  <form id="fM"><input type="text" name="username" id="mU" autocomplete="username" hidden>
  <label class="f">Nama<select id="mN" required><option value="">Memuat nama…</option></select></label>
@@ -107,7 +107,7 @@ async function masuk(err){hal='masuk';if($('#d').open)$('#d').close();
  catch(x){if(hal==='masuk'){$('#mN').innerHTML='<option value="">Nama belum termuat</option>';E(x.message)}}}
 
 /* ---- PIN ---- */
-function formPin(wajib,lama){hal=wajib?'pin':hal;
+function formPin(wajib,lama){hal=wajib?'pin':hal;akunMenu();
  const isi=`<h2>${wajib?'Buat PIN baru':'Ganti PIN'}</h2><p class="mute">PIN ini berlaku untuk Meja Kerja dan semua aplikasi di dalamnya.</p><form id="fP">
  ${lama?'':'<label class="f">PIN lama<input id="p0" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>'}
  <label class="f">PIN baru, 6 angka<input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
@@ -120,6 +120,9 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;
   const b=$('#fP .pri');b.disabled=true;E('');try{const r=await rpc('mj_ganti_pin',{p_token:tok,p_lama:lama||$('#p0').value,p_baru:a});if(r.error)return E(salah(r));
    if(!wajib)$('#d').close();await buka(wajib?'PIN baru tersimpan. Pakai PIN ini di semua aplikasi.':'PIN berhasil diganti.')}catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else E(x.message)}finally{b.disabled=false}}}
 
+/* lingkaran akun di kepala halaman, sama dengan di semua aplikasi */
+function akunMenu(){const w=$('header .brand'),l=$('.akx',w),k=aku&&hal!=='masuk'&&hal!=='pin'?[aku.nama,aku.jabatan,aku.peran].join('|'):'';if(l&&l._k===k)return;if(l)l.remove();if(!k||!window.AkunMenu)return;
+ const d=AkunMenu.buat({nama:aku.nama,jabatan:aku.jabatan,isi:aku.peran==='pengelola'?[{t:'Kelola pengguna',f:()=>kelola()}]:[],pin:()=>formPin(false),keluar});d._k=k;const t=$('.mjth',w);if(t)d.prepend(t);w.append(d)}
 /* ---- meja ---- */
 async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();
   /* ada aplikasi yang belum dikenal halaman ini: halamannya versi lama, ambil yang terbaru sekali */
@@ -139,13 +142,12 @@ function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Te
  const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
 function meja(info){hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
  const L=APP.filter(a=>aku.app.includes(a[0]));
- $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div>
- <div class="aksi">${aku.peran==='pengelola'?'<button id="bK">Kelola pengguna</button>':''}<button id="bP">Ganti PIN</button><button id="bO">Keluar</button></div></div>
+ $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div></div>
  ${info?`<p class="info" role="status" style="margin-bottom:16px">${esc(info)}</p>`:''}
  <div id="dm"></div><ul class="meja">${L.map(a=>{let[k,n,t,u,i,q]=a;if(k==='kerja')[n,t]=ketKerja();const ok=!q||aku.sesi[q];
   return`<li><a ${ok?`href="${u}"`:'class="mati" aria-disabled="true"'}><img src="${i}" alt=""><span><b>${esc(n)}</b><span>${ok?esc(t):'Akun aplikasi ini sedang tidak aktif'}</span></span></a></li>`}).join('')||'<li class="mute">Belum ada aplikasi di meja ini. Hubungi pengelola.</li>'}</ul>
- <p class="mute" id="pada">Di komputer bersama, tekan Keluar setelah selesai supaya semua aplikasi ikut tertutup.</p>`;
- $('#bP').onclick=()=>formPin(false);$('#bO').onclick=keluar;if($('#bK'))$('#bK').onclick=()=>kelola();
+ <p class="mute" id="pada">Di komputer bersama, tekan Keluar di menu akun setelah selesai supaya semua aplikasi ikut tertutup.</p>`;
+ akunMenu();
  $('.meja').onclick=e=>{if(e.target.closest('a[href]'))pasang(aku.sesi)};dokMasuk();muatDok()}
 /* ---- dokumen LPSE yang dikirim ke orang ini ---- */
 let DM=null,dmSemua=false,dmSibuk=0;const JN={fisik:'Fisik',perencanaan:'Perencanaan',pengawasan:'Pengawasan'};
@@ -214,7 +216,9 @@ let usang=false;const segar=()=>{if(usang&&hal==='meja'&&!$('#d').open&&!dmSibuk
 addEventListener('pageshow',e=>{if(e.persisted)segar()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)segar()});
 if('serviceWorker' in navigator){let sentuh=false;const t0=Date.now();['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{sentuh=true},{once:true,capture:true}));
  navigator.serviceWorker.register('../sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.t!=='halaman-baru')return;if(!sentuh&&Date.now()-t0<8000)location.reload();else usang=true})}
-if(!tok)masuk();else{let c=null;try{c=JSON.parse(ls.g('mj_aku'))}catch(e){}
- if(!KE&&c&&c.t===tok&&c.a&&c.a.app){aku=c.a;pasang(aku.sesi);meja();buka('',true)}else buka()}
+/* Ganti PIN atau Keluar yang ditekan dari dalam aplikasi */
+let AKSI='';try{AKSI=sessionStorage.getItem('mj_aksi')||'';sessionStorage.removeItem('mj_aksi')}catch(e){}
+if(!tok)masuk();else if(AKSI==='keluar')keluar();else{let c=null;try{c=JSON.parse(ls.g('mj_aku'))}catch(e){}
+ if(!KE&&c&&c.t===tok&&c.a&&c.a.app){aku=c.a;pasang(aku.sesi);meja();buka('',true);if(AKSI==='pin')formPin(false)}else buka().then(()=>{if(AKSI==='pin'&&hal==='meja')formPin(false)})}
 </script><script src="pilihan.js?v=2"></script>
 </body></html>

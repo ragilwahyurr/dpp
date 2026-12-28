@@ -44,7 +44,7 @@
   L.forEach(function(t){var o=new Option(t,t);o.selected=t===T;s.add(o)});
   s.addEventListener('change',function(e){e.stopPropagation();var t=+s.value;[].forEach.call(document.querySelectorAll('.mjth select'),function(x){x.value=t;x.disabled=true});pindah(t)});
   l.appendChild(s);awal?b.insertBefore(l,b.firstChild):b.appendChild(l)}
- function pasang(){var w=document.querySelectorAll('#who,header .savebox,#dash .dhb');
+ function pasang(){var w=document.querySelectorAll('.akx');if(!w.length)w=document.querySelectorAll('#who,header .savebox,#dash .dhb');
   if(w.length)[].forEach.call(w,function(b){pilihan(b,1)});else{var b=document.querySelector('header .brand');if(b)pilihan(b)}}
  function mulai(){pasang();new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true})}
  if(document.body)mulai();else document.addEventListener('DOMContentLoaded',mulai);

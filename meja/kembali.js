@@ -52,6 +52,7 @@
   document.body.classList.add('punya-keluar');document.addEventListener('DOMContentLoaded',ganti);
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(T);if(!b)return;e.preventDefault();e.stopImmediatePropagation();pergi(b)},true)}
  n.firstChild.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();pergi(this)};
+ window.keMejaKerja=function(l){pergi(l)};
  function pergi(l){if(tunggu)return;tunggu=true;
   var lab=l.lastChild,teks=lab.nodeValue,x=document.activeElement;if(x&&x!==l&&x.blur)x.blur();
   var mulai=Date.now();
