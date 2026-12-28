@@ -466,7 +466,7 @@ main{max-width:none;padding:0;margin:0}
 
 .lpg{padding:0!important;overflow:hidden}#view .lpg>h2:first-child{margin:0}.lpgi{padding:16px 18px;border-top:1px solid #e3e8f2}.lpg h2+.lpgi{border-top:0}.lpgh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lpgh b{font-size:16px}.lpgh em{font-style:normal;font-weight:600;font-size:14px;text-align:right}.lpgh .g{color:#0b6b3c}.lpgh .w{color:#8a5200}.lpgh .b{color:#b3261e}.lpgi p{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 .asv .lpgi{padding-bottom:4px}.asvk{margin:12px 18px;font-size:14.5px;color:var(--mute)}.asvk b{color:var(--ink)}.asvb{margin:0 18px 18px;background:#fff9e8;border:1px solid #f3d58a;border-radius:12px;padding:13px 16px}.asvb b{font-size:15.5px;color:var(--navy)}.asvb.ok{background:#e6f5ec;border-color:#b9e0c8}.asvb.ok b{color:#0b6b3c}.asv .asvb p,.asvr p{margin:6px 0 0;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.asvb small,.asvr small{display:block;margin-top:7px;font-size:13.5px;color:var(--mute)}.asvr{padding:14px 18px;border-top:1px solid #e3e8f2}.asvr b{font-size:15px}
-.pk5 .ru5{display:flex;gap:4px;margin:8px 0 6px}.ru5 i{flex:1;height:6px;border-radius:4px;background:#dde4f2}.ru5 .d{background:#107c41}.ru5 .n{background:var(--acc)}.ru5 .b{background:#d93025}.kt5{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;line-height:1.4}.kt5 strong{font-weight:600;color:var(--ink)}.kt5 em{font-style:normal;font-weight:600;white-space:nowrap;color:var(--mute)}.kt5 em.w{color:#8a5200}.kt5 em.b{color:#b3261e}.pk5 .kt5 small{font-size:13px;min-width:0}.kt5 .lpk{flex:none;line-height:1}.kt5 .lpk i{padding:2px 8px 2px 3px;font-size:12px}
+.kt5{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0 3px}.tg5{font-size:12.5px;font-weight:700;line-height:1.35;border-radius:12px;padding:3px 10px;background:#e8edf7;color:#223468}.tg5.w{background:#fff3d1;color:#7a4b00}.pki[aria-current=true] .tg5.w{background:#ffe3a0}.tg5.g{background:#e3f4ea;color:#0b6b3c}.tg5.b{background:#fdecea;color:#a3211a}.pk5 small{font-size:13.5px;line-height:1.4}.br5{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;color:var(--ink)}.br5 i{flex:1;height:7px;border-radius:5px;background:#dde4f2;overflow:hidden}.br5 i::before{content:"";display:block;height:100%;width:var(--p);background:var(--navy)}.kt5 .lpk{flex:none;line-height:1}.kt5 .lpk i{padding:2px 8px 2px 3px;font-size:12px}
 .lpgi .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lpgi ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;padding:0}.lpgi li{position:relative;text-align:center;font-size:13px;color:var(--mute);padding-top:30px}.lpgi li i{position:absolute;top:0;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #c3cfe8;display:grid;place-items:center;z-index:1;box-sizing:border-box}.lpgi li svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lpgi li+li::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:#c3cfe8}.lpgi .d i{background:#107c41;border-color:#107c41}.lpgi .d+li.d::before,.lpgi .d+li.n::before{background:#107c41}.lpgi .n i{background:var(--acc);border-color:var(--acc)}.lpgi .d,.lpgi .n{color:var(--ink);font-weight:600}
 </style><style>/* warna dan efek disamakan dengan Kontrak & SPJ */
 :root,:root[data-theme=light],:root[data-theme=dark]{--bg:#eaeef8}
@@ -532,7 +532,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798472433';</script>
+<script>window.MON_BUILD='1798498267';</script>
 
 <script>
 {
@@ -819,18 +819,18 @@ function lpX(k){if(!S.lpP)return null;if(!S.lpXm){S.lpXm={};S.lpDC={};Object.key
   let r=S.lpV[lpKey(m,p.n)]&&S.lpDC[m][nm2(p.n)]||P.R[nm2(p.n)];if(j==='fsk'&&!JRG&&!pemOf(r)&&!(S.rmT&&S.rmT.fsk))r={...r,pemeliharaan:'otomatis'};
   const q=lpKurang(r,j,P.D);return{j,q,eks,ok:!q.siap.length&&!q.kontrak.length,t:q.siap.length?'persiapan kurang '+q.siap.length:q.kontrak.length===q.nK?'belum kontrak':'kontrak kurang '+q.kontrak.length}});
  return S.lpXm[k.id]={L,n:L.filter(x=>x.ok).length}}
-/* tahap yang sedang berjalan: satu ruas per tahap yang dimiliki paket ini */
-function jalan(x){const k=x.k,R=[...(k.sub.prc?['prc','ver']:[]),...(k.sub.fsk?['fsk','lak','pho']:[])],ph=((D(k.id).prg||{}).pho||{}),v=D(k.id).ver||{},pt=v.putaran||[],l=x.l;
+/* tahap yang sedang berjalan: j label, c warna, k keterangan, p persen realisasi */
+function jalan(x){const k=x.k,ph=((D(k.id).prg||{}).pho||{}),v=D(k.id).ver||{},pt=v.putaran||[],l=x.l;
  const lp=j=>{if(!S.lpP||/tender|seleksi/i.test((k.sub[j]||{}).metode||'')&&!S.rk)return'';return lpgJ(k,j).t};
- if(x.t==='pho')return{R,n:R.length,j:'Sudah PHO',k:ph.tgl?'Serah terima '+tgl(ph.tgl):''};
- if(x.t==='ded')return{R,n:R.length,j:'Perencanaan selesai',k:'Sudah ACC'};
- if(x.t==='lak')return{R,n:R.indexOf('lak'),j:'Pelaksanaan',k:l?`Minggu ke-${l.minggu}, realisasi ${f2(+l.realisasi)}%`:'Belum ada laporan',r:x.sisa==null?'':x.sisa<0?`Lewat ${-x.sisa} hari`:`Sisa ${x.sisa} hari`,c:x.sisa==null?'':x.sisa<0?'b':x.sisa<=14?'w':''};
- if(x.t==='ver')return{R,n:R.indexOf('ver'),j:'Asistensi RAB',k:pt.length?`Asistensi ke-${pt.length}, ${tgl(pt[pt.length-1].tgl)}`:v.status?'Lagi asistensi':'Konsultan belum maju'};
- const j=k.sub.prc&&stp(k,'prc')!=='kontrak'?'prc':k.sub.fsk?'fsk':'pws';
- return{R:R.length?R:['pws'],n:Math.max(0,R.indexOf(j)),j:x.t==='belum'?'Belum mulai':'LPSE '+JENIS[j].toLowerCase(),k:(x.t==='belum'?'LPSE '+JENIS[j].toLowerCase()+(lp(j)?', '+lp(j).charAt(0).toLowerCase()+lp(j).slice(1):''):lp(j)),o:x.t==='belum'}}
+ if(x.t==='pho')return{j:'Sudah PHO',c:'g',k:ph.tgl?'Serah terima '+tgl(ph.tgl):''};
+ if(x.t==='ded')return{j:'Perencanaan selesai',c:'g',k:'Sudah ACC'};
+ if(x.t==='lak')return{j:'Pelaksanaan'+(x.sisa==null?'':x.sisa<0?`, lewat ${-x.sisa} hari`:`, sisa ${x.sisa} hari`),c:x.sisa<0?'b':'w',k:l?'Minggu ke-'+l.minggu:'Belum ada laporan',p:l?+l.realisasi||0:null};
+ if(x.t==='ver')return{j:'Asistensi RAB',c:'w',k:pt.length?`Asistensi ke-${pt.length}, ${tgl(pt[pt.length-1].tgl)}`:v.status?'Lagi asistensi':'Konsultan belum maju'};
+ const j=k.sub.prc&&stp(k,'prc')!=='kontrak'?'prc':k.sub.fsk?'fsk':'pws',n='LPSE '+JENIS[j].toLowerCase(),t=lp(j);
+ return x.t==='belum'?{j:'Belum mulai',c:'',k:n+(t?', '+t.charAt(0).toLowerCase()+t.slice(1):'')}:{j:n,c:'w',k:t}}
 function tandaiP(){$('#pklist').querySelectorAll('.pki').forEach(e=>{const v=String(e.dataset.pick===S.cur);if(e.getAttribute('aria-current')!==v)e.setAttribute('aria-current',v)})}
 function itemPaket(x){const k=x.k,q=jalan(x),l=lpX(k),lp=l&&l.L.length&&l.n===l.L.length;
- return `<button type="button" class="pki pk5" data-pick="${k.id}"><span><b>${esc(k.nama)}</b><span class="ru5" aria-hidden="true">${q.R.map((_,i)=>`<i class="${i<q.n?'d':i===q.n&&!q.o?(q.c==='b'?'b':'n'):''}"></i>`).join('')}</span><span class="kt5"><strong>${esc(q.j)}</strong>${q.r?`<em class="${q.c}">${esc(q.r)}</em>`:''}</span>${q.k||lp?`<span class="kt5"><small>${esc(q.k)}</small>${lp?`<span class="lpk"><i>${LCK}LPSE<span class="vh"> selesai</span></i></span>`:''}</span>`:''}</span></button>`;
+ return `<button type="button" class="pki pk5" data-pick="${k.id}"><span><b>${esc(k.nama)}</b><span class="kt5"><span class="tg5 ${q.c}">${esc(q.j)}</span>${lp?`<span class="lpk"><i>${LCK}LPSE<span class="vh"> selesai</span></i></span>`:''}</span>${q.k?`<small>${esc(q.k)}</small>`:''}${q.p!=null?`<span class="br5"><i style="--p:${Math.max(0,Math.min(100,q.p))}%"></i>${f2(q.p)}%</span>`:''}</span></button>`;
 }
 function bersihP(){S.prefill=null;S.pd=null;S.pt='in';S.kbF=null;S.hpF=null;S.adF=null;S.dqt=S.dqo=null;S.dql=S.dqu='';S.adOpen=false;S.ippD=null;S.ippI=null;S.lip={};S.lsK='';S.dkq='';tutupKp()}
 function pilih(id){if(id===S.cur&&!iniHP()&&!UMUM(S.tab))return;S.cur=id;ls.set('kj_cur',id);bersihP();if(UMUM(S.tab))S.tab='';const hp=iniHP();if(hp){S.ySd=scrollY;setLv('paket',1)}else tandaiP();render();scrollTo(0,0)}
