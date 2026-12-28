@@ -465,6 +465,8 @@ main{max-width:none;padding:0;margin:0}
 @media(max-width:560px){.brand small{display:none}.lp .f:has(input[data-kt]:not([data-rp]):not([readonly])){grid-column:1/-1}.kpl{grid-template-columns:1fr}.lp .grid.g22{gap:10px}.dkr>button,.dka{flex:1 1 auto;justify-content:center}}
 
 .lpg{padding:0!important;overflow:hidden}#view .lpg>h2:first-child{margin:0}.lpgi{padding:16px 18px;border-top:1px solid #e3e8f2}.lpg h2+.lpgi{border-top:0}.lpgh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lpgh b{font-size:16px}.lpgh em{font-style:normal;font-weight:600;font-size:14px;text-align:right}.lpgh .g{color:#0b6b3c}.lpgh .w{color:#8a5200}.lpgh .b{color:#b3261e}.lpgi p{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.asv .lpgi{padding-bottom:4px}.asvk{margin:12px 18px;font-size:14.5px;color:var(--mute)}.asvk b{color:var(--ink)}.asvb{margin:0 18px 18px;background:#fff9e8;border:1px solid #f3d58a;border-radius:12px;padding:13px 16px}.asvb b{font-size:15.5px;color:var(--navy)}.asvb.ok{background:#e6f5ec;border-color:#b9e0c8}.asvb.ok b{color:#0b6b3c}.asv .asvb p,.asvr p{margin:6px 0 0;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.asvb small,.asvr small{display:block;margin-top:7px;font-size:13.5px;color:var(--mute)}.asvr{padding:14px 18px;border-top:1px solid #e3e8f2}.asvr b{font-size:15px}
+.pk5 .ru5{display:flex;gap:4px;margin:8px 0 6px}.ru5 i{flex:1;height:6px;border-radius:4px;background:#dde4f2}.ru5 .d{background:#107c41}.ru5 .n{background:var(--acc)}.ru5 .b{background:#d93025}.kt5{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;line-height:1.4}.kt5 strong{font-weight:600;color:var(--ink)}.kt5 em{font-style:normal;font-weight:600;white-space:nowrap;color:var(--mute)}.kt5 em.w{color:#8a5200}.kt5 em.b{color:#b3261e}.pk5 .kt5 small{font-size:13px;min-width:0}.kt5 .lpk{flex:none;line-height:1}.kt5 .lpk i{padding:2px 8px 2px 3px;font-size:12px}
 .lpgi .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lpgi ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;padding:0}.lpgi li{position:relative;text-align:center;font-size:13px;color:var(--mute);padding-top:30px}.lpgi li i{position:absolute;top:0;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #c3cfe8;display:grid;place-items:center;z-index:1;box-sizing:border-box}.lpgi li svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lpgi li+li::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:#c3cfe8}.lpgi .d i{background:#107c41;border-color:#107c41}.lpgi .d+li.d::before,.lpgi .d+li.n::before{background:#107c41}.lpgi .n i{background:var(--acc);border-color:var(--acc)}.lpgi .d,.lpgi .n{color:var(--ink);font-weight:600}
 </style><style>/* warna dan efek disamakan dengan Kontrak & SPJ */
 :root,:root[data-theme=light],:root[data-theme=dark]{--bg:#eaeef8}
@@ -530,7 +532,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798471692';</script>
+<script>window.MON_BUILD='1798472433';</script>
 
 <script>
 {
@@ -719,8 +721,10 @@ function awal(){const h=hanyaUmum();$('#phB').hidden=h;if(h){S.tab=tabOk()[0][0]
 const sibuk=()=>!!document.querySelector('.kpan:not([hidden])');
 const tutupKp=()=>document.querySelectorAll('.kpan').forEach(x=>x.hidden=true);
 /* mengisi LPSE hanya untuk akun yang punya menunya; tim teknis lain melihat progressnya saja */
+/* asistensi diisi anggota SK tim teknis dan pengelola; yang lain melihat */
+const bisaVer=()=>!!S.me&&S.me.peran!=='atasan'&&(S.me.peran==='pengelola'||!!S.me.sk);
 const isiLp=()=>{const m=S.me&&S.me.menu;return m==null||m.includes('lpse')};
-const bolehTab=t=>{const m=S.me&&S.me.menu;if(t==='lpse'&&(m||[]).some(x=>x==='ver'||x==='prog'))return true;if(t==='ring'&&(m||[]).includes('dash'))return true;if(t==='dok')return bolehTab('prog');if(t==='pcm')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('pcm'));if(t==='tugas')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('tugas'));return m==null||m.includes(t)};
+const bolehTab=t=>{const m=S.me&&S.me.menu;if((t==='lpse'||t==='ver')&&(bisaVer()||(m||[]).some(x=>x==='lpse'||x==='ver'||x==='prog')))return true;if(t==='ring'&&(m||[]).includes('dash'))return true;if(t==='dok')return bolehTab('prog');if(t==='pcm')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('pcm'));if(t==='tugas')return !!S.me&&(S.me.peran==='pengelola'||(m||[]).includes('tugas'));return m==null||m.includes(t)};
 const tabOk=()=>TABS.filter(t=>bolehTab(t[0]));
 const kataNama=s=>String(s||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>2);
 const pjbSaya=(k,j)=>{const p=String((k.sub[j]||{}).pejabat||'').toLowerCase().trim();if(!p)return false;const w=kataNama(S.me.nama);return p.split(/\s+/).every(x=>w.includes(x))};
@@ -729,7 +733,7 @@ const samaNm=(a,b)=>{const n=x=>String(x||'').toLowerCase().replace(/,.*/,'').re
 const milikSaya=k=>pj(k)===S.me.nama||timJar(k).some(m=>samaNm(m.nama,S.me.nama))||['prc','fsk','pws'].some(j=>k.sub[j]&&pjbSaya(k,j));
 const subLpse=k=>['prc','fsk','pws'].filter(j=>k.sub[j]&&isiLp()&&(lpSemua()||(S.me.peran==='pengelola'&&S.tab==='lpse')||pjbSaya(k,j)));
 function terapkanAs(){S.meAsli=S.me;const id=S.asliPeng()?ls.get('kj_as'):'';const u=id&&S.users.find(x=>x.id===id&&x.id!==S.me.id);
- if(u)S.me={...S.meAsli,id:u.id,nama:u.nama,menu:u.menu,peran:u.peran,jabatan:u.jabatan,wajib_ganti:false,_as:true};else ls.set('kj_as','')}
+ if(u)S.me={...S.meAsli,id:u.id,nama:u.nama,menu:u.menu,peran:u.peran,jabatan:u.jabatan,sk:u.sk,wajib_ganti:false,_as:true};else ls.set('kj_as','')}
 S.asliPeng=()=>(S.meAsli||S.me)&&(S.meAsli||S.me).peran==='pengelola';
 function pasangAs(){const w=$('#asWrap');if(!S.asliPeng()){w&&(w.hidden=true);return}
  const sel=$('#asSel');sel.innerHTML=`<option value="">Akun saya</option>`+S.users.filter(u=>u.aktif!==false&&u.id!==S.meAsli.id).map(u=>`<option value="${u.id}" ${S.me._as&&S.me.id===u.id?'selected':''}>${esc(u.nama)}</option>`).join('');
@@ -790,7 +794,7 @@ let SF='';
 const infoP=k=>{const t=tahap(k),kon=kontrakSpj(k),w=k.sub.fsk?waktuPaket(k):{},l=lastProg(k);return{k,t,kon,sisa:t==='lak'&&w.sisa!=null?w.sisa:null,l,belumK:['belum','prc','ver','fsk'].includes(t),lapor:t==='lak'&&kon&&!l}};
 const SFL=[['','Semua',()=>true,''],['belumK','Belum kontrak',x=>x.belumK,''],['lewat','Lewat waktu',x=>x.sisa!=null&&x.sisa<0,'b'],['lapor','Belum lapor',x=>x.lapor,'']];
 function isiPilih(){
- if(!S.spjK&&S.tok&&!S.spjL)muatSpj();muatLpP();
+ if(!S.spjK&&S.tok&&!S.spjL)muatSpj();muatLpP();if(!S.rk&&S.tok&&S.K.some(k=>iniTender(k)))muatRk();
  tulis($('#pkf'),`<option value="1" ${S.mine?'selected':''}>Paket saya</option><option value="0" ${S.mine?'':'selected'}>Semua paket</option>`);
  const base=S.K.filter(k=>!S.mine||milikSaya(k)),cM=m=>base.filter(k=>!m||metOf(k)===m).length;
  tulis($('#pkm'),[['','PL+Tender'],['PL','PL'],['Tender','Tender']].map(([v,l])=>`<option value="${v}" ${FM===v?'selected':''}>${l} (${cM(v)})</option>`).join(''));
@@ -805,7 +809,6 @@ function isiPilih(){
  const lain=S.mine&&base.length<S.K.length?`<button type="button" class="pkall" data-semua="1">Tampilkan semua paket (${S.K.length})</button>`:'';
  const Z=L.map(x=>[x.k.id,itemPaket(x)]);if(!Z.length)Z.push(['_0',`<p class="empty">${!S.K.length&&window.MjTahun?'Belum ada paket '+MjTahun.t+'.':S.mine&&!base.length?'Belum ada paket atas nama Anda.':'Tidak ada paket yang cocok.'}</p>`]);if(lain)Z.push(['_1',lain]);rajut($('#pklist'),Z);tandaiP();
 }
-const pilW=x=>x.sisa==null?`<span class="pl">${esc(x.t==='lak'?'Pelaksanaan':THL[x.t])}</span>`:x.sisa<0?`<span class="pl b">Lewat ${-x.sisa} hari</span>`:`<span class="pl ${x.sisa<=14?'w':''}">Sisa ${x.sisa} hari</span>`;
 /* progres LPSE per paket: dihitung dari isian Persiapan dan Kontrak tiap pengadaan (perencanaan, fisik, pengawasan) */
 S.lpP=null;S.lpXm=null;
 async function muatLpP(){if(S.lpPL||!S.tok||Date.now()-(S.lpPAt||0)<60000)return;S.lpPL=1;try{const a=await rpc('lpse_progres',{p_token:S.tok});if(a&&!a.error){const o={};Object.entries(a).forEach(([m,x])=>o[m]={D:{hps:x.hps,kontrak:x.kontrak||[],paket:(x.isi||[]).map(r=>({n:r.nama}))},R:Object.fromEntries((x.isi||[]).map(r=>[nm2(r.nama),{...r,pemeliharaan:r.pemeliharaan||(JRG?'':'otomatis')}]))});S.lpP=o;S.lpXm=null}}catch(e){}S.lpPL=0;S.lpPAt=Date.now();if(S.me&&S.K.length){isiPilih();if(S.tab==='lpse'&&$('#view .lpgt'))render()}}
@@ -816,13 +819,18 @@ function lpX(k){if(!S.lpP)return null;if(!S.lpXm){S.lpXm={};S.lpDC={};Object.key
   let r=S.lpV[lpKey(m,p.n)]&&S.lpDC[m][nm2(p.n)]||P.R[nm2(p.n)];if(j==='fsk'&&!JRG&&!pemOf(r)&&!(S.rmT&&S.rmT.fsk))r={...r,pemeliharaan:'otomatis'};
   const q=lpKurang(r,j,P.D);return{j,q,eks,ok:!q.siap.length&&!q.kontrak.length,t:q.siap.length?'persiapan kurang '+q.siap.length:q.kontrak.length===q.nK?'belum kontrak':'kontrak kurang '+q.kontrak.length}});
  return S.lpXm[k.id]={L,n:L.filter(x=>x.ok).length}}
-function lpBar(k){const x=lpX(k);if(!x||!x.L.length)return'';if(x.n===x.L.length)return'<small class="lpk"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>LPSE<span class="vh"> selesai</span></i></small>';
- const b=x.L.find(y=>!y.ok);return`<small class="lpt"><b>LPSE ${x.n}/${x.L.length}</b> · ${JENIS[b.j]} ${b.t}</small>`}
+/* tahap yang sedang berjalan: satu ruas per tahap yang dimiliki paket ini */
+function jalan(x){const k=x.k,R=[...(k.sub.prc?['prc','ver']:[]),...(k.sub.fsk?['fsk','lak','pho']:[])],ph=((D(k.id).prg||{}).pho||{}),v=D(k.id).ver||{},pt=v.putaran||[],l=x.l;
+ const lp=j=>{if(!S.lpP||/tender|seleksi/i.test((k.sub[j]||{}).metode||'')&&!S.rk)return'';return lpgJ(k,j).t};
+ if(x.t==='pho')return{R,n:R.length,j:'Sudah PHO',k:ph.tgl?'Serah terima '+tgl(ph.tgl):''};
+ if(x.t==='ded')return{R,n:R.length,j:'Perencanaan selesai',k:'Sudah ACC'};
+ if(x.t==='lak')return{R,n:R.indexOf('lak'),j:'Pelaksanaan',k:l?`Minggu ke-${l.minggu}, realisasi ${f2(+l.realisasi)}%`:'Belum ada laporan',r:x.sisa==null?'':x.sisa<0?`Lewat ${-x.sisa} hari`:`Sisa ${x.sisa} hari`,c:x.sisa==null?'':x.sisa<0?'b':x.sisa<=14?'w':''};
+ if(x.t==='ver')return{R,n:R.indexOf('ver'),j:'Asistensi RAB',k:pt.length?`Asistensi ke-${pt.length}, ${tgl(pt[pt.length-1].tgl)}`:v.status?'Lagi asistensi':'Konsultan belum maju'};
+ const j=k.sub.prc&&stp(k,'prc')!=='kontrak'?'prc':k.sub.fsk?'fsk':'pws';
+ return{R:R.length?R:['pws'],n:Math.max(0,R.indexOf(j)),j:x.t==='belum'?'Belum mulai':'LPSE '+JENIS[j].toLowerCase(),k:(x.t==='belum'?'LPSE '+JENIS[j].toLowerCase()+(lp(j)?', '+lp(j).charAt(0).toLowerCase()+lp(j).slice(1):''):lp(j)),o:x.t==='belum'}}
 function tandaiP(){$('#pklist').querySelectorAll('.pki').forEach(e=>{const v=String(e.dataset.pick===S.cur);if(e.getAttribute('aria-current')!==v)e.setAttribute('aria-current',v)})}
-function itemPaket(x){
- const k=x.k,l=x.l,py=penyedia(k,'fsk'),dv=l&&pct(l.rencana)!=null?+l.realisasi-+l.rencana:null;
- const kt=x.t==='pho'?'Sudah serah terima':l?`Minggu ke-${l.minggu} · ${f2(+l.realisasi)}%${dv!=null?` (${dv>0?'+':''}${f2(dv)}%)`:''}`:x.t==='lak'?'Belum ada laporan':`${metOf(k)||'-'} · Pagu ${jt(k.pagu)}`;
- return `<button type="button" class="pki" data-pick="${k.id}"><span><b>${esc(k.nama)}</b>${py?`<small>${esc(py)}</small>`:''}<small>${esc(kt)}</small>${lpBar(k)}</span>${pilW(x)}</button>`;
+function itemPaket(x){const k=x.k,q=jalan(x),l=lpX(k),lp=l&&l.L.length&&l.n===l.L.length;
+ return `<button type="button" class="pki pk5" data-pick="${k.id}"><span><b>${esc(k.nama)}</b><span class="ru5" aria-hidden="true">${q.R.map((_,i)=>`<i class="${i<q.n?'d':i===q.n&&!q.o?(q.c==='b'?'b':'n'):''}"></i>`).join('')}</span><span class="kt5"><strong>${esc(q.j)}</strong>${q.r?`<em class="${q.c}">${esc(q.r)}</em>`:''}</span>${q.k||lp?`<span class="kt5"><small>${esc(q.k)}</small>${lp?`<span class="lpk"><i>${LCK}LPSE<span class="vh"> selesai</span></i></span>`:''}</span>`:''}</span></button>`;
 }
 function bersihP(){S.prefill=null;S.pd=null;S.pt='in';S.kbF=null;S.hpF=null;S.adF=null;S.dqt=S.dqo=null;S.dql=S.dqu='';S.adOpen=false;S.ippD=null;S.ippI=null;S.lip={};S.lsK='';S.dkq='';tutupKp()}
 function pilih(id){if(id===S.cur&&!iniHP()&&!UMUM(S.tab))return;S.cur=id;ls.set('kj_cur',id);bersihP();if(UMUM(S.tab))S.tab='';const hp=iniHP();if(hp){S.ySd=scrollY;setLv('paket',1)}else tandaiP();render();scrollTo(0,0)}
@@ -1043,7 +1051,7 @@ const kos=v=>v===''||v==null||v==='-'||v===0||v==='0';
 const pemHit=r=>{if(JRG)return'';try{const T=S.rmT&&S.rmT.fsk;return T&&window.DppRumus?DppRumus.fisik({nama:r.nama,tanggal:r.tanggal,uraian:r.uraian,alat:r.alat},T).nilai.pemeliharaan:''}catch(e){return ''}};
 const pemOf=r=>r.pemeliharaan!==undefined&&!kos(r.pemeliharaan)?r.pemeliharaan:pemHit(r);
 /* ketentuan paket tender dari aplikasi Rancangan Kontrak */
-async function muatRk(){if(S.rkL||(S.rk&&Date.now()-(S.rkAt||0)<60000))return;S.rkL=1;const lama=JSON.stringify(S.rk||null);try{S.rk=await rpc('mon_sskk_inti',{p_token:S.tok})||{}}catch(e){S.rk=S.rk||{}}S.rkAt=Date.now();S.rkL=0;
+async function muatRk(){if(S.rkL||(S.rk&&Date.now()-(S.rkAt||0)<60000))return;S.rkL=1;const lama=JSON.stringify(S.rk||null);try{S.rk=await rpc('mon_sskk_inti',{p_token:S.tok})||{}}catch(e){S.rk=S.rk||{}}S.rkAt=Date.now();S.rkL=0;if(JSON.stringify(S.rk)!==lama&&S.me&&S.K.length)isiPilih();
  const a=document.activeElement;if(JSON.stringify(S.rk)!==lama&&(S.tab==='lpse'||S.tab==='prog')&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}
 const rkOf=k=>iniTender(k)?(S.rk||{})[norm(k.nama).replace(/ /g,'')]||null:null;
 function kartuRk(k,ringkas){if(!iniTender(k))return'';muatRk();const x=rkOf(k);if(!x)return'';const h=v=>num(v)||0,br=t=>String(t||'').split('\n').map(y=>y.trim()).filter(Boolean),l=lastProg(k),re=l?+l.realisasi||0:0,T=(x.termin||[]).filter(t=>h(t.p)),nx=kontrakSpj(k)&&T.find(t=>h(t.p)>re),P=br(x.pers),A=br(x.alat),B=[
@@ -1079,9 +1087,9 @@ function lpgJ(k,j){const s=k.sub[j],x=(lpX(k)||{L:[]}).L.find(y=>y.j===j)||{},q=
  return{j,n,t,c,kr,ket:[tdr?'Lewat '+String(s.metode).toLowerCase():pt?'Pejabat pengadaan '+(u?u.nama:pt):'Pejabat pengadaan belum ditunjuk',kon&&py?py+(nl?', '+rp(nl):''):''].filter(Boolean)}}
 function vLpg(k){muatLpP();const js=['prc','fsk','pws'].filter(j=>k.sub[j]);if(js.some(j=>/tender|seleksi/i.test(k.sub[j].metode||'')))muatRk();
  if(!S.lpP&&!S.lpPAt)return'<div class="lpsk lpgt" aria-label="Memuat progress LPSE"><div class="t"></div><div class="t"></div></div>';
- const L=js.map(j=>lpgJ(k,j)),ck='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>';
+ const L=js.map(j=>lpgJ(k,j));
  return`<section class="card lpg lpgt"><h2>Progress LPSE<span class="r">${L.filter(x=>x.n===4).length} dari ${L.length} sudah kontrak</span></h2>${L.map(x=>`<div class="lpgi"><div class="lpgh"><b>${JENIS[x.j]}</b><em class="${x.c}">${esc(x.t)}</em></div>
-  <ol>${LPG.map((t,i)=>`<li class="${i<x.n?'d':i===x.n?'n':''}"${i===x.n?' aria-current="step"':''}><i>${i<x.n?ck:''}</i>${t}<span class="vh">${i<x.n?' selesai':i===x.n?' sekarang':' belum'}</span></li>`).join('')}</ol><p>${x.ket.map(esc).join('<br>')}${x.kr.length?`<br>Belum diisi: ${esc(x.kr.join(', '))}`:''}</p></div>`).join('')}</section>`}
+  ${langkahG(LPG.map((t,i)=>[t,i<x.n?'d':i===x.n?'n':'']))}<p>${x.ket.map(esc).join('<br>')}${x.kr.length?`<br>Belum diisi: ${esc(x.kr.join(', '))}`:''}</p></div>`).join('')}</section>`}
 function vLpse(k){
  const js=subLpse(k);
  if(!js.length){$('#view').innerHTML=['prc','fsk','pws'].some(j=>k.sub[j])?vLpg(k):'<div class="card empty"><p>Paket ini tidak punya pengadaan di DPA.</p></div>';return}
@@ -1324,7 +1332,19 @@ function tampilBerkas(m,n){const E=(S.lpV[lpKey(m,n)]||{}).ekspor||{},L=((dpp(m)
  L.forEach((f,i)=>{const a=document.querySelector(`[data-dks="${i}"]`),l=document.querySelector(`[data-dkl="${i}"]`);if(!a||!l)return;const e=E[f.dok];a.textContent=e?'Diekspor '+wktB(e.at)+(e.oleh?' · '+String(e.oleh).split(/[ ,]/)[0]:''):'Belum diekspor';l.hidden=false;l.onclick=()=>lihatPdf(m,n,L,i)})}
 
 /* ---------- Asistensi & verifikasi ---------- */
+const LCK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>';
+/* langkah bergaris: L=[nama,'d' selesai | 'n' sekarang | ''] */
+const langkahG=L=>`<ol style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([t,c])=>`<li class="${c}"${c==='n'?' aria-current="step"':''}><i>${c==='d'?LCK:''}</i>${t}<span class="vh">${c==='d'?' selesai':c==='n'?' sekarang':' belum'}</span></li>`).join('')}</ol>`;
+function vVerLihat(k){const v=D(k.id).ver||{},pt=v.putaran||[],st=vs(v.status),acc=st==='acc',jln=!acc&&(!!st||pt.length>0),pk=stp(k,'prc')==='kontrak',n=pt.length,cv=konsultanPrc(k),
+  isi=p=>{const a=(p.masalah||[]).slice();if(p.catatan)a.push(p.catatan);if(!a.length&&(p.rab||p.koreksi))a.push('RAB '+rp(p.rab)+' menjadi '+rp(p.koreksi));return a.length?a.map(x=>`<p>${esc(x)}</p>`).join(''):'<p class="muted">Tanpa catatan</p>'},
+  ket=(p,i)=>[i?'Asistensi ke-'+i:'',tgl(p.tgl),p.oleh?'oleh '+p.oleh:''].filter(Boolean).map(esc).join(', '),
+  L=[...(k.sub.prc?[['Perencanaan kontrak',pk||jln||acc?'d':'n']]:[]),[jln?'Lagi asistensi':'Asistensi',acc?'d':jln||pk||!k.sub.prc?'n':''],['ACC',acc?'d':'']],kini=!acc&&n?pt[n-1]:null;
+ return`<section class="card lpg asv"><h2>Asistensi<span class="r">${n?n+' kali':''}</span></h2><div class="lpgi">${langkahG(L)}</div>
+ <p class="asvk">${v.orang||cv?`Konsultan ${[v.orang&&`<b>${esc(v.orang)}</b>`,cv&&esc(cv)].filter(Boolean).join(', ')}`:'Konsultan belum dipilih'}</p>
+ ${acc?'<div class="asvb ok"><b>Sudah ACC</b></div>':kini?`<div class="asvb"><b>Yang harus diperbaiki</b>${isi(kini)}<small>${ket(kini,n)}</small></div>`:`<div class="asvb"><b>${jln?'Belum ada catatan asistensi':'Konsultan belum maju asistensi'}</b></div>`}
+ ${pt.map((p,i)=>[p,i+1]).filter(([,i])=>!kini||i<n).reverse().map(([p,i])=>`<div class="asvr"><b>Asistensi ke-${i}</b>${isi(p)}<small>${ket(p)}</small></div>`).join('')}</section>`}
 function vVer(k){
+ if(!bisaVer()){$('#view').innerHTML=vVerLihat(k);return}
  $('#view').innerHTML=kartuVer(k);
  if(S.prefill&&S.prefill.id===k.id&&S.prefill.sumber){const f=$('#vC');f&&setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),60)}
 }
