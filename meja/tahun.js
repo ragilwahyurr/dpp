@@ -16,13 +16,19 @@
   SP.getItem=function(k){return G.call(this,nk(this,String(k)))};
   SP.setItem=function(k,v){return P.call(this,nk(this,String(k)),v)};
   SP.removeItem=function(k){return H.call(this,nk(this,String(k)))}}
- var jalan=0,F=window.fetch;
+ if(/[?&]pd=/.test(location.search))try{var u0=new URL(location.href);u0.searchParams.delete('pd');history.replaceState(history.state,'',u0.href)}catch(e){}
+ var jalan=0,ubah=0,F=window.fetch;
+ /* permintaan yang hanya membaca tidak perlu ditunggu saat pindah; mengambil nomor surat dan menyimpan tetap ditunggu */
+ var BACA=/\/rpc\/(?!\w*nomor_ambil)(?!\w*_set_)\w+_(ambil|tarik|buka|lihat|daftar|daftar_nama|semua|progres|ringkas|kontrak|rup|tahap|inti|sskk|bawaan|tugas|durasi|pptk|pejabat|kinerja|riwayat|status|tabel|cek|akun|dok|paket_lpse)$/;
+ /* kapan terakhir ada isian yang diubah atau tombol ditekan: simpan otomatis berjalan sampai 1,5 detik sesudahnya */
+ function sentuh(e){var t=e.target;if(!t||!t.closest||t.closest('.mjth,.mjkl')||t.type==='search')return;if(e.type!=='click'||t.closest('button,label,[role=button]'))ubah=Date.now()}
+ ['input','change','click'].forEach(function(n){addEventListener(n,sentuh,true)});
  window.fetch=function(u,o){
   var a=typeof u==='string'?u:u&&u.url||'',srv=a.indexOf('.supabase.co/')>0;if(!srv)return F.apply(this,arguments);
   if(N!==AWAL){
    if(a.indexOf('/functions/v1/dpp')>0)return Promise.resolve(new Response(JSON.stringify({error:'File spreadsheet DPP hanya untuk paket Gedung '+AWAL}),{status:200,headers:{'Content-Type':'application/json'}}));
    o=Object.assign({},o);var h=new Headers(o.headers||{});h.set('x-client-info','dpp-tahun/'+N);o.headers=h}
-  jalan++;var s=function(){jalan--},r=F.call(this,u,o);r.then(s,s);r.then(kelLain,function(){});return r};
+  var tulis=!BACA.test(a.split('?')[0]);if(tulis)jalan++;var s=function(){if(tulis)jalan--},r=F.call(this,u,o);r.then(s,s);r.then(kelLain,function(){});return r};
  /* akun ini tidak memegang kelompok yang sedang dibuka: pindah ke kelompok satunya, atau kembali ke Meja Kerja */
  function kelLain(r){if(r.status!==400||parent!==window)return;r.clone().json().then(function(j){if(!j||j.message!=='kelompok_lain'||kelLain.x)return;kelLain.x=1;
   var u=0;try{u=+sessionStorage.getItem('mj_klp')||0;sessionStorage.setItem('mj_klp',Date.now())}catch(e){}
@@ -31,10 +37,11 @@
  /* buka tahun lain: isian yang sedang diketik dikirim dulu, lalu halaman dimuat ulang */
  function pindah(t,k){k=k||KEL;if((t===T&&k===KEL)||L.indexOf(t)<0)return;
   try{document.activeElement&&document.activeElement.blur()}catch(e){}
-  var m=Date.now();(function tunggu(){var d=Date.now()-m;if(d<1700||(jalan>0&&d<9000)){setTimeout(tunggu,120);return}
+  /* tidak ada yang baru diubah: langsung pindah. Kalau ada, simpan otomatisnya ditunggu dulu */
+  var m=Date.now();(function tunggu(){if(Date.now()-ubah<1700||(jalan>0&&Date.now()-m<9000)){setTimeout(tunggu,60);return}
    try{P.call(localStorage,K,String(t));P.call(localStorage,'mj_kel',k)}catch(e){}
-   var s=function(){location.reload()};
-   if(window.caches)Promise.race([caches.delete('mk-halaman-1'),new Promise(function(r){setTimeout(r,800)})]).then(s,s);else s()})()}
+   /* navigasi biasa, bukan muat ulang, supaya halaman diambil dari perangkat (Safari mengunduh lagi saat reload) */
+   var u=new URL(location.href);u.searchParams.delete('v');u.searchParams.set('pd',Date.now().toString(36));location.replace(u.href)})()}
  window.MjTahun={t:T,kel:KEL,n:N,awal:AWAL,daftar:L,pindah:pindah,
   /* saat keluar atau ganti orang: simpanan semua tahun ikut dibuang */
   buang:function(k){try{H.call(localStorage,k);if(!BERSAMA.test(k))L.forEach(function(t){if(t!==AWAL)H.call(localStorage,k+'@'+t);H.call(localStorage,k+'@'+(10000+t))})}catch(e){}}};
