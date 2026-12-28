@@ -55,7 +55,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
-<script src="akun.js?v=ce42bb74"></script><script>
+<script src="akun.js?v=731f0114"></script><script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
@@ -66,6 +66,7 @@ const APP=[
  ['surat','Nomor Surat','Ambil dan catat nomor surat bidang','../surat/','../surat/icon-192.png','sn'],
  ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
  ['paket','Daftar Paket','Semua paket: pagu, petugas, penyedia, dan nilai','../paket/','../paket/icon-192.png'],
+ ['arsip','Arsip','Gambar dan RAB pekerjaan tahun lalu','../arsip/','../arsip/icon-192.png'],
  ['sipd','SIPD','Rencana anggaran 2027: hitung paket dan bantu input ke SIPD','../sipd/','../sipd/icon-192.png'],
  ['kontrak','Pengendalian Kontrak','Analisis masalah kontrak, adendum, dan contoh dokumen','../kontrak/','../kontrak/icon-192.png'],
  ['sskk','Rancangan Kontrak','Surat perjanjian dan SSKK tender dan seleksi','../sskk/','../sskk/icon-192.png?v=2'],
@@ -230,17 +231,18 @@ function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'
  <label class="ck"><input type="checkbox" id="aP" ${a.peran==='pengelola'?'checked':''}><span>Pengelola, bisa mengatur pengguna</span></label>
  <fieldset><legend>Paket yang dipegang</legend>${[['gedung','Gedung'],['jaringan','Jaringan (air minum, drainase, air limbah)']].map(x=>`<label class="ck"><input type="checkbox" name="kel" value="${x[0]}" ${(a.kel||['gedung']).includes(x[0])?'checked':''}><span>${x[1]}</span></label>`).join('')}</fieldset>
  <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
+ <label class="ck" id="aTl" ${a.app.includes('arsip')?'':'hidden'}><input type="checkbox" id="aT" ${a.arsip_tulis?'checked':''}><span>Boleh menambah arsip</span></label>
  <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Tim Teknis & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
   ${a.id&&a.aktif?`<div><button type="button" id="aK">Kirim link</button>${a.wajib_ganti||diri?'':' <button type="button" id="aR">Lupa PIN</button>'}</div>`:''}
  ${a.id&&D.link.includes(a.id)?'<div id="aL"><p class="mute" style="margin:0 0 8px">Orang ini punya link Monitoring yang bisa dibuka tanpa PIN.</p><button type="button" id="aLc">Cabut link masuk</button></div>':''}
  <p class="mute" style="margin:0">Biarkan "Otomatis" bila belum punya akun di aplikasinya. Akun Tim Teknis &amp; Monitoring dibuat dengan nama, jabatan dan PIN yang sama dengan Meja Kerja.${baru?' Setelah disimpan, link untuk membuat PIN siap dikirim ke orangnya.':''}</p>
  <p class="err" id="aE" role="alert" hidden></p><button class="pri">Simpan</button><button type="button" id="aB">Batal</button></form>`;
- $('#d').showModal();$('#aB').onclick=()=>$('#d').close();const EA=x=>{$('#aE').textContent=x.message;$('#aE').hidden=false};
+ $('#d').showModal();$('#aB').onclick=()=>$('#d').close();$('#fA [name=app][value=arsip]').onchange=e=>{$('#aTl').hidden=!e.target.checked};const EA=x=>{$('#aE').textContent=x.message;$('#aE').hidden=false};
  if($('#aK'))$('#aK').onclick=()=>a.wajib_ganti?(!a.link_dibuat||confirm('Buat link baru? Link yang dibuat '+tglP(a.link_dibuat)+' tidak berlaku lagi.'))&&buatLink(a).catch(EA):kirimLink(a);
  if($('#aR'))$('#aR').onclick=()=>{if(confirm('Buat link PIN baru untuk '+a.nama+'? PIN lamanya langsung tidak berlaku dan semua perangkatnya keluar.'))buatLink(a,true,'Link PIN baru').catch(EA)};
  if($('#aLc'))$('#aLc').onclick=async()=>{if(!confirm('Cabut link masuk '+a.nama+'? Link lama tidak bisa dipakai lagi, dan perangkat yang masuk lewat link itu akan keluar.'))return;try{const r=await rpc('mj_cabut_link',{p_token:tok,p_id:a.id});if(r.error)throw Error(salah(r));D.link=D.link.filter(x=>x!==a.id);$('#aL').innerHTML='<p class="mute" style="margin:0">Link masuk sudah dicabut.</p>'}catch(x){$('#aE').textContent=x.message;$('#aE').hidden=false}};
  $('#fA').onsubmit=async e=>{e.preventDefault();const b=$('#fA .pri'),E=m=>{$('#aE').textContent=m;$('#aE').hidden=!m};b.disabled=true;E('');
-  const p={nama:$('#aN').value,jabatan:$('#aJ').value,aktif:$('#aA').checked,peran:$('#aP').checked?'pengelola':'anggota',app:[...document.querySelectorAll('[name=app]:checked')].map(x=>x.value),spj_id:$('#spj_id').value,mon_id:$('#mon_id').value,sn_id:$('#sn_id').value,kel:[...document.querySelectorAll('[name=kel]:checked')].map(x=>x.value)};if(!p.kel.length){b.disabled=false;return E('Pilih paket yang dipegang: Gedung, Jaringan, atau keduanya.')}
+  const p={nama:$('#aN').value,jabatan:$('#aJ').value,aktif:$('#aA').checked,peran:$('#aP').checked?'pengelola':'anggota',app:[...document.querySelectorAll('[name=app]:checked')].map(x=>x.value),spj_id:$('#spj_id').value,mon_id:$('#mon_id').value,sn_id:$('#sn_id').value,arsip_tulis:$('#aT').checked,kel:[...document.querySelectorAll('[name=kel]:checked')].map(x=>x.value)};if(!p.kel.length){b.disabled=false;return E('Pilih paket yang dipegang: Gedung, Jaringan, atau keduanya.')}
   try{const r=await rpc('mj_kelola',{p_token:tok,p_id:a.id||null,p_data:p});if(r.error)return E(salah(r));$('#d').close();await kelola(p.nama+' tersimpan.');if(p.aktif&&hal==='kelola'){const o={...p,id:a.id||r.id};if(baru||a.wajib_ganti){if(!a.link_dibuat)await buatLink(o,false,p.nama+' tersimpan').catch(x=>alert(x.message))}else kirimLink(o,null,p.nama+' tersimpan')}}catch(x){E(x.message)}finally{b.disabled=false}}}
 
 /* kembali dari aplikasi: pastikan sesi masih berlaku */

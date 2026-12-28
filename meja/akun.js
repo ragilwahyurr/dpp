@@ -30,7 +30,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!n.hidden){buka(false);b.focus()}});
   d.segar=function(){P.forEach(function(p){if(p[1].ada&&p[0].parentNode===d){var h=!p[1].ada();if(p[0].hidden!==h)p[0].hidden=h}});b.classList.toggle('putus',!!(o.status&&o.status()))};d.segar();return d}
  window.AkunMenu={buat:buat,inisial:inisial};
- var A=location.pathname.match(/\/(spj|kerja|monitoring|surat|kontrak|sskk|paket|koreksi|sppd|kelayakan|sipd)\/(index\.html)?$/);if(!A||parent!==window)return;A=A[1];
+ var A=location.pathname.match(/\/(spj|kerja|monitoring|surat|kontrak|sskk|paket|koreksi|sppd|kelayakan|sipd|arsip)\/(index\.html)?$/);if(!A||parent!==window)return;A=A[1];
  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
  if(!ls('mj_tok'))return;var aku=null;try{aku=JSON.parse(ls('mj_aku')).a}catch(e){}if(!aku||!aku.nama)return;
  var asal=new URL('./',document.currentScript.src).href,q=function(s){return document.querySelector(s)};
@@ -41,7 +41,7 @@
  function aksi(a){return function(l){try{sessionStorage.setItem('mj_aksi',a)}catch(e){}pergi(l)}}
  var C={spj:{di:['header.top .savebox','#dash .dhb'],bila:'#spjbar',buang:'#spjbar,#dash .dmj',status:function(){var e=q('#ubNet');return e&&e.className==='bad'?e.textContent:''},isi:[{t:'Unduh rekap SPJ (Excel)',f:klik('#ubEx'),ada:function(){return tampil('#ubEx')}}]},
   monitoring:{di:['header.top .row1'],bila:'#who',buang:'header.top #who',isi:[{t:'Buka Tim Teknis',f:function(){location.href='../kerja/'},ada:function(){var e=q('#who .kj');return !!e&&!e.hidden&&e.style.display!=='none'}},{t:'Muat ulang data',f:klik('#bRef')}]},
-  surat:{di:['header .brand'],bila:'#who',buang:'header #who'},kontrak:{di:['header .brand']},sskk:{di:['header .brand']},paket:{di:['header .brand']},koreksi:{di:['header .in']},sppd:{di:['header']},kelayakan:{di:['header .brand']},sipd:{di:['.bilah-meja'],tetap:1},kerja:{sendiri:1}}[A];
+  surat:{di:['header .brand'],bila:'#who',buang:'header #who'},kontrak:{di:['header .brand']},sskk:{di:['header .brand']},paket:{di:['header .brand']},arsip:{di:['header .brand'],isi:[{t:'Sambungan Google Drive',f:function(){window.arsSambung()},ada:function(){return !!window.arsPengelola&&window.arsPengelola()}}]},koreksi:{di:['header .in']},sppd:{di:['header']},kelayakan:{di:['header .brand']},sipd:{di:['.bilah-meja'],tetap:1},kerja:{sendiri:1}}[A];
  function mulai(){
   if(C.sendiri){var m=q('#akm');if(!m)return;[['Ganti PIN','pin','akl'],['Keluar','keluar','akl keluar']].forEach(function(x){var e=el('button',x[2],x[0]);e.type='button';e.onclick=function(){aksi(x[1])(e)};m.appendChild(e)});return}
   if(!C.tetap)document.body.classList.add('ada-akun');

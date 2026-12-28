@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<title>Arsip Pekerjaan Cipta Karya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Arsip"><meta name="theme-color" content="#223468"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light only;--bg:#f5f8fd;--card:#fff;--ink:#0f1e3d;--mute:#55658a;--line:#d5def0;--navy:#223468;--sun:#fcb717;--ok:#0b7a43;--bad:#b3261b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=checkbox]),select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fbff;font-size:16px}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.25}
+.pri{background:var(--sun);border-color:#e9a40c;color:var(--navy)}
+.mute{color:var(--mute);font-size:14px}
+.err,.info{border-radius:10px;padding:10px 12px;font-size:14px}.err{background:#fde8e6;color:#8f1b12}.info{background:#e8eefa;color:var(--navy)}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--sun);padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 14px}
+.in{max-width:1040px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:44px;height:44px;border-radius:8px}
+h1{font-size:20px;line-height:1.2;font-weight:800}.brand p{font-size:14px;color:#dbe3ff}
+main{padding:22px max(16px,4vw,calc(50vw - 520px)) 40px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink)}dialog::backdrop{background:#0f1e3d88}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin:0}legend{font-weight:600;font-size:14px;padding:0 4px}
+.ck{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+
+/* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
+
+
+body{background:#eaeef8}main{padding-top:20px}
+.bar{display:flex;gap:10px}.bar input{flex:1;background:#fff;min-height:48px}.bar .pri{white-space:nowrap}
+.th{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.th button{border-radius:99px;font-size:14px;padding:8px 15px}.th button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.daf{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.daf li{display:grid;grid-template-columns:minmax(0,1fr) 164px 164px;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid #e3e8f2}.daf li:first-child{border-top:0}
+.daf .n{border:0;background:none;text-align:left;padding:4px 2px;font-weight:600;font-size:15.5px;line-height:1.35;border-radius:8px;overflow-wrap:anywhere}.daf .n:hover b{text-decoration:underline}.daf .n b{font-weight:600}.daf .n small{display:block;font-weight:400;font-size:13.5px;color:var(--mute);margin-top:2px}
+.bk{border-color:var(--navy);color:var(--navy);font-size:14.5px;padding:8px}.bk:hover{background:#eef3fd}.bk.no{display:grid;place-items:center;min-height:44px;border:1px dashed #b9c5de;border-radius:10px;color:#5d6b88;font-weight:500;font-size:14px;text-align:center}.bk.no:hover{background:none}
+.kosong{padding:30px 16px;text-align:center;color:var(--mute)}.lagi{display:block;margin:16px auto 0}
+.pita{background:#fff9e8;border:1px solid #f3d58a;border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600;font-size:15px}
+dialog{width:min(620px,calc(100vw - 24px));padding:0}dialog h2{background:var(--navy);color:#fff;font-size:17px;padding:14px 18px;line-height:1.35;position:sticky;top:0;z-index:2}.isi{padding:16px 18px 18px;display:grid;gap:14px}.isi>*{margin:0}
+.bf{list-style:none;padding:0;border:1px solid #e3e8f2;border-radius:12px;overflow:hidden}.bf li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px}.bf li+li{border-top:1px solid #e3e8f2}.bf b{display:block;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.bf small{color:var(--mute);font-size:13.5px}.ic{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:12px;background:#e3f4ea;color:#0b6b3c}.ic.pdf{background:#fdecea;color:#a3211a}.bf .ak{display:flex;gap:6px}.bf .hp{color:var(--bad);border-color:#efc4c0}
+.bf select{min-height:44px;width:172px;font-size:15px;font-weight:600}.bf .pg{grid-column:2/-1;height:7px;border-radius:5px;background:#dde4f2;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}.bf .st{font-size:14px;font-weight:600;text-align:right}.st.g{color:var(--ok)}.st.b{color:var(--bad)}
+.dr{display:block;width:100%;border:2px dashed #9fb0d4;border-radius:14px;padding:20px;text-align:center;background:#f8fbff}.dr b{display:block;font-size:16px;color:var(--navy)}.dr small{font-weight:400;color:var(--mute);font-size:14px}.dr.on{background:#fff9e8;border-color:var(--sun)}
+.d2{display:grid;grid-template-columns:120px 1fr;gap:12px}.kk{display:grid;grid-template-columns:1fr auto;gap:10px}
+.lk{padding-left:22px;display:grid;gap:14px;line-height:1.5;font-size:15px}.lk button,.lk a{margin-top:6px}.lk a{color:var(--navy);font-weight:600}pre{margin:6px 0 0;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;line-height:1.45;overflow:auto;max-height:150px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:9}
+@media(max-width:640px){main{padding:14px 12px 40px}.bar{flex-wrap:wrap}.bar input{flex-basis:100%}.bar .pri{flex:1}.daf li{grid-template-columns:1fr 1fr}.daf .n{grid-column:1/-1}.d2{grid-template-columns:1fr}.bf .ak{grid-column:2/-1}.bf .ak button{flex:1}.bf li:has(select){grid-template-columns:42px minmax(0,1fr) 44px}.bf li:has(select) select{grid-column:2/-1;grid-row:2;width:100%}}
+</style></head><body>
+<script src="../meja/kembali.js?v=80b18711"></script><script src="../meja/akun.js?v=731f0114"></script>
+<header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Arsip Pekerjaan</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
+<main id="v"><p class="mute" role="status">Memuat arsip…</p></main>
+<dialog id="d"></dialog><div id="toast" role="status" hidden></div>
+<script>
+const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},tok=ls('mj_tok');
+const LB={gambar:['Gambar rencana','Gambar terlaksana','Gambar lain'],rab:['RAB HPS','RAB kontrak','RAB adendum','RAB lain']};
+const PS={sesi_habis:'',tanpa_akses:'Akun Anda belum punya akses ke Arsip. Minta pengelola menambahkannya di Meja Kerja.',hanya_lihat:'Akun Anda hanya bisa melihat arsip.',hanya_pengelola:'Hanya pengelola yang bisa menghapus arsip.',tahun_salah:'Tahun tidak sesuai.',nama_kosong:'Isi nama pekerjaan, minimal 5 huruf.',file_kosong:'Pilih filenya dulu.',file_salah:'Ada file yang tidak bisa disimpan. Pakai PDF atau Excel, paling besar 300 MB.',belum_sambung:'Google Drive kantor belum tersambung.',izin_gagal:'Izin dari email kantor belum terbaca. Periksa lagi alamat dan langkah penyambungannya.',drive:'Google Drive tidak menjawab. Coba lagi.',drive_penuh:'Google Drive kantor sudah penuh.',belum_lengkap:'File belum masuk lengkap. Coba lagi.',tidak_ada:'File ini sudah tidak ada. Muat ulang halaman.',alamat_salah:'Alamatnya belum benar. Alamat berawalan https://script.google.com/macros/s/ dan berakhiran /exec.'};
+const pesan=k=>PS[k]||'Server tidak menjawab. Coba lagi.';
+const keMeja=()=>{location.replace('../meja/?ke=arsip');throw Error('Membuka Meja Kerja…')};
+async function kirim(u,b){let r;try{r=await fetch(SB+u,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){const x=Error('Tidak ada koneksi internet. Coba lagi.');x.net=1;throw x}
+ let j=null;try{j=await r.json()}catch(e){}const m=r.ok?j&&j.error:(j&&j.message)||'server';if(m==='sesi_habis'||m==='wajib_ganti')keMeja();if(m){const x=Error(pesan(m));x.k=m;throw x}return j}
+const rpc=(f,a)=>kirim('/rest/v1/rpc/'+f,{p_token:tok,...a}),drv=(aksi,a)=>kirim('/functions/v1/arsip',{aksi,token:tok,...a});
+const mb=n=>n>=1048576?(n/1048576).toLocaleString('id-ID',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const jns=f=>f.label.startsWith('Gambar')?'gambar':'rab',hp=()=>matchMedia('(pointer:coarse)').matches;
+let D=null,F={q:'',t:'',n:60},tt=0;
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)}
+
+async function muat(){try{D=await rpc('ars_ambil');try{sessionStorage.setItem('ars'+tok.slice(0,8),JSON.stringify(D))}catch(e){}layar()}catch(e){if(!D)$('#v').innerHTML=`<p class="err" role="alert">${esc(e.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`;else toast(e.message)}}
+function layar(){const th=[...new Set(D.paket.map(p=>p.tahun))];if(F.t&&!th.includes(+F.t))F.t='';const fk=document.activeElement&&document.activeElement.id==='q';
+ $('#v').innerHTML=`${D.sambung?'':`<div class="pita"><span>Google Drive kantor belum tersambung.</span>${D.pengelola?'<button class="pri" id="sb">Sambungkan</button>':''}</div>`}
+ <div class="bar"><input id="q" type="search" placeholder="Cari nama pekerjaan…" aria-label="Cari nama pekerjaan" value="${esc(F.q)}">${D.boleh?`<button class="pri" id="tb" ${D.sambung?'':'disabled'}>+ Tambah arsip</button>`:''}</div>
+ ${th.length>1?`<div class="th" role="group" aria-label="Tahun">${['',...th].map(t=>`<button data-t="${t}" aria-pressed="${String(F.t)===String(t)}">${t||'Semua tahun'}</button>`).join('')}</div>`:'<div style="height:14px"></div>'}<div id="l"></div>`;
+ daftar();const q=$('#q');if(fk){q.focus();q.setSelectionRange(q.value.length,q.value.length)}q.oninput=()=>{F.q=q.value;F.n=60;daftar()};if($('#tb'))$('#tb').onclick=()=>tambah();if($('#sb'))$('#sb').onclick=sambung;
+ $('#v').onclick=e=>{const t=e.target.closest('[data-t]');if(t){F.t=t.dataset.t;F.n=60;layar();return}const b=e.target.closest('[data-b]');if(b){const p=D.paket.find(x=>x.id===b.dataset.p),L=p.file.filter(f=>jns(f)===b.dataset.b);L.length===1?buka(L[0],b):rinci(p,b.dataset.b);return}const n=e.target.closest('[data-n]');if(n)rinci(D.paket.find(x=>x.id===n.dataset.n));if(e.target.closest('#lg')){F.n+=60;daftar()}}}
+function daftar(){const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),L=D.paket.filter(p=>(!F.t||p.tahun===+F.t)&&w.every(x=>(p.nama+' '+p.tahun+' '+(p.lokasi||'')).toLowerCase().includes(x)));
+ const tb=(p,j,l)=>{const n=p.file.filter(f=>jns(f)===j).length;return n?`<button class="bk" data-b="${j}" data-p="${p.id}">${l}${n>1?` (${n})`:''}</button>`:`<span class="bk no">${l} belum ada</span>`};
+ $('#l').innerHTML=L.length?`<ul class="daf">${L.slice(0,F.n).map(p=>`<li><button class="n" data-n="${p.id}"><b>${esc(p.nama)}</b><small>${[p.tahun,p.lokasi].filter(Boolean).map(esc).join(' · ')}</small></button>${tb(p,'gambar','Gambar')}${tb(p,'rab','RAB')}</li>`).join('')}</ul>${L.length>F.n?`<button class="lagi" id="lg">Tampilkan ${Math.min(60,L.length-F.n)} lagi</button>`:''}`:`<p class="daf kosong">${D.paket.length?'Tidak ada pekerjaan yang cocok.':'Belum ada arsip.'}</p>`}
+
+/* buka file lewat tautan sementara; tidak perlu akun Google */
+async function buka(f,b){const pdf=f.ext==='pdf',w=pdf||hp()?window.open('','_blank'):null;if(w)try{w.document.write('<title>Membuka…</title><p style="font:16px system-ui;padding:24px">Membuka '+esc(f.label)+'…</p>')}catch(e){}
+ if(b)b.disabled=true;try{const r=await rpc('ars_buka',{p_file:f.id}),u=SB+'/functions/v1/arsip?t='+r.t;if(w){try{w.opener=null}catch(e){}w.location.replace(u)}else if(pdf)location.href=u;else{const a=document.createElement('a');a.href=u;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(w)w.close();toast(e.message)}finally{if(b)b.disabled=false}}
+
+function dlg(h){const d=$('#d');d.innerHTML=h;d.oncancel=null;if(!d.open)d.showModal();d.scrollTop=0;return d}
+const tutup=()=>{if($('#d').open)$('#d').close()};
+const baris=f=>`<span class="ic ${f.ext==='pdf'?'pdf':''}">${f.ext==='pdf'?'PDF':'XLS'}</span>`;
+function rinci(p,j){const L=p.file.filter(f=>!j||jns(f)===j);
+ const d=dlg(`<h2>${esc(p.nama)}</h2><div class="isi"><ul class="bf">${L.map(f=>`<li>${baris(f)}<div><b>${esc(f.label)}</b><small>${mb(f.ukuran)}, ${new Date(f.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}${f.oleh?', '+esc(f.oleh.split(',')[0]):''}</small></div><span class="ak">${D.pengelola?`<button class="hp" data-h="${f.id}">Hapus</button>`:''}<button class="pri" data-f="${f.id}">Buka</button></span></li>`).join('')}</ul><div class="aksi">${D.boleh&&D.sambung?'<button id="rT">+ Tambah file</button>':''}<button id="rX">Tutup</button></div></div>`);
+ $('#rX').onclick=tutup;if($('#rT'))$('#rT').onclick=()=>tambah(p);
+ d.onclick=async e=>{const b=e.target.closest('[data-f]');if(b)return buka(p.file.find(f=>f.id===b.dataset.f),b);const h=e.target.closest('[data-h]');if(!h)return;const f=p.file.find(f=>f.id===h.dataset.h);
+  if(!confirm(`Hapus ${f.label} dari arsip ${p.nama}? Filenya pindah ke sampah Google Drive kantor dan terhapus permanen setelah 30 hari.`))return;h.disabled=true;try{await drv('buang',{file:f.id});await muat();const q=D.paket.find(x=>x.id===p.id);q?rinci(q):tutup();toast('File dihapus dari arsip.')}catch(x){h.disabled=false;toast(x.message)}}}
+
+/* tebakan jenis dari nama file; kalau tidak jelas, orangnya yang memilih */
+function tebak(n,x){n=n.toLowerCase();const rab=x!=='pdf'||/\b(rab|boq|hps)\b/.test(n.replace(/[_\-.]/g,' '));if(rab)return/hps/.test(n)?'RAB HPS':/ad+endum|cco/.test(n)?'RAB adendum':/kontrak|nego/.test(n)?'RAB kontrak':'';return/as.?buil[dt]|terlaksana|pelaksanaan/.test(n)?'Gambar terlaksana':/gambar|gbr|\bded\b|rencana/.test(n)?'Gambar rencana':''}
+let U=null;
+function tambah(p){const kini=new Date().getFullYear();U={L:[],jalan:false};
+ const d=dlg(`<h2>Tambah arsip</h2><form class="isi" id="fT"><div class="d2"><label class="f">Tahun<select id="uT">${Array.from({length:18},(_,i)=>kini-i).map(t=>`<option ${t===(p?p.tahun:+F.t||kini-1)?'selected':''}>${t}</option>`).join('')}</select></label><label class="f">Nama pekerjaan<input id="uN" list="uS" autocomplete="off" maxlength="250" value="${esc(p?p.nama:'')}"><datalist id="uS"></datalist></label></div>
+ <button type="button" class="dr" id="uD"><b>Pilih file dari flashdisk</b><small>PDF dan Excel, bisa beberapa sekaligus</small></button><input type="file" id="uF" multiple accept=".pdf,.xls,.xlsx,.xlsm" hidden><ul class="bf" id="uL" hidden></ul><p class="err" id="uE" role="alert" hidden></p><div class="kk"><button class="pri" id="uK">Simpan ke arsip</button><button type="button" id="uX">Batal</button></div></form>`);
+ d.onclick=null;const E=m=>{$('#uE').textContent=m;$('#uE').hidden=!m;if(m)$('#uE').scrollIntoView({block:'nearest'})};
+ if(p){$('#uT').disabled=true;$('#uN').readOnly=true}
+ const sar=()=>{const t=+$('#uT').value,n=[...new Set([...D.paket.filter(x=>x.tahun===t).map(x=>x.nama),...((D.saran||{})[t]||[])])];$('#uS').innerHTML=n.map(x=>`<option value="${esc(x)}">`).join('')};sar();$('#uT').onchange=sar;
+ const masuk=fs=>{let lain=0;[...fs].forEach(f=>{const x=(f.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();if(!['pdf','xls','xlsx','xlsm'].includes(x)||!f.size||f.size>314572800){lain++;return}if(U.L.some(q=>q.f.name===f.name&&q.f.size===f.size))return;U.L.push({f,ext:x,label:tebak(f.name,x),p:0,st:''})});E(lain?`${lain} file tidak dimasukkan. Hanya PDF dan Excel, paling besar 300 MB.`:'');gambar()};
+ $('#uD').onclick=()=>$('#uF').click();$('#uF').onchange=e=>{masuk(e.target.files);e.target.value=''};
+ const z=$('#uD');['dragover','dragenter'].forEach(n=>z.addEventListener(n,e=>{e.preventDefault();z.classList.add('on')}));['dragleave','drop'].forEach(n=>z.addEventListener(n,e=>{e.preventDefault();z.classList.remove('on')}));z.addEventListener('drop',e=>masuk(e.dataTransfer.files));
+ d.oncancel=e=>{if(U&&U.jalan)e.preventDefault()};$('#uX').onclick=()=>{if(!U.jalan){U=null;tutup()}};
+ $('#fT').onsubmit=async e=>{e.preventDefault();if(U.jalan)return;const nm=$('#uN').value.trim(),L=U.L.filter(x=>x.st!=='ok');if(nm.length<5)return E(PS.nama_kosong);if(!L.length)return E(PS.file_kosong);if(L.some(x=>!x.label))return E('Pilih jenis untuk setiap file.');
+  E('');U.jalan=true;kunci(true);let gl='';
+  try{const r=await rpc('ars_mulai',{p_tahun:+$('#uT').value,p_nama:nm,p_file:L.map(x=>({nama:x.f.name,ext:x.ext,ukuran:x.f.size,label:x.label}))});
+   for(let i=0;i<L.length;i++){const x=L[i],q=r.file[i];x.p=0;if(q.ganda){x.st='ok';x.ket='Sudah ada';tanda(x);continue}
+    x.st='naik';tanda(x);try{const{url}=await drv('unggah',{file:q.id}),id=await unggah(url,x.f,v=>{x.p=v;tanda(x)});await drv('selesai',{file:q.id,drive:id||''});x.st='ok';x.ket='Tersimpan'}catch(y){x.st='gagal';x.ket='Gagal';gl=y.message}tanda(x)}}catch(y){gl=y.message}
+  if(!U)return;U.jalan=false;await muat();const s=U.L.filter(x=>x.st!=='ok').length;if(!s&&!gl){U=null;tutup();F.q='';F.t='';layar();toast('Arsip tersimpan di Google Drive kantor.')}else{kunci(false);E(gl+(s?` ${s} file belum tersimpan. Tekan Coba lagi.`:''));$('#uK').textContent='Coba lagi'}};
+ function kunci(y){['uT','uN','uD','uK','uX'].forEach(i=>{const e=$('#'+i);if(e&&!(p&&(i==='uT'||i==='uN')))e.disabled=y});$('#uK').textContent=y?'Menyimpan…':'Simpan ke arsip';gambar()}
+ function gambar(){const l=$('#uL');if(!l)return;l.hidden=!U.L.length;l.innerHTML=U.L.map((x,i)=>`<li data-i="${i}">${baris(x)}<div><b>${esc(x.f.name)}</b><small>${mb(x.f.size)}</small></div>${U.jalan||x.st==='ok'?'<span class="st"></span><span class="pg"><i></i></span>':`<button type="button" data-x="${i}" aria-label="Buang ${esc(x.f.name)} dari daftar">✕</button><select data-l="${i}" aria-label="Jenis ${esc(x.f.name)}" style="grid-column:2/-1;width:100%"><option value="">Pilih jenis</option>${(x.ext==='pdf'?[...LB.gambar,...LB.rab]:LB.rab).map(o=>`<option ${o===x.label?'selected':''}>${o}</option>`).join('')}</select>`}</li>`).join('');U.L.forEach(tanda)}
+ function tanda(x){const l=$('#uL');if(!l||!U)return;const e=l.children[U.L.indexOf(x)],s=e&&e.querySelector('.st');if(!s)return;s.className='st '+(x.st==='ok'?'g':x.st==='gagal'?'b':'');s.textContent=x.st==='naik'?Math.round(x.p*100)+'%':x.ket||(x.st?'':'Menunggu');e.querySelector('.pg i').style.width=(x.st==='ok'?100:x.p*100)+'%'}
+ $('#uL').onchange=e=>{if(e.target.dataset.l){U.L[e.target.dataset.l].label=e.target.value;E('')}};$('#uL').onclick=e=>{const b=e.target.closest('[data-x]');if(b){U.L.splice(+b.dataset.x,1);gambar()}}}
+/* kirim langsung ke Drive sepotong demi sepotong; kalau sinyal putus, lanjut dari potongan terakhir */
+const PT=8*1048576;
+const put=(u,b,h,pg)=>new Promise((y,n)=>{const x=new XMLHttpRequest();x.open('PUT',u);for(const k in h)x.setRequestHeader(k,h[k]);if(pg)x.upload.onprogress=e=>pg(e.loaded);x.onload=()=>y(x);x.onerror=x.ontimeout=()=>n(Error('putus'));x.send(b)});
+const idDari=x=>{try{return JSON.parse(x.responseText).id||''}catch(e){return''}};
+async function unggah(u,f,pg){let o=0,g=0;for(;;){try{const s=Math.min(o+PT,f.size),x=await put(u,f.slice(o,s),{'Content-Range':`bytes ${o}-${s-1}/${f.size}`},v=>pg(Math.min(1,(o+v)/f.size)));
+   if(x.status===200||x.status===201){pg(1);return idDari(x)}if(x.status===308){const r=/-(\d+)/.exec(x.getResponseHeader('Range')||'');o=r?+r[1]+1:s;g=0;pg(o/f.size);continue}
+   if(x.status===404||x.status===410||x.status===403)throw Object.assign(Error(pesan('drive')),{stop:1});throw Error('putus')}
+  catch(e){if(e.stop||++g>6)throw Error(e.stop?e.message:'Koneksi terputus.');await new Promise(r=>setTimeout(r,Math.min(15000,1000*2**g)));
+   try{const x=await put(u,null,{'Content-Range':`bytes */${f.size}`});if(x.status===200||x.status===201){pg(1);return idDari(x)}if(x.status===308){const r=/-(\d+)/.exec(x.getResponseHeader('Range')||'');if(r)o=+r[1]+1;else if(o<=PT)o=0}}catch(y){}}}}
+addEventListener('beforeunload',e=>{if(U&&U.jalan)e.preventDefault()});
+
+/* sambungan Google Drive kantor: disiapkan pengelola satu kali */
+const MNF=JSON.stringify({timeZone:'Asia/Makassar',dependencies:{enabledAdvancedServices:[{userSymbol:'Drive',serviceId:'drive',version:'v3'}]},exceptionLogging:'STACKDRIVER',runtimeVersion:'V8',oauthScopes:['https://www.googleapis.com/auth/drive.file'],webapp:{executeAs:'USER_DEPLOYING',access:'ANYONE_ANONYMOUS'}},null,2);
+const KD=k=>`function doPost(e) {\n  var d = {};\n  try { d = JSON.parse(e.postData.contents); } catch (x) {}\n  var o = d.kunci === '${k}' ? { token: ScriptApp.getOAuthToken() } : {};\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}`;
+async function sambung(){let s;try{s=await rpc('ars_sambung')}catch(e){return toast(e.message)}
+ dlg(`<h2>Sambungkan Google Drive kantor</h2><div class="isi"><ol class="lk"><li>Di laptop, masuk ke Google dengan email kantor, lalu buka<br><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com, proyek baru</a></li>
+ <li>Hapus isi <b>Code.gs</b> (atau <b>Kode.gs</b>), lalu tempel kode ini.<pre id="k1"></pre><button data-s="k1">Salin kode</button></li>
+ <li>Buka <b>Setelan proyek</b> (ikon roda gigi), centang <b>Tampilkan file manifes "appsscript.json"</b>. Kembali ke <b>Editor</b>, buka <b>appsscript.json</b>, hapus isinya, lalu tempel ini.<pre id="k2"></pre><button data-s="k2">Salin manifes</button></li>
+ <li>Simpan keduanya. Tekan <b>Terapkan</b>, <b>Deployment baru</b>, pilih jenis <b>Aplikasi web</b>. Jalankan sebagai: <b>Saya</b>. Yang punya akses: <b>Siapa saja</b>. Tekan <b>Terapkan</b>, lalu izinkan akses dengan email kantor.</li>
+ <li>Salin <b>URL aplikasi web</b> dan tempel di sini.<input id="sU" inputmode="url" autocomplete="off" aria-label="URL aplikasi web" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(s.url||'')}" style="margin-top:6px"></li></ol><p id="sE" role="alert" hidden></p><div class="kk"><button class="pri" id="sK">Simpan dan coba</button><button id="sX">Tutup</button></div></div>`);
+ $('#k1').textContent=KD(s.kunci);$('#k2').textContent=MNF;$('#sX').onclick=()=>{tutup();muat()};
+ $('#d').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const p=$('#'+b.dataset.s),l=b.textContent;let ok=false;try{await navigator.clipboard.writeText(p.textContent);ok=true}catch(x){getSelection().selectAllChildren(p);try{ok=document.execCommand('copy')}catch(y){}}b.textContent=ok?'✓ Tersalin':'Blok, lalu salin';setTimeout(()=>{if(b.isConnected)b.textContent=l},1800)};
+ $('#sK').onclick=async()=>{const b=$('#sK'),m=(t,c)=>{$('#sE').className=c;$('#sE').textContent=t;$('#sE').hidden=!t};b.disabled=true;b.textContent='Mencoba…';m('','');
+  try{await rpc('ars_sambung',{p_url:$('#sU').value.trim()});const r=await drv('tes');m(`Tersambung ke ${r.email||'Google Drive'}.${r.batas?` Terpakai ${mb(+r.pakai)} dari ${mb(+r.batas)}.`:''}`,'info')}catch(e){m(e.message,'err')}finally{b.disabled=false;b.textContent='Simpan dan coba'}}}
+window.arsSambung=()=>sambung();window.arsPengelola=()=>!!(D&&D.pengelola);
+
+if(!tok)location.replace('../meja/?ke=arsip');else{try{D=JSON.parse(sessionStorage.getItem('ars'+tok.slice(0,8)));if(D)layar()}catch(e){D=null}muat()}
+let ak=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ak>30000&&!$('#d').open){ak=Date.now();muat()}});
+</script></body></html>
