@@ -35,11 +35,15 @@ function muatTemplat(m,minta){return CT[m]||(CT[m]=(async()=>{
  const kk=await crypto.subtle.importKey('raw',Uint8Array.from(atob(kj),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(m)},kk,b.slice(12));
  return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())})().catch(e=>{delete CT[m];throw e}))}
-/* isi = {r: isian, h: hasil hitungan, pejabat} */
-async function cetak(m,{r,h,pejabat},dok,minta){const [Q]=await Promise.all([muatTemplat(m,minta),muatJsPdf()]);
- const lb=LpseCetak.namaLembar(m,dok,r.pagu),T=Q.T[lb];if(!T)throw new Error('Template '+dok+' belum ada');
+/* isi = {r: isian, h: hasil hitungan, pejabat, nota: nomor dan tanggal nota dinas Jaringan} */
+const TTK='………………………………',tglPjg=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?+m[3]+' '+['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][m[2]-1]+' '+m[1]:''};
+async function cetak(m,{r,h,pejabat,nota},dok,minta){const NJ=window.NaskahJar,jr=NJ&&NJ.jar(r);if(!NJ&&/^1\.03\.0[3-6]\./.test(String(r.mak||'')))throw new Error('Naskah Jaringan belum termuat. Muat ulang halaman.');
+ if(jr){if(/^kak$/i.test(dok)&&NJ.tanpaKak(r))throw new Error('Naskah KAK untuk jenis pekerjaan ini belum ada. Kosongkan pilihan KAK.');({r,h}=NJ.siap(m,r,h))}
+ const [Q]=await Promise.all([muatTemplat(m,minta),muatJsPdf()]);
+ const lb=LpseCetak.namaLembar(m,dok,r.pagu);let T=Q.T[lb];if(!T)throw new Error('Template '+dok+' belum ada');
  const vt={};T.X.forEach(c=>{if(c[3]&&c[3].f&&typeof c[3].v==='string')vt[c[3].f]=c[3].v});
- const isi=LpseCetak.susun(m,lb,r,h,{pejabat:pejabat||Q.pejabat,pengalaman:Q.pengalaman,tahun:window.MjTahun?MjTahun.t:2026,v:(a,x)=>(vt[a]||'').replace('{N}',x)},DppRumus);
+ const isi=LpseCetak.susun(m,lb,r,h,{pejabat:pejabat||(jr?TTK:Q.pejabat),pengalaman:Q.pengalaman,tahun:window.MjTahun?MjTahun.t:2026,v:(a,x)=>(vt[a]||'').replace('{N}',x)},DppRumus);
+ if(jr)T=NJ.terap(m,lb,T,isi,r,{...h,pejabat:pejabat||TTK,nota:nota&&{nomor:nota.nomor,tgl:tglPjg(nota.tanggal)},tahun:window.MjTahun?MjTahun.t:2026});
  const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4',compress:true});LpseCetak.pasangFont(doc,Q.F);doc.setProperties({title:dok+' '+r.nama});
  new LpseCetak.Mesin(doc).lembar(T,isi,{mt:.79,mb:.99,ml:1.19,mr:.79,pertama:true,nomor:/^MDP/.test(lb),satu:/^(URAIAN SINGKAT|NOTA DINAS|HPS|BOQ)$/.test(lb)});return doc.output('arraybuffer')}
 /* beberapa dokumen menjadi satu unduhan */

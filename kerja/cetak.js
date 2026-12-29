@@ -18,7 +18,7 @@ Mesin.prototype.fk=function(f){return /Bookman/i.test(f[0])?((f[2]&1)?'B1':'B0')
 Mesin.prototype.w=function(t,f){var k=this.fk(f),c=this.cw[k]||(this.cw[k]={}),n=0;
   for(var i=0;i<t.length;i++){var h=t[i];if(c[h]===undefined){this.doc.setFont(k,'normal');this.doc.setFontSize(100);c[h]=this.doc.getTextWidth(h)/100}n+=c[h]}return n*f[1]};
 /* pecah teks menjadi baris; run = [[teks, font]] */
-Mesin.prototype.baris=function(run,W,bungkus){var me=this,L=[],cur=[],cw=0,tok=[];
+Mesin.prototype.baris=function(run,W,bungkus,masuk){var me=this,L=[],cur=masuk?[{t:'',f:run[0][1],w:masuk}]:[],cw=masuk||0,tok=[];
   run.forEach(function(r){var f=r[1];String(r[0]).replace(/\r/g,'').split(/(\n| +)/).forEach(function(t){if(t==='')return;if(t==='\n'){tok.push({n:1,f:f});return}tok.push({t:t,f:f,w:me.w(t,f),s:/^ +$/.test(t)})})});
   // satukan potongan kata yang bersambung antar-run
   var K=[];tok.forEach(function(x){var p=K[K.length-1];if(!x.n&&!x.s&&p&&p.k){p.k.push(x);p.w+=x.w}else if(x.n||x.s)K.push(x);else K.push({k:[x],w:x.w})});
@@ -31,6 +31,8 @@ Mesin.prototype.baris=function(run,W,bungkus){var me=this,L=[],cur=[],cw=0,tok=[
     x.k.forEach(function(q){cur.push(q)});cw+=x.w});
   akhir();L.forEach(function(l){l.h=0;l.x.forEach(function(q){l.h=Math.max(l.h,q.f[1])})});
   var d=(run[0]&&run[0][1]||[0,10])[1];L.forEach(function(l){if(!l.h)l.h=d});return L};
+/* teks beralinea: baris pertama menjorok, rata kiri-kanan, ada jarak antaralinea (T.Q = {'baris,kolom':1}) */
+Mesin.prototype.alinea=function(run,W){var me=this,L=[],f=run[0][1],P=run.map(function(r){return r[0]}).join('').split('\n');P.forEach(function(t,i){var b=me.baris([[t,f]],W,true,28);b.forEach(function(l,n){if(n<b.length-1){var s=l.x.filter(function(q){return q.s}).length;if(s)l.ex=(W-l.w)/s}});L=L.concat(b);L.push({x:[],w:0,h:f[1]*(i<P.length-1?.55:.5)})});return L};
 /* gambar satu lembar. isi = {alamat: nilai}; o = {ml,mr,mt,mb (inci), nomor, baru} */
 Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
   var PW=595.28,PH=841.89,ml=o.ml*72,mt=o.mt*72,av=PW-(o.ml+o.mr)*72,H=PH-(o.mt+o.mb)*72;
@@ -45,6 +47,7 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
   var kc={};sel.forEach(function(q){if(q.run)q.run=q.run.map(function(z){var f=z[1],j=f.join();return[z[0],kc[j]||(kc[j]=[f[0],f[1]*.975,f[2],f[3]])]})});
   // tinggi baris menyesuaikan isi
   sel.forEach(function(q){if(!q.run)return;var x=q.x,g=q.g=gb[x[0]+','+x[1]]||[x[0],x[1],x[0],x[1]],W=X[g[3]]-X[g[1]-1]-2*PADX;q.W=W;
+    if(T.Q&&T.Q[x[0]+','+x[1]]){q.L=me.alinea(q.run,W);q.h=0;q.L.forEach(function(l){q.h+=l.h*LH});return}
     if(q.s[5]){q.L=me.baris(q.run,1e6,false);return}
     var bk=!!q.s[3],Wb=W;if(!bk&&q.x[3].f&&q.s[1]!=='center'&&q.s[1]!=='right'){bk=true;var e=g[3];while(e<X.length-1&&!penuh[x[0]+','+(e+1)])e++;Wb=X[e]-X[g[1]-1]-2*PADX}q.L=me.baris(q.run,Wb,bk);q.h=0;q.L.forEach(function(l){q.h+=l.h*LH})});
   sel.forEach(function(q){if(!q.run||!tg[q.g[0]-1]||q.s[5])return;if(q.g[0]===q.g[2]){var r=q.g[0]-1;tg[r]=Math.max(tg[r],q.h+2*PADY)}});
@@ -56,6 +59,7 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
   // pembagian halaman
   var hal=[],yb=[],p=0,y=0,mulai={};(T.P||[]).forEach(function(r){mulai[r]=1});
   var i,Hp=H/k;for(i=0;i<tg.length;i++){var gj=T.G&&T.G[i+1],h=gj?0:tg[i];
+    if(T.B===i+1){for(var sb=0,u1=i;u1<tg.length;u1++)sb+=tg[u1];if(y+sb>Hp)mulai[i+1]=1} // blok tanda tangan utuh satu halaman
     if((mulai[i+1]&&y>0)||(y+h>Hp+.5&&y>0)){
       var b=i;if(!mulai[i+1]&&T.J){while(b>0&&T.J[b]&&hal[b-1]===p&&i-b<4)b--;if(b<=0||hal[b-1]!==p)b=i} // judul tidak tertinggal di dasar halaman
       p++;y=0;for(var z=b;z<i;z++){hal[z]=p;yb[z]=y;y+=tg[z]}}
@@ -81,10 +85,10 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
     kD.teks.forEach(function(t){doc.setFont(t.b?'A1':'A0','normal');doc.setFontSize(t.z*kz);doc.text(t.s,kx+t.x*kz,mt+t.y*kz)});kD.garis.forEach(function(g){doc.setLineWidth(g.w*kz);doc.line(kx,mt+g.y*kz,kx+av*kz,mt+g.y*kz)})}
   // teks
   var tulis=function(l,x,yy,W,ha){var px=ha==='center'?x+(W-l.w)/2:ha==='right'?x+W-l.w:x;var bl=yy+l.h*(LH-1.117)/2+l.h*.905;
-    var i=0;while(i<l.x.length){var a=l.x[i],s=a.t,w=a.w,j=i+1;while(j<l.x.length&&l.x[j].f===a.f){s+=l.x[j].t;w+=l.x[j].w;j++}
+    var i=0;while(i<l.x.length){var a=l.x[i],s=a.t,w=a.w,j=i+1;while(!l.ex&&j<l.x.length&&l.x[j].f===a.f){s+=l.x[j].t;w+=l.x[j].w;j++}
       var f=a.f;doc.setFont(me.fk(f),'normal');doc.setFontSize(f[1]*((f[2]&16)?.65:1)*k);doc.setTextColor.apply(doc,hex(f[3]));if(s.trim())doc.text(s,Xk(px),mt+(bl-((f[2]&16)?f[1]*.33:0))*k);
       if(f[2]&4&&s.trim()){var bw=me.w(s.replace(/ +$/,''),f);doc.setDrawColor.apply(doc,hex(f[3]));doc.setLineWidth(f[1]*.06*k);doc.line(Xk(px),mt+(bl+f[1]*.12)*k,Xk(px+bw),mt+(bl+f[1]*.12)*k)}
-      px+=w;i=j}};
+      px+=w+(l.ex&&a.s?l.ex:0);i=j}};
   me.potong=[];
   sel.forEach(function(q){if(!q.run)return;var g=q.g,r0=g[0]-1;if(r0>=tg.length||!tg[r0]&&g[0]===g[2])return;var tt=0,r;for(r=r0;r<g[2];r++)tt+=tg[r]||0;if(!tt)return;
     var ha=q.s[1]||(q.num?'right':'left'),va=q.s[2]||'bottom',x=X[g[1]-1]+PADX,W=q.W,off=va==='top'?PADY:va==='center'?Math.max(PADY,(tt-q.h)/2):Math.max(PADY,tt-q.h-PADY);
@@ -145,7 +149,7 @@ function susun(mode,dok,r,h,X,R){
       else{var kl=function(a,b){return typeof a==='number'&&typeof b==='number'?a*b:'-'},pl=function(){for(var t=0,q=0;q<arguments.length;q++){if(typeof arguments[q]!=='number')return '-';t+=arguments[q]}return t};
         o.H19=h.teamLeader;o.I19=kl(w,h.teamLeader);o.H20=h.hse;o.I20=kl(w,h.hse);o.I21=pl(o.I19,o.I20);o.H23=h.inspector;o.I23=o.I24=kl(w,h.inspector);
         o.H29=h.habisPakai;o.I29=kl(1,h.habisPakai);o.H31=h.sepatu;o.I31=kl(3,h.sepatu);o.H32=h.rompi;o.I32=kl(3,h.rompi);o.H33=h.topi;o.I33=kl(3,h.topi);o.I34=pl(o.I29,o.I31,o.I32,o.I33);
-        o.H36=h.lapAwal;o.I36=kl(4,h.lapAwal);o.H37=h.lapBulanan;o.I37=kl(4,h.lapBulanan);o.H38=h.lapAkhir;o.I38=kl(4,h.lapAkhir);o.H39=h.softCopy;o.I39=kl(1,h.softCopy);o.I40=pl(o.I36,o.I37,o.I38,o.I39);
+        o.H36=h.lapAwal;o.I36=kl(h.eksLap||4,h.lapAwal);o.H37=h.lapBulanan;o.I37=kl(h.eksLap||4,h.lapBulanan);o.H38=h.lapAkhir;o.I38=kl(h.eksLap||4,h.lapAkhir);o.H39=h.softCopy;o.I39=kl(1,h.softCopy);o.I40=pl(o.I36,o.I37,o.I38,o.I39);
         o.I41=pl(o.I21,o.I24);o.I42=pl(o.I34,o.I40);o.I43=pl(o.I41,o.I42);o.I44=kl(o.I43,.11);o.I45=pl(o.I43,o.I44);o.I46=typeof o.I45==='number'?Math.floor(o.I45/1e4+1e-9)*1e4:'-';o.A47=typeof o.I46==='number'?sebut(R,o.I46)+' Rupiah':'-'}}}
   if(D==='MDP'){var no=function(k){return 'Nomor: 01.'+(r.mdp||'')+'-APBD/PL-'+k+'.BG/PPBJ/DPUTR-CK/'+th};o.A34=no(mode==='perencanaan'?'PRC':'PWS');o.A36='Tanggal : '+tglIndo(r.tanggal);o.A47=nama;o.A58='Tahun Anggaran: '+th;o.U500='Kode RUP: '+(r.rup||'');o.U501='Nama paket pekerjaan: '+nama;
     var s=mode==='perencanaan'?0:1;o['W'+(511+s)]='Pekerjaan ini dibiayai dari sumber pendanaan: DIPA/DPA Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Paser Tahun Anggaran '+th;o['W'+(512+s)]='Pagu Anggaran : Rp'+rp(pagu);o['W'+(513+s)]=hps?'Harga Perkiraan Sendiri (HPS) : Rp'+rp(hps):'';
