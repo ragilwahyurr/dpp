@@ -515,14 +515,15 @@ function scInfo(k){
  const ren=pho?100:l&&pct2(l.rencana)!=null?+l.rencana:null,real=pho?100:l?+l.realisasi:null,dev=ren!=null&&real!=null?real-ren:null;
  const AD=scAdd(k),adN=[...AD].reverse().find(a=>num(a.nilai)),adS=[...AD].reverse().find(a=>a.selesai);
  let akhir=(adS&&adS.selesai)||sj&&sj.tglSelesai||'';if(!akhir&&p.tgl_spmk&&p.durasi){const [y,m,dd]=p.tgl_spmk.split('-').map(Number),t=new Date(y,m-1,dd+ +p.durasi-1);akhir=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
- const sisa=akhir?-hari(akhir):null;
+ const kA=!pho&&((sj&&sj.ad)||[]).filter(a=>a.st==='ttd'&&a.isi.jenis==='kesempatan').pop(),kes=kA&&akhir&&hari(akhir)>0?{sd:kA.hit.kesSd,denda:hari(akhir)*(+kA.hit.dpd||0)}:null,sisa=akhir?-hari(kes?kes.sd:akhir):null;
  const kl=pho?{st:'pho'}:scKlas(ren,dev,akhir,sisa),st=kl.st;
  const tm=scTermin(sj),cair=tm?tm.cair:0,lalu=tm?tm.lalu:0,proses=tm?tm.proses:0;
  const nilai=(adN&&num(adN.nilai))||nilai0;
  const mulai=p.tgl_spmk||(sj&&(sj.tglSPMK||sj.tglSPK))||'',dH=(x,y)=>{const a=new Date(x),b=new Date(y);return isNaN(a)||isNaN(b)?0:Math.round((b-a)/864e5)+1};
  const masa=+p.durasi||+(sj&&sj.wkt)||(mulai&&akhir&&dH(mulai,akhir)>0?dH(mulai,akhir):0)||(+(String(f.masa||'').match(/\d+/)||[0])[0]);
- return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,cair,lalu,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',adm:scAdm(k)}}
+ return {k,e,l,pho,ren,real,dev,st,kl,nilai,proses,mulai,masa,met:scMet(k),kec:scKec(k),akhir,sisa,kes,cair,lalu,spjNilai:sj?num(sj.nilai):0,peny:penyedia(k,'fsk')||(sj&&sj.penyedia)||'',lok:(sj&&sj.lokasi)||'',adm:scAdm(k)}}
 const pct2=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const scSs=i=>(i.kes?'kesempatan ':'')+(i.sisa<0?'lewat '+-i.sisa:'sisa '+i.sisa)+' hari';
 const scF=n=>(Math.round(n*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1});
 const scBoleh=()=>S.me&&!ro()&&(S.me.peran==='pengelola'||S.me.menu==null||(S.me.menu||[]).includes('prog'));
 async function scMuatSpj(){if(S.spjR||S.spjRL)return;S.spjRL=1;try{const r=await rpcS('mon_spj_ringkas',()=>{S.spjR=null;scMuatSpj()});const o={};(r||[]).forEach(x=>{if(x&&x.nama)o[norm(x.nama)]=x});S.spjR=o}catch(e){S.spjR={}}S.spjRL=0;const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
@@ -546,7 +547,7 @@ function scCsv(L){
  const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Monitoring konstruksi '+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const tglS=s=>{const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'2-digit'})};
-function scSisa(i){if(i.pho)return '<b style="color:var(--ok)">Selesai</b>';if(i.sisa==null)return '<b class="muted">–</b>';return i.sisa<0?`<b style="color:var(--bad)">Lewat ${-i.sisa} hari</b>`:`<b style="color:${i.sisa<=14?'var(--bad)':'inherit'}">${i.sisa} hari</b>`}
+function scSisa(i){if(i.pho)return '<b style="color:var(--ok)">Selesai</b>';if(i.sisa==null)return '<b class="muted">–</b>';if(i.kes)return `<b style="color:var(--bad)">Kesempatan, ${i.sisa<0?'lewat '+-i.sisa:'sisa '+i.sisa} hari</b>`;return i.sisa<0?`<b style="color:var(--bad)">Lewat ${-i.sisa} hari</b>`:`<b style="color:${i.sisa<=14?'var(--bad)':'inherit'}">${i.sisa} hari</b>`}
 function scKartu(i){const s=SC_ST[i.st],m=(i.k.sub.fsk||{}).metode||'';
  const real=Math.max(0,Math.min(100,i.real||0)),ren=i.ren!=null?Math.max(0,Math.min(100,i.ren)):null;
  return `<article class="sck"><div class="sck1"><span class="sctag">${i.met?'Fisik '+i.met:'Fisik'}</span>${i.lok||i.kec?`<span class="sclok"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>${esc(i.lok||i.kec)}</span>`:''}${scBadge(i)}</div>
@@ -667,7 +668,7 @@ function vScDet(id){
   <h1>${esc(k.nama)}</h1>
   <p>No. Kontrak: <b>${esc(sj.noSPK||'belum tercatat')}</b>${sj.tglSPK?` (${esc(scTgl(sj.tglSPK))})`:''}${ad?` · <b>${AL.length} adendum</b>`:''}</p>
   <p>Lokasi: ${esc(i.lok||'–')} • Penyedia: ${esc(i.peny||'–')}</p>
-  <p>Pelaksanaan: ${esc(scTgl(mulai))} s/d ${esc(scTgl(i.akhir))}${i.sisa!=null&&!i.pho?` · ${i.sisa<0?'lewat '+(-i.sisa)+' hari':'sisa '+i.sisa+' hari'}`:''}</p></div>
+  <p>Pelaksanaan: ${esc(scTgl(mulai))} s/d ${esc(scTgl(i.akhir))}${i.sisa!=null&&!i.pho?` · ${scSs(i)}${i.kes?`, denda Rp ${Math.round(i.kes.denda).toLocaleString('id-ID')}`:''}`:''}</p></div>
   <div class="scnk"><small>Nilai kontrak${ad&&num(ad.nilai)?' (addendum)':''}</small><b>${i.nilai?rp(i.nilai):'–'}</b><span>Realisasi ${i.real!=null?scF(i.real)+'%':'–'} / Rencana ${i.ren!=null?scF(i.ren)+'%':'–'}</span></div></div>
   <div class="sctabs" role="tablist">${SC_TAB.map(([a,b,d])=>`<button type="button" role="tab" data-sct="${a}" aria-selected="${t===a}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${b}</button>`).join('')}</div></section>`;
  let body='';
