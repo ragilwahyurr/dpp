@@ -71,7 +71,7 @@ const jns=f=>f.label.startsWith('Gambar')?'gambar':'rab',hp=()=>matchMedia('(poi
 let D=null,F={q:'',t:'',n:60},tt=0;
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)}
 
-async function muat(){try{D=await rpc('ars_ambil');try{sessionStorage.setItem('ars'+tok.slice(0,8),JSON.stringify(D))}catch(e){}layar()}catch(e){if(!D)$('#v').innerHTML=`<p class="err" role="alert">${esc(e.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`;else toast(e.message)}}
+async function muat(){const tp=window.mjTitip&&mjTitip('arsip',1);if(tp)F.q=tp.nama||'';try{D=await rpc('ars_ambil');try{sessionStorage.setItem('ars'+tok.slice(0,8),JSON.stringify(D))}catch(e){}layar()}catch(e){if(!D)$('#v').innerHTML=`<p class="err" role="alert">${esc(e.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`;else toast(e.message)}}
 function layar(){const th=[...new Set(D.paket.map(p=>p.tahun))];if(F.t&&!th.includes(+F.t))F.t='';const fk=document.activeElement&&document.activeElement.id==='q';
  $('#v').innerHTML=`${D.sambung?'':`<div class="pita"><span>Google Drive kantor belum tersambung.</span>${D.pengelola?'<button class="pri" id="sb">Sambungkan</button>':''}</div>`}
  <div class="bar"><input id="q" type="search" placeholder="Cari nama pekerjaan…" aria-label="Cari nama pekerjaan" value="${esc(F.q)}">${D.boleh?`<button class="pri" id="tb" ${D.sambung?'':'disabled'}>+ Tambah arsip</button>`:''}</div>
