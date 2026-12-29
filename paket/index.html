@@ -56,7 +56,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:9}
 @media(max-width:560px){.cari{grid-template-columns:1fr}.daf .r{grid-row:auto;grid-column:1;text-align:left;font-size:14.5px}.daf .r small{display:inline;margin-left:6px}}
 </style></head><body>
-<script src="../meja/kembali.js?v=cc9bad4d"></script><script src="../meja/akun.js?v=90aecca5"></script>
+<script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=1690ab03"></script>
 <script src="../meja/jaringan.js?v=09d94054"></script><header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v"><p class="mute" role="status">Memuat daftar paket…</p></main>
 <dialog id="d"></dialog><div id="toast" role="status" hidden></div>
@@ -79,7 +79,8 @@ const CEK={penyedia_beda:'Penyedia di Kontrak & SPJ berbeda dengan PROGRESS',nil
 const kata=c=>CEK[c]||c;
 const simp=()=>{try{localStorage.setItem('paket_cache',JSON.stringify({t:tok,D}))}catch(e){}};
 async function muat(){let c=null;try{c=JSON.parse(localStorage.getItem('paket_cache')||'null')}catch(e){}if(c&&c.t===tok&&c.D){D=c.D;layar()}
- try{const n=await rpc('ip_ambil'),beda=!D||JSON.stringify([n.paket,n.rk])!==JSON.stringify([D.paket,D.rk]);D=n;simp();if(!$('#q'))layar();else if(beda){const y=scrollY;daftar();scrollTo(0,y)}}catch(x){if(D&&!/akses/.test(x.message)){toast(x.message);return}$('#v').innerHTML=`<p class="err" role="alert">${esc(x.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`}}
+ try{const n=await rpc('ip_ambil'),beda=!D||JSON.stringify([n.paket,n.rk])!==JSON.stringify([D.paket,D.rk]);D=n;simp();if(!$('#q'))layar();else if(beda){const y=scrollY;daftar();scrollTo(0,y)}
+ const tp=window.mjTitip&&mjTitip('paket',1);if(tp){const A=D.paket.filter(p=>mjKunci(p.nama)===tp.k),p=A.find(p=>p.jenis===tp.mode)||A.find(p=>p.jenis==='fsk')||A[0];p?buka(p):mjTakAda(tp)}}catch(x){if(D&&!/akses/.test(x.message)){toast(x.message);return}$('#v').innerHTML=`<p class="err" role="alert">${esc(x.message)}</p><button style="margin-top:12px" onclick="location.reload()">Coba lagi</button>`}}
 /* rancangan kontrak paket tender */
 const rkOf=p=>(p.jenis==='fsk'&&/tender/i.test(p.metode||'')||p.jenis==='pws'&&/seleksi/i.test(p.metode||''))&&D.rk?D.rk[(p.jenis==='pws'?'pws:':'')+String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,'')]:null,rkT=x=>x.salah?x.salah+' perlu dibetulkan':x.n>=20?'lengkap':`terisi ${x.n} dari 20`;
 const SAR=[['aktif','Aktif',p=>p.aktif],['cek','Perlu diperiksa',p=>p.cek.length&&(p.aktif||!p.cek.every(c=>['pagu_nol','tidak_di_dpa','spk_tahun_lalu'].includes(c)))],['tim','Belum ada tim teknis',p=>p.aktif&&!p.tim],['off','Tidak aktif',p=>!p.aktif]];
@@ -104,7 +105,7 @@ function periksa(p){if(!p||!p.cek.length)return'';const a=p.asal||{},T=[];
  if(p.cek.includes('nilai_beda')){const V=[[a.nilai_spj,'Kontrak & SPJ'],[a.nilai_kontrak||a.nilai_pl,'PROGRESS']].filter(x=>+x[0]);T.push(`<p>Pilih nilai kontrak yang benar:</p><div class="pil">${V.map(([v,l])=>`<button type="button" data-set="iNi" data-val="${Math.round(v)}">${rp(v)} (${esc(l)})</button>`).join('')}</div>`)}
  if(p.cek.includes('spk_tahun_lalu'))T.push(`<p>Di Kontrak &amp; SPJ tertulis ${esc(a.penyedia_spj||'–')} dengan nilai ${rp(a.nilai_spj)}, SPK ${esc(String(a.tgl_spk||'').split('-').reverse().join('-'))}. Betulkan isian itu di Kontrak &amp; SPJ.</p>`);
  return `<div class="cek"><p><b>Perlu diperiksa:</b> ${esc(p.cek.map(kata).join('. '))}.</p>${T.join('')}<label class="ck"><input type="checkbox" id="iB"><span>Sudah saya periksa dan benar</span></label></div>`}
-function buka(p){const b=!p;p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d');
+function buka(p){const b=!p;if(p&&window.mjIngat)mjIngat(p.nama,p.jenis);p=p||{jenis:'fsk',aktif:true,cek:[]};const d=$('#d');
  d.innerHTML=`<h2>${b?'Tambah paket':esc(p.kode)+' · '+JN[p.jenis]}</h2>${!b&&p.oleh?`<p class="mute">Terakhir diubah ${esc(p.oleh)}, ${wkt(p.at)}</p>`:''}
  <form id="f">${periksa(p)}
  ${b?`<label class="f">Jenis paket<select id="iJ">${Object.entries(JN).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>`:''}
