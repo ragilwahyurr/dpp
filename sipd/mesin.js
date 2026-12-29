@@ -24,7 +24,7 @@ function hitung(baris,t){
   o.kunciAuto=(cari(A.rek,p.nama)||{}).kata;const q=p.kunci||o.kunciAuto;o.rek=p.kode?A.rek.find(x=>x.kode===p.kode):q?A.rek.find(x=>kc(x.kata)===kc(q)):null;return o};
  const P=paketTahap(t).map(dasar),PM=t==='M'?P:paketTahap('M').map(dasar);
  const luar=J('luar').map(r=>{const o={id:r.id,v:r.v,asli:r.isi,...padaTahap(r.isi,t)};o.total=(+o.v1||0)*(+o.v2||1)*(+o.harga||0);o.luar=true;o.nama=o.ket||'';o.sudahInput=!!(r.isi.sudah||{})[t];return o}).filter(o=>!o.hapus);
- const jml=P.reduce((a,p)=>a+p.pagu,0),jl=luar.reduce((a,x)=>a+x.total,0),paguSub=+(set.pagu||{})[t]||0;
+ const jml=P.reduce((a,p)=>a+p.pagu,0),jl=luar.reduce((a,x)=>a+x.total,0),pgT=(set.pagu||{})[t],paguSub=pgT==null||pgT===''?null:+pgT||0; /* null = belum diisi, 0 = pagunya memang nol */
  /* daftar belanja pendukung (AP) dan SIMBG; dasarnya selalu paket tahap Murni seperti di file */
  const ps=+(set.pagu||{}).M||PM.reduce((a,p)=>a+p.pagu,0),hn=[...A.honor].sort((a,b)=>b.min-a.min).find(h=>h.min<=ps)||A.honor[0]||{};
  const retensi=p=>/retensi/i.test(p.nama);
@@ -54,7 +54,7 @@ function hitung(baris,t){
  const nm={};for(const p of P){const k=kc(p.nama).replace(/\s+/g,' ').trim();if(nm[k]){p.cek.push('Nama paket ganda');nm[k].cek.includes('Nama paket ganda')||nm[k].cek.push('Nama paket ganda')}else nm[k]=p}
  /* AP yang tidak memotong fisik paket (tanpa kaitan atau Pengelompokan Belanja) ikut menambah total sub kegiatan */
  const sisaAP=apJ-P.reduce((a,p)=>a+p.ap,0),apLepas=sisaAP<1?0:Math.round(sisaAP),total=jml+jl+apLepas;
- return {t,P,PM,A,set,luar,ap,apJ,apLepas,simbgJ,desaPerdin,hn,jml,jl,total,paguSub,selisih:paguSub?paguSub-total:null}}
+ return {t,P,PM,A,set,luar,ap,apJ,apLepas,simbgJ,desaPerdin,hn,jml,jl,total,paguSub,selisih:paguSub!=null?paguSub-total:null}}
 /* beda satu tahap terhadap tahap sebelumnya */
 function beda(baris,t){const i=TAHAP.findIndex(x=>x[0]===t);if(i<1)return[];const a=hitung(baris,TAHAP[i-1][0]).P,b=hitung(baris,t).P,O=[];
  for(const p of b){const q=a.find(x=>x.id===p.id);if(!q)O.push({p,j:'Paket baru',s:p.pagu});else{const L=[];if(q.nama.trim()!==p.nama.trim())L.push('ganti nama');if(p.pagu>q.pagu)L.push('pagu naik');if(p.pagu<q.pagu)L.push('pagu turun');if(L.length)O.push({p,q,j:L.join(', ').replace(/^./,c=>c.toUpperCase()),s:p.pagu-q.pagu})}}
