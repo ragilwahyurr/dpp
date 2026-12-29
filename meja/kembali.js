@@ -52,15 +52,16 @@
   document.body.classList.add('punya-keluar');document.addEventListener('DOMContentLoaded',ganti);
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(T);if(!b)return;e.preventDefault();e.stopImmediatePropagation();pergi(b)},true)}
  n.firstChild.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();pergi(this)};
- window.keMejaKerja=function(l){pergi(l)};
- function pergi(l){if(tunggu)return;tunggu=true;
-  var lab=l.lastChild,teks=lab.nodeValue,x=document.activeElement;if(x&&x!==l&&x.blur)x.blur();
+ /* ke: alamat aplikasi lain (kosong = Meja Kerja); gerak: transisi sebelum halaman berganti */
+ window.keMejaKerja=function(l,ke,gerak){pergi(l,ke,gerak)};
+ function pergi(l,ke,gerak){if(tunggu)return;tunggu=true;
+  var lab=l.nodeType===3?l:l.lastChild,teks=lab.nodeValue,x=document.activeElement;if(x&&x!==l&&x.blur)x.blur();
   var mulai=Date.now();
   (function cek(){setTimeout(function(){
    var st=document.getElementById('st'),s=st?st.textContent:'';
    if(/^Menyimpan/.test(s)&&Date.now()-mulai<6000){lab.nodeValue='Menyimpan dulu…';return cek()}
-   if(/^(Menyimpan|Gagal menyimpan|Belum disimpan)/.test(s)&&!confirm('Isian terakhir belum tersimpan. Tetap kembali ke Meja Kerja?')){tunggu=false;lab.nodeValue=teks;return}
-   location.href=asal},120)})()}
+   if(/^(Menyimpan|Gagal menyimpan|Belum disimpan)/.test(s)&&!confirm('Isian terakhir belum tersimpan. '+(ke?'Tetap pindah aplikasi?':'Tetap kembali ke Meja Kerja?'))){tunggu=false;lab.nodeValue=teks;return}
+   lab.nodeValue=teks;var go=function(){location.href=ke||asal};gerak?gerak(go):go()},120)})()}
  addEventListener('pageshow',function(e){if(e.persisted){tunggu=false;n.firstChild.lastChild.nodeValue=K;ganti()}});
  function atas(){if(document.body.firstElementChild!==n)document.body.insertBefore(n,document.body.firstChild)}
  atas();var o=new MutationObserver(atas);o.observe(document.body,{childList:true});setTimeout(function(){o.disconnect()},15000);
