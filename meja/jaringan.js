@@ -19,5 +19,8 @@
   dok:function(k){var g=G[String(k||'').slice(5,7)];return g&&S[k]?{program:g[1],kegiatan:g[2],subKeg:S[k],subKegBA:S[k],prefixRek:k+'.'}:null},
   /* tim menurut surat tugas: air minum dan persampahan satu tim, drainase dan air limbah satu tim; dibagi di nilai fisik Rp 400 juta */
   tim:function(k,pagu){return (/^1\.03\.0[34]/.test(k||'')?'am':'dr')+(pagu>400e6?'A':'B')},
+  /* pilihan peralatan dan uraian pekerjaan dari file mailing Jaringan */
+  alat:['pick up','concrete mixer','generator set','Butt fusion Welding Machine','Mesin Bor Sumur / Drilling Rig','excavator','dump truck','Jack Hammer','mesin bor','mesin las','circular saw','scaffolding'],
+  uraian:function(nama){var n=String(nama||'').toLowerCase(),P='PEKERJAAN ';return ['PEKERJAAN PERSIAPAN','SISTEM MANAJEMEN KESELAMATAN KONSTRUKSI'].concat((/jamban|septik|workshop|penyangga/.test(n)?['TANAH','PONDASI','BETON','DINDING & PLESTERAN','ATAP','LANTAI','SANITASI','PENGECATAN']:/sumur/.test(n)?['PENGEBORAN DAN KONSTRUKSI SUMUR','ELEKTRIKAL','MENARA TANDON']:/drainase|gorong|box|saluran/.test(n)?['BONGKARAN','TANAH','PASANGAN','BETON','PLESTERAN & ACIAN','PELAT PENUTUP']:['TANAH','PIPA','PENGADAAN DAN PEMASANGAN ACCESSORIES PIPA']).concat('LAIN-LAIN').map(function(x){return P+x}))},
   tahap:function(nama,k){var n=String(nama||'').toLowerCase();return T[/sumur/.test(n)?'sumur':/jamban|septik/.test(n)?'jamban':/drainase|saluran/.test(n)||J.prog(k)==='Drainase'?'dr':/workshop|penyangga/.test(n)?'umum':/pipa|sambungan rumah|perpipaan/.test(n)?'pipa':/spam|ipa\b|pengolahan air/.test(n)?'ipa':'umum']}};
 })();
