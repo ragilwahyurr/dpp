@@ -92,3 +92,6 @@
  function mulai(){cek();new MutationObserver(cek).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
  if(document.body)mulai();else document.addEventListener('DOMContentLoaded',mulai);
 })();
+
+/* Paket yang dipilih di daftar "Perlu tindakan" dititipkan di sini, lalu aplikasi tujuan langsung membukanya (berlaku 60 detik, sekali pakai) */
+window.mjTitip=function(app,ambil){try{var t=JSON.parse(sessionStorage.getItem('mj_buka')||'null');if(!t||t.app!==app||Date.now()-t.at>60000)return null;if(ambil)sessionStorage.removeItem('mj_buka');return t}catch(e){return null}};

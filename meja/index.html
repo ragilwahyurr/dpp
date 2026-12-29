@@ -36,6 +36,12 @@ label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
 .meja b{display:block;font-size:16px;line-height:1.3}.meja span span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
 .meja .mati{opacity:.65}
 #pada{margin-top:22px}
+.td{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}.td h3{background:var(--navy);color:#fff;font-size:16px;padding:8px 10px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px}.td h3>span{background:#e5484d;border-radius:20px;padding:3px 11px;font-size:13.5px}
+.tdp{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px}.tdp button{min-height:38px;border:0;background:none;color:#fff;border-radius:8px;padding:0 11px;font-size:13.5px;font-weight:600;white-space:nowrap}.tdp button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.tdr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:inherit;text-align:left;padding:12px 14px 12px 16px;font-weight:400;font-size:14.5px;line-height:1.4}button.tdr:hover{background:#f6f8fd}.tdr i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);align-self:flex-start;margin-top:6px}.tdr.b i{background:#e5484d}
+.tdr>span{flex:1;min-width:0}.tdr b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.tdr em{display:block;font-style:normal;font-weight:600;color:#7a5200;margin-top:2px}.tdr em.b{color:#b3261e}.tdr small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.tdr u{flex:none;text-decoration:none;color:var(--mute);font-size:22px;line-height:1}
+.tdm{display:block;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--navy);font-size:14.5px;font-weight:600;background:none}.tdk{margin:0;padding:14px 16px;color:var(--mute);font-size:14.5px}
+@media(max-width:480px){.td h3{flex-wrap:wrap}.tdp{width:100%}.tdp button{flex:1}}
 .dm{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}.dm h3{background:var(--navy);color:#fff;font-size:16px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;min-height:46px}.dm h3 span{background:var(--sun);color:var(--navy);border-radius:20px;padding:2px 11px;font-size:13px}
 .dmr{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line)}.dmr.br{box-shadow:inset 5px 0 var(--sun);background:#fffaf0}.dmr>div:first-child{flex:1 1 300px}.dmr b{display:block;font-size:15.5px;line-height:1.35}.dmr small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.dmr em{display:block;font-style:normal;font-size:14px;margin-top:5px;color:#33436b;overflow-wrap:anywhere}.dmr .ak{display:flex;gap:8px}.dmr .ok{display:block;color:var(--ok);font-weight:700;font-size:13.5px;margin-top:3px}.dmr .wr{display:block;color:#7a5200;font-weight:700;font-size:13.5px;margin-top:3px}.dmr .ak{flex-wrap:wrap}.dmk{margin:0;padding:14px 16px;color:var(--mute);font-size:14.5px}.dml{display:block;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--navy);font-size:14px}
 @media(max-width:480px){.dmr .ak{width:100%}.dmr .ak button{flex:1;padding-left:8px;padding-right:8px;white-space:nowrap}.dmr .ak [data-dg="1"]{flex:1 0 100%;order:-1}}
@@ -55,7 +61,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
-<script src="akun.js?v=88177503"></script><script>
+<script src="akun.js?v=90aecca5"></script><script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
@@ -91,7 +97,7 @@ function pasang(s){s=s||{};
  if(s.spj){if(ls.g(K_SPJ+'-nama')!==s.spj.nama)C_SPJ.forEach(k=>ls.s(k,null));ls.s(K_SPJ,JSON.stringify(s.spj));ls.s(K_SPJ+'-nama',s.spj.nama);ls.s(K_SPJ+'-ingat',null)}
  if(s.mon){if(ls.g('mon_nama')!==s.mon.nama)C_MON.forEach(k=>ls.s(k,null));ls.s('mon_tok',s.mon.token);ls.s('mon_nama',s.mon.nama);ls.s('mon_ingat',null)}
  if(s.sn){if(ls.g('nosurat-nama')!==s.sn.nama)ls.s('nosurat-buku',null);ls.s('nosurat-tok',s.sn.token);ls.s('nosurat-nama',s.sn.nama);ls.s('nosurat-peran',s.sn.peran)}}
-function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','sipd_cache','sipdj_cache','mj_aku','mj_kels','mj_kel','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null;DM=null;dmSemua=false;for(const k in DB_)delete DB_[k]}
+function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','sipd_cache','sipdj_cache','mj_tdk','mj_tdpil','mj_aku','mj_kels','mj_kel','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null;DM=null;TD=null;dmSemua=false;for(const k in DB_)delete DB_[k]}
 
 /* ---- masuk ---- */
 async function masuk(err){hal='masuk';akunMenu();if($('#d').open)$('#d').close();
@@ -148,7 +154,7 @@ async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc(
   /* ada aplikasi yang belum dikenal halaman ini: halamannya versi lama, ambil yang terbaru sekali */
   try{const br=aku.app.filter(k=>!APP.some(a=>a[0]===k)).join();if(br&&sessionStorage.getItem('mj_baru')!==br){sessionStorage.setItem('mj_baru',br);pasang(aku.sesi);location.replace(location.pathname+'?v='+Date.now()+(KE?'&ke='+encodeURIComponent(KE):''));return}}catch(e){}
   pasang(aku.sesi);ls.s('mj_aku',JSON.stringify({t:tok,a:aku}));siapkan();
-  if(diam&&!KE&&JSON.stringify(aku)===lama){if(hal==='meja')muatDok();return}
+  if(diam&&!KE&&JSON.stringify(aku)===lama){if(hal==='meja'){muatDok();muatTd()}return}
   if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&aku.app.includes(a[0])&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
   if(!diam||hal==='meja')meja(info)}
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
@@ -164,11 +170,28 @@ function meja(info){if(!kelAku())return;hal='meja';const h=new Date().getHours()
  const L=APP.filter(a=>aku.app.includes(a[0])&&!(JRG&&['dpp','kelayakan'].includes(a[0])));
  $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div></div><div data-mjkel class="mjkm"></div>
  ${info?`<p class="info" role="status" style="margin-bottom:16px">${esc(info)}</p>`:''}
- <div id="dm"></div><ul class="meja">${L.map(a=>{let[k,n,t,u,i,q]=a;if(k==='kerja')[n,t]=ketKerja();const ok=!q||aku.sesi[q];
+ <div id="td"></div><div id="dm"></div><ul class="meja">${L.map(a=>{let[k,n,t,u,i,q]=a;if(k==='kerja')[n,t]=ketKerja();const ok=!q||aku.sesi[q];
   return`<li><a ${ok?`href="${u}"`:'class="mati" aria-disabled="true"'}><img src="${i}" alt=""><span><b>${esc(n)}</b><span>${ok?esc(t):'Akun aplikasi ini sedang tidak aktif'}</span></span></a></li>`}).join('')||'<li class="mute">Belum ada aplikasi di meja ini. Hubungi pengelola.</li>'}</ul>
  <p class="mute" id="pada">Di komputer bersama, tekan Keluar di menu akun setelah selesai supaya semua aplikasi ikut tertutup.</p>`;
  akunMenu();
- $('.meja').onclick=e=>{if(e.target.closest('a[href]'))pasang(aku.sesi)};dokMasuk();muatDok()}
+ $('.meja').onclick=e=>{if(e.target.closest('a[href]'))pasang(aku.sesi)};tindakan();muatTd();dokMasuk();muatDok()}
+/* ---- perlu tindakan: kontrak, progres, asistensi, dan SPJ yang menunggu orang ini ---- */
+let TD=null,tdPil=ls.g('mj_tdpil'),tdBuka=false;
+async function muatTd(){const t=tok;try{const a=await rpc('mj_tindakan_daftar',{p_token:t});if(t!==tok||!a)return;TD=a;if(window.AkunMenu)AkunMenu.angka(+a.n||0);tindakan()}catch(e){}}
+function tindakan(){const w=$('#td');if(!w)return;const punya=['spj','kerja','monitoring'].some(k=>aku.app.includes(k));if(!TD||!punya){w.innerHTML='';w._h='';return}
+ const saya=TD.daftar.filter(x=>x.saya),pil=TD.semua?(tdPil==='semua'||tdPil==='saya'?tdPil:saya.length?'saya':'semua'):'saya',src=pil==='semua'?TD.daftar:saya;
+ /* satu paket satu baris, walau yang perlu dikerjakan lebih dari satu */
+ const kel=a=>{const M=new Map();a.forEach(x=>{const g=M.get(x.id)||{...x,L:[]};g.L.push(x);if(x.t==='b')g.t='b';M.set(x.id,g)});return[...M.values()]},G=kel(src),nS=kel(saya).length,nA=TD.semua?kel(TD.daftar).length:0,B=5,L=tdBuka?G:G.slice(0,B);
+ const nm=a=>(a==='kerja'?ketKerja()[0]:(APP.find(x=>x[0]===a)||[])[1])||'';
+ const baris=g=>{const x=g.L[0],s=pil==='semua'?[...new Set(g.L.map(y=>y.siapa).filter(Boolean))].join(' · '):'',isi=`<i aria-hidden="true"></i><span><b>${esc(g.nama)}</b>${g.L.map(y=>`<em class="${y.t}">${esc(y.ket)}</em>`).join('')}<small>${esc([s,x.app?'Buka di '+nm(x.app):''].filter(Boolean).join(' · '))}</small></span>`;
+  return x.app?`<button type="button" class="tdr ${g.t}" data-td="${esc(g.id)}">${isi}<u aria-hidden="true">›</u></button>`:`<div class="tdr ${g.t}">${isi}</div>`};
+ const h=`<section class="td" aria-label="Perlu tindakan"><h3>Perlu tindakan${TD.semua?`<div class="tdp" role="group" aria-label="Tampilkan">${[['saya','Tugas saya',nS],['semua','Semua bidang',nA]].map(x=>`<button type="button" data-tp="${x[0]}" aria-pressed="${pil===x[0]}">${x[1]} (${x[2]})</button>`).join('')}</div>`:nS?`<span>${nS}</span>`:''}</h3>${L.map(baris).join('')||`<p class="tdk">✓ Tidak ada yang menunggu ${pil==='semua'?'tindakan saat ini':'tindakan Anda'}.</p>`}${G.length>B?`<button type="button" class="tdm" aria-expanded="${tdBuka}">${tdBuka?'Tampilkan lebih sedikit':`Tampilkan ${G.length-B} paket lagi`}</button>`:''}</section>`;
+ if(w._h!==h){w._h=h;w.innerHTML=h}
+ let p=null;try{p=sessionStorage.getItem('mj_perlu');sessionStorage.removeItem('mj_perlu')}catch(e){}if(p)w.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const w=$('#td');if(!w||!w.contains(e.target))return;const p=e.target.closest('[data-tp]');if(p){tdPil=p.dataset.tp;ls.s('mj_tdpil',tdPil);tdBuka=false;tindakan();return}
+ if(e.target.closest('.tdm')){tdBuka=!tdBuka;tindakan();return}
+ const b=e.target.closest('[data-td]');if(!b)return;const pil=$('[data-tp="semua"][aria-pressed="true"]',w),x=TD.daftar.find(y=>y.id===b.dataset.td&&(pil||y.saya)),a=x&&APP.find(y=>y[0]===x.app);if(!a)return;
+ pasang(aku.sesi);try{sessionStorage.setItem('mj_buka',JSON.stringify({app:x.app,id:x.id,mon:x.mon,tab:x.tab,at:Date.now()}))}catch(y){}location.href=a[3]});
 /* ---- dokumen LPSE yang dikirim ke orang ini ---- */
 let DM=null,dmSemua=false,dmSibuk=0;const JN={fisik:'Fisik',perencanaan:'Perencanaan',pengawasan:'Pengawasan'};
 const wkt=s=>{const d=new Date(s);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
@@ -199,6 +222,7 @@ document.addEventListener('click',async e=>{const w=$('#dm');if(!w||!w.contains(
  catch(y){dmSibuk--;b.disabled=false;b.textContent=lbl;if(y.k==='sesi_habis'){lepas();masuk(y.message)}else alert(y.message)}});
 async function dokTandai(x){try{DM=await rpc('mj_dok_unduh',{p_token:tok,p_id:x.id});dokMasuk()}catch(e){}}
 setInterval(()=>{if(tok&&hal==='meja'&&!document.hidden)muatDok()},60000);
+setInterval(()=>{if(tok&&hal==='meja'&&!document.hidden)muatTd()},300000);
 async function keluar(){const t=tok;lepas();masuk();if(t)rpc('mj_logout',{p_token:t}).catch(()=>{})}
 
 /* ---- pengelola ---- */

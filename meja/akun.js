@@ -20,6 +20,7 @@
  '.aklom{position:fixed;z-index:2147483600;overflow:hidden;background:#223468;display:grid;place-items:center;left:0;top:0;width:100vw;height:100dvh}.aklom img{width:72px;height:72px;border-radius:18px}'+
  '@media(prefers-reduced-motion:no-preference){.akp:not([hidden]){animation:akMekar .4s cubic-bezier(.2,1.2,.35,1) both}.akp.tutup{animation:akTutup .16s ease-in both!important;pointer-events:none}.akp:not([hidden],.tutup) .apg a{animation:akPop .34s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(80ms + var(--i)*20ms)}:is(.akx .akb,#akB)[aria-expanded=true]::before{animation:akPutar .28s ease-out}}'+
  '@keyframes akMekar{from{transform:scale(.08);opacity:0}40%{opacity:1}to{transform:none}}@keyframes akTutup{to{transform:scale(.08);opacity:0}}@keyframes akPop{from{opacity:0;transform:scale(.4) translate(18px,-22px)}}@keyframes akPutar{from{transform:rotate(-90deg) scale(.4)}}';
+ S.textContent+=':is(.akx .akb,#akB){position:relative}:is(.akx .akb:not(.putus),#akB)[data-n][aria-expanded=false]::after{content:attr(data-n);position:absolute;right:-7px;top:-6px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border-radius:11px;background:#e5484d;border:2px solid #223468;color:#fff;font:700 12px/17px Inter,system-ui,sans-serif;text-align:center}.akx .akn .akt,#akm .akt{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin:0;padding:0 14px;border:1px solid #f0c9c6;border-radius:10px;background:#fdf1f0;color:#8f1b12;font:600 15px/1.25 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}.akt[hidden]{display:none!important}.akt b{display:grid!important;place-items:center;flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:#e5484d;color:#fff!important;font:700 13.5px/1 Inter,system-ui,sans-serif!important}.akt::after{content:"\\203A";margin-left:auto;font-size:20px}';
  document.head.appendChild(S);
  /* aplikasi di Meja Kerja: kunci, nama, alamat, ikon, sesi yang dibutuhkan (urutannya sama dengan APP di meja/index.html) */
  var APL=[['spj','Kontrak & SPJ','../spj/','../spj/icon-192.png?v=4','spj'],['kerja','Tim Teknis','../kerja/','../timteknis/icon-192.png','mon'],['monitoring','Monitoring Paket','../monitoring/','../monitoring/icon-192.png','mon'],['surat','Nomor Surat','../surat/','../surat/icon-192.png','sn'],['dpp','DPP Pengadaan','../','../icon-192.png'],['paket','Daftar Paket','../paket/','../paket/icon-192.png'],['arsip','Arsip','../arsip/','../arsip/icon-192.png'],['sipd','SIPD','../sipd/','../sipd/icon-192.png'],['kontrak','Pengendalian Kontrak','../kontrak/','../kontrak/icon-192.png'],['sskk','Rancangan Kontrak','../sskk/','../sskk/icon-192.png?v=2'],['koreksi','Koreksi Spek & RAB','../koreksi/','koreksi.png'],['sppd','Surat Tugas & SPPD','../sppd/','../sppd/icon-192.png'],['kelayakan','Kelayakan Bangunan','../kelayakan/','../kelayakan/icon-192.png']];
@@ -30,7 +31,7 @@
  function buat(o){
   var d=el('span','akx'),b=el('button','akb',inisial(o.nama)),n=el('div','akn'),k=el('div');b.type='button';b.setAttribute('aria-label','Menu akun '+o.nama);b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');n.hidden=true;
   k.appendChild(el('b','',o.nama));if(o.jabatan)k.appendChild(el('small','',o.jabatan));var st=el('small','b','');k.appendChild(st);n.appendChild(k);
-  var P=[];n.classList.add('akp');if(o.apl){n.classList.add('akg');n.appendChild(o.apl)}
+  var P=[];n.classList.add('akp');if(o.perlu)n.appendChild(tbPerlu(o.perlu));if(o.apl){n.classList.add('akg');n.appendChild(o.apl)}
   function tb(x,w,c){var e=el('button',c||'',x.t);e.type='button';e.onclick=function(){buka(false);x.f(e)};w.appendChild(e);P.push([e,x]);return e}
   (o.luar||[]).forEach(function(x){tb(x,d,'mk'+(x.pri?' pri':'')+(x.hp?' hlebar':''));if(x.hp)tb(x,n,'hhp')});
   if(o.meja){var m=el('a','mk');m.href=o.asal;m.setAttribute('aria-label','Kembali ke Meja Kerja');m.appendChild(document.createTextNode('‹ Meja'));var l=el('span','hlebar','\u00a0Kerja');m.appendChild(l);m.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();o.meja(m)};d.appendChild(m)}
@@ -41,14 +42,23 @@
   b.onclick=function(e){e.stopPropagation();buka(!terbuka())};
   luar(function(){return terbuka()},[n,b],function(){buka(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&terbuka()){buka(false);b.focus()}});
-  d.segar=function(){P.forEach(function(p){if(p[1].ada&&p[0].parentNode===d){var h=!p[1].ada();if(p[0].hidden!==h)p[0].hidden=h}});b.classList.toggle('putus',!!(o.status&&o.status()))};d.segar();return d}
+  d.segar=function(){P.forEach(function(p){if(p[1].ada&&p[0].parentNode===d){var h=!p[1].ada();if(p[0].hidden!==h)p[0].hidden=h}});b.classList.toggle('putus',!!(o.status&&o.status()))};d.segar();angka();return d}
  /* klik di luar menu hanya menutup menu, tidak ikut menekan tombol di belakangnya */
  function luar(buka,L,f){document.addEventListener('click',function(e){if(!buka()||L.some(function(x){return x.contains(e.target)}))return;e.preventDefault();e.stopPropagation();f()},true)}
- window.AkunMenu={buat:buat,inisial:inisial};
+ /* angka "Perlu tindakan" di lingkaran inisial: sama dengan daftar di Meja Kerja, diperbarui paling cepat tiap 5 menit */
+ var PRL=[],NT=null,TH=window.MjTahun?MjTahun.n:2026;
+ function tbPerlu(f){var e=el('button','akt'),b=el('b');e.type='button';e.hidden=true;e.appendChild(b);e.appendChild(el('span','','Perlu tindakan'));e.onclick=function(){f(e.lastChild)};PRL.push(e);return e}
+ function angka(v){if(v!==undefined)NT=v;var ada=NT>0;document.querySelectorAll('.akx .akb,#akB').forEach(function(b){if(ada)b.dataset.n=NT>99?'99+':NT;else delete b.dataset.n});PRL.forEach(function(e){e.hidden=!ada;e.firstChild.textContent=NT||''})}
+ function simpanAngka(n){try{localStorage.setItem('mj_tdk',JSON.stringify({n:n,at:Date.now(),th:TH}))}catch(e){}angka(n)}
+ window.AkunMenu={buat:buat,inisial:inisial,angka:simpanAngka};
  var A=location.pathname.match(/\/(spj|kerja|monitoring|surat|kontrak|sskk|paket|koreksi|sppd|kelayakan|sipd|arsip)\/(index\.html)?$/);if(!A||parent!==window)return;A=A[1];
  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
  if(!ls('mj_tok'))return;var aku=null;try{aku=JSON.parse(ls('mj_aku')).a}catch(e){}if(!aku||!aku.nama)return;
  var asal=new URL('./',document.currentScript.src).href,q=function(s){return document.querySelector(s)};
+ var SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
+ function hitung(){var c=null;try{c=JSON.parse(ls('mj_tdk'))}catch(e){}if(c&&c.th===TH){angka(c.n);if(Date.now()-c.at<300000)return}
+  var t=ls('mj_tok');fetch(SB+'/rest/v1/rpc/mj_tindakan_daftar',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&ls('mj_tok')===t)simpanAngka(+j.n||0)}).catch(function(){})}
+ function kePerlu(l){try{sessionStorage.setItem('mj_perlu','1')}catch(e){}pergi(l)}
  function tampil(s){var e=q(s);return !!e&&!e.hidden}
  function klik(s){return function(){var e=q(s);if(e)e.click()}}
  /* aplikasi yang boleh dibuka akun ini, sama dengan yang tampil di mejanya */
@@ -72,11 +82,12 @@
   monitoring:{di:['header.top .row1'],bila:'#who',buang:'header.top #who',isi:[{t:'Buka Tim Teknis',f:function(){location.href='../kerja/'},ada:function(){var e=q('#who .kj');return !!e&&!e.hidden&&e.style.display!=='none'&&!daftar().some(function(a){return a[0]==='kerja'})}},{t:'Muat ulang data',f:klik('#bRef')}]},
   surat:{di:['header .brand'],bila:'#who',buang:'header #who'},kontrak:{di:['header .brand']},sskk:{di:['header .brand']},paket:{di:['header .brand']},arsip:{di:['header .brand'],isi:[{t:'Sambungan Google Drive',f:function(){window.arsSambung()},ada:function(){return !!window.arsPengelola&&window.arsPengelola()}}]},koreksi:{di:['header .in']},sppd:{di:['header']},kelayakan:{di:['header .brand']},sipd:{di:['.bilah-meja'],tetap:1},kerja:{sendiri:1}}[A];
  function mulai(){
-  if(C.sendiri){var m=q('#akm'),kb=q('#akB');if(!m)return;m.classList.add('akp');var rk=rak();if(rk){m.classList.add('akg');m.insertBefore(rk,q('#akG'));if(daftar().some(function(a){return a[0]==='monitoring'})){var kj=q('#akm .kjh');if(kj)kj.style.display='none'}}var kk=el('div','akd');m.appendChild(kk);if(kb)luar(function(){return !m.hidden},[m,kb],tutupSemua);[['Ganti PIN','pin','akl'],['Keluar','keluar','akl keluar']].forEach(function(x){var e=el('button',x[2],x[0]);e.type='button';e.onclick=function(){aksi(x[1])(e)};e.style.justifyContent='center';kk.appendChild(e)});return}
+  setTimeout(hitung,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)hitung()});setInterval(function(){if(!document.hidden)hitung()},300000);
+  if(C.sendiri){var m=q('#akm'),kb=q('#akB');if(!m)return;m.classList.add('akp');m.insertBefore(tbPerlu(kePerlu),q('#akG'));var rk=rak();if(rk){m.classList.add('akg');m.insertBefore(rk,q('#akG'));if(daftar().some(function(a){return a[0]==='monitoring'})){var kj=q('#akm .kjh');if(kj)kj.style.display='none'}}var kk=el('div','akd');m.appendChild(kk);if(kb)luar(function(){return !m.hidden},[m,kb],tutupSemua);[['Ganti PIN','pin','akl'],['Keluar','keluar','akl keluar']].forEach(function(x){var e=el('button',x[2],x[0]);e.type='button';e.onclick=function(){aksi(x[1])(e)};e.style.justifyContent='center';kk.appendChild(e)});return}
   if(!C.tetap)document.body.classList.add('ada-akun');
   if(C.buang){var s=el('style');s.textContent=C.buang.split(',').map(function(x){return'body.ada-akun '+x}).join(',')+'{display:none!important}';document.head.appendChild(s)}
   function pasang(){if(A==='spj'){var st=q('header.top #st'),ok=!st||!/gagal|belum|menyimpan|offline/i.test(st.textContent);if(document.body.classList.contains('st-ok')!==ok)document.body.classList.toggle('st-ok',ok)}C.di.forEach(function(x){var w=q(x);if(!w)return;var d=w.querySelector('.akx');
-    if(!d){var dash=x.indexOf('#dash')===0;d=buat({nama:aku.nama,jabatan:aku.jabatan,asal:asal,meja:C.tetap?null:pergi,status:C.status,isi:C.isi,apl:rak(),pin:aksi('pin'),keluar:aksi('keluar'),
+    if(!d){var dash=x.indexOf('#dash')===0;d=buat({nama:aku.nama,jabatan:aku.jabatan,asal:asal,meja:C.tetap?null:pergi,status:C.status,isi:C.isi,perlu:kePerlu,apl:rak(),pin:aksi('pin'),keluar:aksi('keluar'),
       luar:A==='spj'&&!dash?[{t:'Dashboard',f:klik('#ubDash'),ada:function(){return tampil('#ubDash')},hp:1}]:[]});
      var th=w.querySelector('.mjth')||(C.buang&&q(C.buang.split(',')[0]+' .mjth'));if(th)d.insertBefore(th,d.querySelector('a.mk')||d.firstChild);w.appendChild(d)}
     if(C.bila){var h=!tampil(C.bila);if(d.hidden!==h)d.hidden=h}d.segar()})}
