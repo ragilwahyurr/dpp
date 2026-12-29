@@ -30,7 +30,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!n.hidden){buka(false);b.focus()}});
   d.segar=function(){P.forEach(function(p){if(p[1].ada&&p[0].parentNode===d){var h=!p[1].ada();if(p[0].hidden!==h)p[0].hidden=h}});b.classList.toggle('putus',!!(o.status&&o.status()))};d.segar();return d}
  window.AkunMenu={buat:buat,inisial:inisial};
- var A=location.pathname.match(/\/(spj|kerja|monitoring|surat|kontrak|sskk|paket|koreksi|sppd|kelayakan|sipd|arsip)\/(index\.html)?$/);if(!A||parent!==window)return;A=A[1];
+ var A=location.pathname.match(/\/(spj|kerja|monitoring|surat|kontrak|sskk|paket|koreksi|sppd|kelayakan|sipd|arsip)\/(index\.html|jaringan\.html)?$/);if(!A||parent!==window)return;A=A[1];
  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
  if(!ls('mj_tok'))return;var aku=null;try{aku=JSON.parse(ls('mj_aku')).a}catch(e){}if(!aku||!aku.nama)return;
  var asal=new URL('./',document.currentScript.src).href,q=function(s){return document.querySelector(s)};
