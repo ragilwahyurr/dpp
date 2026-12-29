@@ -5,7 +5,7 @@
 const J={noUnd:['UND','Undangan pemeriksaan'],noBAV:['BAV','BA Verifikasi'],noBAPP:['BAPP','BA Pemeriksaan'],noBAST:['BAST','BA Serah Terima'],noBAP:['BAP','BA Pembayaran'],
  /* bagian Kontrak; unsur ke-3 = awalan uraian untuk surat yang tidak punya jenis sendiri */
  noSPPBJ:['SPPBJ','SPPBJ'],noSPK:['SPK','SPK'],noSPL:['SPL','Penyerahan Lapangan'],noSPMK:['SPMK','SPMK'],noPCM:['LAIN','BA Rapat Persiapan','BA Rapat Persiapan Pelaksanaan'],noMC0:['LAIN','BA Pemeriksaan Bersama (MC-0)','BA Pemeriksaan Bersama (MC-0)'],
- noADP:['LAIN','BA Pemeriksaan Lapangan','BA Pemeriksaan Lapangan Adendum'],noADN:['LAIN','BA Negosiasi Harga','BA Negosiasi Harga Adendum'],noADD:['ADD','Adendum']};
+ noADP:['LAIN','BA Pemeriksaan Lapangan','BA Pemeriksaan Lapangan Adendum'],noADN:['LAIN','BA Negosiasi Harga','BA Negosiasi Harga Adendum'],noADS:['LAIN','Surat Persetujuan Pemberian Kesempatan','Surat Persetujuan Pemberian Kesempatan'],noADK:['LAIN','SK KPA Pemberian Kesempatan','SK KPA Pemberian Kesempatan'],noADD:['ADD','Adendum']};
 /* buku nomor di database dimulai tanggal ini; sebelumnya masih di Excel */
 const AWAL='2026-12-01';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -29,6 +29,7 @@ const isi=h=>{d.innerHTML=`<div class="h"><h2 id="nbT">Nomor ${esc(C.l)}</h2><bu
 const salah=e=>{const m=e?.message||'',k=m.match(/^kode_dipakai (\d{4}-\d\d-\d\d)/);return k?`Kode hari ini sudah dipakai untuk ${tg(k[1])}. Minta pengelola memeriksa hari libur di aplikasi Nomor Surat.`:({bukan_hari_kerja:'Tanggal ini hari libur, atau kode harinya belum diatur di aplikasi Nomor Surat.',hanya_lihat:'Akun atasan hanya bisa melihat.',data_salah:'Nama paket atau penyedia belum lengkap.'}[m]||(e?.code==='unavailable'&&/koneksi/i.test(m)?'Tidak ada sambungan internet. Coba lagi.':'Belum bisa terhubung ke buku nomor. Coba lagi.'))};
 function tulis(n,tgl){const A=window.SPJ;if(A.P().key!==C.key){d.close();return false}const y=scrollY;if(tgl&&tgl!==C.tgl)A.setVal('pk','tgl'+C.k.slice(2),tgl);A.setVal('pk',C.k,n);A.view();scrollTo(0,y);return true}
 async function buka(k){const A=window.SPJ,p=A.P();let[j,l,pre='']=J[k];if(k==='noSPK'&&A.M()==='fsk'&&/Surat Perjanjian/.test(document.querySelector('label[for=f-pk-noSPK] span')?.textContent||'')){j='SP';l='Surat Perjanjian'}
+ if(k==='noADP'&&(p._ad||[]).some(a=>a.st==='kirim'&&a.isi.jenis==='kesempatan'))l=pre='BA Pemberian Kesempatan';
  C={k,j,l,pre,key:p.key,nama:String(p.nama||'').trim(),t:String(p.penyedia||'').trim(),tgl:p['tgl'+k.slice(2)]||'',kini:String(p[k+'U']||p[k]||'').trim(),mode:A.M(),req:uuid()};const c=C;
  if(!C.tgl)return isi('<p class="w">Isi tanggal dokumennya dulu. Nomor mengikuti tanggal itu.</p>');
  if(C.tgl<AWAL)return isi(`<p class="w">Surat sebelum ${tg(AWAL,0)} masih dicatat di buku Excel, jadi nomornya belum bisa diambil dari sini. Ketik nomor dari buku Excel di isiannya.</p>`);
@@ -39,7 +40,7 @@ async function buka(k){const A=window.SPJ,p=A.P();let[j,l,pre='']=J[k];if(k==='n
  const L=r.calon.map(([kd,n,tgl,u,t])=>({no:no(kd,n),tgl,u,t,s:mirip(C.u,u)})).filter(x=>x.s>=.72&&(!C.pre||x.u.startsWith(C.pre))).sort((a,b)=>(b.s-a.s)||(a.tgl<b.tgl?1:-1)).slice(0,4);C.L=L;
  const nrm=v=>{const m=v.match(/^(\d+)(?:\.0*(\d+))?$/);return m?no(+m[1],+(m[2]||0)):v},kini=nrm(C.kini),cocok=L.find(x=>x.no===kini);let s='';
  if(C.kini){const z=r.isi&&r.isi[0];s=cocok?(cocok.tgl===C.tgl?`<p class="w o">Nomor ${esc(C.kini)} sudah tercatat di buku nomor untuk paket ini.</p>`:`<p class="w">Nomor ${esc(C.kini)} di buku nomor bertanggal ${tg(cocok.tgl)}, berbeda dengan tanggal di sini.</p>`):z?`<p class="w e">Nomor ${esc(C.kini)} di buku nomor dipakai untuk: ${esc(z.j)} ${esc(z.u)}${z.t?' ('+esc(z.t)+')':''}${z.x?', sudah dibatalkan':''}. Periksa lagi.</p>`:`<p class="w">Nomor ${esc(C.kini)} belum ada di buku nomor.</p>`}
- /* tanggal dokumen lapangan hanya diubah tim teknis */const R=L.filter(x=>(x.no!==kini||x.tgl!==C.tgl)&&(x.tgl===C.tgl||C.mode!=='fsk'||!['noSPL','noPCM','noMC0','noADP','noADN','noADD'].includes(C.k)));
+ /* tanggal dokumen lapangan hanya diubah tim teknis */const R=L.filter(x=>(x.no!==kini||x.tgl!==C.tgl)&&(x.tgl===C.tgl||C.mode!=='fsk'||!['noSPL','noPCM','noMC0','noADP','noADS','noADK','noADN','noADD'].includes(C.k)));
  if(R.length)s+=`<p style="margin-top:12px"><strong>Sudah tercatat untuk paket ini</strong></p>${R.map(x=>`<div class="r"><b>${x.no}</b>${tg(x.tgl)}<br>${esc(x.u)}<br>${esc(x.t)}<button type="button" data-pk="${L.indexOf(x)}"${C.kini?'':' class="pri"'}>${x.tgl===C.tgl?'Pakai nomor ini':'Pakai, tanggal ikut menjadi '+tg(x.tgl,0)}</button></div>`).join('')}`;
  if(r.kode==null)s+='<p class="w">Tanggal ini hari libur, atau kode harinya belum diatur. Ganti tanggalnya untuk mengambil nomor baru.</p>';
  else if(!C.t)s+='<p class="w">Isi nama perusahaan penyedia dulu untuk mengambil nomor baru.</p>';
