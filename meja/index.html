@@ -91,7 +91,7 @@ function pasang(s){s=s||{};
  if(s.spj){if(ls.g(K_SPJ+'-nama')!==s.spj.nama)C_SPJ.forEach(k=>ls.s(k,null));ls.s(K_SPJ,JSON.stringify(s.spj));ls.s(K_SPJ+'-nama',s.spj.nama);ls.s(K_SPJ+'-ingat',null)}
  if(s.mon){if(ls.g('mon_nama')!==s.mon.nama)C_MON.forEach(k=>ls.s(k,null));ls.s('mon_tok',s.mon.token);ls.s('mon_nama',s.mon.nama);ls.s('mon_ingat',null)}
  if(s.sn){if(ls.g('nosurat-nama')!==s.sn.nama)ls.s('nosurat-buku',null);ls.s('nosurat-tok',s.sn.token);ls.s('nosurat-nama',s.sn.nama);ls.s('nosurat-peran',s.sn.peran)}}
-function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','sipd_cache','mj_aku','mj_kels','mj_kel','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null;DM=null;dmSemua=false;for(const k in DB_)delete DB_[k]}
+function lepas(){[K_SPJ,K_SPJ+'-ingat',...C_SPJ,'mon_tok','mon_ingat',...C_MON,'nosurat-tok','nosurat-nama','nosurat-peran','nosurat-buku','paket_cache','sipd_cache','sipdj_cache','mj_aku','mj_kels','mj_kel','mj_tok'].forEach(k=>ls.s(k,null));try{['tok','nama','peran'].forEach(k=>sessionStorage.removeItem('nosurat-'+k))}catch(e){}tok=null;aku=null;DM=null;dmSemua=false;for(const k in DB_)delete DB_[k]}
 
 /* ---- masuk ---- */
 async function masuk(err){hal='masuk';akunMenu();if($('#d').open)$('#d').close();

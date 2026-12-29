@@ -38,19 +38,19 @@ function hitung(baris,t){
  for(const o of ap)if(o.auto==='harian')o.vol=ap.filter(x=>x.k===o.k&&x.rek===o.rek&&x!==o).reduce((a,x)=>a+(+x.vol||0),0);
  const pd=set.perdin||{},mati=(pd.mati||[]).map(kc),hit={};for(const p of PM){const k=kc(p.desaNama);hit[k]=(hit[k]||0)+1}
  const desaPerdin=A.desa.filter((d,i)=>hit[kc(d.nama).trim()]&&+d.harga>(+pd.min||0)&&d.harian&&!/kalimantan/i.test(d.kec)).map(d=>{const n=hit[kc(d.nama).trim()],kl=(pd.kali||{})[String(d.nama).trim()],m=mati.includes(kc(d.nama));return{desa:d.nama,n,kali:kl!=null?+kl:m?0:n,mati:kl!=null?!+kl:m,d}});
- for(const x of desaPerdin){const s=`Desa ${judul(x.desa)} Kec. ${judul(x.d.kec)}`,v=x.kali*(pd.orang||4),kait=(pd.kait||{})[x.desa]||pd.paket;
+ for(const x of desaPerdin){const s=`Desa ${judul(x.desa)} Kec. ${judul(x.d.kec)}`,v=x.kali*((pd.orangDesa||{})[kc(x.desa).trim()]||pd.orang||4),kait=(pd.kait||{})[x.desa]||(pd.sendiri&&!(pd.paket||[]).length?PM.filter(p=>kc(p.desaNama).trim()===kc(x.desa).trim()).map(p=>p.id):pd.paket);
   ap.push({k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,jalan:x.kali,ket:'Biaya Transportasi Perjalanan Dinas ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harga,paket:kait},{k:'AP',rek:pd.rek,sub:s,desa:x.desa,otomatis:1,ket:'Uang Harian Perjalanan Dinas Dalam Daerah ke '+s,sat:'Orang/PP',vol:v,harga:+x.d.harian,paket:kait})}
  for(const o of ap){o.ketTampil=o.ketTampil||o.ket;o.total=(+o.vol||0)*(+o.harga||0)}
  const apJ=ap.filter(o=>o.k==='AP').reduce((a,o)=>a+o.total,0),simbgJ=ap.filter(o=>o.k==='SIMBG').reduce((a,o)=>a+o.total,0);
  const kait={};for(const o of ap)if(o.k==='AP'&&o.total)for(const i of o.paket||[])kait[i]=(kait[i]||0)+o.total/o.paket.length;
- for(const p of P){p.ap=kait[p.id]||0;p.fisik=p.sebelumAP-p.ap;p.vol=volume(p.fisik,p.hasb);p.volTeks=volRapi(p.vol);
+ for(const p of P){p.ap=kait[p.id]||0;p.fisik=p.sebelumAP-p.ap;p.plusJ=(p.plus||[]).reduce((a,x)=>a+Math.round((+x.vol||0)*(+x.harga||0)),0);p.vol=volume(p.fisik-p.plusJ,p.hasb);p.volTeks=volRapi(p.vol);
   const c=A.asbs.filter(x=>+x.harga===p.hasb&&p.hasb);p.asbPilih=p.asbKode?A.asbs.filter(x=>x.kode===p.asbKode&&+x.harga===p.hasb):c;if(!p.asbPilih.length)p.asbPilih=c;
   const rg=v=>v>=1e9||v>=1e6?v:v,batas=(x,n)=>{const m=String(x.spek).split(/s\.?\s?d\.?/i).map(s=>+s.replace(/\D/g,''));return m.length===2&&m[0]<=n&&n<=m[1]};
   const sb=(j,h)=>{const L=A.sbus.filter(x=>x.j===j&&+x.harga===h);return L.find(x=>batas(x,p.sebelumAP))||L[0]};p.sbuPrc=sb('prc',p.hprc);p.sbuPws=sb('pws',p.hpws);
   p.cek=[];if(!p.rek)p.cek.push('Kode rekening belum ketemu');if(!p.hasb)p.cek.push('Harga ASB belum ada');else if(!c.length)p.cek.push('Harga ASB ini tidak ada di daftar ASB SIPD');
   else if(p.asb!=null&&p.zona&&!/^5\.1\.02\.01\.001\.000(39|40)$/.test(p.rek&&p.rek.kode)){const z=c.map(x=>(String(x.spek).match(/zona\s*(\d)/i)||[])[1]).filter(Boolean);if(z.length&&!z.includes(String(p.zona)))p.cek.push(`Harga ASB memakai zona ${[...new Set(z)].join('/')}, lokasinya zona ${p.zona}`)}
   if(p.prc&&!p.sbuPrc)p.cek.push('Nilai perencanaan tidak ada di daftar SBU SIPD');if(p.pws&&!p.sbuPws)p.cek.push('Nilai pengawasan tidak ada di daftar SBU SIPD');
-  if(p.fisik<=0)p.cek.push('Pagu habis sebelum fisik');p.sudahInput=!!(p.asli.sudah||{})[t];p.nilaiSipd=(p.asli.nilai||{})[t];p.metode=p.fisik>4e8?'Tender':'PL'}
+  if(p.fisik-p.plusJ<=0)p.cek.push('Pagu habis sebelum fisik');p.sudahInput=!!(p.asli.sudah||{})[t];p.nilaiSipd=(p.asli.nilai||{})[t];p.metode=p.fisik>4e8?'Tender':'PL'}
  const nm={};for(const p of P){const k=kc(p.nama).replace(/\s+/g,' ').trim();if(nm[k]){p.cek.push('Nama paket ganda');nm[k].cek.includes('Nama paket ganda')||nm[k].cek.push('Nama paket ganda')}else nm[k]=p}
  /* AP yang tidak memotong fisik paket (tanpa kaitan atau Pengelompokan Belanja) ikut menambah total sub kegiatan */
  const sisaAP=apJ-P.reduce((a,p)=>a+p.ap,0),apLepas=sisaAP<1?0:Math.round(sisaAP),total=jml+jl+apLepas;
