@@ -59,7 +59,7 @@ Mesin.prototype.lembar=function(T,isi,o){var me=this,doc=this.doc;
   // pembagian halaman
   var hal=[],yb=[],p=0,y=0,mulai={};(T.P||[]).forEach(function(r){mulai[r]=1});
   var i,Hp=H/k;for(i=0;i<tg.length;i++){var gj=T.G&&T.G[i+1],h=gj?0:tg[i];
-    if(T.B===i+1){for(var sb=0,u1=i;u1<tg.length;u1++)sb+=tg[u1];if(y+sb>Hp)mulai[i+1]=1} // blok tanda tangan utuh satu halaman
+    if(T.U)for(var ui=0;ui<T.U.length;ui++)if(T.U[ui][0]===i+1){for(var sb=0,u1=i;u1<tg.length&&u1<T.U[ui][1];u1++)sb+=T.G&&T.G[u1+1]?0:tg[u1];if(y+sb>Hp&&sb<Hp)mulai[i+1]=1} // blok yang harus utuh satu halaman: [baris awal, baris akhir]
     if((mulai[i+1]&&y>0)||(y+h>Hp+.5&&y>0)){
       var b=i;if(!mulai[i+1]&&T.J){while(b>0&&T.J[b]&&hal[b-1]===p&&i-b<4)b--;if(b<=0||hal[b-1]!==p)b=i} // judul tidak tertinggal di dasar halaman
       p++;y=0;for(var z=b;z<i;z++){hal[z]=p;yb[z]=y;y+=tg[z]}}

@@ -58,8 +58,39 @@ var gaya=function(T,b,k){return[sel(T,b,k)[2],sel(T,b,k+1)[2]]};
 var huruf=function(L){return L.map(function(t,i){return[3,HR[i]+'.',t]})};
 function sbuTeks(s){return String(s||'').replace(/^SBU Ketentuan Peraturan Menteri PU Nomor 6 Tahun 2021 : SBU Dengan Klasifikasi Perencana Rekayasa Subklasifikasi (.*) \((RK\d+)\)$/,'SBU Jasa Konsultansi Konstruksi Kualifikasi Kecil, Subklasifikasi $1 $2 (KBLI 71102)')}
 function orang(r){var A=[],D=[];(r.personil||[]).forEach(function(p){var m=/^(.*?),\s*pengalaman\s+(?:min\.\s*)?(.*)$/i.exec(p.pendidikan||''),o={j:p.jabatan,k:p.keahlian||'-',d:m?m[1]:p.pendidikan||'-',p:m?(/min\./.test(p.pendidikan)?'min. ':'')+m[2]:'-'};(/pendukung/i.test(p.keahlian||'')?D:A).push(o)});return{A:A,D:D}}
+/* bentuk KAK: huruf butir sejajar dengan teksnya, judul kiri tidak merenggangkan butir, tabel personel dan blok tanda tangan utuh satu halaman */
+function jaga(T){var isiB={},kiri={},n=T.R.length,b,e,tb=[];
+ T.X.forEach(function(c){if(c.length>3&&c[3]!==''){isiB[c[0]]=1;if(c[1]<3)kiri[c[0]]=1;if(c[3]==='Alih Pengetahuan')tb.push([c[0],n]);if(c[3]==='Kebutuhan Tenaga Ahli'||c[3]==='Kebutuhan Tenaga Pendukung')tb.push([c[0],0]);if(c[1]===2&&c[3]==='Pedoman Pengumpulan Data Lapangan')tb.push([c[0],0])}});
+ tb.forEach(function(u){if(!u[1]){for(e=u[0];isiB[e+1];e++);u[1]=e}});T.U=tb;
+ T.X.forEach(function(c){var s=T.S[c[2]],g=s[6];if(c.length<4||g&&g.some(function(q){return q})||s[1]==='center'||s[2]==='top')return;s=salin(s);s[2]='top';T.S.push(s);c[2]=T.S.length-1});
+ T.X.forEach(function(c){if(c[1]===3&&c[3]==='No')bungkus(T,c,'center')});
+ T.X.forEach(function(c){if(c[1]!==2||c.length<4||typeof c[3]!=='string'||T.M.some(function(z){return z[0]<=c[0]&&z[2]>=c[0]&&z[1]<=2&&z[3]>=2}))return;for(b=c[0];isiB[b+1]&&!kiri[b+1];b++);if(tb.some(function(u){return u[0]>c[0]&&u[0]<=b||u[0]===c[0]&&c[3]==='Kebutuhan Personel'}))return;if(b>c[0])T.M.push([c[0],2,b,2])});
+ // judul bagian tidak tertinggal di dasar halaman
+ Object.keys(T.J||{}).forEach(function(q){q=+q;if(isiB[q]&&!isiB[q+1])T.J[q+1]=1})}
+/* nota dinas: rincian lampiran menjorok bertingkat */
+function inden(T){T.X.forEach(function(c){if(c[0]<20||c[1]!==1||typeof c[3]!=='string')return;var q=/^\s*(\d\.|[a-d]\.|\d\))\s+(.*)$/.exec(c[3]);if(q)c[3]=(/[a-d]/.test(q[1])?'      ':/\)/.test(q[1])?'            ':'')+q[1]+'  '+q[2]})}
+/* BA Reviu: titik dua dan huruf butir satu garis, nomor bagian tabel tidak terpisah dari isinya */
+function pindah(T,b,dari,ke,akh){var c=sel(T,b,dari);if(!c)return;T.X=T.X.filter(function(q){return q===c||q[0]!==b||q[1]!==ke});c[1]=ke;T.M=T.M.filter(function(z){return!(z[0]===b&&z[2]===b&&(z[1]===dari||z[1]<=ke&&z[3]>=ke))});T.M.push([b,ke,b,akh])}
+function reviu(T,isi){var b,c,v,k;for(b=21;b<=31;b++){c=sel(T,b,14);if(!c)continue;v=c[3]&&c[3].f?isi[c[3].f]:c[3];if(typeof v!=='string'||!/^: ?\S/.test(v))continue;pindah(T,b,14,15,48);c[3]=v.replace(/^: ?/,'');T.X.push([b,14,c[2],':'])}
+ for(b=38;b<=42;b++){c=sel(T,b,7);k=sel(T,b,3);if(!c||c.length<4||!k||!/^[a-e]\.$/.test(k[3]))continue;pindah(T,b,7,5,48);T.M=T.M.filter(function(z){return!(z[0]===b&&z[1]===3)});T.M.push([b,3,b,4])}
+ c=sel(T,118,1);if(c&&/^1\. …/.test(c[3]||''))pindah(T,118,1,3,48);
+ T.X.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]});for(b=46;b<=65;b++){c=sel(T,b,1);if(c&&/^\d$/.test(c[3]||''))T.J[b]=1;else delete T.J[b]}}
+function alinea(T,isi){T.Q={'11,1':1,'12,1':1};if(isi.A11)isi.A11=isi.A11.replace(' Kegiatan pembangunan tersebut adalah upaya','\nKegiatan pembangunan tersebut adalah upaya')}
+function kopHps(T,c){bungkus(T,c,'top');T.R[c[0]-1]=18;if(!T.M.some(function(z){return z[0]===c[0]&&z[1]===c[1]}))T.M.push([c[0],c[1],c[0],T.C.length])}
+/* Gedung: hanya merapikan bentuk, kalimatnya tetap */
+function rapi(m,lb,T0,isi,r,h){var T=salin(T0),i,kos=function(k){var v=isi[k];return v===undefined||v===''||v==='-'};
+ if(lb==='URAIAN SINGKAT')alinea(T,isi);
+ if(lb==='NOTA DINAS')inden(T);
+ if(lb==='BA REVIU')reviu(T,isi);
+ if(lb==='HPS'||lb==='BOQ'){T.X.forEach(function(c){if(typeof c[3]==='string'&&/^(PROGRAM PENATAAN BANGUNAN|PENYELENGGARAAN BANGUNAN GEDUNG DI|Pembangunan, Pemanfaatan, Pelestarian)/.test(c[3]))kopHps(T,c)});
+  if(m==='pengawasan'&&h&&h.eksLap&&h.eksLap!==4)[36,37,38].forEach(function(b){tulis(T,b,6,String(h.eksLap))})}
+ if(lb==='MDP FISIK >200JT'&&h&&h.pejabat)tulis(T,482,19,'Nama Pejabat Pengadaan: '+h.pejabat);
+ if(lb==='MDP'){var s=m==='perencanaan'?528:529;for(i=1;i<4;i++)if(kos('X'+(s+i)))T.R[s+i-1]=0}
+ if(lb==='KAK'){var ba=m==='perencanaan'?133:117,bd=m==='perencanaan'?140:124;for(i=1;i<4;i++)if(kos('D'+(ba+i)))T.R[ba+i-1]=0;
+  if(m!=='perencanaan'||kos('D'+(bd+1)))T.R[bd]=0;for(i=0;i<2;i++)[3,4,8,10].forEach(function(k){var z=sel(T,bd+i,k);if(z)bungkus(T,z,'center')});jaga(T)}
+ return T}
 /* siapkan isian sebelum disusun */
-function siap(m,r,h){if(!jar(r))return{r:r,h:h};r=salin(r);h=Object.assign({},h);
+function siap(m,r,h){if(!jar(r))return{r:r,h:m==='pengawasan'&&typeof h.jmlLapAwal==='number'?Object.assign({},h,{eksLap:h.jmlLapAwal}):h};r=salin(r);h=Object.assign({},h);
  if(m!=='fisik')r.sbu=sbuTeks(r.sbu);
  else{var L=(r.alat||[]).filter(function(x){return String(x).trim()}).map(function(x){return{jenis:x,kapasitas:KAP[String(x).trim().toLowerCase()]||'-',jumlah:'1 (satu) Unit'}});
   h.alat=L}
@@ -69,10 +100,11 @@ function siap(m,r,h){if(!jar(r))return{r:r,h:h};r=salin(r);h=Object.assign({},h)
 function terap(m,lb,T0,isi,r,h){var g=jar(r);if(!g)return T0;var T=salin(T0),kode=String(r.mak).split('.').slice(0,6).join('.'),n=N[jenis(r.nama)],o=orang(r),i;
  var PG='PROGRAM PENATAAN BANGUNAN GEDUNG',ada=function(c,t){return typeof c[3]==='string'&&c[3].indexOf(t)>=0};
  T.X.forEach(function(c){if(ada(c,PG))c[3]=c[3].replace(PG,G[g][0]);else if(ada(c,'PENYELENGGARAAN BANGUNAN GEDUNG DI WILAYAH'))c[3]=G[g][1];else if(ada(c,'Pembangunan, Pemanfaatan, Pelestarian dan Pembongkaran Bangunan Gedung'))c[3]=SUB[kode]||'-';else{if(jenis(r.nama)!=='gd'&&ada(c,'\n2. Permen PUPR Nomor 22/PRT/M/2018 Tentang Pembangunan Bangunan Gedung Negara\n3.'))c[3]=c[3].replace(/\n2\. Permen PUPR Nomor 22\/PRT\/M\/2018[^\n]*\n3\./,'\n2.');return}
-  if(lb==='HPS'||lb==='BOQ'){bungkus(T,c,'top');T.R[c[0]-1]=18;if(!T.M.some(function(z){return z[0]===c[0]&&z[1]===c[1]}))T.M.push([c[0],c[1],c[0],T.C.length])}});
- if(lb==='URAIAN SINGKAT'){T.Q={'11,1':1,'12,1':1};if(isi.A11)isi.A11=isi.A11.replace(' Kegiatan pembangunan tersebut adalah upaya','\nKegiatan pembangunan tersebut adalah upaya')}
+  if(lb==='HPS'||lb==='BOQ')kopHps(T,c)});
+ if(lb==='URAIAN SINGKAT')alinea(T,isi);
  if(isi.A11)isi.A11=isi.A11.replace('keselarasan bangunan gedung dengan lingkungan','keselarasan bangunan dengan lingkungan');
- if(lb==='NOTA DINAS'){var nt=h&&h.nota||{};tulis(T,8,3,nt.tgl||'');tulis(T,9,3,nt.nomor||String(sel(T0,9,3)[3]).replace(/\/33\//,'/        /').replace(/\d{4}$/,h&&h.tahun||'2026'))}
+ if(lb==='BA REVIU')reviu(T,isi);
+ if(lb==='NOTA DINAS'){inden(T);var nt=h&&h.nota||{};tulis(T,8,3,nt.tgl||'');tulis(T,9,3,nt.nomor||String(sel(T0,9,3)[3]).replace(/\/33\//,'/        /').replace(/\d{4}$/,h&&h.tahun||'2026'))}
  if(m==='pengawasan'&&(lb==='HPS'||lb==='BOQ')&&h&&h.eksLap!==4)[36,37,38].forEach(function(b){tulis(T,b,6,String(h.eksLap))})
  Object.keys(isi).forEach(function(k){if(typeof isi[k]==='string'&&/^Nomor: 01\./.test(isi[k]))isi[k]=isi[k].replace('.BG/PPBJ','/PPBJ')});
  if(r.dana&&!/^DAU$/i.test(r.dana)){var dn=/bankeu/i.test(r.dana)?'Bantuan Keuangan Provinsi':r.dana;['C20','C23'].forEach(function(k){if(isi[k])isi[k]=String(isi[k]).replace('APBD (DAU)','APBD ('+dn+')')})}
@@ -90,12 +122,10 @@ function terap(m,lb,T0,isi,r,h){var g=jar(r);if(!g)return T0;var T=salin(T0),kod
     ganti(T,34,39,huruf(hk.concat([36,37,38,39].map(function(b){return sel(T,b,4)[3]}))),P);ganti(T,29,30,huruf(n.sni),P)}
    else{P={3:gaya(T,38,3)};[73,137].forEach(function(b){tulis(T,b,4,n.siap);bungkus(T,sel(T,b,4),'top');bungkus(T,sel(T,b,3),'top')});[84,148].forEach(function(b){tulis(T,b,4,n.uji);bungkus(T,sel(T,b,4),'top');bungkus(T,sel(T,b,3),'top')});tulis(T,85,4,n.jamin);bungkus(T,sel(T,85,4),'top');tulis(T,18,4,'Pelaksanaan pembangunan '+n.hasil+' yang tertib serta mematuhi semua ketentuan dan peraturan perundang-undangan yang berlaku');
     ganti(T,37,42,huruf(hk.concat([39,40,41,42].map(function(b){return sel(T,b,4)[3]}))),P);ganti(T,32,33,huruf(n.sni),P)}}
-  T.X.forEach(function(c){if(c[3]==='Alih Pengetahuan')T.B=c[0]});
-  // judul bagian tidak tertinggal di dasar halaman
-  var isiB={};T.X.forEach(function(c){if(c.length>3&&c[3]!=='')isiB[c[0]]=1});Object.keys(T.J||{}).forEach(function(b){b=+b;if(isiB[b]&&!isiB[b+1])T.J[b+1]=1})}
+  jaga(T)}
  return T}
 /* paket yang belum punya naskah KAK sendiri */
 function tanpaKak(r){return !!jar(r)&&jenis(r.nama)===''}
-var api={tanpaKak:tanpaKak,jar:jar,jenis:jenis,siap:siap,terap:terap,sbuTeks:sbuTeks};
+var api={tanpaKak:tanpaKak,jar:jar,jenis:jenis,siap:siap,terap:terap,rapi:rapi,sbuTeks:sbuTeks};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NaskahJar=api;
 })(this);
