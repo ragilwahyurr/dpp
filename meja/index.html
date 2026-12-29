@@ -64,7 +64,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}button,a,select,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{opacity:.75}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
-#d textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1px solid #c8d3ea;border-radius:10px;resize:vertical;color:inherit;background:#fff}#d .wa{background:#1fa855;border-color:#1fa855;color:#fff}#d .wa:hover{background:#198a46}</style><style>.mjkm .mjkl{max-width:420px;margin:0 0 16px}</style></head><body>
+#d textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1px solid #c8d3ea;border-radius:10px;resize:vertical;color:inherit;background:#fff}#d .wa{background:#1fa855;border-color:#1fa855;color:#fff}#d .wa:hover{background:#198a46}</style><style>.akun .cdb{display:flex;flex:1;min-width:0;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px}.cdb b,.cdb small{display:block}.cdb small{color:#5b6786;margin-top:3px}.cdb>span{flex:1 1 280px}.akun .cdb .aksi{display:flex;gap:8px;flex:0 1 auto}.akun .cdb .aksi button{display:inline-block;width:auto;flex:1 1 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;font-weight:700;text-align:center;white-space:nowrap}.akun .cdb .aksi .pri{border-color:#e9a40c}@media(max-width:480px){.akun .cdb .aksi{flex:1 1 100%}}.mjkm .mjkl{max-width:420px;margin:0 0 16px}</style></head><body>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
@@ -155,7 +155,7 @@ function formPin(wajib,lama){hal=wajib?'pin':hal;akunMenu();
 
 /* lingkaran akun di kepala halaman, sama dengan di semua aplikasi */
 function akunMenu(){const w=$('header .brand'),l=$('.akx',w),k=aku&&hal!=='masuk'&&hal!=='pin'?[aku.nama,aku.jabatan,aku.peran].join('|'):'';if(l&&l._k===k)return;if(l)l.remove();if(!k||!window.AkunMenu)return;
- const d=AkunMenu.buat({nama:aku.nama,jabatan:aku.jabatan,isi:aku.peran==='pengelola'?[{t:'Kelola pengguna',f:()=>kelola()}]:[],pin:()=>formPin(false),keluar});d._k=k;const t=$('.mjth',w);if(t)d.prepend(t);w.append(d)}
+ const d=AkunMenu.buat({nama:aku.nama,jabatan:aku.jabatan,isi:aku.peran==='pengelola'?[{t:'Kelola pengguna',f:()=>kelola()},{t:'Cadangan data',f:()=>cadang()}]:[],pin:()=>formPin(false),keluar});d._k=k;const t=$('.mjth',w);if(t)d.prepend(t);w.append(d)}
 /* ---- meja ---- */
 async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc('mj_buka',{p_token:tok});akhir=Date.now();
   /* ada aplikasi yang belum dikenal halaman ini: halamannya versi lama, ambil yang terbaru sekali */
@@ -270,6 +270,8 @@ setInterval(()=>{if(tok&&hal==='meja'&&!document.hidden)muatTd()},300000);
 async function keluar(){const t=tok;lepas();masuk();if(t)rpc('mj_logout',{p_token:t}).catch(()=>{})}
 
 /* ---- pengelola ---- */
+function cadang(){hal='cadang';const o={v:$('#v'),rpc,tok,masih:()=>hal==='cadang',kembali:()=>buka(),galat:x=>{if(x.k==='sesi_habis'){lepas();return masuk(x.message)}meja(x.message)}};
+ if(window.Cadangan)return Cadangan.buka(o);o.v.innerHTML='<p class="mute">Memuat cadangan…</p>';const s=document.createElement('script');s.src='cadangan.js?v=0fb454ff';s.onload=()=>o.masih()&&Cadangan.buka(o);s.onerror=()=>{s.remove();meja('Tidak ada koneksi internet. Coba lagi.')};document.head.append(s)}
 let D=null;const nmApp=k=>k==='kerja'?'Tim Teknis':APP.find(a=>a[0]===k)[1];
 async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memuat pengguna…</p>';
  try{D=await rpc('mj_akun',{p_token:tok});D.link=await rpc('mj_link',{p_token:tok}).catch(()=>[])||[]}catch(x){if(x.k==='sesi_habis'){lepas();return masuk(x.message)}return meja(x.message)}
