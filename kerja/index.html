@@ -534,7 +534,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798532048';</script>
+<script>window.MON_BUILD='1798548227';</script>
 
 <script>
 {
@@ -1261,9 +1261,14 @@ function pasangLpse(k){
  pasangKotak(v,id=>(id==='ur'?EX.opsiUraian:EX.opsiAlat)||[],id=>((id==='ur'?r00.uraian:r00.alat)||[]).filter(x=>String(x).trim()),(id,h,mx)=>{
   if(id==='ur'){r00.uraian=h;kirim({uraian:h},'[data-sv3]','Menyimpan uraian…')}else{const a=Array.from({length:mx},(_,i)=>h[i]||'');r00.alat=a;kirim({alat:a},'[data-sv3]','Menyimpan peralatan…')}});
  const hitDk=()=>{const n=v.querySelectorAll('[data-dk]:checked').length,b=$('#gEks'),t=$('#lNd');if(b){b.textContent=n?`Ekspor ${n} PDF`:'Pilih dokumen';b.disabled=!n;$('#gKir').disabled=!n}if(t)t.textContent=n+' dipilih'};
+ /* daftar SBU cukup kodenya; KBLI ditambahkan hanya bila ada dua kalimat dengan kode yang sama */
+ const sbuKode=L=>{const u=(o,r)=>[...new Set([...o.matchAll(r)].map(m=>m[1]))],A=L.map(o=>[o,u(o,/\b([A-Z]{2}\d{3})\b/g).join(' atau ')||(o.length>40?o.slice(0,40)+'…':o)]),
+   kb=(f)=>{const n={};A.forEach(x=>n[x[1]]=(n[x[1]]||0)+1);const i={};A.forEach(x=>{if(n[x[1]]>1)x[1]=f(x,i)})};
+  kb(x=>{const k=u(x[0],/KBLI\s*(\d+)/g).join(', ');return x[1]+(k?` (KBLI ${k})`:' (tanpa KBLI)')});kb((x,i)=>x[1]+' versi '+(i[x[1]]=(i[x[1]]||0)+1));
+  return A.sort((a,b)=>a[1].localeCompare(b[1]))};
  const sbuForm=()=>{const dd=$('#sbuDd');if(!dd)return;const r0=st.DC[nm2(p.n)]||{},cur0=kos(r0.sbu)?'':String(r0.sbu);
   const op=[...new Set(Object.values(st.DC||{}).map(x=>x&&x.sbu).filter(x=>x&&!kos(x)).map(String))].sort();
-  dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil"><option value="">— pilih SBU yang sudah dipakai paket lain —</option>${op.map(o=>`<option value="${esc(o)}">${esc(o.length>110?o.slice(0,110)+'…':o)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button>${JRG?'':'<button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button>'}<button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
+  dd.innerHTML=`<div class="sbuf">${op.length?`<select class="in" id="sbuPil" aria-label="Kode SBU"><option value="">Pilih kode SBU</option>${sbuKode(op).map(([o,t])=>`<option value="${esc(o)}" ${o===cur0?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}<textarea id="sbuTx" placeholder="Tulis persyaratan SBU">${esc(cur0)}</textarea><div class="ac"><button type="button" class="pri" data-sbus>Simpan SBU</button>${JRG?'':'<button type="button" data-sbua title="Pakai lagi SBU otomatis sesuai nama paket">Kembalikan otomatis</button>'}<button type="button" data-sbub>Batal</button><span class="svs" data-sv0></span></div></div>`;
   const pl=$('#sbuPil');pl&&(pl.onchange=()=>{if(pl.value)$('#sbuTx').value=pl.value});$('#sbuTx').focus()};
  const sbuSimpan=async v0=>{const sv=v.querySelector('[data-sv0]');v.querySelectorAll('.sbuf button').forEach(b=>b.disabled=true);
   await kirim({sbu:v0},'[data-sv0]',v0?'Menyimpan SBU…':'Mengembalikan SBU otomatis…');
