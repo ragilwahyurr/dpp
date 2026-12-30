@@ -68,7 +68,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
-<script src="akun.js?v=0981973f"></script><script>
+<script src="akun.js?v=fcb8d805"></script><script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
@@ -79,7 +79,7 @@ const APP=[
  ['surat','Nomor Surat','Ambil dan catat nomor surat bidang','../surat/','../surat/icon-192.png','sn'],
  ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
  ['paket','Daftar Paket','Semua paket: pagu, petugas, penyedia, dan nilai','../paket/','../paket/icon-192.png'],
- ['arsip','Arsip','Gambar dan RAB pekerjaan tahun lalu','../arsip/','../arsip/icon-192.png'],
+ ['arsip','Arsip dan Acuan','Arsip pekerjaan, AHSP, SHS, SK, dan peraturan','../arsip/','../arsip/icon-192.png'],
  ['pegawai','Pegawai','Bagan struktur dan data pegawai bidang','../pegawai/','../pegawai/icon-192.png'],
  ['sipd','SIPD','Rencana anggaran 2027: hitung paket dan bantu input ke SIPD','../sipd/','../sipd/icon-192.png'],
  ['kontrak','Pengendalian Kontrak','Analisis masalah kontrak, adendum, dan contoh dokumen','../kontrak/','../kontrak/icon-192.png'],
@@ -163,19 +163,19 @@ async function buka(info,diam){try{const lama=JSON.stringify(aku);aku=await rpc(
   try{const br=aku.app.filter(k=>!APP.some(a=>a[0]===k)).join();if(br&&sessionStorage.getItem('mj_baru')!==br){sessionStorage.setItem('mj_baru',br);pasang(aku.sesi);location.replace(location.pathname+'?v='+Date.now()+(KE?'&ke='+encodeURIComponent(KE):''));return}}catch(e){}
   pasang(aku.sesi);ls.s('mj_aku',JSON.stringify({t:tok,a:aku}));siapkan();
   if(diam&&!KE&&JSON.stringify(aku)===lama){if(hal==='meja'){muatDok();muatTd()}return}
-  if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&aku.app.includes(a[0])&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
+  if(KE){const a=APP.find(x=>x[0]===KE);KE='';if(a&&(a[0]==='arsip'||aku.app.includes(a[0]))&&(!a[5]||aku.sesi[a[5]])){location.replace(a[3]);return}if(a)info=`${a[1]} belum ada di meja Anda. Hubungi pengelola.`}
   if(!diam||hal==='meja')meja(info)}
  catch(x){if(x.k==='sesi_habis'){lepas();masuk(x.message)}else if(x.k==='wajib_ganti')formPin(true);
   else if(!diam){$('#v').innerHTML=`<section class="kotak"><h2>Meja belum bisa dibuka</h2><p class="err" style="margin:12px 0">${esc(x.message)}</p><button class="pri" id="u">Coba lagi</button></section>`;$('#u').onclick=()=>buka()}}}
 /* simpan halaman aplikasi di meja ini ke perangkat, sekali per sesi, saat jaringan senggang */
 function siapkan(){try{if(sessionStorage.getItem('mj_siap')||(navigator.connection&&navigator.connection.saveData)||!navigator.serviceWorker||siapkan.on)return;siapkan.on=1}catch(e){return}
- const L=APP.filter(a=>aku.app.includes(a[0])).map(a=>a[3]);navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{const c=await caches.open('mk-halaman-1');for(const u of L){try{const k=new URL(u,location.href).href;if(!(await c.match(k))){const r=await fetch(k);if(r.ok&&!r.redirected)await c.put(k,r)}}catch(e){}}try{sessionStorage.setItem('mj_siap','1')}catch(e){}},1200)).catch(()=>{})}
+ const L=APP.filter(a=>a[0]==='arsip'||aku.app.includes(a[0])).map(a=>a[3]);navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{const c=await caches.open('mk-halaman-1');for(const u of L){try{const k=new URL(u,location.href).href;if(!(await c.match(k))){const r=await fetch(k);if(r.ok&&!r.redirected)await c.put(k,r)}}catch(e){}}try{sessionStorage.setItem('mj_siap','1')}catch(e){}},1200)).catch(()=>{})}
 function ketKerja(){const m=aku.sesi.mon&&aku.sesi.mon.menu;if(!m)return['Tim Teknis','LPSE, asistensi, dan progress pekerjaan'];
  const n=[['lpse','LPSE'],['ver','asistensi'],['prog','pengawasan pekerjaan'],['pcm','izin pelaksanaan']].filter(x=>m.includes(x[0])).map(x=>x[1]);
  if(m.includes('lpse')&&!m.includes('prog')&&!m.includes('ver'))return['LPSE','Paket pengadaan Anda'];
  const t=n.join(', ').replace(/, ([^,]*)$/,n.length>2?', dan $1':' dan $1');return['Tim Teknis',t?t[0].toUpperCase()+t.slice(1):'Pekerjaan tim teknis']}
 function meja(info){if(!kelAku())return;hal='meja';const h=new Date().getHours(),s=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
- const L=APP.filter(a=>aku.app.includes(a[0])&&!(JRG&&['dpp','kelayakan'].includes(a[0])));
+ const L=APP.filter(a=>(a[0]==='arsip'||aku.app.includes(a[0]))&&!(JRG&&['dpp','kelayakan'].includes(a[0])));
  $('#v').innerHTML=`<div class="sapa"><div><h2>Selamat ${s}, ${esc(aku.nama)}</h2>${aku.jabatan?`<p class="mute">${esc(aku.jabatan)}</p>`:''}</div></div><div data-mjkel class="mjkm"></div>
  ${info?`<p class="info" role="status" style="margin-bottom:16px">${esc(info)}</p>`:''}
  <div id="cr"></div><div id="td"></div><div id="dm"></div><ul class="meja">${L.map(a=>{let[k,n,t,u,i,q]=a;if(k==='kerja')[n,t]=ketKerja();const ok=!q||aku.sesi[q];
@@ -302,7 +302,7 @@ function ubah(a,nm){const baru=!a;a=a||{nama:nm||'',app:['sppd','kelayakan'],akt
  <label class="ck"><input type="checkbox" id="aP" ${a.peran==='pengelola'?'checked':''}><span>Pengelola, bisa mengatur pengguna</span></label>
  <fieldset><legend>Paket yang dipegang</legend>${[['gedung','Gedung'],['jaringan','Jaringan (air minum, drainase, air limbah)']].map(x=>`<label class="ck"><input type="checkbox" name="kel" value="${x[0]}" ${(a.kel||['gedung']).includes(x[0])?'checked':''}><span>${x[1]}</span></label>`).join('')}</fieldset>
  <fieldset><legend>Aplikasi di mejanya</legend>${APP.map(x=>`<label class="ck"><input type="checkbox" name="app" value="${x[0]}" ${a.app.includes(x[0])?'checked':''}><span>${esc(nmApp(x[0]))}</span></label>`).join('')}</fieldset>
- <label class="ck" id="aTl" ${a.app.includes('arsip')?'':'hidden'}><input type="checkbox" id="aT" ${a.arsip_tulis?'checked':''}><span>Boleh menambah arsip</span></label>
+ <label class="ck" id="aTl" ${a.app.includes('arsip')?'':'hidden'}><input type="checkbox" id="aT" ${a.arsip_tulis?'checked':''}><span>Boleh menambah arsip dan acuan</span></label>
  <label class="ck" id="aGl" ${a.app.includes('pegawai')?'':'hidden'}><input type="checkbox" id="aG" ${a.pegawai_tulis?'checked':''}><span>Boleh mengubah data pegawai</span></label>
  <fieldset style="display:grid;gap:10px;padding-bottom:14px"><legend>Akun yang dipakai di aplikasi</legend>${sel('spj','spj_id','Kontrak & SPJ')}${sel('mon','mon_id','Tim Teknis & Monitoring')}${sel('sn','sn_id','Nomor Surat')}</fieldset>
   ${a.id&&a.aktif?`<div><button type="button" id="aK">Kirim link</button>${a.wajib_ganti||diri?'':' <button type="button" id="aR">Lupa PIN</button>'}</div>`:''}
