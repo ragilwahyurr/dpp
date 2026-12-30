@@ -36,13 +36,13 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 dialog form{display:grid;gap:16px;margin-top:14px}.alat{display:grid;gap:10px;margin-bottom:14px}.cari{display:grid;gap:10px;grid-template-columns:1fr 190px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:600}.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .seg b{font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
-.daf{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.daf li+li{border-top:1px solid var(--line)}
-.daf button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:13px 16px;font-weight:400}.daf button:hover{background:#f3f7fe}.daf button:focus-visible{outline-offset:-3px}
-.daf .n{font-weight:600;font-size:15.5px;line-height:1.35}.daf .r{align-self:start}.daf .k{grid-column:1;color:var(--mute);font-size:14px;line-height:1.45}
-.daf .r{grid-row:1/span 2;grid-column:2;text-align:right;font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.daf .r small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.daf .p{grid-column:1/-1;color:#8a5200;font-size:14px;font-weight:600;line-height:1.4}
-.mati .n{color:var(--mute)}
+.daf{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+.daf li{display:grid;grid-template-columns:minmax(0,1fr) 164px 136px 112px 112px;gap:0 6px;align-items:center;padding:6px 8px}.daf li+li{border-top:1px solid #e3e8f2}
+.daf .h{padding:10px 8px;background:#f4f7fc;color:var(--mute);font-weight:600;font-size:14px}.daf .h span{text-align:right;padding:0 8px}.daf .h span:first-child{text-align:left}.daf .h .t{color:var(--ink)}
+.daf button{border:0;background:none;border-radius:8px;padding:7px 8px;font-weight:400;font-size:15px;text-align:right;white-space:nowrap}.daf button:hover{background:#edf2fb}.daf button:focus-visible{outline-offset:-2px}
+.daf .n{text-align:left;white-space:normal;line-height:1.35;overflow-wrap:anywhere}.daf .n b{display:block;font-weight:600;font-size:15.5px}.daf .n small{display:block;font-size:14px;color:var(--mute);margin-top:2px}.daf .n .x{color:var(--bad);font-weight:600}.daf .n .p{color:#8a5200;font-weight:600;line-height:1.4}
+.daf .t{text-align:right;font-weight:700;font-size:15px;white-space:nowrap;padding:0 8px}.daf .z{text-align:right;color:#66738f;font-size:14.5px;padding:0 8px}.daf .c.tn{background:#fff3d3;font-weight:600}
+.mati b,.mati .t{color:var(--mute)}
 .lagi{display:block;margin:16px auto 0}
 .kosong{padding:28px 16px;text-align:center;color:var(--mute)}
 .dua{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
@@ -54,7 +54,7 @@ dialog{width:min(640px,calc(100vw - 24px))}dialog h2{font-size:19px}
 .kaki{display:grid;gap:10px;grid-template-columns:1fr auto;position:sticky;bottom:-20px;background:#fff;padding:12px 0 20px;margin-bottom:-20px;border-top:1px solid var(--line)}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.riw{list-style:none;margin:0;padding:0;font-size:14px}.riw li{padding:8px 0;border-top:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:9}
-@media(max-width:560px){.cari{grid-template-columns:1fr}.daf .r{grid-row:auto;grid-column:1;text-align:left;font-size:14.5px}.daf .r small{display:inline;margin-left:6px}}
+@media(max-width:700px){.cari{grid-template-columns:minmax(0,1fr) 156px}.kpl{display:block}.kpl .aksi{display:grid;grid-template-columns:auto 1fr;margin-top:12px}.daf .h{display:none}.daf li{grid-template-columns:1.2fr 1fr 1fr;gap:0 2px;padding:9px 8px}.daf .n,.daf .t{grid-column:1/-1;text-align:left}.daf .n{padding-bottom:3px}.daf .t{font-size:15.5px;padding-bottom:3px}.daf .t::before{content:'Pagu paket';font-weight:400;font-size:14px;color:var(--mute);margin-right:8px}.daf :is(.c,.z){text-align:left;font-size:14.5px;padding:6px 8px}.daf :is(.c,.z)::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mute)}}
 </style></head><body>
 <script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=fcb8d805"></script>
 <script src="../meja/jaringan.js?v=ff4eec05"></script><header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Daftar Paket</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
@@ -67,7 +67,7 @@ const tok=(()=>{try{return localStorage.getItem('mj_tok')}catch(e){return null}}
 const rp=n=>n==null||n===''?'–':'Rp '+Math.round(+n).toLocaleString('id-ID'),ang=s=>{const d=String(s||'').replace(/\D/g,'');return d?+d:null};
 const JRG=!!window.JAR&&JAR.aktif;
 const TA=window.MjTahun?MjTahun.t:2026,JN={fsk:'Fisik',prc:'Perencanaan',pws:'Pengawasan'};
-const PER=40;let D=null,F={q:'',j:'',f:'aktif',n:PER},awal='';
+const PER=40;let D=null,F={q:'',a:'',f:'aktif',n:PER},awal='';
 const kePintu=()=>location.replace('../meja/?ke=paket');
 async function rpc(fn,a){let r;try{r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:tok,...a})})}catch(e){throw Error('Tidak ada koneksi internet. Coba lagi.')}
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -84,19 +84,34 @@ async function muat(){let c=null;try{c=JSON.parse(localStorage.getItem('paket_ca
 /* rancangan kontrak paket tender */
 const rkOf=p=>(p.jenis==='fsk'&&/tender/i.test(p.metode||'')||p.jenis==='pws'&&/seleksi/i.test(p.metode||''))&&D.rk?D.rk[(p.jenis==='pws'?'pws:':'')+String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,'')]:null,rkT=x=>x.salah?x.salah+' perlu dibetulkan':x.n>=20?'lengkap':`terisi ${x.n} dari 20`;
 const SAR=[['aktif','Aktif',p=>p.aktif],['cek','Perlu diperiksa',p=>p.cek.length&&(p.aktif||!p.cek.every(c=>['pagu_nol','tidak_di_dpa','spk_tahun_lalu'].includes(c)))],['tim','Belum ada tim teknis',p=>p.aktif&&!p.tim],['off','Tidak aktif',p=>!p.aktif]];
-const cocok=()=>{const w=F.q.toLowerCase().split(/\s+/).filter(Boolean),s=SAR.find(x=>x[0]===F.f)[2];return D.paket.filter(p=>s(p)&&(!F.j||p.jenis===F.j)&&(!w.length||(t=>w.every(x=>t.includes(x)))([p.kode,p.nama,JRG?JAR.prog(p.sub):'',p.penyedia,p.admin,p.pejabat,p.tim].join(' ').toLowerCase())))};
+/* satu baris per pekerjaan: fisik, perencanaan, dan pengawasan dengan nama yang sama digabung */
+const kun=p=>String(p.nama||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)/,'')||'id'+p.id,TA_='-';
+function grup(){const M=new Map(),s=SAR.find(x=>x[0]===F.f)[2],w=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+ D.paket.filter(p=>F.f==='off'?!p.aktif:p.aktif||s(p)).forEach(p=>{const k=kun(p);M.has(k)?M.get(k).push(p):M.set(k,[p])});
+ return [...M.values()].map(ps=>{const u=ps.find(p=>p.jenis==='fsk')||ps[0];return{ps,u,ad:[...new Set(ps.map(p=>p.admin).filter(Boolean))],kena:ps.filter(s)}})
+  .filter(x=>x.kena.length&&(!F.a||(F.a===TA_?x.ps.some(p=>!p.admin):x.ad.includes(F.a)))&&(!w.length||(t=>w.every(y=>t.includes(y)))(x.ps.map(p=>[p.kode,p.nama,JRG?JAR.prog(p.sub):'',p.penyedia,p.admin,p.pejabat,p.tim].join(' ')).join(' ').toLowerCase())))}
+const cocok=()=>grup().flatMap(x=>x.ps),jml=L=>L.reduce((a,p)=>a+(+p.pagu||0),0),ribu=n=>Math.round(+n||0).toLocaleString('id-ID');
 function layar(){
- $('#v').innerHTML=`<div class="kpl"><div><h2>Daftar Paket ${JRG?'Jaringan ':''}${TA}</h2><p class="mute">Satu daftar untuk semua paket. Ketuk paket untuk melihat atau memperbaiki.</p></div><div class="aksi"><button id="bX">Unduh Excel</button><button class="pri" id="bT">Tambah paket</button></div></div>
- <div class="alat"><div class="cari"><input type="search" id="q" aria-label="Cari paket" placeholder="Cari paket, penyedia, atau admin" value="${esc(F.q)}"><select id="sJ" aria-label="Jenis paket">${[['','Semua jenis'],...Object.entries(JN)].map(([v,l])=>`<option value="${v}" ${F.j===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ $('#v').innerHTML=`<div class="kpl"><div><h2>Daftar Paket ${JRG?'Jaringan ':''}${TA}</h2><p class="mute" id="jm" role="status"></p></div><div class="aksi"><button id="bX">Unduh Excel</button><button class="pri" id="bT">Tambah paket</button></div></div>
+ <div class="alat"><div class="cari"><input type="search" id="q" aria-label="Cari paket, penyedia, atau admin" placeholder="${innerWidth<700?'Cari paket':'Cari paket atau penyedia'}" value="${esc(F.q)}"><select id="sA" aria-label="Admin"></select></div>
  <div class="seg" id="sF" role="group" aria-label="Saring"></div></div><div id="L"></div>`;
  $('#q').oninput=e=>{F.q=e.target.value;F.n=PER;daftar()};$('#bT').onclick=()=>buka(null);$('#bX').onclick=unduh;
- $('#sF').onclick=e=>{const b=e.target.closest('button');if(b){F.f=b.dataset.v;F.n=PER;daftar()}};$('#sJ').onchange=e=>{F.j=e.target.value;F.n=PER;daftar()};
+ $('#sF').onclick=e=>{const b=e.target.closest('button');if(b){F.f=b.dataset.v;F.n=PER;daftar()}};$('#sA').onchange=e=>{F.a=e.target.value;F.n=PER;daftar()};
  daftar()}
 function daftar(){
- $('#sF').innerHTML=SAR.map(([v,l,f])=>`<button type="button" data-v="${v}" aria-pressed="${F.f===v}">${l}<b>${D.paket.filter(f).length}</b></button>`).join('');
- const A=cocok();
- $('#L').innerHTML=A.length?`<p class="mute" role="status" style="margin-bottom:8px">${A.length} paket, pagu ${rp(A.reduce((a,p)=>a+(+p.pagu||0),0))}</p><ul class="daf">${A.slice(0,F.n).map(p=>`<li class="${p.aktif?'':'mati'}"><button type="button" data-i="${p.id}"><span class="n">${esc(p.nama)}</span><span class="r">${rp(p.pagu)}<small>pagu</small></span><span class="k">${esc([p.kode,JRG?JAR.prog(p.sub):'',p.metode,p.admin?'Admin '+p.admin:'Belum ada admin',p.tim?'Tim '+p.tim.split(',')[0]:'',p.penyedia,rkOf(p)?'Rancangan kontrak '+rkT(rkOf(p)):''].filter(Boolean).join(' · '))}</span>${p.cek.length?`<span class="p">${esc(p.cek.map(kata).join('. '))}</span>`:''}</button></li>`).join('')}</ul>${A.length>F.n?`<button class="lagi" id="bL">Tampilkan ${Math.min(PER,A.length-F.n)} lagi</button>`:''}`
-  :`<div class="daf kosong">${F.f==='cek'&&!F.q&&!F.j?'Tidak ada lagi yang perlu diperiksa.':!D.paket.length?'Belum ada paket '+TA+'.':'Tidak ada paket yang cocok. Coba kata lain atau ubah saringan.'}</div>`;
+ /* saringan yang isinya kosong tidak ditampilkan */
+ let S=SAR.filter(([v,,f])=>v==='aktif'||D.paket.some(f));if(!S.some(x=>x[0]===F.f))F.f='aktif';
+ $('#sF').hidden=S.length<2;$('#sF').innerHTML=S.map(([v,l,f])=>`<button type="button" data-v="${v}" aria-pressed="${F.f===v}">${l}<b>${new Set(D.paket.filter(f).map(kun)).size}</b></button>`).join('');
+ const adm=[...new Set(D.paket.filter(p=>p.aktif&&p.admin).map(p=>p.admin))].sort(),ada=adm.length>0,ksg=ada&&D.paket.some(p=>p.aktif&&!p.admin),sa=$('#sA');
+ if(F.a&&!(F.a===TA_?ksg:adm.includes(F.a)))F.a='';sa.hidden=!ada;sa.closest('.cari').style.gridTemplateColumns=ada?'':'1fr';
+ sa.innerHTML=`<option value="">Semua admin</option>${adm.map(a=>`<option ${a===F.a?'selected':''}>${esc(a)}</option>`).join('')}${ksg?`<option value="${TA_}" ${F.a===TA_?'selected':''}>Belum ada admin</option>`:''}`;
+ const A=grup(),sor=F.f==='cek'||F.f==='tim';
+ $('#jm').textContent=`${A.length} pekerjaan, pagu ${rp(jml(A.flatMap(x=>x.ps)))}`;
+ const sel=(x,j)=>{const L=x.ps.filter(p=>p.jenis===j);return L.length?L.map(p=>`<button type="button" class="c ${sor&&x.kena.includes(p)?'tn':''}" data-i="${p.id}" data-l="${JN[j]}" aria-label="${JN[j]} ${rp(p.pagu)}, buka">${p.pagu==null?'Belum diisi':ribu(p.pagu)}</button>`).join(''):`<span class="z" data-l="${JN[j]}">Tidak ada</span>`};
+ const ket=x=>ada?(x.ad.length?`<small>${x.ad.map(esc).join(', ')}</small>`:'<small class="x">Belum ada admin</small>'):JRG&&x.u.sub?`<small>${esc(JAR.prog(x.u.sub))}</small>`:'';
+ const cek=x=>x.ps.map(p=>[p,p.cek.filter(c=>c!=='tanpa_admin')]).filter(y=>y[1].length).map(([p,c])=>`<small class="p">${JN[p.jenis]}: ${esc(c.map(kata).join('. '))}</small>`).join('');
+ $('#L').innerHTML=A.length?`<ul class="daf"><li class="h" aria-hidden="true"><span>Pekerjaan${ada?' dan admin':''}</span><span class="t">Pagu paket</span><span>Fisik</span><span>Perencanaan</span><span>Pengawasan</span></li>${A.slice(0,F.n).map(x=>`<li class="${x.ps.some(p=>p.aktif)?'':'mati'}"><button type="button" class="n" data-i="${x.u.id}"><b>${esc(x.u.nama)}</b>${ket(x)}${cek(x)}</button><span class="t">${rp(jml(x.ps))}</span>${['fsk','prc','pws'].map(j=>sel(x,j)).join('')}</li>`).join('')}</ul>${A.length>F.n?`<button class="lagi" id="bL">Tampilkan ${Math.min(PER,A.length-F.n)} lagi</button>`:''}`
+  :`<div class="daf kosong">${!D.paket.length?'Belum ada paket '+TA+'.':'Tidak ada paket yang cocok. Coba kata lain atau ubah saringan.'}</div>`;
  const d=$('.daf');if(d&&A.length)d.onclick=e=>{const b=e.target.closest('[data-i]');if(b)buka(D.paket.find(p=>p.id===+b.dataset.i))};
  if($('#bL'))$('#bL').onclick=()=>{F.n+=PER;daftar()}}
 const pilih=(id,L,v,k)=>{const n=x=>String(x).toLowerCase(),c=v&&(L.find(x=>n(x)===n(v))||L.find(x=>new RegExp('\\b'+v.replace(/[^\w ]/g,'.')+'\\b','i').test(x)));return `<select id="${id}"><option value="">${k||'Belum ditentukan'}</option>${v&&!c?`<option selected>${esc(v)}</option>`:''}${L.map(x=>`<option value="${esc(x===c?v:x)}" ${x===c?'selected':''}>${esc(x)}</option>`).join('')}</select>`};
