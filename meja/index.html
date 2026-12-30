@@ -68,7 +68,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;ma
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>Meja Kerja</h1><p>Bidang Cipta Karya · Dinas PU</p></div></div></header>
 <main id="v" aria-live="polite"><p class="mute">Memuat…</p></main>
 <dialog id="d"></dialog>
-<script src="akun.js?v=1690ab03"></script><script>
+<script src="akun.js?v=0981973f"></script><script>
 const SB='https://mmcyupewemenepediuft.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tY3l1cGV3ZW1lbmVwZWRpdWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDcwNDcsImV4cCI6MjExMjIyMzA0N30.ktuHCUqapJAu5UCXThKXe8gJ8OA-DQfU8L0mGn14B28';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?(window.MjTahun?MjTahun.buang(k):localStorage.removeItem(k)):localStorage.setItem(k,v)}catch(e){}}};
@@ -80,6 +80,7 @@ const APP=[
  ['dpp','DPP Pengadaan','Dokumen persiapan pengadaan · masuk dengan Google','../','../icon-192.png'],
  ['paket','Daftar Paket','Semua paket: pagu, petugas, penyedia, dan nilai','../paket/','../paket/icon-192.png'],
  ['arsip','Arsip','Gambar dan RAB pekerjaan tahun lalu','../arsip/','../arsip/icon-192.png'],
+ ['pegawai','Pegawai','Bagan struktur dan data pegawai bidang','../pegawai/','../pegawai/icon-192.png'],
  ['sipd','SIPD','Rencana anggaran 2027: hitung paket dan bantu input ke SIPD','../sipd/','../sipd/icon-192.png'],
  ['kontrak','Pengendalian Kontrak','Analisis masalah kontrak, adendum, dan contoh dokumen','../kontrak/','../kontrak/icon-192.png'],
  ['sskk','Rancangan Kontrak','Surat perjanjian dan SSKK tender dan seleksi','../sskk/','../sskk/icon-192.png?v=2'],
@@ -278,10 +279,10 @@ async function kelola(info){hal='kelola';$('#v').innerHTML='<p class="mute">Memu
  if(hal!=='kelola')return;
  $('#v').innerHTML=`<div class="sapa"><div><h2>Kelola pengguna</h2><p class="mute">${D.akun.filter(a=>a.aktif&&!a.wajib_ganti).length} dari ${D.akun.length} orang sudah punya PIN Meja Kerja.</p></div><div class="aksi"><button id="kB">Kembali ke meja</button><button class="pri" id="kT">Tambah orang</button></div></div>
  ${info?`<p class="info" role="status">${esc(info)}</p>`:''}
- <ul class="akun">${D.akun.map(a=>`<li><button data-i="${a.id}"><span><b>${esc(a.nama)}</b><small>${(a.kel||[]).includes('jaringan')?(a.kel.length>1?'Gedung dan Jaringan':'Jaringan')+' · ':''}${esc(a.app.map(nmApp).join(', ')||'Belum ada aplikasi')}</small></span><span class="st ${a.aktif&&!a.wajib_ganti?'on':''}">${!a.aktif?'Ditutup':a.wajib_ganti?'Belum buat PIN'+(a.link_dibuat?`<small>Link dibuat ${tglP(a.link_dibuat)}</small>`:''):'Aktif'}</span></button>${a.aktif&&a.wajib_ganti?`<button class="kl" data-kl="${a.id}">Kirim link</button>`:''}</li>`).join('')}</ul>
+ <ul class="akun">${D.akun.map(a=>`<li><button data-i="${a.id}"><span><b>${esc(a.nama)}</b><small>${(a.kel||[]).includes('jaringan')?(a.kel.length>1?'Gedung dan Jaringan':'Jaringan')+' · ':''}${esc(a.app.map(nmApp).join(', ')||'Belum ada aplikasi')}</small></span><span class="st ${a.aktif&&!a.wajib_ganti?'on':''}">${!a.aktif?'Ditutup':a.wajib_ganti?'Belum buat PIN'+(a.link_dibuat?`<small>Link dibuat ${tglP(a.link_dibuat)}</small>`:''):'Aktif'}</span></button>${a.aktif&&a.wajib_ganti?`<button class="kl" data-kl="${a.id}">Kirim link</button>`:''}</li>`).join('')}${(D.tanpa||[]).map((p,i)=>`<li><button data-tp="${i}"><span><b>${esc(p.nama)}</b><small>${esc(p.jabatan||'')}</small></span><span class="st">Belum punya akun</span></button><button class="kl" data-tp="${i}">Buat akun</button></li>`).join('')}</ul>
  <p class="mute" style="margin-top:14px">Setelah orangnya membuat PIN Meja Kerja, PIN lamanya di tiap aplikasi tidak berlaku lagi.</p>`;
  $('#kB').onclick=()=>buka();$('#kT').onclick=()=>ubah(null);
- $('.akun').onclick=e=>{const q=e.target.closest('[data-kl]');if(q){const a=D.akun.find(a=>a.id===q.dataset.kl);if(a.link_dibuat&&!confirm('Link untuk '+a.nama+' sudah dibuat '+tglP(a.link_dibuat)+'. Buat link baru? Link yang lama tidak berlaku lagi.'))return;q.disabled=true;buatLink(a).catch(x=>{q.disabled=false;alert(x.message)});return}const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
+ $('.akun').onclick=e=>{const tp=e.target.closest('[data-tp]');if(tp){ubah(null,D.tanpa[tp.dataset.tp].nama);return}const q=e.target.closest('[data-kl]');if(q){const a=D.akun.find(a=>a.id===q.dataset.kl);if(a.link_dibuat&&!confirm('Link untuk '+a.nama+' sudah dibuat '+tglP(a.link_dibuat)+'. Buat link baru? Link yang lama tidak berlaku lagi.'))return;q.disabled=true;buatLink(a).catch(x=>{q.disabled=false;alert(x.message)});return}const b=e.target.closest('[data-i]');if(b)ubah(D.akun.find(a=>a.id===b.dataset.i))}}
 const tglP=(t,y)=>new Date(t).toLocaleDateString('id-ID',y?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'short'});
 /* link pribadi baru untuk membuat PIN; ulang=true juga mematikan PIN yang lama */
 async function buatLink(p,ulang,judul){const r=await rpc('mj_undang',{p_token:tok,p_id:p.id,p_ulang:!!ulang});if(r.error)throw Error(salah(r));await kelola();if(hal==='kelola')kirimLink(p,r,judul)}
@@ -293,7 +294,7 @@ function kirimLink(p,un,judul){const u=new URL('./',location.href.split(/[?#]/)[
  if(!$('#d').open)$('#d').showModal();$('#lW').focus();$('#fL').onsubmit=e=>e.preventDefault();$('#lB').onclick=()=>$('#d').close();
  $('#lW').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#lT').value),'_blank','noopener');
  $('#lS').onclick=async e=>{const b=e.currentTarget,x=$('#lT');let ok=false;try{await navigator.clipboard.writeText(x.value);ok=true}catch(y){x.select();try{ok=document.execCommand('copy')}catch(z){}}b.textContent=ok?'✓ Tersalin':'Blok pesannya, lalu salin';setTimeout(()=>{if(b.isConnected)b.textContent='Salin pesan'},1800)}}
-function ubah(a){const baru=!a;a=a||{app:['sppd','kelayakan'],aktif:true,peran:'anggota'};const diri=!!(a.id&&aku&&a.nama===aku.nama);
+function ubah(a,nm){const baru=!a;a=a||{nama:nm||'',app:['sppd','kelayakan'],aktif:true,peran:'anggota'};const diri=!!(a.id&&aku&&a.nama===aku.nama);
  const sel=(q,f,l)=>`<label class="f">${l}<select id="${f}"><option value="">Otomatis — pakai akun bernama sama, atau buat baru</option>${(D[q]||[]).filter(x=>x.id===a[f]||!D.akun.some(y=>y[f]===x.id)).map(x=>`<option value="${x.id}" ${x.id===a[f]?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>`;
  $('#d').innerHTML=`<h2>${baru?'Tambah orang':esc(a.nama)}</h2><form id="fA">
  <label class="f">Nama<input id="aN" maxlength="80" required value="${esc(a.nama)}"></label><label class="f">Jabatan<input id="aJ" maxlength="80" value="${esc(a.jabatan)}"></label>
