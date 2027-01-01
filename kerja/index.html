@@ -506,7 +506,7 @@ main{max-width:none;padding:0;margin:0}
 @media(max-width:759px){.rkz .k1 :is([data-l=LPSE],[data-l=Asistensi]),.rkz .k0 :is([data-l=Progres],[data-l='Sisa waktu'],[data-l='Nilai kontrak']){display:none}.rkf{grid-template-columns:repeat(2,1fr)}.rkf button{padding:9px 12px;font-size:12.5px}.rkf button:nth-child(-n+4){border-bottom-color:#e4e9f5}.rkf button:nth-child(odd){border-left:0}.rkf b{font-size:19px}.rkb{width:100%}.rkb button{flex:1}.rks{flex-wrap:wrap}.rks input{flex:1 0 100%}.rks select{flex:1}
 .rkz,.rkz tbody{display:block;border:0;background:none;border-radius:0}.rkz thead{display:none}.rkz tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;background:#fff;border:1px solid #d3dbec;border-radius:12px;padding:12px 14px;margin-bottom:8px;position:relative}.rkz td{border:0;padding:0;font-size:13.5px;text-align:left!important}.rkz td:first-child{grid-column:1/-1;min-width:0;font-size:14.5px}.rkz td.s{grid-column:1/-1;order:-1}.rkz td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:#55658a}.rkz .mb{width:80px}}
 .rkh p{font-size:15px}.rkbt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.rkbt[hidden]{display:none}.rkbt:hover{background:#ffc53a!important}.rkz tr:focus-visible,.rkf button:focus-visible{outline:3px solid #223468;outline-offset:-3px}.rkz thead tr{cursor:default}</style><style>.mjks .mjkl{margin-bottom:10px}#pkp[hidden]{display:none}#pkp:not([hidden])+#pkk{grid-column:auto}#jrw{padding:0 0 12px}#jrw:empty{display:none}.jrk{background:#fff;border:1px solid #d3dbec;border-radius:12px;margin:12px 0 0;font:400 14.5px/1.45 Inter,sans-serif}.jrk summary{cursor:pointer;padding:12px 16px;color:#223468;font-weight:600;list-style:none;display:flex;gap:4px 12px;flex-wrap:wrap;padding-right:44px;position:relative}.jrk summary::-webkit-details-marker{display:none}.jrk summary span{color:#55658a;font-weight:400}.jrk summary::after{content:'';position:absolute;right:18px;top:18px;width:8px;height:8px;border:solid #223468;border-width:0 2px 2px 0;transform:rotate(45deg)}.jrk[open] summary::after{transform:translateY(4px) rotate(225deg)}.jrk dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:0;padding:2px 16px 14px}.jrk dt{color:#55658a}.jrk dd{margin:0;color:#0f1e3d;font-weight:500}</style><style>:root{--kal-tinggi:46px;--kal-sudut:10px;--kal-tepi:var(--line);--kal-latar:var(--field)}.hpf,.kbi{--kal-latar:#fff}.f.kosong .kal-b{border:2px solid var(--acc);background:#fff8e3}</style>
-</head><body><script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script>window.KalKemarin=true</script><script src="../meja/kalender.js?v=7441b896"></script><script src="rumus.js?v=2"></script><script src="../meja/kop.js?v=6a02954a"></script><script src="cetak.js?v=f48f8dbc"></script><script src="naskah.js?v=5ab701bd"></script><script src="dokumen.js?v=d0886b19"></script>
+</head><body><script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script>window.KalKemarin=true</script><script src="../meja/kalender.js?v=7441b896"></script><script src="rumus.js?v=2"></script><script src="lapangan.js?v=84ccc665"></script><script src="../meja/kop.js?v=6a02954a"></script><script src="cetak.js?v=f48f8dbc"></script><script src="naskah.js?v=5ab701bd"></script><script src="dokumen.js?v=d0886b19"></script>
 
 <header class="top"><div class="row1">
  <div class="brand"><img class="mark" src="logo-pu.png" alt="Logo Kementerian PU">
@@ -535,7 +535,7 @@ main{max-width:none;padding:0;margin:0}
 <div id="mod" hidden><div id="modbox"></div></div>
 <div id="toast" hidden></div>
 <div id="upd" hidden role="alert"><span>Ada versi baru aplikasi.</span><button type="button" id="updBtn">Muat ulang</button></div>
-<script>window.MON_BUILD='1798617218';</script>
+<script>window.MON_BUILD='1798775392';</script>
 
 <script>
 {
@@ -619,7 +619,9 @@ function stp(k,j){const s=k.sub[j];if(!s)return null;let m=(D(k.id)[j]||{}).stat
 const diLpse=s=>s==='upload'||s==='tayang';
 function penyedia(k,j){return (D(k.id)[j]||{}).penyedia||(k.sub[j]&&k.sub[j].penyedia)||(S.spjK&&(j==='fsk'||j==='pws')&&spjOf(k,j).penyedia)||''}
 function konsultanPrc(k){return (D(k.id).ver||{}).konsultan||penyedia(k,'prc')}
-function prog(k){const e=((D(k.id).prg||{}).entri||[]).slice().sort((a,b)=>(a.minggu-b.minggu)||String(a.tgl).localeCompare(b.tgl));return e}
+/* foto lapangan, antrean tanpa internet, dan laporan mingguan: lihat lapangan.js */
+let _lap=null;const LAP=()=>_lap||(_lap=LapBuat({$,esc,S,SB,KEY,rpc,tarik,tahap,D,f2,pct,toast,render,ro,thpArr,prog,draftProg,spjOf,waktuPaket,penyedia,tgl,hariTgl,kop:()=>kop(),kvt:x=>kvt(x),ttd:(...a)=>ttd(...a),pratinjau,berkasPdf}));
+function prog(k){const e=LAP().gabung(k.id,((D(k.id).prg||{}).entri||[]).slice()).sort((a,b)=>(a.minggu-b.minggu)||String(a.tgl).localeCompare(b.tgl));return e}
 function lastProg(k){const e=prog(k);return e[e.length-1]||null}
 // Paket tender: kontraknya tercatat di aplikasi Kontrak & SPJ, bukan di daftar paket PL
 function kontrakSpj(k){if(!S.spjK){if(S.tok&&!S.spjL)muatSpj();return false}const x=spjOf(k,'fsk');return !!(x&&(x.noSPK||x.tglSPK))}
@@ -756,7 +758,7 @@ async function mulai(){
  $('#who').hidden=false;bingkai(1);
  const pr={atasan:'Atasan · hanya lihat',pengelola:'Pengelola',anggota:'Tim teknis'};
  $('#me').innerHTML=`${esc(S.me.nama)} · <b>${esc(S.me._as?'dilihat':pr[S.me.peran])}</b>`;pasangAs();$('.who .kj')&&($('.who .kj').hidden=false);
- $('#sync').textContent='Tersinkron '+wkt(S.last);
+ $('#sync').textContent='Tersinkron '+wkt(S.last);LAP().gambar();setTimeout(()=>LAP().kirim(),1500);
  if(!cur())S.cur=null;
  if(!S.K.some(milikSaya))S.mine=false;
  if(!tabOk().length){bingkai(0);$('#view').innerHTML=`<div class="card empty"><p style="font-size:17px;font-weight:600;color:var(--navy);margin:0 0 6px">Akun ini memakai aplikasi Monitoring</p><p style="margin:0 0 14px">Tim Teknis tidak diaktifkan untuk akun ${esc(S.me.nama)}.</p><a class="kj" style="display:inline-flex;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--navy);font-weight:700;text-decoration:none" href="../monitoring/">Buka Monitoring</a></div>`;if(S.me.wajib_ganti)formPin(true);return}
@@ -1453,7 +1455,7 @@ function formProg(k){
  const TA=thpArr(d.tahap),SG=new Set(TA.map(thpGrup)),og=d._og!==undefined?d._og:thpGrup(TA[TA.length-1]||''),lama=TA.filter(x=>!thpGrup(x));
  const done=new Set(e.filter(x=>+x.minggu<d.wk).flatMap(x=>thpArr(x.tahap)).filter(x=>!TA.includes(x))),TV=TAHAP.map(([g,a])=>[g,a.filter(x=>!done.has(x))]).filter(([,a])=>a.length),its=(TV.find(([g])=>g===og)||[,[]])[1],nd=TAHAP.reduce((n,[,a])=>n+a.filter(x=>done.has(x)).length,0);
  const ex=d.ex,exDv=ex&&pct(ex.rencana)!=null?+ex.realisasi-+ex.rencana:null;
- const rwk=ex?`<div class="card rwk"><h2>Tersimpan · minggu ke-${d.wk}<span class="r muted">${esc(tgl(ex.tgl))}</span></h2><div class="rwn"><div><small>Rencana</small><b>${f2(+ex.rencana)}%</b></div><div><small>Realisasi</small><b>${f2(+ex.realisasi)}%</b></div><div><small>Deviasi</small><b class="${exDv!=null&&exDv<0?'neg':''}">${exDv!=null?(exDv>0?'+':'')+f2(exDv)+'%':'–'}</b></div></div>${thpArr(ex.tahap).length?`<p><small>Tahap</small>${thpArr(ex.tahap).map(x=>`<span class="thc">${esc(x)}</span>`).join('')}</p>`:''}${ex.catatan?`<p><small>Catatan</small>${esc(ex.catatan)}</p>`:''}<p class="note" style="margin:6px 0 0">Diisi ${esc(ex.oleh||'-')}. Data minggu ini sudah dimuat ke formulir di bawah; ubah lalu tekan <b>Perbarui</b> bila perlu.</p></div>`:'';
+ const rwk=ex?`<div class="card rwk"><h2>Tersimpan · minggu ke-${d.wk}<span class="r muted">${esc(tgl(ex.tgl))}</span></h2><div class="rwn"><div><small>Rencana</small><b>${f2(+ex.rencana)}%</b></div><div><small>Realisasi</small><b>${f2(+ex.realisasi)}%</b></div><div><small>Deviasi</small><b class="${exDv!=null&&exDv<0?'neg':''}">${exDv!=null?(exDv>0?'+':'')+f2(exDv)+'%':'–'}</b></div></div>${thpArr(ex.tahap).length?`<p><small>Tahap</small>${thpArr(ex.tahap).map(x=>`<span class="thc">${esc(x)}</span>`).join('')}</p>`:''}${ex.catatan?`<p><small>Catatan</small>${esc(ex.catatan)}</p>`:''}<p class="note" style="margin:6px 0 0">Diisi ${esc(ex.oleh||'-')}. ${ex._antre?'Belum terkirim, masih tersimpan di perangkat ini.':'Ubah isian di bawah lalu tekan <b>Perbarui</b> bila perlu.'}</p><div class="lmb"><button type="button" data-lm="${d.wk}">Laporan mingguan</button></div></div>`:'';
  return `${rwk}<fieldset ${ro()?'disabled':''}><div class="cols"><div>
  <div class="card"><h2>Minggu &amp; tanggal laporan</h2>
   <div class="f"><span>Minggu ke-</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" ${d.wk<=1?'disabled':''} aria-label="Minggu sebelumnya">‹</button><div class="wsm ${d.wk===pw?'pho':''}"><b>${d.wk}</b>${d.wk===pw?'<small>Minggu PHO</small>':has.has(d.wk)?'<small>Sudah ada laporan</small>':'<small>Laporan baru</small>'}</div><button type="button" class="wsb" data-ws="1" ${d.wk>=maxw?'disabled':''} aria-label="Minggu berikutnya">›</button></div>
@@ -1464,6 +1466,7 @@ function formProg(k){
   <div class="bar" id="pbar"><i style="width:${Math.max(0,Math.min(100,real||0))}%"></i>${ren!=null?`<u style="left:calc(${Math.max(0,Math.min(100,ren))}% - 1px)"></u>`:''}</div><div class="dev" id="pdev">${devTxt(dev)}</div></div>
  <div class="card"><h2>Catatan lapangan</h2><textarea class="in" data-pf="cat" rows="4" placeholder="Kondisi cuaca, jumlah tenaga kerja, material datang, kendala, instruksi ke penyedia…">${esc(d.cat)}</textarea></div>
  </div><div>
+ ${LAP().kartu()}
  <div class="card"><h2>Tahap pekerjaan${TA.length&&!pho?`<span class="r muted">${TA.length} dipilih</span>`:''}</h2>${pho?'<div class="phobox" style="margin:0">Status <b>Sudah PHO</b>.</div>':`${nd?`<p class="note" style="margin:0 0 8px">${nd} tahap yang sudah dipilih di minggu sebelumnya disembunyikan.</p>`:''}<div class="tgr">${TV.map(([g])=>`<button type="button" data-tg="${esc(g)}" aria-expanded="${g===og}" class="${SG.has(g)?'sel':''}">${esc(g)}</button>`).join('')}</div>${its.length?`<div class="thp">${its.map(x=>`<button type="button" data-thp="${esc(x)}" aria-pressed="${TA.includes(x)}">${TA.includes(x)?'✓ ':''}${esc(x)}</button>`).join('')}</div>`:`<p class="note">Ketuk kelompok, lalu pilih satu atau beberapa pekerjaan.</p>`}${TA.length?`<div class="thsel">${TA.map(x=>`<button type="button" class="thc" data-thx="${esc(x)}" title="Hapus">${esc(x)}<i>×</i></button>`).join('')}</div>`:''}`}</div>
  <div class="card"><h2>Status serah terima</h2><div class="sg2"><button type="button" data-pho="0" aria-pressed="${!pho}">Belum PHO</button><button type="button" class="pho" data-pho="1" aria-pressed="${pho}">Sudah PHO</button></div>
   ${pho?`<div class="grid" style="margin-top:12px"><div class="f"><span>Tanggal PHO</span>${dbtn('tglPho',d.tglPho)}</div><label class="f"><span>No. BA serah terima</span><input data-pf="noBa" value="${esc(d.noBa)}"></label></div><div class="phobox">Setelah disimpan, paket tercatat <b>Sudah PHO</b> di Monitoring.</div>`:''}</div>
@@ -1474,11 +1477,11 @@ function riwProg(k){
  const e=prog(k);if(!e.length)return '<div class="card empty">Belum ada laporan untuk paket ini.</div>';
  const ch=e.map(r=>{const v=Math.max(0,Math.min(100,+r.realisasi||0));return `<div title="Minggu ${r.minggu}: ${f2(v)}%"><em>${f2(v)}</em><i style="height:${v}%"></i><small>M${r.minggu}</small></div>`}).join('');
  const ph=(D(k.id).prg||{}).pho||{};
- const li=e.slice().reverse().map(r=>{const dv=pct(r.rencana)!=null?+r.realisasi-+r.rencana:null;return `<li><button type="button" data-wo="${r.minggu}"><span class="h1"><span>Minggu ke-${r.minggu} · ${esc(tgl(r.tgl))}</span><span>${f2(+r.realisasi)}%${dv!=null?` <small style="color:${dv<0?'var(--bad)':'var(--ok)'}">(${dv>0?'+':''}${f2(dv)})</small>`:''}</span></span><span class="h2">${esc(r.tahap?thpTxt(r.tahap):'Tahap belum diisi')}${r.catatan?' · '+esc(r.catatan):''}</span><span class="h2">${esc(r.oleh||'')}</span></button></li>`}).join('');
+ const li=e.slice().reverse().map(r=>{const dv=pct(r.rencana)!=null?+r.realisasi-+r.rencana:null;return `<li><button type="button" data-wo="${r.minggu}"><span class="h1"><span>Minggu ke-${r.minggu} · ${esc(tgl(r.tgl))}</span><span>${f2(+r.realisasi)}%${dv!=null?` <small style="color:${dv<0?'var(--bad)':'var(--ok)'}">(${dv>0?'+':''}${f2(dv)})</small>`:''}</span></span><span class="h2">${esc(r.tahap?thpTxt(r.tahap):'Tahap belum diisi')}${r.catatan?' · '+esc(r.catatan):''}</span><span class="h2">${esc(r.oleh||'')}${r._antre?' · belum terkirim':''}</span></button><button type="button" class="lmr" data-lm="${r.minggu}">Laporan mingguan</button></li>`}).join('');
  return `<div class="cols"><div><div class="card"><h2>Kurva realisasi per minggu</h2><div class="ch">${ch}</div>${ph.ok?`<div class="phobox">Sudah PHO · ${esc(tgl(ph.tgl))}${ph.no_ba?' · BA '+esc(ph.no_ba):''}</div>`:''}</div></div><div><div class="card"><h2>Laporan tersimpan (${e.length})</h2><ul class="hs">${li}</ul></div></div></div>`;
 }
 function pasangProg(k){
- const v=$('#view');
+ const v=$('#view');LAP().isi();
  if(S.tab==='prog'&&kesBuka(k))return pasangAdF(k);
  v.querySelectorAll('[data-kes]').forEach(b=>b.onclick=()=>adMulai(k,+b.dataset.kes,'kesempatan'));
  v.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{S.pt=b.dataset.pt;render()});
@@ -1502,12 +1505,8 @@ function pasangProg(k){
   if(real==null||real<0||real>100){toast('Isi realisasi kumulatif 0–100%',1);v.querySelector('[data-pf=real]').focus();return}
   if(ren==null||ren<0||ren>100){toast('Isi rencana kumulatif 0–100%',1);v.querySelector('[data-pf=ren]').focus();return}
   if(d.pho&&!d.tglPho){toast('Isi tanggal PHO',1);return}
-  const val=JSON.parse(JSON.stringify(D(k.id).prg||{}));val.entri=(val.entri||[]).filter(x=>+x.minggu!==d.wk);
-  val.entri.push({id:d.id||Date.now().toString(36),minggu:d.wk,tgl:d.tgl,tahap:(t=>d.pho?(t||'Sudah PHO'):t)(thpArr(d.tahap).join('; ')),rencana:ren,realisasi:real,catatan:d.cat.trim(),oleh:S.me.nama});
-  val.pwBeda=!!d.pwBeda;val.pengawas=(d.pwBeda?(d.pengawas||''):((D(k.id).ver||{}).orang||'')).trim();
-  val.pho=d.pho?{...(val.pho||{}),ok:true,tgl:d.tglPho,no_ba:d.noBa,minggu:(val.pho&&val.pho.ok&&val.pho.minggu)||d.wk}:{...(val.pho||{}),ok:false};
   sv.disabled=true;const wk=d.wk;
-  const ok=await simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':''));
+  const ok=await LAP().simpan(k,d,val=>simpan(k,'prg',val,'minggu '+wk+': '+real+'%'+(d.pho?' · PHO':'')));
   if(ok){S.pd=draftProg(k,wk);render()}else sv.disabled=false});
  if(S.pt==='dk')pasangDok(k);
 }
@@ -2026,11 +2025,12 @@ async function pratinjau(doc){
  pages.forEach((g,i)=>{const w=document.createElement('div');w.className='pvw';w.appendChild(g);s.appendChild(w);const n=document.createElement('div');n.className='pvn';n.textContent=`Halaman ${i+1} dari ${pages.length}`;s.appendChild(n)});fitPv()}
 let pdfLib=null;function muatPdfLib(){if(pdfLib)return pdfLib;const L=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>j(new Error('Pustaka PDF gagal dimuat — periksa koneksi.'));document.head.appendChild(s)});
  pdfLib=Promise.all([window.html2canvas||L('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf||L('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{pdfLib=null;throw e});return pdfLib}
-async function unduhPdf(doc,btn){const t0=btn.textContent;btn.disabled=true;
- try{btn.textContent='Menyiapkan…';await muatPdfLib();const pages=await susunHalaman(doc);
+async function berkasPdf(doc,um){await muatPdfLib();const pages=await susunHalaman(doc);
   let host=$('#pghost');const{jsPDF}=window.jspdf,W=215.9,H=330.2,pdf=new jsPDF({unit:'mm',format:[W,H],orientation:'p',compress:true});
-  for(let i=0;i<pages.length;i++){btn.textContent=`Halaman ${i+1}/${pages.length}…`;host.appendChild(pages[i]);const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});host.removeChild(pages[i]);if(i)pdf.addPage([W,H],'p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,H)}
-  const nm=doc.judul.replace(/[^\w\- ]+/g,'').replace(/\s+/g,'_').slice(0,90)+'.pdf',blob=pdf.output('blob'),f=new File([blob],nm,{type:'application/pdf'});
+  for(let i=0;i<pages.length;i++){um&&um(`Halaman ${i+1}/${pages.length}…`);host.appendChild(pages[i]);const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});host.removeChild(pages[i]);if(i)pdf.addPage([W,H],'p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,H)}
+  const nm=doc.judul.replace(/[^\w\- ]+/g,'').replace(/\s+/g,'_').slice(0,90)+'.pdf';return new File([pdf.output('blob')],nm,{type:'application/pdf'})}
+async function unduhPdf(doc,btn){const t0=btn.textContent;btn.disabled=true;
+ try{btn.textContent='Menyiapkan…';const f=await berkasPdf(doc,t=>btn.textContent=t),nm=f.name,blob=f;
   if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:nm});toast('PDF siap: '+nm);return}catch(e){if(e&&e.name==='AbortError')return}}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('PDF diunduh: '+nm)}
  catch(e){toast('Gagal membuat PDF: '+(e.message||e),1)}finally{btn.disabled=false;btn.textContent=t0}}
@@ -2210,7 +2210,7 @@ async function simpan(k,j,v,info,btn){
   const r=await rpc('mon_simpan',{p_token:S.tok,p_id:k.id,p_bagian:j,p_nilai:v,p_tahap:th,p_info:info||null});
   S.DB[k.id]={data:nd,tahap:th,at:r.at,oleh:S.me.nama};S.openAt=r.at;
   toast('Tersimpan');const y=scrollY;render();scrollTo(0,y);return true;
- }catch(x){if(btn){btn.disabled=false;msg.className='msg bad';msg.textContent=x.message}else toast(x.message,1);return false}
+ }catch(x){S.galat=x.message;if(btn){btn.disabled=false;msg.className='msg bad';msg.textContent=x.message}else toast(x.message,1);return false}
 }
 
 
