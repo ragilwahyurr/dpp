@@ -35,7 +35,7 @@ main{max-width:1456px;margin:auto;padding:18px max(16px,2.4vw) 40px}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .jn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.jn button{min-height:64px;border:1px solid var(--tepi);border-radius:12px;background:#fff;padding:8px;font-weight:700;font-size:14.5px;line-height:1.25;color:var(--navy)}.jn small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}.jn [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jn [aria-pressed=true] small{color:#dbe3f5}
 .no{display:flex;gap:8px}.no input{flex:1 1 60px}.no .b{flex:none;padding:0 12px;height:48px;font-size:14px}
-.cat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#eaf1ff;border-radius:10px;padding:8px 8px 8px 12px;font-size:14px;color:var(--navy)}.cat .b{min-height:44px}
+.wa{background:#1a7f45;border-color:#1a7f45;color:#fff}#waB:empty{display:none}.cat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#eaf1ff;border-radius:10px;padding:8px 8px 8px 12px;font-size:14px;color:var(--navy)}.cat .b{min-height:44px}
 .lg{display:flex;flex-wrap:wrap;gap:8px}.lg button,.lg label{display:grid;place-items:center;min-height:56px;min-width:64px;padding:6px 12px;border:1px solid var(--tepi);border-radius:12px;background:#fff;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}.lg img{height:42px;display:block}.lg [aria-pressed=true]{border:2px solid var(--navy);background:#eef3ff}.lg input{position:absolute;opacity:0;width:1px;height:1px}.lg label:focus-within{outline:3px solid var(--sun)}
 .up{display:grid;place-items:center;cursor:pointer;justify-self:start}.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:3px solid var(--sun)}.up.sib{opacity:.55;pointer-events:none}#sc{display:grid;gap:8px}.sc{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;font-size:14px}.hal .mt{display:grid;place-items:center;width:26mm;height:18mm;border:.6pt dashed #777;color:#777;font-size:8.5pt;margin:3mm auto;line-height:1.2}
 .ck{display:flex;gap:12px;align-items:center;min-height:46px;font-weight:600;cursor:pointer}.ck input{width:24px;height:24px;accent-color:var(--navy);flex:none}
@@ -132,7 +132,7 @@ function layar(){const p=P,j=jenis(p),kr=kurang(p),A=k=>!k.some(x=>kr.includes(x
  <section class="kt"><h3>${no(1,['lembaga','nama','jabatan','alamat'])}Penerima hibah</h3>
  <div class="jn" role="group" aria-label="Jenis penerima">${[['instansi','Instansi','Kejaksaan, Polres, dll.'],['desa','Desa','Pemerintah desa'],['masyarakat','Masyarakat','Masjid, yayasan, dll.']].map(x=>`<button type="button" data-j="${x[0]}" aria-pressed="${j===x[0]}" ${p.selesai?'disabled':''}>${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
  ${U.length&&!p.selesai?`<label class="f"><span>Salin dari penerima yang pernah diisi</span><select id="sl"><option value="">Pilih bila orangnya sama</option>${U.map(x=>`<option value="${x.id}">${esc(V(x,'nama')+', '+V(x,'jabatan'))}</option>`).join('')}</select></label>`:''}
- ${!p.selesai&&(!V(p,'nama')||!V(p,'alamat'))?'<div class="cat"><span>Belum punya datanya? Minta ke penerima.</span><button type="button" class="b" id="wa">Kirim WhatsApp</button></div>':''}
+ <div id="waB">${waBlok(p)}</div>
  ${j==='masyarakat'?'':fl('lembaga',j==='desa'?'Nama pemerintah desa':'Nama instansi')}
  ${fl('nama','Nama yang menandatangani',{ph:j==='instansi'?'Lengkap dengan gelar':'Nama lengkap'})}
  ${fl('jabatan','Jabatan',{ph:j==='masyarakat'?'mis. Ketua Pengurus Masjid …':''})}
@@ -145,8 +145,10 @@ function layar(){const p=P,j=jenis(p),kr=kurang(p),A=k=>!k.some(x=>kr.includes(x
  <section class="kt"><label class="ck"><input type="checkbox" id="se" ${p.selesai?'checked':''}><span>Sudah ditandatangani kedua pihak</span></label><p class="mute">${p.selesai?`Isian dikunci. ${p.oleh?'Ditandai '+esc(p.oleh.split(',')[0])+'.':''} Hapus centang untuk mengubah.`:'Centang setelah selesai, supaya isiannya terkunci.'}</p>
  <div class="f"><span>Scan yang sudah ditandatangani</span><div id="sc"><small>${p.scan?'Memuat…':'Belum ada scan.'}</small></div><label class="b up"><input type="file" id="us" accept="application/pdf,image/*" multiple>${p.scan?'Tambah scan':'Unggah scan atau foto'}</label><small id="um" role="status">PDF, atau foto tiap halaman. Tersimpan di Google Drive kantor lewat Arsip.</small></div></section>
  <p class="sts" id="sts" role="status">${p.v?'Tersimpan':'Isian tersimpan otomatis.'}</p></div>
- <div class="dk"><div class="dka"><button type="button" class="b" data-ke="nphd">NPHD</button><button type="button" class="b" data-ke="bast">Serah terima</button><button type="button" class="b" data-ke="sptj">Pernyataan</button><span class="sp"></span><button type="button" class="b cetak" id="bC">Cetak</button><button type="button" class="b pri" id="bP">Unduh PDF</button></div><p id="pr" class="mute" role="status" hidden></p><div class="lh" id="lh" tabindex="0" aria-label="Pratinjau dokumen"></div></div></div>`;
+ <div class="dk"><div class="dka"><button type="button" class="b" data-ke="nphd">NPHD</button><button type="button" class="b" data-ke="bast">Serah terima</button><button type="button" class="b" data-ke="sptj">Pernyataan</button><span class="sp"></span><button type="button" class="b cetak" id="bC">Cetak</button><button type="button" class="b wa" id="bW" data-kw ${kr.length?'hidden':''}>Kirim WA</button><button type="button" class="b pri" id="bP">Unduh PDF</button></div><p id="pr" class="mute" role="status" hidden></p><div class="lh" id="lh" tabindex="0" aria-label="Pratinjau dokumen"></div></div></div>`;
  dokumen();if(p.scan)scan(p)}
+/* data penerima kosong: minta lewat WhatsApp; semua lengkap: kirim hasilnya */
+function waBlok(p){return !kurang(p).length?'<div class="cat"><span>Data sudah lengkap. Kirim naskahnya ke penerima.</span><button type="button" class="b wa" data-kw>Kirim WA</button></div>':!p.selesai&&(!V(p,'nama')||!V(p,'alamat'))?'<div class="cat"><span>Belum punya datanya? Minta ke penerima.</span><button type="button" class="b" id="wa">Minta data lewat WA</button></div>':''}
 function ingat(p){const W=[],n=V(p,'tglN'),b=V(p,'tglB');if(n&&b&&b<n)W.push('Tanggal serah terima lebih awal dari tanggal NPHD.');if(b&&p.tglBAST&&b<p.tglBAST)W.push(`Penyedia baru menyerahkan pekerjaan ${tgl(p.tglBAST)}, setelah tanggal serah terima hibah ini.`);
  for(const[k,l]of[['N','NPHD'],['B','serah terima']]){const d=pt(V(p,'tgl'+k)),s=D.surat.find(s=>s.no===V(p,'no'+k)&&d&&s.tgl!==V(p,'tgl'+k)&&s.tgl.slice(0,4)===V(p,'tgl'+k).slice(0,4));if(s)W.push(`Nomor ${s.no} di Nomor Surat bertanggal ${tgl(s.tgl)}, berbeda dengan tanggal ${l} di sini.`)}
  if(V(p,'noN')&&V(p,'noN')===V(p,'noB'))W.push('Nomor NPHD dan nomor serah terima sama.');
@@ -154,7 +156,7 @@ function ingat(p){const W=[],n=V(p,'tglN'),b=V(p,'tglB');if(n&&b&&b<n)W.push('Ta
  return W.map(x=>`<p class="war" style="margin-bottom:8px">${esc(x)}</p>`).join('')}
 /* tanda kurang dan centang bagian diperbarui tanpa menggambar ulang isian */
 function tanda(){const kr=kurang(P);document.querySelectorAll('.fr .f[data-w="1"]').forEach(f=>{const i=f.querySelector('[data-k]');if(i)f.classList.toggle('kr',kr.includes(i.dataset.k))});
- document.querySelectorAll('[data-lk]').forEach((i,n)=>{const ok=!i.dataset.lk.split(',').some(x=>kr.includes(x));i.className=ok?'ok':'';i.textContent=ok?'✓':n+1});$('#pw').innerHTML=ingat(P);['N','B'].forEach(k=>{const e=$(`[data-np=${k}]`);if(e)e.textContent='Tertulis: '+noSurat(P,k)})}
+ document.querySelectorAll('[data-lk]').forEach((i,n)=>{const ok=!i.dataset.lk.split(',').some(x=>kr.includes(x));i.className=ok?'ok':'';i.textContent=ok?'✓':n+1});const wb=waBlok(P);if($('#waB')._h!==wb){$('#waB')._h=wb;$('#waB').innerHTML=wb}$('#bW').hidden=kr.length>0;$('#pw').innerHTML=ingat(P);['N','B'].forEach(k=>{const e=$(`[data-np=${k}]`);if(e)e.textContent='Tertulis: '+noSurat(P,k)})}
 
 /* ---------- simpan otomatis ---------- */
 let sT=0,sJ=null,sL=false,gT=0;const sts=(t,b)=>{const e=$('#sts');if(e){e.textContent=t;e.className='sts'+(b?' bad':'')}};
@@ -177,7 +179,7 @@ V$.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(!P)retur
  else if(b=q('[data-pk]')){const k=b.dataset.pk,c=surat(k==='N'?'NPHD':'BAST')[0];ubah('no'+k,c.no);ubah('tgl'+k,c.tgl);layar()}
  else if(b=q('[data-am]'))ambil(b.dataset.am);
  else if(b=q('[data-ke]')){const h=$(`#lh [data-d=${b.dataset.ke}]`);if(h){const l=$('#lh');if(l.scrollHeight>l.clientHeight+4)l.scrollTo({top:h.offsetTop-l.offsetTop-10,behavior:'smooth'});else h.scrollIntoView({behavior:'smooth'})}}
- else if(q('#wa'))minta();else if(b=q('[data-sc]'))bukaScan(b);
+ else if(q('#wa'))minta();else if(b=q('[data-kw]'))kirimWa(b);else if(b=q('[data-sc]'))bukaScan(b);
  else if(q('#bC'))simpanKini().then(()=>{susun();print()});else if(b=q('#bP'))pdf(b)});
 async function selesai(x){const on=x.checked;if(on&&kurang(P).length){x.checked=false;toast('Belum lengkap: '+kurang(P).map(k=>LB[k]).join(', ')+'.');return}
  x.disabled=true;/* isian otomatis ikut dibekukan supaya dokumen yang sudah ditandatangani tidak berubah */if(on){['jenis','lembaga','jabatan','barang','lokasi','nilai','nipJ','logo'].forEach(k=>{const v=k==='jenis'?jenis(P):V(P,k);if(v)P.d[k]=v})}
@@ -261,13 +263,29 @@ function dokumen(){if(!P)return;const H=susun(),l=$('#lh');if(!l||!l.clientWidth
  l.replaceChildren(...H.map(x=>{const d=document.createElement('div');d.className='lp';d.dataset.d=x.dataset.d;d.style.cssText=`width:${lb}px;height:${T*z}px`;const c=x.cloneNode(true);c.style.transform=`scale(${z})`;d.append(c);return d}));l.scrollTop=y}
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>P&&dokumen(),150)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>P&&dokumen());
 const skrip=u=>new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=()=>{s.remove();b(Error('Alat PDF belum termuat. Periksa koneksi internet.'))};document.head.append(s)});
-async function pdf(b){const pr=$('#pr'),nm='NPHD '+P.nama.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,110)+'.pdf',p=P;b.disabled=true;pr.hidden=false;pr.textContent='Menyiapkan PDF…';
- try{await simpanKini();if(!window.html2canvas)await skrip('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await skrip('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-  const H=susun();await Promise.all([...$('#host').querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));const f=new jspdf.jsPDF({unit:'mm',format:[215.9,330.2]});
-  for(let i=0;i<H.length;i++){pr.textContent=`Membuat halaman ${i+1} dari ${H.length}…`;const c=await html2canvas(H[i],{scale:2,backgroundColor:'#fff',logging:false});if(i)f.addPage([215.9,330.2]);f.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,215.9,330.2,undefined,'FAST')}
-  const bl=f.output('blob'),fl=new File([bl],nm,{type:'application/pdf'}),hp=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]}),kr=kurang(p),ps=kr.length?` Masih kosong: ${kr.map(k=>LB[k]).join(', ')}.`:'';
-  if(hp){pr.innerHTML=`<button type="button" class="b pri" style="width:100%">Simpan atau kirim PDF</button>`;pr.firstChild.onclick=()=>navigator.share({files:[fl],title:nm}).catch(()=>{})}
-  else{f.save(nm);pr.textContent='PDF sudah diunduh.'+ps}if(hp&&ps)pr.append(ps.trim())}catch(e){pr.textContent=e.message||'PDF gagal dibuat. Coba lagi.'}b.disabled=false}
+/* PDF yang sama tidak dibuat dua kali selama isinya belum berubah */
+let PC=null,buat=false;
+async function buatPdf(p,um){const nm='NPHD '+p.nama.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,110)+'.pdf';
+ if(!window.html2canvas)await skrip('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await skrip('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+ const H=susun(),sd=$('#host').innerHTML;if(PC&&PC.sd===sd)return PC.f;await Promise.all([...$('#host').querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));const f=new jspdf.jsPDF({unit:'mm',format:[215.9,330.2]});
+ /* halaman dipegang di tempat terpisah, supaya mengetik selama PDF dibuat tidak mengubahnya */
+ const w=document.createElement('div');w.style.cssText='position:absolute;left:-9999px;top:0';w.append(...H);document.body.append(w);
+ try{for(let i=0;i<H.length;i++){um(`Membuat halaman ${i+1} dari ${H.length}…`);const c=await html2canvas(H[i],{scale:2,backgroundColor:'#fff',logging:false});if(i)f.addPage([215.9,330.2]);f.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,215.9,330.2,undefined,'FAST');c.width=c.height=0}}finally{w.remove()}
+ const o=new File([f.output('blob')],nm,{type:'application/pdf'});PC={sd,f:o};return o}
+const unduhF=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)},bisaBagi=f=>!!navigator.canShare&&navigator.canShare({files:[f]});
+async function pdf(b){if(buat)return;const pr=$('#pr'),p=P;buat=true;b.disabled=true;pr.hidden=false;pr.textContent='Menyiapkan PDF…';
+ try{await simpanKini();const f=await buatPdf(p,t=>pr.textContent=t),kr=kurang(p),ps=kr.length?` Masih kosong: ${kr.map(k=>LB[k]).join(', ')}.`:'';
+  if(matchMedia('(pointer:coarse)').matches&&bisaBagi(f)){pr.innerHTML='<button type="button" class="b pri" style="width:100%">Simpan atau kirim PDF</button>';pr.firstChild.onclick=()=>navigator.share({files:[f]}).catch(()=>{});if(ps)pr.append(ps.trim())}
+  else{unduhF(f);pr.textContent='PDF sudah diunduh.'+ps}}catch(e){pr.textContent=e.message||'PDF gagal dibuat. Coba lagi.'}buat=false;b.disabled=false}
+/* kirim hasil: PDF langsung diserahkan ke WhatsApp lewat menu berbagi perangkat, tanpa disimpan dulu */
+async function kirimWa(b){if(buat)return;const p=P,d=$('#d'),isi=(h,a)=>{d.innerHTML=`<h2>Kirim WA</h2><div class="is"><p><b>${esc(p.nama)}</b></p>${h}<div class="ak">${a||''}<button type="button" class="b" id="dT">Tutup</button></div></div>`;$('#dT').onclick=()=>d.close();if(!d.open)d.showModal()};
+ const bagi=async f=>{try{await navigator.share({files:[f]});if(d.open)d.close();return true}catch(e){if(e.name==='AbortError'){if(d.open)d.close();return true}return false}};
+ const lama=f=>{isi('<p>Browser ini tidak bisa menyerahkan file langsung ke WhatsApp. PDF-nya diunduh dulu, lalu seret atau lampirkan di WhatsApp.</p>','<button type="button" class="b wa" id="dW">Unduh PDF dan buka WhatsApp</button>');$('#dW').onclick=()=>{unduhF(f);window.open('https://web.whatsapp.com/','_blank','noopener');d.close()}};
+ buat=true;isi('<p class="mute" id="kS" role="status">Menyiapkan PDF…</p>');
+ try{await simpanKini();const f=await buatPdf(p,t=>{const e=$('#kS');if(e)e.textContent=t});buat=false;if(!d.open||P!==p)return;
+  if(!bisaBagi(f))return lama(f);if(navigator.userActivation&&navigator.userActivation.isActive&&await bagi(f))return;
+  isi('<p>PDF sudah siap. Pilih WhatsApp, lalu kontaknya.</p>','<button type="button" class="b wa" id="dW">Pilih kontak</button>');$('#dW').onclick=async()=>{if(!await bagi(f))lama(f)}}
+ catch(e){buat=false;isi(`<p class="err">${esc(e.message||'PDF gagal dibuat. Coba lagi.')}</p>`)}}
 
 /* ---------- minta data lewat WhatsApp ---------- */
 function minta(){const p=P,j=jenis(p),h=j==='masyarakat'?'Pengurus '+(V(p,'jabatan').replace(/^Ketua Pengurus\s*/i,'')||'penerima hibah'):V(p,'lembaga')||'penerima hibah',L=['Nama lengkap dan gelar yang menandatangani','Jabatan','Alamat lengkap'];if(j==='instansi')L.push('Pangkat dan NIP/NRP');
