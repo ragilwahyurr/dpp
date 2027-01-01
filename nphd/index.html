@@ -64,7 +64,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px))
 @page{size:215.9mm 330.2mm;margin:0}
 @media print{html,body{background:#fff;padding:0;margin:0}body>*:not(#host){display:none!important}#host{position:static}.hal{break-after:page;break-inside:avoid}.hal:last-child{break-after:auto}}
 </style></head><body>
-<script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kop.js?v=6a02954a"></script><script src="../meja/kalender.js?v=21912bfe"></script>
+<script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kop.js?v=6a02954a"></script><script src="../meja/kalender.js?v=7441b896"></script>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>NPHD</h1><p>Naskah Perjanjian Hibah Daerah · Cipta Karya</p></div></div></header>
 <main id="v"><p class="mute" role="status">Memuat paket hibah…</p></main>
 <div id="host" aria-hidden="true"></div><dialog id="d"></dialog><div id="toast" role="status" hidden></div>
@@ -86,19 +86,16 @@ const kun=s=>window.mjKunci?mjKunci(s):String(s||'').toLowerCase().replace(/[^a-
 let D=null,F={q:'',s:''},P=null,lihat='isi';
 
 /* ---------- isian otomatis dari nama paket dan Kontrak & SPJ ---------- */
-const INS=[[/kejaksaan tinggi/i,'Kejaksaan Tinggi Kalimantan Timur','Kepala Kejaksaan Tinggi Kalimantan Timur','kejaksaan'],[/kejaksaan/i,'Kejaksaan Negeri Paser','Kepala Kejaksaan Negeri Paser','kejaksaan'],[/polda/i,'Kepolisian Daerah Kalimantan Timur','Kepala Kepolisian Daerah Kalimantan Timur','polda'],[/polres|pospol|polsek/i,'Kepolisian Resor Paser','Kepala Kepolisian Resor Paser','polda'],[/kodim/i,'Komando Distrik Militer 0904/Paser','Komandan Kodim 0904/Paser',''],[/kodam/i,'Komando Daerah Militer VI/Mulawarman','Panglima Kodam VI/Mulawarman',''],[/pengadilan negeri/i,'Pengadilan Negeri Tanah Grogot','Ketua Pengadilan Negeri Tanah Grogot',''],[/\brutan\b/i,'Rumah Tahanan Negara Kelas IIB Tanah Grogot','Kepala Rumah Tahanan Negara Kelas IIB Tanah Grogot',''],[/man ic/i,'Madrasah Aliyah Negeri Insan Cendekia Paser','Kepala MAN Insan Cendekia Paser','']];
+const INS=/kejaksaan|polda|polres|pospol|polsek|kodim|kodam|pengadilan negeri|\brutan\b|man ic/i,NRP=/polda|polres|pospol|polsek|kodim|kodam/i;
 const IBD=/(masjid|langgar|mushol\w*|pondok pesantren|pesantren|gereja|gpib|yayasan|ldii|rumah al-?\s?quran)/i;
-function auto(p){if(p._a)return p._a;const n=p.nama||'',a={barang:n,nilai:p.nilai?String(Math.round(p.nilai)):'',lokasi:p.lokasi||'',nipJ:'NIP',logo:'-'},i=INS.find(x=>x[0].test(n));
- const ds=/\b(desa|kelurahan)\s+(?!desa\b)(.+?)(?=\s*(?:,|\.|\(|$|\b(?:kec|kecamatan|kab|kabupaten|rt|desa|jl|dan desa)\b))/i.exec(n),dn=ds?besar(ds[2].trim().toLowerCase()).replace(/\bI(i+)\b/g,s=>s.toUpperCase()):'',kel=ds&&/kel/i.test(ds[1]);
+function auto(p){if(p._a)return p._a;const n=p.nama||'',a={barang:n,nilai:p.nilai?String(Math.round(p.nilai)):'',lokasi:p.lokasi||'',nipJ:'NIP',logo:'-'};
+ const ds=/\b(desa|kelurahan)\s+(?!desa\b)(.+?)(?=\s*(?:,|\.|\(|$|\b(?:kec|kecamatan|kab|kabupaten|rt|desa|jl|dan desa)\b))/i.exec(n),dn=ds?besar(ds[2].trim().toLowerCase()).replace(/\bI(i+)\b/g,s=>s.toUpperCase()):'';
  if(!a.lokasi)a.lokasi=ds?besar(ds[1].toLowerCase())+' '+dn:'';
- if(i)Object.assign(a,{jenis:'instansi',lembaga:i[1],jabatan:i[2],logo:i[3]||'-',nipJ:/polisi/i.test(i[1])||/militer/i.test(i[1])?'NRP':'NIP'});
- else{const ib=IBD.test(n);a.jenis=ds&&!ib?'desa':'masyarakat';
-  if(a.jenis==='desa'){a.lembaga=(kel?'Kelurahan ':'Pemerintah Desa ')+dn;a.jabatan=(kel?'Lurah ':'Kepala Desa ')+dn}
-  else if(ib){const m=new RegExp(IBD.source+"[\\w\\s'’-]*?(?=\\s*(?:,|\\.|$|\\b(?:rt|desa|kel|kelurahan|kec|kecamatan|kab|jl|gg|pangeran)\\b))",'i').exec(n);a.jabatan='Ketua Pengurus '+(m?m[0].trim().replace(/^./,c=>c.toUpperCase()):'')}}
+ /* data penerima sengaja dikosongkan; hanya jenisnya yang ditebak */
+ if(INS.test(n)){a.jenis='instansi';if(NRP.test(n))a.nipJ='NRP'}else a.jenis=ds&&!IBD.test(n)?'desa':'masyarakat';
  return p._a=a}
-/* ganti jenis penerima: isian otomatis lembaga dan jabatan hanya dipakai untuk jenis yang cocok */
 const jenis=p=>(p.d&&p.d.jenis)||auto(p).jenis;
-function V(p,k){const x=p.d&&p.d[k];if(x!=null&&x!=='')return x;const a=auto(p);return ['lembaga','jabatan','logo'].includes(k)&&jenis(p)!==a.jenis?(k==='logo'?'-':''):a[k]||''}
+function V(p,k){const x=p.d&&p.d[k];return x!=null&&x!==''?x:auto(p)[k]||''}
 const LB={lembaga:'nama lembaga',nama:'nama penerima',jabatan:'jabatan',alamat:'alamat',lokasi:'lokasi',nilai:'nilai hibah',tglN:'tanggal NPHD',noN:'nomor NPHD',tglB:'tanggal serah terima',noB:'nomor serah terima'};
 const wajib=p=>[...(jenis(p)==='masyarakat'?[]:['lembaga']),'nama','jabatan','alamat','lokasi','nilai','tglN','noN','tglB','noB'],kurang=p=>wajib(p).filter(k=>!V(p,k));
 const ST={belum:'Belum diisi',kurang:'Belum lengkap',siap:'Siap dicetak',selesai:'Selesai'},stat=p=>p.selesai?'selesai':!p.d||!Object.keys(p.d).length?'belum':kurang(p).length?'kurang':'siap';

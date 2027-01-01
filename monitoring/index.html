@@ -139,7 +139,8 @@ body.embed .kjlink,body.embed header.top,body.embed #upd,body.embed .who{display
 .scchk.ro>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}.scchk.ro>div.on{background:#e5edff;border-color:#c6d6fb}.scck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c5cedd;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.scchk.ro>div.on .scck{background:#1a56db;border-color:#1a56db}.scchk.ro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scadm{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#55658a}.scdot{display:flex;gap:4px;flex:none}.scdot i{width:8px;height:8px;border-radius:50%;background:#d5dcea}.scdot i.on{background:#223468}.scadm b{margin-left:auto;color:#223468;text-align:right}.scadm b em{font-style:normal;font-weight:500;color:#55658a}
 .dcl0{display:block;font-size:12.5px;line-height:1.35;color:#ffd978;margin-top:4px;font-weight:500}
-</style></head><body><script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script>
+</style><style>:root{--kal-tinggi:46px;--kal-sudut:10px;--kal-tepi:var(--line);--kal-latar:var(--field)}.hpf,.kbi{--kal-latar:#fff}.f.kosong .kal-b{border:2px solid var(--acc);background:#fff8e3}</style>
+</head><body><script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script>window.KalKemarin=true</script><script src="../meja/kalender.js?v=7441b896"></script>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed')</script>
 
 <style>
@@ -313,7 +314,7 @@ const SMP={k:'mon_cache',d:null,mem:{},pernah:{},T:0,w:0,
  tulis(f,r){const c=this.baca();c.t=S.tok;c.at=Date.now();c.d[f]=r;clearTimeout(this.T);this.T=setTimeout(()=>ls.set(this.k,JSON.stringify(c)),600)},
  kosong(){this.d=null;this.mem={};this.pernah={};clearTimeout(this.T);ls.set(this.k,null)}};
 const tanpaJam=r=>{if(!r||!r.now)return JSON.stringify(r);const{now,...x}=r;return JSON.stringify(x)};
-const menganggur=()=>{const a=document.activeElement;return !(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&[...document.querySelectorAll('#mod,#pkov,#det')].every(x=>x.hidden)};
+const menganggur=()=>{const a=document.activeElement;return !(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!Kalender.terbuka()&&[...document.querySelectorAll('#mod,#pkov,#det')].every(x=>x.hidden)};
 async function rpcS(f,segar){
  if(f in SMP.mem){const r=SMP.mem[f];delete SMP.mem[f];return r}
  if(!SMP.pernah[f]){SMP.pernah[f]=1;const c=SMP.baca().d[f];
@@ -439,7 +440,7 @@ async function mulai(){
  tabs();render();
  const tp=window.mjTitip&&mjTitip('monitoring',1);if(tp){const k=S.byId[tp.mon]||tp.k&&S.K.find(x=>mjKunci(x.nama)===tp.k);k?bukaDetail(k.id):mjTakAda(tp)}
  if(S.me.wajib_ganti&&!ls.get('mon_kl'))formPin(true);if(ls.get('mon_kl'))S.me.wajib_ganti=false;
- clearInterval(S.timer);S.timer=setInterval(async()=>{if(document.hidden)return;try{if(await tarik()&&$('#det').hidden&&$('#mod').hidden)render()}catch(e){$('#sync').textContent='Gagal sinkron'}},20000);
+ clearInterval(S.timer);S.timer=setInterval(async()=>{if(document.hidden)return;try{if(await tarik()&&!Kalender.terbuka()&&$('#det').hidden&&$('#mod').hidden)render()}catch(e){$('#sync').textContent='Gagal sinkron'}},20000);
 }
 const TABS=[['dash','Dashboard'],['kinerja','Kinerja'],['sskk','Rancangan kontrak'],['paket','Semua paket'],['lpse','LPSE'],['ver','Asistensi'],['prog','Progress'],['kons','Konsultan'],['user','Pengguna']];
 function tabs(){

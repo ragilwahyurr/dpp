@@ -84,13 +84,13 @@ dialog h3{margin:0;font:600 19px Inter}
 small{font-size:max(12.5px,.86em)}
 </style>
 </head>
-<body><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kop.js?v=6a02954a"></script>
+<body><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kalender.js?v=7441b896" data-manual></script><script src="../meja/kop.js?v=6a02954a"></script>
 <header><img id="hlogo" alt=""><div><h1>SPPD Cipta Karya</h1><p>Isi data perjalanan dinas → simpan PDF → kirim WA</p></div></header>
 <main id="app"></main>
 <div id="msg"></div>
 <main><section id="pvwrap" hidden><h2 style="font:600 20px Inter;margin:18px 0 10px">Pratinjau dokumen</h2><div id="pv"></div></section></main>
 <nav class="bar"><button id="bPv" class="navy">Pratinjau</button><button id="bPdf" class="pri">Simpan PDF</button><button id="bWa" class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg>Kirim WA</button></nav>
-<dialog id="cal"><div class="body" id="calb"></div></dialog>
+
 <dialog id="dlg"><form class="body" id="dlgf" method="dialog"></form></dialog>
 <script>
 {
@@ -368,22 +368,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
   S={...structuredClone(S0),...keep,dasar:'',maksud:'',tujuan:'',berangkat:iso(new Date()),kembali:iso(new Date()),peg:[],kegiatan:'',rekening:''};save();render();scrollTo({top:0})})}
  else if(b.id==='nologo'){LOGO=null;LOGOO=null;S.noLogo=true;save();render()}
  else if(b.id==='deflogo'){LOGO=LOGO_DEF;LOGOO=LOGO;S.noLogo=false;save();render()}});
-const dlg=$('#dlg'),dlgf=$('#dlgf'),cal=$('#cal'),calb=$('#calb');let CK=null,CV=null;
+const dlg=$('#dlg'),dlgf=$('#dlgf');
 const LBL={berangkat:'Tanggal berangkat',kembali:'Tanggal kembali',tglSurat:'Tanggal surat',tglLap:'Tanggal laporan'};
-function openCal(k){CK=k;const d=pd(S[k])||pd(k==='kembali'?S.berangkat:'')||pd(k==='tglSurat'?addD(S.berangkat,-1):k==='tglLap'?S.kembali:'')||new Date();CV=new Date(d.getFullYear(),d.getMonth(),1);drawCal();cal.showModal()}
-function drawCal(){const y=CV.getFullYear(),m=CV.getMonth(),first=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),today=iso(new Date()),a=S.berangkat,b=S.kembali;let g='';
- for(let i=0;i<first;i++)g+='<span></span>';
- for(let d=1;d<=nd;d++){const x=iso(new Date(y,m,d));const cls=[x===S[CK]?'sel':'',a&&b&&x>a&&x<b&&(CK==='berangkat'||CK==='kembali')?'rng':'',x===today?'td':'',(CK==='berangkat'||CK==='kembali')&&x!==S[CK]&&(x===a||x===b)?'end':'',(first+d-1)%7===0?'sun':''].join(' ');g+=`<button type="button" class="${cls}" data-day="${x}" aria-label="${hariTgl(x)}">${d}</button>`}
- calb.innerHTML=`<p class="hint" style="text-align:center">${LBL[CK]}</p><div class="ch"><button type="button" data-cm="-1" aria-label="Bulan sebelumnya">‹</button><h3>${BLN[m]} ${y}</h3><button type="button" data-cm="1" aria-label="Bulan berikutnya">›</button></div>
- <div class="cg">${['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(w=>`<span class="wd">${w}</span>`).join('')}${g}</div>
- <div class="cf"><button type="button" data-cx="today">Hari ini</button>${CK==='tglSurat'||CK==='tglLap'?'<button type="button" data-cx="clear">Otomatis</button>':''}<button type="button" data-cx="close">Tutup</button></div>`}
-calb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.cm){CV.setMonth(CV.getMonth()+ +D.cm);drawCal();return}
- if(D.cx==='close'){cal.close();return}
- const val=D.day||(D.cx==='today'?iso(new Date()):D.cx==='clear'?'':null);if(val===null)return;
- S[CK]=val;if(CK==='berangkat'&&val&&(!S.kembali||S.kembali<val))S.kembali=val;if(CK==='kembali'&&val&&S.berangkat&&val<S.berangkat)S.berangkat=val;
- save();cal.close();render()});
-cal.addEventListener('click',e=>{if(e.target===cal)cal.close()});
+const addB=(s,n)=>{const d=pd(s);if(!d)return'';d.setMonth(d.getMonth(),d.getDate()+n);return iso(d)};
+function openCal(k){const B=S.berangkat,K=S.kembali,au=k==='tglSurat'||k==='tglLap';
+ Kalender.buka({el:app.querySelector(`[data-date="${k}"]`),judul:LBL[k],nilai:S[k]||'',mulai:k==='kembali'?B:k==='tglSurat'?addB(B,-1):k==='tglLap'?K:'',kosong:au?'Otomatis':'',cari:()=>app.querySelector(`[data-date="${k}"]`),
+  cepat:k==='kembali'?[['Sama dengan berangkat',B],['2 hari perjalanan',addB(B,1)],['3 hari perjalanan',addB(B,2)]]:k==='tglSurat'?[['Tanggal berangkat',B]]:k==='tglLap'?[['Tanggal kembali',K]]:[],
+  pilih:val=>{S[k]=val;if(k==='berangkat'&&val&&(!S.kembali||S.kembali<val))S.kembali=val;if(k==='kembali'&&val&&S.berangkat&&val<S.berangkat)S.berangkat=val;save();render()}})}
 function askConfirm(q,fn){dlgf.innerHTML=`<h3>${esc(q)}</h3><div class="note" style="display:flex;gap:8px;background:none;border:0;padding:0"><button value="n">Batal</button><button class="pri" value="y">Ya</button></div>`;dlg.onclose=()=>{if(dlg.returnValue==='y')fn()};dlg.showModal()}
 function editPeg(id,addAfter){const p=id?P(id):{nama:'',nip:'',gol:'',jab:'Staff Bidang Cipta Karya'};
  dlgf.innerHTML=`<h3>${id?'Ubah':'Tambah'} pegawai</h3><label>Nama lengkap & gelar<input name="nama" value="${esc(p.nama)}" required></label><label>NIP<input name="nip" value="${esc(p.nip)}" inputmode="numeric" placeholder="- jika non-ASN"></label><label>Pangkat/Gol<input name="gol" value="${esc(p.gol)}" placeholder="mis. Penata Muda Tk. I/ III.b"></label><label>Jabatan<textarea name="jab" rows="2">${esc(p.jab)}</textarea></label><div style="display:flex;gap:8px"><button value="n" formnovalidate>Batal</button><button class="pri" value="y">Simpan</button></div>`;
