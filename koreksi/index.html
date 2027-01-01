@@ -3346,8 +3346,9 @@ document.addEventListener('click', async e => {
     const id = h.dataset.rvh, x = RW.find(y => y.id === id); RW = RW.filter(y => rvKini || !x ? y.id !== id : !rvSama(y.paket, x.paket)); const sisa = new Set(RW.map(y => y.id)); await rvAksi('readwrite', o => { const q = o.getAllKeys(); q.onsuccess = () => q.result.forEach(z => { if (!sisa.has(z)) o.delete(z); }); }); if (id === rvKini) rvKini = ''; rvRender(); toast('Riwayat dihapus'); }
 });
 $('rvsel').addEventListener('change', e => { rvPilih = e.target.value; rvRender(); });
-$('rvfile').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const m = $('rvst');
+$('rvfile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; rvMuat(f); });
+async function rvMuat(f) {
+  if (!f) return; const m = $('rvst');
   if (!rcRes || !rvKini) { m.className = 'rvst bad'; m.textContent = 'Unggah RAB hasil revisi dulu di kotak Unggah RAB, baru RAB sebelumnya di sini.'; return; }
   if (!/\.xlsx?$/i.test(f.name)) { m.className = 'rvst bad'; m.textContent = 'RAB harus file Excel (.xlsx atau .xls).'; return; }
   m.className = 'rvst'; m.textContent = 'Membaca ' + f.name + '…';
@@ -3360,7 +3361,7 @@ $('rvfile').addEventListener('change', async e => {
     const beda = R.meta.nama && !rvSama(R.meta.nama, kini.paket) && ENGINE.dice(rvNk(R.meta.nama), rvNk(kini.paket)) < 0.6;
     await rvSimpan(x); rvPilih = x.id; rvRender(); if (beda) { $('rvst').className = 'rvst bad'; $('rvst').textContent += ` Nama pekerjaan di file itu "${R.meta.nama}", cek apakah paketnya memang sama.`; }
   } catch (err) { m.className = 'rvst bad'; m.textContent = 'RAB tidak terbaca: ' + (err.message || err); }
-});
+}
 let rcRes = null, rcFile = '', rcSev = null, rcSheets = null, rcSig = '';
 const rcSigNow = () => { let P = null; try { P = curPaket; } catch {} return [P ? P.nama + P.pagu : '', (res && res.meta && res.meta.uraian || []).join('|')].join('#'); };
 async function unduh(blob, nama) {
@@ -3800,6 +3801,15 @@ $('hpscopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(t); toast('Catatan HPS disalin.'); } catch { toast('Browser menolak menyalin.'); }
 });
 setMode(mode); run();
+// Dipakai Asistensi di Tim Teknis (halaman ini dibuka di dalamnya): berkas konsultan terbaru langsung diperiksa
+const tungguRv = async () => { for (let i = 0; i < 100 && !rvKini; i++) await new Promise(r => setTimeout(r, 100)); };
+window.KoreksiLuar = {
+  rab: async f => { rvKini = ''; setMode('rab'); await loadRab(f); await rcLoad(f); if ($('rcerr').textContent) throw new Error($('rcerr').textContent); if (rcRes && rcRes.meta && rcRes.meta.items) await tungguRv(); },
+  spek: async f => { await load(f); $('doclbl').textContent = 'Spek: ' + f.name; },
+  adaPembanding: async () => !rvKini || rvPaket().length > 0,
+  pembanding: rvMuat,
+  sudah: () => ({ r: !!(rcRes && rcRes.meta && rcRes.meta.items), s: !!model })
+};
 }
 
 /* ---------- Periksa Adendum: tabel ceklis + dokumen bertanda ---------- */
