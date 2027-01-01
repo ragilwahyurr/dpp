@@ -243,7 +243,7 @@ function tindakan(){const w=$('#td');if(!w)return;const punya=['spj','kerja','mo
 document.addEventListener('click',e=>{const w=$('#td');if(!w||!w.contains(e.target))return;const p=e.target.closest('[data-tp]');if(p){tdPil=p.dataset.tp;ls.s('mj_tdpil',tdPil);tdBuka=false;tindakan();return}
  if(e.target.closest('.tdm')){tdBuka=!tdBuka;tindakan();return}
  const b=e.target.closest('[data-td]');if(!b)return;const pil=$('[data-tp="semua"][aria-pressed="true"]',w),x=TD.daftar.find(y=>y.id===b.dataset.td&&(pil||y.saya)),a=x&&APP.find(y=>y[0]===x.app);if(!a)return;
- pasang(aku.sesi);try{sessionStorage.setItem('mj_buka',JSON.stringify({app:x.app,id:x.id,mon:x.mon,tab:x.tab,at:Date.now()}))}catch(y){}location.href=a[3]});
+ pasang(aku.sesi);try{sessionStorage.setItem('mj_buka',JSON.stringify({app:x.app,id:x.id,mon:x.mon,tab:x.tab,nama:x.nama,k:crKunci(x.nama),mode:x.mode,at:Date.now()}))}catch(y){}location.href=a[3]});
 /* ---- dokumen LPSE yang dikirim ke orang ini ---- */
 let DM=null,dmSemua=false,dmSibuk=0;const JN={fisik:'Fisik',perencanaan:'Perencanaan',pengawasan:'Pengawasan'};
 const wkt=s=>{const d=new Date(s);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};

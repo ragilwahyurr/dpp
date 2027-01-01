@@ -94,7 +94,12 @@
 })();
 
 /* Paket yang dipilih di daftar "Perlu tindakan" dititipkan di sini, lalu aplikasi tujuan langsung membukanya (berlaku 60 detik, sekali pakai) */
-window.mjTitip=function(app,ambil){try{var t=JSON.parse(sessionStorage.getItem('mj_buka')||'null');if(!t||t.app!==app||Date.now()-t.at>60000)return null;if(ambil)sessionStorage.removeItem('mj_buka');return t}catch(e){return null}};
+(function(){var sudah=false;
+ /* halaman kadang memuat ulang dirinya sesaat setelah terbuka (ada versi baru); titipannya dipakai sekali lagi supaya tetap sampai di paketnya */
+ try{var n=performance.getEntriesByType('navigation')[0],u=JSON.parse(sessionStorage.getItem('mj_ulang')||'null');sessionStorage.removeItem('mj_ulang');
+  if(u&&Date.now()-u.at<15000&&!sessionStorage.getItem('mj_buka')&&u.h===location.pathname&&(n&&n.type==='reload'||/[?&]v=/.test(location.search)))sessionStorage.setItem('mj_buka',JSON.stringify(Object.assign(u.t,{at:Date.now(),lagi:1})))}catch(e){}
+ window.mjTitip=function(app,ambil){try{if(sudah)return null;var t=JSON.parse(sessionStorage.getItem('mj_buka')||'null');if(!t||t.app!==app||Date.now()-t.at>60000)return null;
+  if(ambil){sudah=true;sessionStorage.removeItem('mj_buka');if(!t.lagi)sessionStorage.setItem('mj_ulang',JSON.stringify({h:location.pathname,at:Date.now(),t:t}))}return t}catch(e){return null}}})();
 /* Pindah aplikasi membawa paket: nama paket disamakan dulu (tanpa kata perencanaan/pengawasan, tanda baca, dan nol di RT/RW) */
 window.mjKunci=function(s){return String(s||'').toLowerCase().replace(/pengawsan/g,'pengawasan').replace(/\b(rt|rw)[.\s]*0*(\d)/g,'$1$2').replace(/[^a-z0-9]/g,'').replace(/^(perencanaan|pengawasan)+/,'')};
 /* paket yang terakhir dibuka orang ini, supaya tetap bisa dibawa dari halaman yang tidak sedang membuka paket (berlaku 1 jam, per tahun dan kelompok) */
