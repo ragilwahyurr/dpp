@@ -12,10 +12,20 @@
  /* yang dipakai bersama semua tahun: sesi, nama, kop, dan aplikasi yang tidak per tahun */
  var BERSAMA=/^(mj_|mon_tok$|mon_nama$|mon_ingat$|spj-sesi-v1|nosurat|sipd|kop-dinas$|kj_as$|sppd|kelayakan|koreksi)/;
  function nk(s,k){return N!==AWAL&&s===localStorage&&!BERSAMA.test(k)?k+'@'+N:k}
- if(N!==AWAL&&SP){
-  SP.getItem=function(k){return G.call(this,nk(this,String(k)))};
-  SP.setItem=function(k,v){return P.call(this,nk(this,String(k)),v)};
-  SP.removeItem=function(k){return H.call(this,nk(this,String(k)))}}
+ /* simpanan yang hanya salinan dari server: aman dibuang kapan saja karena diambil lagi saat dibutuhkan */
+ var SALINAN=/^(mon_cache|spj-bawaan-v1|spj-konsultan-v1-src|paket_cache|nosurat-buku|dpp_(?:murni|perencanaan|fisik|pengawasan))(@\d+)?$/,ISIAN=/^spj-konsultan-v1(@\d+)?$/;
+ /* penyimpanan perangkat penuh (di iPhone hanya 5 MB untuk semua aplikasi): buang salinan, mulai dari tahun lain, sampai muat */
+ function simpan(s,k,v){try{return P.call(s,k,v)}catch(e){if(s!==localStorage)throw e;
+  var A=[],i,x,sini=N!==AWAL?'@'+N:'';for(i=0;i<s.length;i++){x=s.key(i);if(x!==k&&(SALINAN.test(x)||ISIAN.test(x)))A.push(x)}
+  function lain(x){return(x.split('@')[1]||'')!==sini.slice(1)?0:1}
+  A.sort(function(a,b){return lain(a)-lain(b)||ISIAN.test(a)-ISIAN.test(b)});
+  for(i=0;i<A.length;i++){x=A[i];if(ISIAN.test(x)){/* isian SPJ tetap disimpan, hanya daftar paketnya yang dibuang */
+    try{var d=JSON.parse(G.call(s,x));if(!d||!d.src)continue;delete d.src;d=JSON.stringify(d);H.call(s,x);P.call(s,x,d)}catch(y){continue}}else H.call(s,x);
+   try{return P.call(s,k,v)}catch(y){e=y}}
+  throw e}}
+ if(SP){SP.setItem=function(k,v){return simpan(this,nk(this,String(k)),String(v))};
+  if(N!==AWAL){SP.getItem=function(k){return G.call(this,nk(this,String(k)))};
+  SP.removeItem=function(k){return H.call(this,nk(this,String(k)))}}}
  if(/[?&]pd=/.test(location.search))try{var u0=new URL(location.href);u0.searchParams.delete('pd');history.replaceState(history.state,'',u0.href)}catch(e){}
  var jalan=0,ubah=0,F=window.fetch;
  /* permintaan yang hanya membaca tidak perlu ditunggu saat pindah; mengambil nomor surat dan menyimpan tetap ditunggu */
