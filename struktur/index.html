@@ -23,6 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 8px 8
 td.r+td:not(.r),th.r+th:not(.r){padding-left:12px}.no{color:var(--bad);font-weight:600}
 @media(max-width:600px){table{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input::placeholder{color:#6b7aa0;opacity:1}
 </style></head><body>
 <script src="../meja/kembali.js?v=835e09d1"></script><script src="../meja/akun.js?v=18bb4eef"></script>
 <style>/* warna disamakan dengan aplikasi Meja Kerja: biru tua, kuning, latar biru muda */
@@ -276,6 +277,13 @@ function mkPdf(){const x=R[st.kode],d=new jspdf.jsPDF({unit:'mm',format:'a4'}),c
  const W=warnL(x);if(W.length)T('Perlu diperhatikan',null,W.map(w=>[w]));
  if(y>265){d.addPage();y=18}d.setFont('helvetica','normal').setFontSize(8.5).text(d.splitTextToSize('Hitungan ini untuk prarencana dan pemeriksaan kewajaran. Hitungan akhir perlu perangkat lunak struktur, data tanah, dan persetujuan tenaga ahli struktur.',180),15,y);return d}
 self.__mk=mkPdf;
+// ketuk kotak angka: nilai lama jadi bayangan, angka baru langsung menggantikan; ditinggal kosong = nilai lama kembali
+const angka=e=>e.matches&&e.matches('input[inputmode=decimal]');
+$('form').addEventListener('focusin',ev=>{const e=ev.target;if(!angka(e)||!e.value)return;const f=FL.find(f=>f[0]==e.id);
+ if(f&&f[3]=='o'||/\S\s+\S/.test(e.value)){setTimeout(()=>{if(document.activeElement==e)e.setSelectionRange(e.value.length,e.value.length)});return}
+ e._lama=e.value;e._ph=e.placeholder;e.placeholder=e.value;e.value=''});
+$('form').addEventListener('focusout',ev=>{const e=ev.target;if(e._lama==null)return;const v=e._lama,ubah=String(val(e.id))!==v;e.placeholder=e._ph;e._lama=null;if(e.isConnected&&!e.value.trim()){e.value=v;if(ubah)e.dispatchEvent(new Event('input',{bubbles:true}))}});
+$('form').addEventListener('keydown',e=>{if(e.key=='Enter'&&angka(e.target))e.target.blur()});
 let tm;$('form').addEventListener('input',e=>{const id=e.target.id,v=e.target.value;if(VR[id])VR[id].set(v);else if(SC[id])st.v[id]=v.trim()===''?'':String(Math.round(num(v)*100)/10);else if(id in st.v)st.v[id]=v;else return;if(st.auto&&(SC[id]||CEK.includes(id)&&v))st.auto=false;gambarIsi();save();clearTimeout(tm);tm=setTimeout(calc,250)});
 $('kode').onchange=e=>{st.kode=e.target.value;calc()};
 const go=t=>{st.tab=t;calc();const w=matchMedia('(min-width:1000px)').matches;if(!w)scrollTo(0,0);else if(t!='data')$(t).scrollIntoView({block:'start'})};
