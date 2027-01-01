@@ -147,8 +147,8 @@ function layar(){const p=P,j=jenis(p),kr=kurang(p),A=k=>!k.some(x=>kr.includes(x
  <p class="sts" id="sts" role="status">${p.v?'Tersimpan':'Isian tersimpan otomatis.'}</p></div>
  <div class="dk"><div class="dka"><button type="button" class="b" data-ke="nphd">NPHD</button><button type="button" class="b" data-ke="bast">Serah terima</button><button type="button" class="b" data-ke="sptj">Pernyataan</button><span class="sp"></span><button type="button" class="b cetak" id="bC">Cetak</button><button type="button" class="b wa" id="bW" data-kw ${kr.length?'hidden':''}>Kirim WA</button><button type="button" class="b pri" id="bP">Unduh PDF</button></div><p id="pr" class="mute" role="status" hidden></p><div class="lh" id="lh" tabindex="0" aria-label="Pratinjau dokumen"></div></div></div>`;
  dokumen();if(p.scan)scan(p)}
-/* data penerima kosong: minta lewat WhatsApp; semua lengkap: kirim hasilnya */
-function waBlok(p){return !kurang(p).length?'<div class="cat"><span>Data sudah lengkap. Kirim naskahnya ke penerima.</span><button type="button" class="b wa" data-kw>Kirim WA</button></div>':!p.selesai&&(!V(p,'nama')||!V(p,'alamat'))?'<div class="cat"><span>Belum punya datanya? Minta ke penerima.</span><button type="button" class="b" id="wa">Minta data lewat WA</button></div>':''}
+/* muncul setelah semua data lengkap */
+function waBlok(p){return !kurang(p).length?'<div class="cat"><span>Data sudah lengkap. Kirim naskahnya ke penerima.</span><button type="button" class="b wa" data-kw>Kirim WA</button></div>':''}
 function ingat(p){const W=[],n=V(p,'tglN'),b=V(p,'tglB');if(n&&b&&b<n)W.push('Tanggal serah terima lebih awal dari tanggal NPHD.');if(b&&p.tglBAST&&b<p.tglBAST)W.push(`Penyedia baru menyerahkan pekerjaan ${tgl(p.tglBAST)}, setelah tanggal serah terima hibah ini.`);
  for(const[k,l]of[['N','NPHD'],['B','serah terima']]){const d=pt(V(p,'tgl'+k)),s=D.surat.find(s=>s.no===V(p,'no'+k)&&d&&s.tgl!==V(p,'tgl'+k)&&s.tgl.slice(0,4)===V(p,'tgl'+k).slice(0,4));if(s)W.push(`Nomor ${s.no} di Nomor Surat bertanggal ${tgl(s.tgl)}, berbeda dengan tanggal ${l} di sini.`)}
  if(V(p,'noN')&&V(p,'noN')===V(p,'noB'))W.push('Nomor NPHD dan nomor serah terima sama.');
@@ -179,7 +179,7 @@ V$.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(!P)retur
  else if(b=q('[data-pk]')){const k=b.dataset.pk,c=surat(k==='N'?'NPHD':'BAST')[0];ubah('no'+k,c.no);ubah('tgl'+k,c.tgl);layar()}
  else if(b=q('[data-am]'))ambil(b.dataset.am);
  else if(b=q('[data-ke]')){const h=$(`#lh [data-d=${b.dataset.ke}]`);if(h){const l=$('#lh');if(l.scrollHeight>l.clientHeight+4)l.scrollTo({top:h.offsetTop-l.offsetTop-10,behavior:'smooth'});else h.scrollIntoView({behavior:'smooth'})}}
- else if(q('#wa'))minta();else if(b=q('[data-kw]'))kirimWa(b);else if(b=q('[data-sc]'))bukaScan(b);
+ else if(b=q('[data-kw]'))kirimWa(b);else if(b=q('[data-sc]'))bukaScan(b);
  else if(q('#bC'))simpanKini().then(()=>{susun();print()});else if(b=q('#bP'))pdf(b)});
 async function selesai(x){const on=x.checked;if(on&&kurang(P).length){x.checked=false;toast('Belum lengkap: '+kurang(P).map(k=>LB[k]).join(', ')+'.');return}
  x.disabled=true;/* isian otomatis ikut dibekukan supaya dokumen yang sudah ditandatangani tidak berubah */if(on){['jenis','lembaga','jabatan','barang','lokasi','nilai','nipJ','logo'].forEach(k=>{const v=k==='jenis'?jenis(P):V(P,k);if(v)P.d[k]=v})}
@@ -286,11 +286,6 @@ async function kirimWa(b){if(buat)return;const p=P,d=$('#d'),isi=(h,a)=>{d.inner
   if(!bisaBagi(f))return lama(f);if(navigator.userActivation&&navigator.userActivation.isActive&&await bagi(f))return;
   isi('<p>PDF sudah siap. Pilih WhatsApp, lalu kontaknya.</p>','<button type="button" class="b wa" id="dW">Pilih kontak</button>');$('#dW').onclick=async()=>{if(!await bagi(f))lama(f)}}
  catch(e){buat=false;isi(`<p class="err">${esc(e.message||'PDF gagal dibuat. Coba lagi.')}</p>`)}}
-
-/* ---------- minta data lewat WhatsApp ---------- */
-function minta(){const p=P,j=jenis(p),h=j==='masyarakat'?'Pengurus '+(V(p,'jabatan').replace(/^Ketua Pengurus\s*/i,'')||'penerima hibah'):V(p,'lembaga')||'penerima hibah',L=['Nama lengkap dan gelar yang menandatangani','Jabatan','Alamat lengkap'];if(j==='instansi')L.push('Pangkat dan NIP/NRP');
- const t=`Yth. ${h}\n\nKami dari Dinas PU Kabupaten Paser, Bidang Cipta Karya, sedang menyiapkan naskah perjanjian hibah untuk pekerjaan:\n*${V(p,'barang')}*\n\nSupaya naskahnya bisa segera ditandatangani, mohon bantuannya mengirim data berikut:\n${L.map((x,i)=>i+1+'. '+x).join('\n')}\n\nData ini hanya dipakai untuk naskah hibah dan berita acara serah terimanya. Terima kasih atas bantuannya.`;
- window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}
 
 /* ---------- scan bertanda tangan: disimpan di Arsip (Google Drive kantor) ---------- */
 const PA={belum_sambung:'Google Drive kantor belum tersambung. Minta pengelola menyambungkannya di aplikasi Arsip.',izin_gagal:'Google Drive kantor belum memberi izin. Minta pengelola memeriksa sambungannya di aplikasi Arsip.',drive:'Google Drive tidak menjawab. Coba lagi.',drive_penuh:'Google Drive kantor sudah penuh.',belum_lengkap:'File belum masuk lengkap. Coba lagi.',file_salah:'File ini tidak bisa disimpan. Pakai PDF atau foto, paling besar 100 MB.'};Object.assign(PS,PA);
