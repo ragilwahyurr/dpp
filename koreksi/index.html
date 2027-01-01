@@ -186,6 +186,10 @@ h3.kel{margin:18px 0 6px;font-size:16px}.ckp{font-weight:600;margin:4px 0 8px}.c
 .ml li b{font-weight:600}.ml li .mdet{display:block;color:var(--mut);font-size:.93em;margin:1px 0 4px}.ml li.lain{list-style:none;color:var(--mut);font-style:italic}#bar{display:none!important}.ptab td.kur{color:#0f7a3d;font-weight:600}.ptab td.tam{color:#c62828;font-weight:600}.hpsT col.c2{width:26%}
 /* daftar pilihan terang */select{color-scheme:light only}select option,select optgroup{background-color:#fff;color:#1b2a4e}
 small{font-size:max(12.5px,.86em)}
+/* bandingkan revisi */.rvst{color:var(--mut);margin-top:6px}.rvst.bad{color:var(--bad)}#rvsel{min-height:42px;max-width:100%;flex:1 1 240px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:15px Inter;background:var(--field);color:var(--ink)}#rvsel[hidden]{display:none}
+.rvg{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}.rvg h3{margin:0 0 4px;font-size:16px}.rvg ul{list-style:none;margin:0;padding:0}.rvg li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.rvg li>span:first-child{flex:none;width:22px;font-weight:700;text-align:center}.rvg .ok{color:var(--ok)}.rvg .bad{color:var(--bad)}.rvg .warn{color:var(--warn)}.rvg small{display:block;color:var(--mut)}
+.rvh2{display:grid;gap:0;font-size:14px}.rvh2>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.rvh2 .t{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.rvh2 .t small{display:block;color:var(--mut)}.rvh2 .lyk{color:var(--ok);font-weight:600}
+.ptab td.luar{color:var(--bad);font-weight:600}.rvT td:nth-child(2),.hpsT td:nth-child(2){overflow-wrap:anywhere}
 </style>
 </head>
 <body><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script>
@@ -335,6 +339,11 @@ small{font-size:max(12.5px,.86em)}
         <div class="row"><label class="b" for="sshfile" style="cursor:pointer">Unggah SSH terbaru (.xlsx / .xls / .csv / .pdf)</label><input type="file" id="sshfile" accept=".xlsx,.xls,.csv,.pdf,application/pdf" hidden><button class="b" id="sshdel" type="button" hidden>Hapus SSH</button></div>
         
         <details class="set" id="sshman" style="margin-top:8px"><summary>Isi / ubah harga SSH &amp; survei lokasi</summary><div style="overflow-x:auto"><table class="mtab" id="sshmanf"></table></div><button class="b" id="sshmansave" type="button" style="margin-top:8px">Simpan harga pembanding</button> <small style="color:var(--mut)" id="srcw"></small></details></div>
+    <div class="sshbox" id="rvbx"><strong>Bandingkan dengan RAB sebelumnya</strong>
+        <div class="row"><select id="rvsel" aria-label="RAB pembanding" hidden></select><label class="b" for="rvfile" id="rvlbl" style="cursor:pointer">Unggah RAB sebelum revisi</label><input type="file" id="rvfile" accept=".xlsx,.xls" hidden></div>
+        <div id="rvst" class="rvst"></div>
+        <details class="set" id="rvhist" style="margin-top:8px"><summary>Riwayat periksa</summary><div id="rvlist"></div></details></div>
+      <div id="rvout"></div>
     <h2 id="rcttl" style="margin-top:18px">Temuan RAB</h2>
       <div class="list" id="rclist"><div class="empty">Belum ada file RAB.</div></div>
     </div>
@@ -342,7 +351,7 @@ small{font-size:max(12.5px,.86em)}
       <h2>Ringkasan pemeriksaan RAB</h2>
       <div class="file" id="rcname" hidden></div>
       <select id="rcsheet" hidden style="width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:15px Inter;background:var(--field);margin:4px 0 8px"><option>—</option></select>
-      <div id="rcmeta"></div>
+      <div id="rcmeta"></div><div id="rvsum"></div>
       <div class="counts" hidden>
         <button class="cnt k" data-rsev="kritis" aria-pressed="false"><span class="num" id="rnk">0</span><span>Kritis</span></button>
         <button class="cnt p" data-rsev="penting" aria-pressed="false"><span class="num" id="rnp">0</span><span>Penting</span></button>
@@ -357,6 +366,7 @@ small{font-size:max(12.5px,.86em)}
       <div class="tools"><button class="b" id="rccopy" type="button" disabled>Salin catatan</button></div>
     </div>
   </div>
+  <div id="rvtbl"></div>
   <div id="rcmat"></div>
 </section>
 <div class="bar" id="bar"><div><b id="nsel">0 perbaikan dipilih</b><small id="barnote">Cek data paket di atas, lalu klik Perbaiki.</small></div><div class="tools"><button class="b" id="quick" type="button" hidden>Pilih perbaikan cepat</button><button class="b go" id="apply" type="button">Perbaiki</button></div></div>
@@ -1868,6 +1878,10 @@ function cariHeaderRab(g) {
     const c = g[k].c, ks = Object.keys(c).map(Number), T = j => txt(c[j]).toLowerCase();
     const u = ks.find(j => /uraian|jenis pekerjaan/.test(T(j))), hs = ks.find(j => /harga\s*satuan/.test(T(j))), jm = ks.find(j => /jumlah/.test(T(j)) && j !== hs);
     if (u == null || hs == null || jm == null) continue;
+    // judul kolom digabung (merge): angkanya ada di kolom sebelah kanan judul
+    const judul = new Set(ks), isi = j => { let n = 0; for (const r of g.slice(k + 1)) if (isNum(r.c[j])) n++; return n; };
+    const geser = j => { if (j == null) return j; const n0 = isi(j); let b = j, nb = n0; for (let q = j + 1; q <= j + 3 && !judul.has(q); q++) { const n = isi(q); if (n > nb * 3 && n >= 3) { b = q; nb = n; } } return b; };
+    const jmG = geser(jm), hsG = geser(hs); if (jmG !== jm || hsG !== hs) return { baris: k, no: ks.find(j => /^(no\.?|nomor)$/.test(T(j))), kode: ks.find(j => /kode|analis|ahsp/.test(T(j))), uraian: u, sat: ks.find(j => /^sat/.test(T(j))), vol: geser(ks.find(j => /vol|kuantitas|kwantitas|qty|banyak/.test(T(j)))), hs: hsG, jm: jmG };
     return { baris: k, no: ks.find(j => /^(no\.?|nomor)$/.test(T(j))), kode: ks.find(j => /kode|analis|ahsp/.test(T(j))), uraian: u, sat: ks.find(j => /^sat/.test(T(j))), vol: ks.find(j => /vol|kuantitas|kwantitas|qty|banyak/.test(T(j))), hs, jm };
   }
   return null;
@@ -1901,7 +1915,8 @@ function analyzeRab(sheets, opt) {
   const nmPaket = O.nama || '';
   kandidat.forEach(k => { k.id = identitasRab(k.s.grid); k.skor = nmPaket && k.id.nama ? dice(k.id.nama.v, nmPaket) : 0; });
   const isRab = k => /^(rab|rencana anggaran|ee\b|engineer)/i.test(k.s.name.trim()) ? 1 : 0;
-  kandidat.sort((a, b) => b.skor - a.skor || isRab(b) - isRab(a) || b.s.grid.length - a.s.grid.length);
+  const sembunyi = k => k.s.hidden ? 1 : 0;
+  kandidat.sort((a, b) => sembunyi(a) - sembunyi(b) || b.skor - a.skor || isRab(b) - isRab(a) || b.s.grid.length - a.s.grid.length);
   if (O.sheet) { const k = kandidat.findIndex(x => x.s.name === O.sheet); if (k > 0) kandidat.unshift(...kandidat.splice(k, 1)); }
   const { s: S, H, id } = kandidat[0], sh = S.name, g = S.grid;
   const meta = { sheetAsli: sh, sheet: sh.trim(), nama: id.nama?.v || '', lokasi: id.lokasi?.v || '', tahun: id.tahun?.v || '', program: id.program?.v || '', kegiatan: id.kegiatan?.v || '', sub: id.sub?.v || '' };
@@ -2204,6 +2219,13 @@ function catatanRabDocx(R, info) {
     par('Hasil pemeriksaan tim teknis atas RAB konsultan perencana (volume & backup, rumus, harga bahan, AHSP, dan kesesuaian dengan DPA)', { sz: 20, jc: 'center', after: 200 }),
     identTbl,
     par(`Ringkasan: ${F.length} temuan (${n('kritis')} kritis, ${n('penting')} penting, ${n('info')} info). Acuan AHSP terbaru: Permen PUPR Nomor 8 Tahun 2023 dan SE Dirjen Bina Konstruksi Nomor 47/SE/Dk/2026.`, { sz: 20, before: 200, after: 120 }),
+    ...(() => { const B = R.banding; if (!B) return []; const WB = [500, 7600, 2300, 3600], hd = (a, w) => tr(a.map((t, i) => cell(w[i], par(t, { b: true, sz: 20, after: 0, jc: 'center' }), { fill: 'D9E2F3' })), true), J = { beres: 'Sudah diperbaiki', tetap: 'Belum diperbaiki', berkurang: 'Diperbaiki sebagian', bertambah: 'Bertambah', baru: 'Temuan baru' }, W5 = { beres: '0B6B3A', tetap: 'C00000', berkurang: 'B45F06', bertambah: 'C00000', baru: 'B45F06' };
+      const brs = [...B.sisa.map(x => [x.judul, x.st, x.dari !== x.ke ? `dari ${x.dari} menjadi ${x.ke}` : '-']), ...B.muncul.map(x => [x.judul, 'baru', '-']), ...B.beres.map(x => [x.judul, 'beres', '-'])];
+      const luar = [...B.item.filter(x => x.cat === 'tidak').map(x => [x.uraian, x.ubahV ? `volume ${fmtAngka(x.volL || 0)} menjadi ${fmtAngka(x.volB || 0)} ${x.sat}` : '', x.ubahH ? `harga satuan ${rp(x.hsL)} menjadi ${rp(x.hsB)}` : '']), ...B.lepas.filter(x => x.cat === 'tidak').map(x => [x.uraian, 'dihapus dari RAB', '']), ...B.masuk.filter(x => x.cat === 'tidak').map(x => [x.uraian, 'item baru', rp(x.jm)])];
+      return [par(`Tindak lanjut catatan sebelumnya${B.ket ? ` (dibandingkan dengan ${B.ket})` : ''}`, { b: true, sz: 22, before: 160, after: 60 }), par(`Total RAB ${rp(B.lama.total)} menjadi ${rp(B.baru.total)}.`, { sz: 20, after: 80 }),
+        brs.length ? tbl(WB, [hd(['No', 'Catatan', 'Status', 'Keterangan'], WB), ...brs.map((x, i) => tr([cell(WB[0], par(String(i + 1), { sz: 20, after: 0, jc: 'center' })), cell(WB[1], par(x[0], { sz: 20, after: 0 })), cell(WB[2], par(J[x[1]], { sz: 20, after: 0, b: true, color: W5[x[1]] })), cell(WB[3], par(x[2], { sz: 20, after: 0 }))]))]) : par('Tidak ada catatan yang perlu ditindaklanjuti.', { sz: 20 }),
+        ...(luar.length ? [par('Perubahan yang tidak diminta di catatan sebelumnya, mohon penjelasannya:', { b: true, sz: 20, before: 160, after: 60 }), ...luar.slice(0, 40).map(x => par(`• ${x[0]}: ${x.slice(1).filter(Boolean).join(', ')}`, { sz: 20, after: 20 })), ...(luar.length > 40 ? [par(`dan ${luar.length - 40} item lain`, { sz: 20 })] : [])] : []),
+        par('Temuan pada RAB ini', { b: true, sz: 22, before: 200, after: 80 })]; })(),
     F.length ? tbl(W2, [head, ...rows]) : par('Tidak ada temuan.', { sz: 20 }),
     ...(() => { const MT = M.material; if (!MT || !MT.rows.length) return []; const W3 = [450, 2900, 900, 900, 1600, 1500, 2600, 1400, 1300, 1900]; const rpx = v => 'Rp' + Math.round(v).toLocaleString('id-ID');
       const ST = { atas_ssh: 'Di atas SSH', atas_wilayah: 'Di atas harga online', bawah_wilayah: 'Jauh di bawah harga online', wajar: 'Wajar', tanpa: 'Belum ada pembanding' };
@@ -2227,12 +2249,71 @@ function catatanRabDocx(R, info) {
 }
 const nmItem = t => String(t || '').replace(/^\s*(?:(?:[A-Za-z]|[IVXL]+|\d+)(?:\.\d+)+\.?|(?:[A-Za-z]|[IVXL]+|\d+)[.)]|[a-z](?=\s+[A-Z0-9]))\s+(?=\S)/, '').replace(/\s+/g, ' ').replace(/[\s;,:.]+$/, '').trim();
 
+// ===== Pasangan item pekerjaan (dipakai Periksa HPS dan Bandingkan revisi RAB)
+// Volume dianggap sama kalau bedanya hanya pembulatan dua angka di belakang koma.
+const bedaVol = (a, b) => { const x = a == null ? 0 : a, y = b == null ? 0 : b, d = Math.abs(x - y); const r2 = v => Math.round(v * 100) / 100; if (d <= 0.0051 && (Math.abs(r2(x) - y) < 1e-9 || Math.abs(r2(y) - x) < 1e-9)) return false; return d > 1e-6 * Math.max(1, Math.abs(y)) && !(d <= 0.0051 && d <= 0.02 * Math.max(Math.abs(x), Math.abs(y))); };
+const itemBeda = (h, r) => { const n0 = v => v == null ? 0 : v, v = bedaVol(h.vol, r.vol), s = beda(n0(h.hs), n0(r.hs), 0.5); return v || s || Math.abs(n0(h.jm) - n0(r.jm)) > Math.max(1, 0.021 * Math.abs(n0(r.jm)), 0.0052 * Math.abs(n0(h.hs))); };
+function pasangItem(baru, lama) {
+  const nk = t => nmItem(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const RI = lama.map((x, i) => ({ ...x, i, k: nk(x.uraian), ks: nk(x.seksi) })), HI = baru.map((x, i) => ({ ...x, i, k: nk(x.uraian), ks: nk(x.seksi) })), pakai = new Set(), pasang = [], sisa = new Set(HI.map(h => h.i));
+  const jauh = (h, r) => Math.abs(r.i - h.i) / 1e5;
+  const tahap = [
+    (h, r) => h.k && h.k === r.k && h.ks === r.ks ? 2 - jauh(h, r) : 0,
+    (h, r) => h.k && h.k === r.k ? 1.5 - jauh(h, r) : 0,
+    (h, r) => { const d = h.k && r.k ? dice(h.k, r.k) : 0; return d >= 0.85 ? d + (h.sat && h.sat.toLowerCase() === String(r.sat).toLowerCase() ? 0.05 : 0) - jauh(h, r) : 0; }
+  ];
+  for (const uji of tahap) for (const h of HI) { if (!sisa.has(h.i)) continue; let best = null, sk = 0; for (const r of RI) { if (pakai.has(r.i)) continue; const v = uji(h, r); if (v > sk) { sk = v; best = r; } } if (best) { pakai.add(best.i); sisa.delete(h.i); pasang.push({ h, r: best }); } }
+  pasang.sort((a, b) => a.h.i - b.h.i);
+  return { pasang, hilang: RI.filter(r => !pakai.has(r.i)), tambah: HI.filter(h => sisa.has(h.i)) };
+}
+
+// ===== Bandingkan RAB revisi dengan RAB sebelumnya
+function ringkasPeriksa(R) {
+  const M = R.meta || {};
+  return { total: M.total || M.jumlah || 0, jumlah: M.jumlah || 0, sheet: M.sheet || '', nama: M.nama || '',
+    items: (M.items || []).map(x => ({ uraian: x.uraian, sat: x.sat, vol: x.vol, hs: x.hs, jm: x.jm, seksi: x.seksi })),
+    temuan: (R.findings || []).map(f => ({ tingkat: f.tingkat, kat: f.kat, msg: f.msg, butir: f.butir ? f.butir.map(b => ({ tingkat: b.tingkat, kat: b.kat, msg: b.msg })) : undefined })) };
+}
+function bandingRab(lama, baru) {
+  const iRumus = KELOMPOK.findIndex(k => k[0] === 'Rumus & hitungan');
+  const n0 = v => v == null ? 0 : v, nk = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const urai = S => { const m = new Map();
+    const masuk = (tingkat, kat, msg, butir) => {
+      if (tingkat === 'info') return;
+      let [h, l] = pecahMsg(msg); if (!butir && !l.length) { const t = msg.match(/^((?:Volume |Satuan |Harga satuan )?\d+ [^:]{5,160}): (.+?)\.?$/); if (t) { h = t[1]; l = [t[2]]; } }
+      const judul = (butir ? msg : h || msg).replace(/\. Item pekerjaan yang di-hide:?\s*$/, '').replace(/:\s*$/, '').replace(/\.$/, ''), lain = l.find(x => /^\d+ item lain$/.test(x)), nama = l.filter(x => x !== lain).map(x => x.split(' :: ')[0]);
+      const c = judul.match(/(\d[\d.]*)\s+(item|volume|harga|kode|analisa|sel|baris|keterangan|material|satuan|kolom|sheet|jenis)/i), n = butir || !c ? 1 : +c[1].replace(/\./g, '');
+      const dasar = butir ? judul.replace(/\([^()]*\)/g, '') : judul.replace(/"[^"]*"/g, '').replace(/Rp[\d.,]+/g, '');
+      const key = kat + '|' + nk(butir ? dasar : dasar.replace(/\d[\d.,]*/g, ''));
+      const o = m.get(key); if (o) { o.n += n; o.nama.push(...nama); o.utuh = o.utuh && !lain; } else m.set(key, { key, kat, tingkat, judul, n, nama, utuh: !lain && nama.length > 0 }); };
+    for (const f of S.temuan) { if (diTabel(f)) continue; if (f.butir) f.butir.forEach(b => masuk(b.tingkat || f.tingkat, f.kat, b.msg, true)); else if (kelompokRab(f) === iRumus) masuk(f.tingkat, 'Rumus & hitungan', ringkasRumus(f), true); else masuk(f.tingkat, f.kat, f.msg, false); }
+    return m; };
+  const A = urai(lama), B = urai(baru), beres = [], sisa = [], muncul = [];
+  for (const [k, a] of A) { const b = B.get(k); if (!b) { beres.push(a); continue; }
+    const st = b.n < a.n ? 'berkurang' : b.n > a.n ? 'bertambah' : 'tetap', o = { ...b, dari: a.n, ke: b.n, st };
+    if (a.utuh && b.utuh) { const nb = new Set(b.nama.map(nk)), na = new Set(a.nama.map(nk)); o.selesai = a.nama.filter(x => !nb.has(nk(x))); o.tambahan = b.nama.filter(x => !na.has(nk(x))); }
+    sisa.push(o); }
+  for (const [k, b] of B) if (!A.has(k)) muncul.push(b);
+  // perubahan angka per item, dan apakah disebut di catatan sebelumnya
+  const { pasang, hilang, tambah } = pasangItem(baru.items, lama.items);
+  const teksKat = re => ' ' + nk(lama.temuan.filter(f => !diTabel(f) && re.test(f.kat)).map(f => f.msg + ' ' + (f.butir || []).map(b => b.msg).join(' ')).join(' ')) + ' ';
+  const TX = { v: teksKat(/^(Volume|Rumus backup|Isi RAB|Uraian)$/), h: teksKat(/^(Harga|Mark-up|AHSP|Analisa|Harga satuan)$/), j: teksKat(/^(Hitungan|Rumus & hitungan|Rekap|PPN|Pembulatan|Terbilang)$/), u: teksKat(/^(Volume|Isi RAB|Uraian|Baris di-hide)$/) };
+  const umum = lama.temuan.some(f => f.tingkat !== 'info' && /^(AHSP|Analisa|Overhead|Harga bahan|Upah|HSD quarry|Mark-up)$/.test(f.kat));
+  const sebut = (t, ...a) => { const k = nk(nmItem(t)); return k.length >= 4 && a.some(q => TX[q].includes(' ' + k.slice(0, 55).trim() + (k.length > 55 ? '' : ' '))); };
+  const nm = x => nmItem(x.uraian) || 'tanpa uraian';
+  const item = pasang.filter(p => itemBeda(p.h, p.r)).map(p => { const v = bedaVol(p.h.vol, p.r.vol), h = beda(n0(p.h.hs), n0(p.r.hs), 0.5);
+    return { uraian: nm(p.h), sat: p.h.sat || p.r.sat, volL: p.r.vol, volB: p.h.vol, hsL: p.r.hs, hsB: p.h.hs, jmL: p.r.jm, jmB: p.h.jm, d: n0(p.h.jm) - n0(p.r.jm), ubahV: v, ubahH: h, cat: (v || h ? (!v || sebut(p.h.uraian, 'v')) && (!h || sebut(p.h.uraian, 'h')) : sebut(p.h.uraian, 'j')) ? 'ya' : h && umum && n0(p.h.hs) < n0(p.r.hs) && (!v || sebut(p.h.uraian, 'v')) ? 'umum' : 'tidak' }; });
+  const lepas = hilang.map(r => ({ uraian: nm(r), jm: n0(r.jm), cat: sebut(r.uraian, 'u') ? 'ya' : 'tidak' })), masuk = tambah.map(h => ({ uraian: nm(h), jm: n0(h.jm), cat: sebut(h.uraian, 'u') ? 'ya' : 'tidak' }));
+  return { lama: { total: lama.total, jumlah: lama.jumlah }, baru: { total: baru.total, jumlah: baru.jumlah }, d: baru.total - lama.total, dj: baru.jumlah - lama.jumlah, beres, sisa, muncul, item, lepas, masuk, luar: item.filter(x => x.cat === 'tidak').length + lepas.filter(x => x.cat === 'tidak').length + masuk.filter(x => x.cat === 'tidak').length,
+    bulat: (baru.jumlah - lama.jumlah) - item.reduce((a, x) => a + x.d, 0) - masuk.reduce((a, x) => a + x.jm, 0) + lepas.reduce((a, x) => a + x.jm, 0) };
+}
+
 // ===== Periksa HPS: bandingkan HPS dengan RAB konsultan
 function analyzeHps(hpsSheets, rabSheets, opt) {
   const O = opt || {}, F = [];
   const add = (tingkat, kat, msg, lok, saran) => F.push({ tingkat, kat, msg, lok: lok || '', saran: saran || '' });
   const sama = hpsSheets === rabSheets;
-  const shH = O.sheetHps || ((hpsSheets.find(x => /hps|harga perkiraan/i.test(x.name) && cariHeaderRab(x.grid || [])) || {}).name) || '';
+  const shH = O.sheetHps || ((hpsSheets.filter(x => /hps|harga perkiraan/i.test(x.name) && cariHeaderRab(x.grid || [])).sort((a, b) => (a.hidden ? 1 : 0) - (b.hidden ? 1 : 0))[0] || {}).name) || '';
   const H = analyzeRab(hpsSheets, { nama: O.nama, sheet: shH });
   if (!H.meta) return { meta: null, findings: [{ tingkat: 'kritis', kat: 'Berkas', msg: 'Sheet HPS tidak ditemukan (butuh kolom Uraian, Harga Satuan, dan Jumlah).', lok: '', saran: '' }] };
   const shR = O.sheetRab || (sama ? ((rabSheets.find(x => x.name !== H.meta.sheetAsli && /^(rab|rencana)/i.test(x.name.trim()) && cariHeaderRab(x.grid || [])) || {}).name || '') : '');
@@ -2253,27 +2334,14 @@ function analyzeHps(hpsSheets, rabSheets, opt) {
   H.findings.filter(f => /^(Hitungan|Rumus & hitungan)$/.test(f.kat)).forEach(f => F.push(Object.assign({}, f, { kat: 'Hitungan HPS' })));
   if (!R || !R.meta) { add('info', 'Berkas', 'File RAB belum diunggah, jadi HPS belum bisa dibandingkan dengan RAB.', '', 'Unggah RAB konsultan di kotak Unggah RAB.'); return { meta, findings: F }; }
   // --- pasangkan item HPS dengan item RAB
-  const nk = t => nmItem(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const RI = R.meta.items.map((x, i) => ({ ...x, i, k: nk(x.uraian), ks: nk(x.seksi) })), pakai = new Set(), pasang = [];
-  const HI = H.meta.items.map(x => ({ ...x, k: nk(x.uraian), ks: nk(x.seksi) }));
-  const cari = (h, uji) => { let best = null, sk = 0; for (const r of RI) { if (pakai.has(r.i)) continue; const v = uji(h, r); if (v > sk) { sk = v; best = r; } } return best; };
-  const tahap = [
-    (h, r) => h.k && h.k === r.k && h.ks === r.ks ? 2 - Math.abs(r.i - h.i) / 1e5 : 0,
-    (h, r) => h.k && h.k === r.k ? 1.5 - Math.abs(r.i - h.i) / 1e5 : 0,
-    (h, r) => { const d = h.k && r.k ? dice(h.k, r.k) : 0; return d >= 0.85 ? d + (h.sat && h.sat.toLowerCase() === String(r.sat).toLowerCase() ? 0.05 : 0) - Math.abs(r.i - h.i) / 1e5 : 0; }
-  ];
-  HI.forEach((h, i) => { h.i = i; });
-  const sisaH = new Set(HI.map(h => h.i));
-  for (const uji of tahap) for (const h of HI) { if (!sisaH.has(h.i)) continue; const r = cari(h, uji); if (r) { pakai.add(r.i); sisaH.delete(h.i); pasang.push({ h, r }); } }
-  pasang.sort((a, b) => a.r.i - b.r.i);
-  const hilang = RI.filter(r => !pakai.has(r.i)), tambah = HI.filter(h => sisaH.has(h.i));
-  const n0 = v => v == null ? 0 : v, bedaV = (a, b) => Math.abs(n0(a) - n0(b)) > 1e-6 * Math.max(1, Math.abs(n0(b)));
-  const nm = x => nmItem(x.uraian) || 'tanpa uraian', pct = (a, b) => b ? ((a - b) / b * 100) : 0, fp = v => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
+  const { pasang, hilang, tambah } = pasangItem(H.meta.items, R.meta.items);
+  const n0 = v => v == null ? 0 : v, bedaV = bedaVol;
+  const nm = x => nmItem(x.uraian) || 'tanpa uraian', pct = (a, b) => b ? ((a - b) / b * 100) : 0, fp = v => (v > 0 ? '+' : '') + v.toFixed(Math.abs(v) < 0.1 ? 2 : 1).replace('.', ',') + '%';
   const volB = pasang.filter(p => bedaV(p.h.vol, p.r.vol)), hsB = pasang.filter(p => beda(n0(p.h.hs), n0(p.r.hs), 0.5)), satB = pasang.filter(p => p.h.sat && p.r.sat && p.h.sat.toLowerCase().replace(/[^a-z0-9]/g, '') !== String(p.r.sat).toLowerCase().replace(/[^a-z0-9]/g, ''));
   const naik = hsB.filter(p => n0(p.h.hs) > n0(p.r.hs));
-  meta.items = pasang.filter(p => bedaV(p.h.vol, p.r.vol) || beda(n0(p.h.hs), n0(p.r.hs), 0.5) || beda(n0(p.h.jm), n0(p.r.jm), 0.5)).map(p => ({ uraian: nm(p.h), sat: p.h.sat || p.r.sat, volR: p.r.vol, volH: p.h.vol, hsR: p.r.hs, hsH: p.h.hs, jmR: p.r.jm, jmH: p.h.jm, d: n0(p.h.jm) - n0(p.r.jm) }));
+  meta.items = pasang.filter(p => itemBeda(p.h, p.r)).map(p => ({ uraian: nm(p.h), sat: p.h.sat || p.r.sat, volR: p.r.vol, volH: p.h.vol, hsR: p.r.hs, hsH: p.h.hs, jmR: p.r.jm, jmH: p.h.jm, d: n0(p.h.jm) - n0(p.r.jm) }));
   meta.hilang = hilang.map(r => ({ uraian: nm(r), jm: r.jm })); meta.tambah = tambah.map(h => ({ uraian: nm(h), jm: h.jm }));
-  meta.cocok = pasang.length;
+  meta.cocok = pasang.length; meta.bulat = (H.meta.jumlah - R.meta.jumlah) - meta.items.reduce((a, x) => a + x.d, 0) - tambah.reduce((a, x) => a + n0(x.jm), 0) + hilang.reduce((a, x) => a + n0(x.jm), 0);
   const L = (a, f, n = 8) => a.slice(0, n).map(f).join('; ') + (a.length > n ? `; dan ${a.length - n} item lain` : '') + (a.length === 1 ? '; ' : '');
   if (hilang.length) add('kritis', 'Item pekerjaan', `${hilang.length} item pekerjaan di RAB tidak ada di HPS: ${L(hilang, r => `${nm(r)} :: di RAB ${rp0(n0(r.jm))}`)}.`, '', 'Tolong dicek, apakah item ini memang sengaja dihapus dari HPS.');
   if (tambah.length) add('penting', 'Item pekerjaan', `${tambah.length} item pekerjaan di HPS tidak ada di RAB: ${L(tambah, h => `${nm(h)} :: di HPS ${rp0(n0(h.jm))}`)}.`, '', 'Item tambahan di HPS harus ada dasar perhitungannya.');
@@ -2851,7 +2919,7 @@ function cekRiwayat(meta, riwayat, add, namaPaket) {
 
 /*ENDRAB*/
 
-return { analyzeRab, analyzeHps, catatanRabDocx, parseSshFile, parseCsv, pdfText, kunciMat, HARGA_WILAYAH, SUMBER_WILAYAH, MAT, UPAH, kunciUpah, isTemplate, rekamHarga, kunciLokasi, KELOMPOK, kelompokRab, diTabel, pecahMsg, saranRab, saranAlat, ALAT_KAITAN, parseXlsx, rabSpek, SPEK_UMUM, RAB_KUNCI, parseDocx, modelFromXml, analyze, parseDPA, parseFisikMurni, parseTemplateTKDN, matchPaket, pickTemplate, dice, terbilang2num, angka2num, num2terbilang, applyOps, applyToDocx, rezip, KATA_GEDUNG };
+return { analyzeRab, analyzeHps, bandingRab, ringkasPeriksa, catatanRabDocx, parseSshFile, parseCsv, pdfText, kunciMat, HARGA_WILAYAH, SUMBER_WILAYAH, MAT, UPAH, kunciUpah, isTemplate, rekamHarga, kunciLokasi, KELOMPOK, kelompokRab, diTabel, pecahMsg, saranRab, saranAlat, ALAT_KAITAN, parseXlsx, rabSpek, SPEK_UMUM, RAB_KUNCI, parseDocx, modelFromXml, analyze, parseDPA, parseFisikMurni, parseTemplateTKDN, matchPaket, pickTemplate, dice, terbilang2num, angka2num, num2terbilang, applyOps, applyToDocx, rezip, KATA_GEDUNG };
 })();
 if (typeof module !== 'undefined') module.exports = ENGINE;
 
@@ -3185,6 +3253,75 @@ $('rabfile').addEventListener('change', e => { const f = e.target.files[0]; e.ta
 
 try { const S0 = SRC(); if (S0 && S0.tkdbRows) applyTkdbRows(S0.tkdbRows); } catch {}
 showSrcStatus();
+// ===== Riwayat periksa & bandingkan revisi (tersimpan di perangkat ini)
+let rcHash = '', rvOpt = {}, rvPilih = '', rvKini = '', RW = [], rvTok = 0;
+const rvHash = ab => { const u = new Uint8Array(ab); let h = 2166136261 >>> 0; for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619) >>> 0; return u.length.toString(36) + '-' + h.toString(36); };
+const rvDb = new Promise(ok => { try { const q = indexedDB.open('koreksi-riwayat', 1); q.onupgradeneeded = () => q.result.createObjectStore('periksa', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = q.onblocked = () => ok(null); } catch { ok(null); } });
+const rvAksi = async (mode, f) => { const d = await rvDb; if (!d) return null; return new Promise(ok => { try { const t = d.transaction('periksa', mode), r = f(t.objectStore('periksa')); t.oncomplete = () => ok(r ? r.result : true); t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }); };
+const rvSiap = rvAksi('readonly', o => o.getAll()).then(a => { RW = (a || []).sort((x, y) => x.tgl - y.tgl); if (!rcRes) rvRender(); });
+async function rvSimpan(e) { const i = RW.findIndex(x => x.id === e.id); if (i >= 0) RW[i] = e; else RW.push(e); RW.sort((x, y) => x.tgl - y.tgl); while (RW.length > 300) { const b = RW.shift(); rvAksi('readwrite', o => { o.delete(b.id); }); } await rvAksi('readwrite', o => { o.put(e); }); }
+const rvNk = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const rvSama = (a, b) => rvNk(a) === rvNk(b) || ENGINE.dice(rvNk(a), rvNk(b)) >= 0.93;
+const rvTgl = t => new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const rvJml = e => ENGINE.bandingRab({ temuan: [], items: [], total: 0, jumlah: 0 }, { temuan: e.temuan, items: [], total: 0, jumlah: 0 }).muncul.length;
+const rvEntri = (R, nama, file, hash, tgl, lama) => Object.assign({ id: hash + '|' + R.meta.sheetAsli, paket: nama || R.meta.nama || file.replace(/\.xlsx?$/i, ''), file, tgl, pembanding: !!lama }, ENGINE.ringkasPeriksa(R));
+async function rvSesudah() {
+  const tok = ++rvTok, R = rcRes; await rvSiap; if (tok !== rvTok) return;
+  if (!R || !R.meta || !R.meta.items) { rvKini = ''; R && (R.banding = null); rvRender(); return; }
+  const id = rcHash + '|' + R.meta.sheetAsli, ada = RW.find(x => x.id === id), e = rvEntri(R, rvOpt.nama, rcFile, rcHash, ada && !ada.pembanding ? ada.tgl : Date.now());
+  if (ada && ada.layak) e.layak = ada.layak; rvKini = id; await rvSimpan(e); if (tok !== rvTok) return; rvRender();
+}
+const rvPaket = () => { const k = RW.find(x => x.id === rvKini); return k ? RW.filter(x => x.id !== rvKini && rvSama(x.paket, k.paket)) : []; };
+function rvRender() {
+  const k = RW.find(x => x.id === rvKini), L = rvPaket().slice().reverse(), sel = $('rvsel');
+  rvRiwayat(); $('rvout').innerHTML = $('rvsum').innerHTML = $('rvtbl').innerHTML = ''; $('rvst').className = 'rvst';
+  sel.hidden = !L.length; if (rcRes) rcRes.banding = null;
+  if (!k) { $('rvst').textContent = 'Unggah RAB dulu. Kalau RAB paket yang sama pernah diperiksa di perangkat ini, hasilnya langsung dibandingkan.'; return; }
+  if (!L.length) { $('rvst').textContent = 'Belum ada RAB sebelumnya untuk paket ini. Unggah RAB sebelum revisi, atau nanti otomatis saat revisi berikutnya diunggah.'; return; }
+  const seb = L.filter(x => x.tgl <= k.tgl), p = rvPilih === '-' ? null : L.find(x => x.id === rvPilih) || seb[0] || null;
+  sel.innerHTML = `<option value="-">Tidak dibandingkan</option>` + L.map(x => `<option value="${esc(x.id)}"${p && x.id === p.id ? ' selected' : ''}>${esc(x.file)} · ${rvTgl(x.tgl)}</option>`).join('');
+  if (!p) { $('rvst').textContent = rvPilih === '-' ? '' : 'Pilih RAB pembandingnya.'; return; }
+  const B = ENGINE.bandingRab(p, k); B.ket = `${p.file}, ${rvTgl(p.tgl)}`; rcRes.banding = B;
+  const rpx = v => 'Rp' + Math.round(v || 0).toLocaleString('id-ID'), ax = v => v == null ? '–' : (+v).toLocaleString('id-ID', { maximumFractionDigits: 2 }), tanda = v => (v < 0 ? '−' : '+') + rpx(Math.abs(v));
+  $('rvst').textContent = `Dibandingkan dengan ${p.file} (${p.pembanding ? 'berkas ' : 'diperiksa '}${rvTgl(p.tgl)}).`;
+  const li = (ic, c, t, d) => `<li><span class="${c}">${ic}</span><span>${esc(t)}${d ? `<small>${esc(d)}</small>` : ''}</span></li>`, grup = (j, a) => a.length ? `<div class="rvg"><h3>${esc(j)}</h3><ul>${a.join('')}</ul></div>` : '';
+  const ket = x => [x.dari !== x.ke ? `Dari ${x.dari} menjadi ${x.ke}` : x.dari > 1 ? 'Jumlahnya masih sama' : 'Belum diperbaiki', x.selesai && x.selesai.length ? 'Sudah beres: ' + x.selesai.slice(0, 6).join('; ') + (x.selesai.length > 6 ? `; dan ${x.selesai.length - 6} lainnya` : '') : '', x.tambahan && x.tambahan.length ? 'Baru: ' + x.tambahan.slice(0, 6).join('; ') + (x.tambahan.length > 6 ? `; dan ${x.tambahan.length - 6} lainnya` : '') : ''].filter(Boolean).join('. ');
+  $('rvout').innerHTML = grup(`Masih perlu diperbaiki (${B.sisa.length})`, B.sisa.map(x => li(x.st === 'berkurang' ? '↓' : '✗', x.st === 'berkurang' ? 'warn' : 'bad', x.judul, ket(x)))) + grup(`Temuan baru di revisi ini (${B.muncul.length})`, B.muncul.map(x => li('!', 'warn', x.judul))) + grup(`Sudah diperbaiki (${B.beres.length})`, B.beres.map(x => li('✓', 'ok', x.judul)));
+  $('rvsum').innerHTML = `<div class="ckp" style="margin-top:14px">Dibanding RAB sebelumnya</div><div class="hpstot"><div><span>Total sebelumnya</span><b>${rpx(B.lama.total)}</b></div><div><span>Total sekarang</span><b>${rpx(B.baru.total)}</b></div><div class="${B.d < 0 ? 'kur' : B.d > 0 ? 'tam' : ''}"><span>${B.d < 0 ? 'Berkurang' : B.d > 0 ? 'Bertambah' : 'Selisih total'}</span><b>${rpx(Math.abs(B.d))}</b></div><div><span>Catatan sudah diperbaiki</span><b>${B.beres.length} dari ${B.beres.length + B.sisa.length}</b></div><div class="${B.muncul.length ? 'tam' : ''}"><span>Temuan baru</span><b>${B.muncul.length}</b></div><div class="${B.luar ? 'tam' : ''}"><span>Perubahan di luar catatan</span><b>${B.luar} item</b></div></div>`;
+  const CT = { ya: ['', 'Ya'], umum: ['', 'Ikut perbaikan analisa/harga bahan'], tidak: ['luar', 'Tidak'] }, N = a => a ? ' class="n"' : ' class="n"';
+  const baris = [...B.item.map(x => ({ u: x.uraian, s: x.sat, c: [ax(x.volL), ax(x.volB), rpx(x.hsL), rpx(x.hsB)], uv: x.ubahV, uh: x.ubahH, nv: (x.volB || 0) > (x.volL || 0), nh: (x.hsB || 0) > (x.hsL || 0), d: x.d, cat: x.cat })), ...B.masuk.map(x => ({ u: x.uraian, s: '', ket: 'Item baru', d: x.jm, cat: x.cat })), ...B.lepas.map(x => ({ u: x.uraian, s: '', ket: 'Dihapus dari RAB', d: -x.jm, cat: x.cat }))].sort((a, b) => (a.cat === 'tidak' ? 0 : 1) - (b.cat === 'tidak' ? 0 : 1));
+  const kl = (u, n) => `n${u ? (n ? ' tam' : ' kur') : ''}`;
+  $('rvtbl').innerHTML = `<h2 style="margin-top:22px">Item pekerjaan yang angkanya berubah</h2>` + (baris.length ? `<div class="ptab-wrap"><table class="ptab rvT"><colgroup><col style="width:4%"><col style="width:27%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:11%"></colgroup><thead><tr><th>No</th><th>Item pekerjaan</th><th>Sat</th><th class="n">Volume lama</th><th class="n">Volume baru</th><th class="n">Harga satuan lama</th><th class="n">Harga satuan baru</th><th class="n">Selisih jumlah</th><th>Ada di catatan</th></tr></thead><tbody>${baris.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.u)}</td><td>${esc(x.s || '')}</td>${x.ket ? `<td colspan="4">${x.ket}</td>` : `<td class="n">${x.c[0]}</td><td class="${kl(x.uv, x.nv)}">${x.c[1]}</td><td class="n">${x.c[2]}</td><td class="${kl(x.uh, x.nh)}">${x.c[3]}</td>`}<td class="n ${x.d < 0 ? 'kur' : 'tam'}">${tanda(x.d)}</td><td class="${CT[x.cat][0]}">${CT[x.cat][1]}</td></tr>`).join('')}</tbody><tfoot>${Math.abs(B.bulat) >= 1 ? `<tr><td></td><td colspan="6">Selisih pembulatan volume di item lain</td><td class="n">${tanda(B.bulat)}</td><td></td></tr>` : ''}<tr><td></td><td colspan="6"><b>Selisih jumlah harga pekerjaan (sebelum PPN)</b></td><td class="n"><b>${tanda(B.dj)}</b></td><td></td></tr></tfoot></table></div>` : '<div class="empty">Volume dan harga satuan semua item masih sama dengan RAB sebelumnya.</div>');
+}
+function rvRiwayat() {
+  const k = RW.find(x => x.id === rvKini), rpx = v => 'Rp' + Math.round(v || 0).toLocaleString('id-ID');
+  let L; if (k) L = RW.filter(x => rvSama(x.paket, k.paket)).reverse(); else { L = []; RW.slice().reverse().forEach(x => { if (!L.some(y => rvSama(x.paket, y.paket))) L.push(x); }); }
+  $('rvhist').hidden = !L.length;
+  $('rvhist').querySelector('summary').textContent = k ? `Riwayat periksa paket ini (${L.length})` : `Riwayat periksa (${L.length} paket)`;
+  $('rvlist').innerHTML = `<div class="rvh2">${L.map(x => `<div><span class="t"><b>${esc(k ? x.file : x.paket)}</b><small>${x.pembanding ? 'Berkas ' : 'Diperiksa '}${rvTgl(x.tgl)} · Total ${rpx(x.total)} · ${rvJml(x)} temuan${x.id === rvKini ? ' · sedang dibuka' : ''}</small>${x.layak ? `<span class="lyk">✓ Layak, ${rvTgl(x.layak)}</span>` : ''}</span><button class="b" type="button" data-rvl="${esc(x.id)}">${x.layak ? 'Batal layak' : 'Tandai layak'}</button><button class="b" type="button" data-rvh="${esc(x.id)}">Hapus</button></div>`).join('')}</div><p style="color:var(--mut);margin:8px 0 0">Riwayat tersimpan di perangkat dan browser ini saja.</p>`;
+}
+document.addEventListener('click', async e => {
+  const l = e.target.closest('[data-rvl]'), h = e.target.closest('[data-rvh]');
+  if (l) { const x = RW.find(y => y.id === l.dataset.rvl); if (x) { x.layak = x.layak ? 0 : Date.now(); await rvSimpan(x); rvRiwayat(); } }
+  if (h) { if (h.dataset.ya !== '1') { h.dataset.ya = '1'; h.textContent = 'Yakin hapus?'; setTimeout(() => { if (h.isConnected) { h.dataset.ya = ''; h.textContent = 'Hapus'; } }, 3500); return; }
+    const id = h.dataset.rvh, x = RW.find(y => y.id === id); RW = RW.filter(y => rvKini || !x ? y.id !== id : !rvSama(y.paket, x.paket)); const sisa = new Set(RW.map(y => y.id)); await rvAksi('readwrite', o => { const q = o.getAllKeys(); q.onsuccess = () => q.result.forEach(z => { if (!sisa.has(z)) o.delete(z); }); }); if (id === rvKini) rvKini = ''; rvRender(); toast('Riwayat dihapus'); }
+});
+$('rvsel').addEventListener('change', e => { rvPilih = e.target.value; rvRender(); });
+$('rvfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const m = $('rvst');
+  if (!rcRes || !rvKini) { m.className = 'rvst bad'; m.textContent = 'Unggah RAB hasil revisi dulu di kotak Unggah RAB, baru RAB sebelumnya di sini.'; return; }
+  if (!/\.xlsx?$/i.test(f.name)) { m.className = 'rvst bad'; m.textContent = 'RAB harus file Excel (.xlsx atau .xls).'; return; }
+  m.className = 'rvst'; m.textContent = 'Membaca ' + f.name + '…';
+  try {
+    const ab = await f.arrayBuffer(), hash = rvHash(ab);
+    if (hash === rcHash) { m.className = 'rvst bad'; m.textContent = 'File ini sama persis dengan RAB yang sedang diperiksa. Pilih RAB versi sebelumnya.'; return; }
+    const sh = await ENGINE.parseXlsx(ab), P = rvOpt.paket, R = ENGINE.analyzeRab(sh, { ssh: sshData, survei: hargaSurvei(), riwayat: riwayatHarga, nama: rvOpt.nama, paket: P ? Object.assign({}, P) : {}, uraianSpek: (res && res.meta && res.meta.uraian) || [], tahun: tahunData() });
+    if (!R.meta || !R.meta.items) { m.className = 'rvst bad'; m.textContent = 'Sheet RAB di file itu tidak ditemukan.'; return; }
+    const kini = RW.find(x => x.id === rvKini), x = rvEntri(R, kini.paket, f.name, hash, f.lastModified && f.lastModified < kini.tgl ? f.lastModified : kini.tgl - 1, true), ada = RW.find(y => y.id === x.id); if (ada && ada.layak) x.layak = ada.layak;
+    const beda = R.meta.nama && !rvSama(R.meta.nama, kini.paket) && ENGINE.dice(rvNk(R.meta.nama), rvNk(kini.paket)) < 0.6;
+    await rvSimpan(x); rvPilih = x.id; rvRender(); if (beda) { $('rvst').className = 'rvst bad'; $('rvst').textContent += ` Nama pekerjaan di file itu "${R.meta.nama}", cek apakah paketnya memang sama.`; }
+  } catch (err) { m.className = 'rvst bad'; m.textContent = 'RAB tidak terbaca: ' + (err.message || err); }
+});
 let rcRes = null, rcFile = '', rcSev = null, rcSheets = null, rcSig = '';
 const rcSigNow = () => { let P = null; try { P = curPaket; } catch {} return [P ? P.nama + P.pagu : '', (res && res.meta && res.meta.uraian || []).join('|')].join('#'); };
 async function unduh(blob, nama) {
@@ -3195,6 +3332,8 @@ async function unduh(blob, nama) {
 const rp = v => v ? 'Rp' + Math.round(v).toLocaleString('id-ID') : '—';
 let ttd = {}; try { ttd = JSON.parse(localStorage.getItem('spek-ttd') || '{}'); } catch {}
 [['ttdJab', 'jab'], ['ttdNama', 'nama'], ['ttdNip', 'nip']].forEach(([id, k]) => { $(id).value = ttd[k] || ''; $(id).addEventListener('change', () => { ttd[k] = $(id).value.trim(); try { localStorage.setItem('spek-ttd', JSON.stringify(ttd)); } catch {} }); });
+// tahun anggaran mengikuti data DPA yang dipakai (mis. "DPA Perubahan 2026"), bukan tanggal hari ini
+const tahunData = () => +((String(cfg.label || '').match(/20\d\d/) || [])[0]) || new Date().getFullYear();
 const paketRab = nama => { const S = SRC(); const b = S && nama ? ENGINE.matchPaket(nama, S) : null; return b && b.nama ? b : null; };
 function rabCek() {
   if (!rcSheets) return;
@@ -3211,11 +3350,11 @@ function rabCek() {
     else if (opsi.length) { const rek = opsi.filter(o => /rekap/i.test(o.s.name)).map(o => o.n); const rab = opsi.filter(o => /rab/i.test(o.s.name)); kira = (rab.find(o => rek.some(n => ENGINE.dice(n, o.n) > 0.9)) || rab[0] || opsi[0]).n; }
   }
   rcSig = rcSigNow();
-  rcRes = ENGINE.analyzeRab(rcSheets, { ssh: sshData, survei: hargaSurvei(), riwayat: riwayatHarga, nama: P?.nama || kira, sheet: dipilih ? dipilih.s.name : '', paket: P ? Object.assign({}, P, { uraianFM: P.uraianFM }) : {}, uraianSpek: (res && res.meta && res.meta.uraian) || [], tahun: new Date().getFullYear() });
-  simpanRiwayat(rcRes);
+  rcRes = ENGINE.analyzeRab(rcSheets, { ssh: sshData, survei: hargaSurvei(), riwayat: riwayatHarga, nama: P?.nama || kira, sheet: dipilih ? dipilih.s.name : '', paket: P ? Object.assign({}, P, { uraianFM: P.uraianFM }) : {}, uraianSpek: (res && res.meta && res.meta.uraian) || [], tahun: tahunData() });
+  simpanRiwayat(rcRes); rvOpt = { nama: P?.nama || kira, paket: P };
   const pl = (rcRes.meta && rcRes.meta.pilihan) || [];
   $('rcsheet').innerHTML = pl.map(x => `<option value="${esc(x.sheet)}"${x.sheet === rcRes.meta.sheetAsli ? ' selected' : ''}>${esc(x.sheet.trim())}${x.nama ? ' — ' + esc(x.nama.slice(0, 60)) : ''}</option>`).join('') || '<option>—</option>';
-  rcRes.paket = P; rcRender();
+  rcRes.paket = P; rcRender(); rvSesudah();
 }
 const msgH = m => { const [h, l, tl] = ENGINE.pecahMsg(m); return esc(h) + (l.length ? '<ul class="ml">' + l.map(t => { if (/^\d+ item lain$/.test(t)) return '<li class="lain">dan ' + esc(t) + '</li>'; const k = t.indexOf(' :: '); return '<li>' + (k < 0 ? esc(t) : '<b>' + esc(t.slice(0, k)) + '</b><span class="mdet">' + esc(t.slice(k + 4)) + '</span>') + '</li>'; }).join('') + '</ul>' : '') + (tl ? '<div>' + esc(tl) + '</div>' : ''); };
 function rcRender() {
@@ -3316,7 +3455,7 @@ async function rcLoad(f) {
   if (!f) return; $('rcerr').textContent = '';
   if (!/\.xlsx?$/i.test(f.name)) { $('rcerr').textContent = 'RAB harus file Excel (.xlsx atau .xls).'; return; }
   $('rclbl').textContent = 'Membaca ' + f.name + '…';
-  try { rcSheets = await ENGINE.parseXlsx(await f.arrayBuffer()); rcFile = f.name; $('rcsheet').innerHTML = '<option>—</option>'; rcSev = null; rabCek(); if (model) run(); if (hpsSheets) hpsCek(); $('rclbl').textContent = 'RAB: ' + f.name + ' (klik untuk ganti)'; toast(`${rcRes.findings.length} temuan pada RAB`); }
+  try { const ab = await f.arrayBuffer(); rcHash = rvHash(ab); rvPilih = ''; rcSheets = await ENGINE.parseXlsx(ab); rcFile = f.name; $('rcsheet').innerHTML = '<option>—</option>'; rcSev = null; rabCek(); if (model) run(); if (hpsSheets) hpsCek(); $('rclbl').textContent = 'RAB: ' + f.name + ' (klik untuk ganti)'; toast(`${rcRes.findings.length} temuan pada RAB`); }
   catch (err) { $('rcerr').textContent = 'RAB tidak terbaca: ' + (err.message || err); $('rclbl').textContent = 'Pilih atau seret file RAB konsultan (.xlsx / .xls)'; }
 }
 $('rcsheet').addEventListener('change', () => { if (rcSheets) { rabCek(); toast('Sheet RAB diganti'); } });
@@ -3332,7 +3471,7 @@ $('rcdoc').addEventListener('click', async () => {
 });
 $('rccopy').addEventListener('click', async () => {
   if (!rcRes) return; const M = rcRes.meta, P = rcRes.paket || {};
-  const t = [`CATATAN KOREKSI RAB – ${P.nama || M.nama}`, `Total RAB ${rp(M.total)} · Pagu ${rp(P.pagu)}`, '', ...(() => { const o = { kritis: 0, penting: 1, info: 2 }, F = rcRes.findings.filter(f => !ENGINE.diTabel(f)).sort((a, b) => ENGINE.kelompokRab(a) - ENGINE.kelompokRab(b) || o[a.tingkat] - o[b.tingkat]); const tl = (m, ind) => { const [h, l, t2] = ENGINE.pecahMsg(m); return h + l.map(x => `\n${ind}- ${x.replace(' :: ', ': ')}`).join('') + (t2 ? `\n${ind}${t2}` : ''); }; return F.flatMap((f, i) => [`${i + 1}. ${tl(f.msg, '   ')}${f.lok ? ` (${f.lok})` : ''}${f.butir ? f.butir.map((b, k) => `\n   ${String.fromCharCode(97 + k)}. ${tl(b.msg, '      ')}${b.lok ? ` (${b.lok})` : ''}${b.saran ? `\n      → ${b.saran}` : ''}`).join('') : ''}${(f.saran || ENGINE.saranRab(f)) ? `\n   → ${f.saran || ENGINE.saranRab(f)}` : ''}`]); })()].join('\n');
+  const t = [`CATATAN KOREKSI RAB – ${P.nama || M.nama}`, `Total RAB ${rp(M.total)} · Pagu ${rp(P.pagu)}`, '', ...(rcRes.banding ? (B => [`TINDAK LANJUT CATATAN SEBELUMNYA (${B.ket})`, ...B.sisa.map(x => `- Belum selesai: ${x.judul}${x.dari !== x.ke ? ` (dari ${x.dari} menjadi ${x.ke})` : ''}`), ...B.muncul.map(x => `- Temuan baru: ${x.judul}`), ...B.beres.map(x => `- Sudah diperbaiki: ${x.judul}`), '', 'TEMUAN PADA RAB INI'])(rcRes.banding) : []), ...(() => { const o = { kritis: 0, penting: 1, info: 2 }, F = rcRes.findings.filter(f => !ENGINE.diTabel(f)).sort((a, b) => ENGINE.kelompokRab(a) - ENGINE.kelompokRab(b) || o[a.tingkat] - o[b.tingkat]); const tl = (m, ind) => { const [h, l, t2] = ENGINE.pecahMsg(m); return h + l.map(x => `\n${ind}- ${x.replace(' :: ', ': ')}`).join('') + (t2 ? `\n${ind}${t2}` : ''); }; return F.flatMap((f, i) => [`${i + 1}. ${tl(f.msg, '   ')}${f.lok ? ` (${f.lok})` : ''}${f.butir ? f.butir.map((b, k) => `\n   ${String.fromCharCode(97 + k)}. ${tl(b.msg, '      ')}${b.lok ? ` (${b.lok})` : ''}${b.saran ? `\n      → ${b.saran}` : ''}`).join('') : ''}${(f.saran || ENGINE.saranRab(f)) ? `\n   → ${f.saran || ENGINE.saranRab(f)}` : ''}`]); })()].join('\n');
   try { await navigator.clipboard.writeText(t); toast('Catatan disalin'); } catch { toast('Gagal menyalin'); }
 });
 function setMode(m) {
@@ -3597,7 +3736,7 @@ function hpsRender() {
   $('hpslist').innerHTML = show.length ? show.map(f => `<article class="f ${f.tingkat}"><div class="h"><span class="tag sev">${f.tingkat[0].toUpperCase() + f.tingkat.slice(1)}</span><span class="tag">${esc(f.kat)}</span>${f.lok ? `<span class="lok">${esc(f.lok)}</span>` : ''}</div><div class="fm">${msgH(f.msg)}</div>${f.butir ? `<ol class="butir">${f.butir.map(b => `<li>${b.singkat ? esc(b.msg) : msgH(b.msg)}${b.lok ? ` <small class="lok">${esc(b.lok)}</small>` : ''}</li>`).join('')}</ol>` : ''}${f.saran ? `<p class="sr">${msgH(f.saran)}</p>` : ''}</article>`).join('') : '<div class="empty">Tidak ada temuan. HPS sama dengan RAB.</div>';
   const IT = (M && M.items) || [], rpx = v => v == null ? '–' : 'Rp' + Math.round(v).toLocaleString('id-ID'), ax = v => v == null ? '–' : (+v).toLocaleString('id-ID', { maximumFractionDigits: 3 });
   const cls = (a, b) => a != null && b != null && Math.abs(a - b) > 1e-6 * Math.max(1, Math.abs(b)) ? (a < b ? ' class="n kur"' : ' class="n tam"') : ' class="n"';
-  $('hpstbl').innerHTML = !M ? '' : !M.rab ? '<div class="empty">Unggah file RAB konsultan untuk membandingkan.</div>' : IT.length ? `<div class="ptab-wrap"><table class="ptab hpsT"><colgroup><col style="width:4%"><col class="c2"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th>No</th><th>Item pekerjaan</th><th>Sat</th><th class="n">Volume RAB</th><th class="n">Volume HPS</th><th class="n">Harga satuan RAB</th><th class="n">Harga satuan HPS</th><th class="n">Jumlah RAB</th><th class="n">Jumlah HPS</th><th class="n">Selisih</th></tr></thead><tbody>${IT.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.uraian)}</td><td>${esc(x.sat || '')}</td><td class="n">${ax(x.volR)}</td><td${cls(x.volH, x.volR)}>${ax(x.volH)}</td><td class="n">${rpx(x.hsR)}</td><td${cls(x.hsH, x.hsR)}>${rpx(x.hsH)}</td><td class="n">${rpx(x.jmR)}</td><td${cls(x.jmH, x.jmR)}>${rpx(x.jmH)}</td><td class="n ${x.d < 0 ? 'kur' : 'tam'}">${x.d < 0 ? '−' : '+'}${rpx(Math.abs(x.d))}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="8"><b>Jumlah selisih item di atas</b></td><td class="n"><b>${IT.reduce((a, x) => a + x.d, 0) < 0 ? '−' : '+'}${rpx(Math.abs(IT.reduce((a, x) => a + x.d, 0)))}</b></td></tr></tfoot></table></div>` : '<div class="empty">Semua item pekerjaan di HPS nilainya sama dengan RAB.</div>';
+  $('hpstbl').innerHTML = !M ? '' : !M.rab ? '<div class="empty">Unggah file RAB konsultan untuk membandingkan.</div>' : IT.length ? `<div class="ptab-wrap"><table class="ptab hpsT"><colgroup><col style="width:4%"><col class="c2"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th>No</th><th>Item pekerjaan</th><th>Sat</th><th class="n">Volume RAB</th><th class="n">Volume HPS</th><th class="n">Harga satuan RAB</th><th class="n">Harga satuan HPS</th><th class="n">Jumlah RAB</th><th class="n">Jumlah HPS</th><th class="n">Selisih</th></tr></thead><tbody>${IT.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.uraian)}</td><td>${esc(x.sat || '')}</td><td class="n">${ax(x.volR)}</td><td${cls(x.volH, x.volR)}>${ax(x.volH)}</td><td class="n">${rpx(x.hsR)}</td><td${cls(x.hsH, x.hsR)}>${rpx(x.hsH)}</td><td class="n">${rpx(x.jmR)}</td><td${cls(x.jmH, x.jmR)}>${rpx(x.jmH)}</td><td class="n ${x.d < 0 ? 'kur' : 'tam'}">${x.d < 0 ? '−' : '+'}${rpx(Math.abs(x.d))}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="8"><b>Jumlah selisih item di atas</b></td><td class="n"><b>${IT.reduce((a, x) => a + x.d, 0) < 0 ? '−' : '+'}${rpx(Math.abs(IT.reduce((a, x) => a + x.d, 0)))}</b></td></tr>${Math.abs(M.bulat || 0) >= 1 ? `<tr><td></td><td colspan="8">Selisih pembulatan volume di item lain</td><td class="n">${M.bulat < 0 ? '−' : '+'}${rpx(Math.abs(M.bulat))}</td></tr>` : ''}</tfoot></table></div>` : '<div class="empty">Semua item pekerjaan di HPS nilainya sama dengan RAB.</div>';
   if (!M) { $('hpsmeta').innerHTML = `<p class="empty" style="margin:0">${esc(F[0] ? F[0].msg : 'HPS tidak terbaca.')}</p>`; $('hpscopy').disabled = true; return; }
   const kat = re => F.filter(f => re.test(f.kat)), IC = { ok: '✓', x: '✗', na: '–' };
   const ring = f => { const [h, l] = ENGINE.pecahMsg(f.msg); return (h || f.msg).replace(/:$/, '').split(/\.(\s|$)/)[0]; };
