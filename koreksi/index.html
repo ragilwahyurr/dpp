@@ -3293,7 +3293,7 @@ $('rabfile').addEventListener('change', e => { const f = e.target.files[0]; e.ta
 try { const S0 = SRC(); if (S0 && S0.tkdbRows) applyTkdbRows(S0.tkdbRows); } catch {}
 showSrcStatus();
 // ===== Riwayat periksa & bandingkan revisi (tersimpan di perangkat ini)
-let rcHash = '', rvOpt = {}, rvPilih = '', rvKini = '', RW = [], rvTok = 0;
+let rcHash = '', rvOpt = {}, rvPilih = '', rvKini = '', RW = [], rvTok = 0, rvLuar = '';
 const rvHash = ab => { const u = new Uint8Array(ab); let h = 2166136261 >>> 0; for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619) >>> 0; return u.length.toString(36) + '-' + h.toString(36); };
 const rvDb = new Promise(ok => { try { const q = indexedDB.open('koreksi-riwayat', 1); q.onupgradeneeded = () => q.result.createObjectStore('periksa', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = q.onblocked = () => ok(null); } catch { ok(null); } });
 const rvAksi = async (mode, f) => { const d = await rvDb; if (!d) return null; return new Promise(ok => { try { const t = d.transaction('periksa', mode), r = f(t.objectStore('periksa')); t.oncomplete = () => ok(r ? r.result : true); t.onerror = t.onabort = () => ok(null); } catch { ok(null); } }); };
@@ -3307,7 +3307,7 @@ const rvEntri = (R, nama, file, hash, tgl, lama) => Object.assign({ id: hash + '
 async function rvSesudah() {
   const tok = ++rvTok, R = rcRes; await rvSiap; if (tok !== rvTok) return;
   if (!R || !R.meta || !R.meta.items) { rvKini = ''; R && (R.banding = null); rvRender(); return; }
-  const id = rcHash + '|' + R.meta.sheetAsli, ada = RW.find(x => x.id === id), e = rvEntri(R, rvOpt.nama, rcFile, rcHash, ada && !ada.pembanding ? ada.tgl : Date.now());
+  const id = rcHash + '|' + R.meta.sheetAsli, ada = RW.find(x => x.id === id), e = rvEntri(R, rvLuar || rvOpt.nama, rcFile, rcHash, ada && !ada.pembanding ? ada.tgl : Date.now());
   if (ada && ada.layak) e.layak = ada.layak; rvKini = id; await rvSimpan(e); if (tok !== rvTok) return; rvRender();
 }
 const rvPaket = () => { const k = RW.find(x => x.id === rvKini); return k ? RW.filter(x => x.id !== rvKini && rvSama(x.paket, k.paket)) : []; };
@@ -3801,9 +3801,10 @@ $('hpscopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(t); toast('Catatan HPS disalin.'); } catch { toast('Browser menolak menyalin.'); }
 });
 setMode(mode); run();
-// Dipakai Asistensi di Tim Teknis (halaman ini dibuka di dalamnya): berkas konsultan terbaru langsung diperiksa
+// Dipakai Asistensi di Tim Teknis (halaman ini dibuka di dalamnya): riwayat RAB dikelompokkan menurut paket yang sedang dibuka
 const tungguRv = async () => { for (let i = 0; i < 100 && !rvKini; i++) await new Promise(r => setTimeout(r, 100)); };
 window.KoreksiLuar = {
+  paket: n => { rvLuar = n || ''; },
   rab: async f => { rvKini = ''; setMode('rab'); await loadRab(f); await rcLoad(f); if ($('rcerr').textContent) throw new Error($('rcerr').textContent); if (rcRes && rcRes.meta && rcRes.meta.items) await tungguRv(); },
   spek: async f => { await load(f); $('doclbl').textContent = 'Spek: ' + f.name; },
   adaPembanding: async () => !rvKini || rvPaket().length > 0,
