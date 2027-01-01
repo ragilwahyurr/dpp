@@ -155,5 +155,5 @@ async function laporan(k,mg,btn){const r=C.prog(k).find(x=>+x.minggu===mg);if(!r
 
 addEventListener('online',()=>{gambar();kirim();isi()});addEventListener('offline',gambar);
 addEventListener('beforeunload',e=>{if(jalan)e.preventDefault()});setInterval(()=>{if(!document.hidden&&!gagalF)kirim()},30000);
-return{gabung,simpan,kartu,isi,gambar,kirim,laporan};
+return{gabung,simpan,kartu,isi,gambar,kirim,laporan,drv,kirimDrive};
 };
