@@ -31,7 +31,7 @@ main{max-width:1456px;margin:auto;padding:18px max(16px,2.4vw) 40px}
 .jd{display:grid;gap:4px;margin:10px 0 16px}.jd h2{font-size:20px;line-height:1.3;color:var(--navy);overflow-wrap:anywhere}
 .du{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:start}
 .kt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;margin-bottom:14px}.kt h3{font-size:17px;font-weight:800;color:var(--navy);display:flex;gap:10px;align-items:center}.kt h3 i{flex:none;font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--navy);color:#fff;font-size:14px}.kt h3 i.ok{background:var(--ok)}
-.f{display:grid;gap:5px;align-content:start}.f>span{min-height:21px;line-height:21px}.f :is(input,select){height:48px}.f>span{font-weight:600;font-size:14px;color:var(--navy)}.f>span em{font-style:normal;font-weight:500;color:var(--mute)}.f small{font-size:13px;color:var(--mute)}.f.kr>:is(input,select,textarea),.f.kr .no input{border-color:#e0a100;background:#fffaf0}
+.f{display:grid;gap:5px;align-content:start}.f>span{min-height:21px;line-height:21px}.f :is(input,select){height:48px}.f>span{font-weight:600;font-size:14px;color:var(--navy)}.f>span em{font-style:normal;font-weight:500;color:var(--mute)}.f small{font-size:13px;color:var(--mute)}.f.kr>:is(input,select,textarea,.kal-b),.f.kr .no input{border-color:#e0a100;background:#fffaf0}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .jn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.jn button{min-height:64px;border:1px solid var(--tepi);border-radius:12px;background:#fff;padding:8px;font-weight:700;font-size:14.5px;line-height:1.25;color:var(--navy)}.jn small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}.jn [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.jn [aria-pressed=true] small{color:#dbe3f5}
 .no{display:flex;gap:8px}.no input{flex:1 1 60px}.no .b{flex:none;padding:0 12px;height:48px;font-size:14px}
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px))
 @page{size:215.9mm 330.2mm;margin:0}
 @media print{html,body{background:#fff;padding:0;margin:0}body>*:not(#host){display:none!important}#host{position:static}.hal{break-after:page;break-inside:avoid}.hal:last-child{break-after:auto}}
 </style></head><body>
-<script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kop.js?v=6a02954a"></script>
+<script src="../meja/jaringan.js?v=ff4eec05"></script><script src="../meja/kembali.js?v=8e08373c"></script><script src="../meja/akun.js?v=798dd51c"></script><script src="../meja/kop.js?v=6a02954a"></script><script src="../meja/kalender.js?v=21912bfe"></script>
 <header><div class="in brand"><img src="logo-pu.png" alt="Logo Kementerian PU"><div><h1>NPHD</h1><p>Naskah Perjanjian Hibah Daerah · Cipta Karya</p></div></div></header>
 <main id="v"><p class="mute" role="status">Memuat paket hibah…</p></main>
 <div id="host" aria-hidden="true"></div><dialog id="d"></dialog><div id="toast" role="status" hidden></div>
@@ -157,6 +157,9 @@ function ingat(p){const W=[],n=V(p,'tglN'),b=V(p,'tglB');if(n&&b&&b<n)W.push('Ta
 /* tanda kurang dan centang bagian diperbarui tanpa menggambar ulang isian */
 function tanda(){const kr=kurang(P);document.querySelectorAll('.fr .f[data-w="1"]').forEach(f=>{const i=f.querySelector('[data-k]');if(i)f.classList.toggle('kr',kr.includes(i.dataset.k))});
  document.querySelectorAll('[data-lk]').forEach((i,n)=>{const ok=!i.dataset.lk.split(',').some(x=>kr.includes(x));i.className=ok?'ok':'';i.textContent=ok?'✓':n+1});const wb=waBlok(P);if($('#waB')._h!==wb){$('#waB')._h=wb;$('#waB').innerHTML=wb}$('#bW').hidden=kr.length>0;$('#pw').innerHTML=ingat(P);['N','B'].forEach(k=>{const e=$(`[data-np=${k}]`);if(e)e.textContent='Tertulis: '+noSurat(P,k)})}
+
+/* pilihan cepat di kalender, sesuai paket yang dibuka */
+window.KalCepat=i=>{if(!P)return[];const k=(i.dataset.k||'').slice(3),c=surat(k==='B'?'BAST':'NPHD')[0];return[k==='B'&&['Sama dengan tanggal NPHD',V(P,'tglN')],['BAST penyedia',P.tglBAST],c&&['Tercatat di Nomor Surat',c.tgl]].filter(x=>x&&x[1])};
 
 /* ---------- simpan otomatis ---------- */
 let sT=0,sJ=null,sL=false,gT=0;const sts=(t,b)=>{const e=$('#sts');if(e){e.textContent=t;e.className='sts'+(b?' bad':'')}};
