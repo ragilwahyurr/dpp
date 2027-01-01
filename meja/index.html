@@ -229,7 +229,7 @@ document.addEventListener('click',e=>{const w=$('#cr');if(!w||!w.contains(e.targ
 /* ---- perlu tindakan: kontrak, progres, asistensi, dan SPJ yang menunggu orang ini ---- */
 let TD=null,tdPil=ls.g('mj_tdpil'),tdBuka=false;
 async function muatTd(){const t=tok;try{const a=await rpc('mj_tindakan_daftar',{p_token:t});if(t!==tok||!a)return;TD=a;if(window.AkunMenu)AkunMenu.angka(+a.n||0);tindakan()}catch(e){}}
-function tindakan(){const w=$('#td');if(!w)return;const punya=['spj','kerja','monitoring'].some(k=>aku.app.includes(k));if(!TD||!punya){w.innerHTML='';w._h='';return}
+function tindakan(){const w=$('#td');if(!w)return;const punya=['spj','kerja','monitoring','nphd'].some(k=>aku.app.includes(k));if(!TD||!punya){w.innerHTML='';w._h='';return}
  const saya=TD.daftar.filter(x=>x.saya),pil=TD.semua?(tdPil==='semua'||tdPil==='saya'?tdPil:saya.length?'saya':'semua'):'saya',src=pil==='semua'?TD.daftar:saya;
  /* satu paket satu baris, walau yang perlu dikerjakan lebih dari satu */
  const kel=a=>{const M=new Map();a.forEach(x=>{const g=M.get(x.id)||{...x,L:[]};g.L.push(x);if(x.t==='b')g.t='b';M.set(x.id,g)});return[...M.values()]},G=kel(src),nS=kel(saya).length,nA=TD.semua?kel(TD.daftar).length:0,B=5,L=tdBuka?G:G.slice(0,B);
