@@ -289,7 +289,7 @@ function run(I,code){
   k+=Nk*2*(cx+cy)/1e3*(H-sum(hs.map((_,f)=>bm('x',f).h))/1e3);mat.besi=b*1.07;mat.bek=k;mat.beton=vol.s;mat.luas=A*n}
  return{code,E,W,Wt,Fx,drift,beams,col,cols,slab:noSlab?null:slab,foot,ck,warn:[...new Set(mut)],ok:ck.every(c=>c.ok),worst:Math.max(...ck.map(c=>c.r)),pw,lam,vol,A,H,nx,ny,hs,LL,pd,Ec,sloof:slf,batu:batu?bt:null,mat,_:{RX,RY,Wx,Wy,all}}}
 const pos3=(i,n)=>i==0||i==n-1?'T':'S',nm3=s=>s=='ST'?'TS':s;
-// biaya dalam ribu rupiah
-const biaya=(m,I)=>m.beton*I.hBet*(1+.0062*(I.fc-25))+m.besi*I.hBes+m.bek*I.hBek+m.batu*I.hBat+m.gal*I.hGal;
-return{run,biaya,FUNGSI,SITUS,SIS,KODE,Frame,pmACI,pmJP,capM,layers}})();
+// nilai pemakaian bahan tanpa harga, makin kecil makin hemat: ukuran beton, lalu besi (170 kg setara 1 m³), lalu mutu beton
+const pakai=(m,I)=>m.beton*(1+.015*(I.fc-25))+m.besi/170+m.batu/2;
+return{run,pakai,FUNGSI,SITUS,SIS,KODE,Frame,pmACI,pmJP,capM,layers}})();
 if(typeof module!='undefined')module.exports=Eng;
