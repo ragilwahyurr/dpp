@@ -67,7 +67,10 @@ function capM(c,P,nom){const X=nom?'P':'p',Y=nom?'M':'m';if(!nom&&P>c.cap)return
 // ---------- perhitungan utama ----------
 function run(I,code){
  const jp=code=='jp',us=code=='us',F=FUNGSI[I.fungsi],bx=I.bx,by=I.by,n=I.n,hs=Array.from({length:n},(_,i)=>i?I.h2:I.h1),H=sum(hs);
- const Lx=sum(bx),Ly=sum(by),A=Lx*Ly,ring=I.atap=='ringan',{fc,fy}=I,fys=I.fys,cov=40;
+ const Lx=sum(bx),Ly=sum(by),A=Lx*Ly,ring=I.atap=='ringan',{fc}=I,cov=40;
+ // besi tiap penampang: [diameter, fy, tulisan]; c kolom, x/y balok, r balok atap, p pelat, f telapak
+ const pk=(o,d,f)=>Object.fromEntries('cxyr'.split('').map(k=>[k,o&&o[k]||[k=='c'?d[0]:d[1],f,'D'+(k=='c'?d[0]:d[1])]])),BU=pk(I.bar,[I.dc,I.db],I.fy),BG=pk(I.sg,[I.ds,I.ds],I.fys),BP=I.pl||[10,I.fys,'D10'],BF=I.tl||[13,I.fy,'D13'];
+ const[dc,fy]=BU.c,[dsc,fys]=BG.c;
  const Ec=jp?3.35e4*(23/24)**2*Math.cbrt(fc/60):4700*Math.sqrt(fc);
  const bm=(d,f)=>f==n-1?{b:I.rb,h:I.rh}:d=='x'?{b:I.xb,h:I.xh}:{b:I.yb,h:I.yh};
  const kb=f=>jp?(f==n-1&&ring?1:1.5):.35,kc=jp?1:.7;
@@ -131,12 +134,12 @@ function run(I,code){
   dirE.forEach(e=>{const q=e.map(v=>v*rho);add(1.2+.2*SDS,g,0,q,[0,0],'E',one);add(.9-.2*SDS,0,0,q,[0,0],'E',one)})}
  const mix=(r,c,x,get,ke=1)=>c.D*get(r.D)+c.a*get(r.L1)+c.b*get(r.L2)+c.R*get(r.R)+ke*((x?c.ex:c.ey)*get(r.E)+(x?c.wx:c.wy)*get(r.W));
  // tegangan izin Jepang
- const ja={fcL:fc/3,fcS:2*fc/3,ftL:Math.min(fy/1.5,215),ftS:fy,fsL:Math.min(fc/30,.49+fc/100),wL:Math.min(fys/1.5,195),wS:Math.min(fys,390)};ja.fsS=1.5*ja.fsL;const nE=fc<=27?15:13;
- const lim=us?fy/ES+.003:.005,b1=beta1(fc),Ab=AB(I.db),Av=2*AB(I.ds),mut=[];
+ const JA=(fy,fys)=>{const ja={fcL:fc/3,fcS:2*fc/3,ftL:Math.min(fy/1.5,215),ftS:fy,fsL:Math.min(fc/30,.49+fc/100),wL:Math.min(fys/1.5,195),wS:Math.min(fys,390)};ja.fsS=1.5*ja.fsL;return ja},ja=JA(fy,fys),jf=JA(BF[1],BP[1]),LM=f=>us?f/ES+.003:.005;const nE=fc<=27?15:13;
+ const lim=LM(fy),b1=beta1(fc),mut=[];
  // ---- balok ----
  const beams=[];let Mnb={x:0,y:0};
  for(const[d,R,sp,face]of[['x',RX,bx,cx],['y',RY,by,cy]])for(let f=0;f<n;f++){
-  const{b,h}=bm(d,f),fit=Math.max(2,Math.floor((b-2*(cov+I.ds)+Math.max(25,I.db))/(I.db+Math.max(25,I.db)))),dd=k=>h-cov-I.ds-I.db/2-(k>fit?(I.db+25)/2:0),d0=dd(1);
+  const{b,h}=bm(d,f),sk=f==n-1?'r':d,[db,fy]=BU[sk],[ds,fys]=BG[sk],ja=JA(fy,fys),lim=LM(fy),Ab=AB(db),Av=2*AB(ds),fit=Math.max(2,Math.floor((b-2*(cov+ds)+Math.max(25,db))/(db+Math.max(25,db)))),dd=k=>h-cov-ds-db/2-(k>fit?(db+25)/2:0),d0=dd(1);
   const nf=n-1==f,x=d=='x',v={nt:0,pt:0,pm:0,nm:0,Vs:0,Vm:0,V2:0,V2m:0,Vg:0},L={nt:0,pt:0,pm:0,nm:0,V:0},Qe={L:0,E:0};
   const ln0=Math.min(...sp)-face/1000;let wg=0;
   R.forEach(r=>sp.forEach((s,i)=>{const ln=s-face/1000,i2=Math.min(N/2,Math.round(2*h/1000/ln*N)),id=Math.min(N/2,Math.floor(d0/1000/ln*N));
@@ -147,7 +150,7 @@ function run(I,code){
    }
    const gs=(k,a,l)=>a*r.D.B[f][i].V[k]+l*(r.L1.B[f][i].V[k]+r.L2.B[f][i].V[k]),Vg=(gs(0,jp?1:1.2+.2*SDS,jp?1:g)-gs(N,jp?1:1.2+.2*SDS,jp?1:g))/2;
    if(Vg>v.Vg){v.Vg=Vg;v.ln=ln}}));
-  const o={id:(nf?'RB':'B')+(x?'X':'Y')+(nf?'':'-'+(f+2)),d,f,b,h,loc:[],err:[]};
+  const o={id:(nf?'RB':'B')+(x?'X':'Y')+(nf?'':'-'+(f+2)),d,f,b,h,loc:[],err:[],u:BU[sk][2],g:BG[sk][2],db,ds};
   const reqA=(M,dv)=>{const q=1-2*M*1e6/(.9*b*dv*dv)/(.85*fc);return q<0?Infinity:.85*fc/fy*(1-Math.sqrt(q))*b*dv};
   const cap=(k,k2,sh)=>{const dv=dd(k),As=k*Ab;if(!jp){const a=As*fy/(.85*fc*b),c=a/b1,e=.003*(dv-c)/c;return phiE(e,fy/ES,lim)*As*fy*(dv-a/2)/1e6*(e<(us?lim:.004)-1e-6?.5:1)}
    const As2=k2*Ab,d2=h-d0,n1=nE,fcA=sh?ja.fcS:ja.fcL,ft=sh?ja.ftS:ja.ftL,B=n1*(As+As2),C=n1*(As*dv+As2*d2),xn=(-B+Math.sqrt(B*B+2*b*C))/b,In=b*xn**3/3+n1*As*(dv-xn)**2+n1*As2*(xn-d2)**2;return Math.min(fcA*In/xn,ft*In/(n1*(dv-xn)))/1e6};
@@ -163,7 +166,7 @@ function run(I,code){
   const ln=v.ln;let Vs,Vm,sT,sL,rV,note;
   if(!jp){const al=sys=='K'?1.25:1,Ve=(mn(nt,al)+mn(nb,al))/ln,cp=v.Vg+Ve,cm=cp-2*v.Vg/ln*Math.min(2*h/1000,ln/2);
    if(sys=='K'){Vs=Math.max(v.Vs,cp);Vm=Math.max(v.Vm,cm)}else if(sys=='M'){Vs=Math.max(v.Vs,Math.min(cp,v.V2));Vm=Math.max(v.Vm,Math.min(cm,v.V2m))}else{Vs=v.Vs;Vm=v.Vm}
-   const Vc=.17*Math.sqrt(fc)*b*d0/1e3,mx=.66*Math.sqrt(fc)*b*d0/1e3,sp1=(V,z0,hinge)=>{const Vn=Math.max(0,V/.75-z0);let s=Math.min(Vn>mx/2?d0/4:d0/2,Vn>mx/2?300:600,Av*fys/(Math.max(.062*Math.sqrt(fc),.35)*b));if(Vn)s=Math.min(s,Av*fys*d0/1e3/Vn);if(hinge&&sys!='B')s=Math.min(s,sys=='K'?Math.min(d0/4,6*I.db,150):Math.min(d0/4,8*I.db,24*I.ds,300));return s};
+   const Vc=.17*Math.sqrt(fc)*b*d0/1e3,mx=.66*Math.sqrt(fc)*b*d0/1e3,sp1=(V,z0,hinge)=>{const Vn=Math.max(0,V/.75-z0);let s=Math.min(Vn>mx/2?d0/4:d0/2,Vn>mx/2?300:600,Av*fys/(Math.max(.062*Math.sqrt(fc),.35)*b));if(Vn)s=Math.min(s,Av*fys*d0/1e3/Vn);if(hinge&&sys!='B')s=Math.min(s,sys=='K'?Math.min(d0/4,6*db,150):Math.min(d0/4,8*db,24*ds,300));return s};
    const z0=sys=='K'&&Ve>=Vs/2?0:Vc;sT=sp1(Vs,z0,1);sL=sp1(Vm,Vc,0);const uT=C.sb||dn(sT,10),uL=C.sb2||dn(sL,10),q=(V,z0,s)=>V/(.75*(z0+Math.min(mx,Av*fys*d0/1e3/s)));
    rV=Math.max(q(Vs,z0,uT),q(Vm,Vc,uL),Math.max(Vs/.75-z0,Vm/.75-Vc)>mx?1.05:0,uT>sT+5?1.02:0,uL>sL+5?1.02:0);o.cut=[uT,uL];if(uT<50||uL<50)o.err.push('sengkang terlalu rapat')}
   else{const My=k=>.9*k*Ab*fy*dd(k)/1e6,j=.875*d0;Vs=Math.min(v.Vs||Infinity,v.Vg+(My(nt)+My(nb))/ln);if(!isFinite(Vs))Vs=0;Vm=L.V;const Qa=(s,sh)=>{const p=clamp(Av/(b*s),0,sh?.012:.006);return b*j*((sh?ja.fsS:ja.fsL)+.5*(sh?ja.wS:ja.wL)*Math.max(0,p-.002))/1e3};
@@ -182,7 +185,7 @@ function run(I,code){
    lst.push({t:c.t,P,xa:m(rx,1,'a'),xb:m(rx,1,'b'),ya:m(ry,0,'a'),yb:m(ry,0,'b'),Vx:Math.abs(mix(rx,c,1,q=>q.C[f][i].V)),Vy:Math.abs(mix(ry,c,0,q=>q.C[f][j].V)),
     Ex:Math.abs(mix(rx,c,1,q=>q.C[f][i].V,jp?1.5:om)),Ey:Math.abs(mix(ry,c,0,q=>q.C[f][j].V,jp?1.5:om)),s:pos3(i,nx)+pos3(j,ny)})}
   all.push({f,i,j,lst,s:pos3(i,nx)+pos3(j,ny)})}
- const d1=cov+I.ds+I.dc/2,Ak=AB(I.dc),lu=f=>hs[f]-Math.min(I.xh,I.yh)/1000;
+ const d1=cov+dsc+dc/2,Ak=AB(dc),lu=f=>hs[f]-Math.min(I.xh,I.yh)/1000;
  const dns=(c,P,a,b,h,bw)=>{if(jp||P<=0)return 1;const big=Math.max(Math.abs(a),Math.abs(b)),r=big?(Math.abs(a)>Math.abs(b)?b/a:a/b):0,l=lu(c.f);if(l*1000/(.3*h)<=Math.min(40,34+12*r))return 1;
   const Pc=Math.PI**2*.4*Ec*bw*h**3/12/1.6/(l*1000)**2/1e3;return P>=.75*Pc?9:Math.max(1,(.6-.4*r)/(1-P/(.75*Pc)))};
  const mkC=k=>{const A1=layers(cx,k,d1,Ak),A2=layers(cy,k,d1,Ak);return jp?{xL:pmJP(cy,cx,A1,ja.fcL,ja.ftL,nE),yL:pmJP(cx,cy,A2,ja.fcL,ja.ftL,nE),xS:pmJP(cy,cx,A1,ja.fcS,ja.ftS,nE),yS:pmJP(cx,cy,A2,ja.fcS,ja.ftS,nE)}:{x:pmACI(cy,cx,A1,fc,fy,lim),y:pmACI(cx,cy,A2,fc,fy,lim),px:sys=='K'?pmACI(cy,cx,A1,fc,1.25*fy,lim):0,py:sys=='K'?pmACI(cx,cy,A2,fc,1.25*fy,lim):0}};
@@ -191,14 +194,14 @@ function run(I,code){
    else{const ex=P>0?P*(.015+.03*cx/1000):0,ey=P>0?P*(.015+.03*cy/1000):0;mx*=dns(c,P,q.xa,q.xb,cx,cy);my*=dns(c,P,q.ya,q.yb,cy,cx);
     if(P>K.x.cap)r=P/K.x.cap;else if(P<K.x.r[K.x.r.length-1].p)r=9;else{const a=capM(K.x,P),b=capM(K.y,P),z=(m,n)=>((m/a)**1.15+(n/b)**1.15)**(1/1.15);r=Math.max(z(Math.max(mx,ex),my),z(mx,Math.max(my,ey)))}}
    if(r>w.r)w={r,P,mx,my,t:q.t}}return w};
- const rmin=jp?.008:.01,ks=[1,2,3,4,5,6].filter(k=>((Math.max(cx,cy)>=0))&&(Math.min(cx,cy)-2*d1)/k>=I.dc+Math.max(40,1.5*I.dc));if(!ks.length)ks.push(1);
+ const rmin=jp?.008:.01,ks=[1,2,3,4,5,6].filter(k=>((Math.max(cx,cy)>=0))&&(Math.min(cx,cy)-2*d1)/k>=dc+Math.max(40,1.5*dc));if(!ks.length)ks.push(1);
  let kU,K;const wor=k=>{K=mkC(k);return all.map(c=>chk(c,K))};let res,kN=0;
  for(const k of ks){if(4*k*Ak/Ac<rmin)continue;if(4*k*Ak/Ac>.06)break;kN=k;res=wor(k);if(Math.max(...res.map(r=>r.r))<=1)break}
  const cErr=[];if(!kN){kN=ks[ks.length-1];cErr.push('tulangan minimum '+rmin*100+'% tidak muat, perbesar diameter')}
  kU=I.cek.nk?I.cek.nk/4:kN;res=wor(kU);const rhoC=4*kU*Ak/Ac;if(rhoC<rmin-1e-4)cErr.push('rasio tulangan kurang dari '+rmin*100+'%');
  const mprB=d=>Math.max(...beams.filter(b=>b.d==d).map(b=>b.mpr));
- let sEnd,sMid,legs=sys=='K'?Math.min(kU+1,4):2;const AvC=legs*AB(I.ds),mn2=Math.min(cx,cy);
- const geom=jp?[Math.min(100,AvC/(Math.max(cx,cy)*.002)),Math.min(150,AvC/(Math.max(cx,cy)*.002))]:sys=='K'?(()=>{const hx=(Math.max(cx,cy)-2*d1)/kU,so=clamp(100+(350-hx)/3,100,150),bc=Math.max(cx,cy)-2*cov,Ach=(cx-2*cov)*(cy-2*cov),q=Math.max(.3*(Ac/Ach-1),.09)*fc/fys;return[Math.min(mn2/4,6*I.dc,so,AvC/(q*bc)),Math.min(6*I.dc,150)]})():sys=='M'?[Math.min(8*I.dc,24*I.ds,mn2/2,us?200:300),Math.min(16*I.dc,48*I.ds,mn2)]:[Math.min(16*I.dc,48*I.ds,mn2),Math.min(16*I.dc,48*I.ds,mn2)];
+ let sEnd,sMid,legs=sys=='K'?Math.min(kU+1,4):2;const AvC=legs*AB(dsc),mn2=Math.min(cx,cy);
+ const geom=jp?[Math.min(100,AvC/(Math.max(cx,cy)*.002)),Math.min(150,AvC/(Math.max(cx,cy)*.002))]:sys=='K'?(()=>{const hx=(Math.max(cx,cy)-2*d1)/kU,so=clamp(100+(350-hx)/3,100,150),bc=Math.max(cx,cy)-2*cov,Ach=(cx-2*cov)*(cy-2*cov),q=Math.max(.3*(Ac/Ach-1),.09)*fc/fys;return[Math.min(mn2/4,6*dc,so,AvC/(q*bc)),Math.min(6*dc,150)]})():sys=='M'?[Math.min(8*dc,24*dsc,mn2/2,us?200:300),Math.min(16*dc,48*dsc,mn2)]:[Math.min(16*dc,48*dsc,mn2),Math.min(16*dc,48*dsc,mn2)];
  const shC=c=>{let V=0,worst={q:0};for(const q of c.lst)for(const[x,b,h]of[[1,cy,cx],[0,cx,cy]]){const d=h-d1,P=Math.max(0,q.P);let Vu=x?q.Vx:q.Vy,Vc,mx=.66*Math.sqrt(fc)*b*d/1e3,ph=.75;
    if(jp){if(q.t=='L'){Vc=b*.875*d*ja.fsL/1e3;const r=Vu/Vc;if(r>worst.q)worst={q:r,V:Vu,Vs:r>1?1e9:0,d,b};continue}if(q.t=='E')Vu=x?q.Ex:q.Ey;Vc=b*.875*d*ja.fsS/1e3;ph=1;mx=b*.875*d*.5*ja.wS*.010/1e3}
    else{if(q.t=='E'&&sys=='M')Vu=Math.max(Vu,Math.min(2*capM(x?K.x:K.y,P,1)/lu(c.f),x?q.Ex:q.Ey));
@@ -212,23 +215,23 @@ function run(I,code){
  const mc15=Math.min(...[cx,cy])/(lu(0)*1000);if(jp&&mc15<1/15)cErr.push('lebar kolom kurang dari 1/15 tinggi bersih');
  for(let f=0;f<n;f++)for(const s of['TT','TS','SS']){const ix=all.map((c,i)=>i).filter(i=>all[i].f==f&&nm3(all[i].s)==s);if(!ix.length)continue;const w=ix.reduce((a,i)=>res[i].r>res[a].r?i:a,ix[0]);
   cols.push({f,s:{TT:'Sudut',TS:'Tepi',SS:'Tengah'}[s],...res[w],V:Math.max(...ix.map(i=>sh[i].V)),Pm:Math.max(...ix.flatMap(i=>all[i].lst.map(q=>q.P)))})}
- const col={k:4*kU,need:4*kN,rho:rhoC,s:[uE,uM],sn:[sEnd,sMid],legs,lo:Math.max(cx,cy,450,lu(0)*1000/6),err:cErr,r:Math.max(...res.map(r=>r.r)),rs:rsh};
+ const col={u:BU.c[2],g:BG.c[2],k:4*kU,need:4*kN,rho:rhoC,s:[uE,uM],sn:[sEnd,sMid],legs,lo:Math.max(cx,cy,450,lu(0)*1000/6),err:cErr,r:Math.max(...res.map(r=>r.r)),rs:rsh};
  col.rt=Math.max(col.r,rsh,cErr.length?1.05:0);
  // kolom kuat balok lemah
  let scwb=null;if(sys=='K'&&n>1){scwb=['x','y'].map(d=>{const c=K[d],P=Math.min(...all.filter(a=>a.f==n-2||a.f==0).flatMap(a=>a.lst.map(q=>q.P)));const m=2*capM(c,Math.max(0,Math.min(...all.filter(a=>a.f>=1).flatMap(a=>a.lst.map(q=>q.P)))),1);return{d,r:1.2*Mnb[d]/m}})}
  // ---- pelat ----
- const lx=Math.min(Math.max(...bx),Math.max(...by)),ly=Math.max(Math.max(...bx),Math.max(...by)),be=ly/lx,ds=10,dxs=I.t-20-ds/2,As1=AB(ds);
+ const fP=BP[1],lx=Math.min(Math.max(...bx),Math.max(...by)),ly=Math.max(Math.max(...bx),Math.max(...by)),be=ly/lx,ds=BP[0],dxs=I.t-20-ds/2,As1=AB(ds);
  const ix=[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.5],cf=a=>lerp(ix,a,be);let sl,tmin;
  const wDs=qs+I.sdl,qu=jp?wDs+LLp:Math.max(1.2*wDs+1.6*LLp,1.4*wDs);
  if(jp){const wx=ly**4/(lx**4+ly**4)*qu;sl=[['Tumpuan arah pendek',wx*lx*lx/12],['Lapangan arah pendek',wx*lx*lx/18],['Tumpuan arah panjang',qu*lx*lx/24],['Lapangan arah panjang',qu*lx*lx/36]];tmin=Math.max(80,.02*(be-.7)/(be-.6)*(1+(I.sdl+LLp)/10+lx/10)*lx*1000)}
  else{const m=.001*qu*lx*lx;sl=[['Tumpuan arah pendek',m*cf([52,59,64,69,73,76,79,81,82,83,83,83])],['Lapangan arah pendek',m*cf([36,42,46,50,53,56,58,59,60,61,62,63])],['Tumpuan arah panjang',m*cf([52,54,56,57,57,57,57,57,57,57,57,57])],['Lapangan arah panjang',m*cf([36,37,38,38,38,37,36,36,35,35,35,34])]];
-  const l=ly*1000-Math.min(I.xb,I.yb),lb=l/(lx*1000-Math.min(I.xb,I.yb));tmin=lb>2?(lx*1000)/24*(.4+fys/700):Math.max(90,l*(.8+fys/1400)/(36+9*lb))}
- const aMin=jp?.002:us?.0018:fys<420?.002:.0018;
- const slab={lx,ly,be,t:I.t,tmin,qu,rows:sl.map(([nm,M],i)=>{const d=dxs-(i>1?ds:0),st=Math.min(jp?(i>1?300:200):2*I.t,jp?300:450);let As;if(jp)As=M*1e6/(Math.min(fys/1.5,195)*.875*d);else{const q=1-2*M*1e6/(.9*1000*d*d)/(.85*fc);As=q<0?Infinity:.85*fc/fys*(1-Math.sqrt(q))*1000*d}
+  const l=ly*1000-Math.min(I.xb,I.yb),lb=l/(lx*1000-Math.min(I.xb,I.yb));tmin=lb>2?(lx*1000)/24*(.4+fP/700):Math.max(90,l*(.8+fP/1400)/(36+9*lb))}
+ const aMin=jp?.002:us?.0018:fP<420?.002:.0018;
+ const slab={u:BP[2],lx,ly,be,t:I.t,tmin,qu,rows:sl.map(([nm,M],i)=>{const d=dxs-(i>1?ds:0),st=Math.min(jp?(i>1?300:200):2*I.t,jp?300:450);let As;if(jp)As=M*1e6/(Math.min(fP/1.5,195)*.875*d);else{const q=1-2*M*1e6/(.9*1000*d*d)/(.85*fc);As=q<0?Infinity:.85*fc/fP*(1-Math.sqrt(q))*1000*d}
   As=Math.max(As,aMin*1000*I.t);const s=dn(Math.min(As1*1000/As,st),25);return{nm,M,As,s}})};
  slab.rt=tmin/I.t;slab.r=Math.max(slab.rows.some(r=>r.s<75)?1.1:0,Math.max(...slab.rows.map(r=>r.As/(As1*1000/Math.max(r.s,75)))));const noSlab=n==1&&ring;
  // ---- pondasi telapak ----
- const foot=[];for(const s of['TT','TS','SS']){const gr=all.filter(c=>c.f==0&&nm3(c.s)==s);if(!gr.length)continue;const sv=[],uv=[];
+ const foot=[],[dF,fF]=BF,aF=us?.0018:fF<420?.002:.0018;for(const s of['TT','TS','SS']){const gr=all.filter(c=>c.f==0&&nm3(c.s)==s);if(!gr.length)continue;const sv=[],uv=[];
   for(const c of gr){const rx=RX[c.j],ry=RY[c.i],get=q=>{const P=mix(rx,q,1,r=>r.C[0][c.i].P)+mix(ry,q,0,r=>r.C[0][c.j].P)+q.D*Pself(0);return{P,M:Math.abs(mix(rx,q,1,r=>r.C[0][c.i].a))+Math.abs(mix(ry,q,0,r=>r.C[0][c.j].a)),V:0}};
    const z={D:1,a:1,b:1,R:1,ex:0,ey:0,wx:0,wy:0};sv.push({...get(z),k:1});
    dir1.forEach(e=>{if(jp){sv.push({...get({...z,ex:e[0],ey:e[1]}),k:2});sv.push({...get({...z,wx:e[0],wy:e[1]}),k:2})}else{sv.push({...get({...z,D:1+.14*SDS,a:0,b:0,R:0,ex:.7*e[0],ey:.7*e[1]}),k:1});sv.push({...get({...z,D:.6-.14*SDS,a:0,b:0,R:0,ex:.7*e[0],ey:.7*e[1]}),k:1});sv.push({...get({...z,a:.75,b:.75,R:.75,wx:.45*e[0],wy:.45*e[1]}),k:1});sv.push({...get({...z,D:.6,a:0,b:0,R:0,wx:.6*e[0],wy:.6*e[1]}),k:1})}});
@@ -237,17 +240,17 @@ function run(I,code){
   let B=.8;const soil=b=>20*I.df*b*b,okB=b=>sv.every(q=>press(q.P+soil(b),q.M,b)<=I.qa*q.k&&q.M/(q.P+soil(b))<=b/3);while(B<4&&!okB(B))B=Math.round((B+.1)*10)/10;
   const qz=Math.max(...sv.map(q=>press(q.P+soil(B),q.M,B)/(I.qa*q.k))),cm=Math.min(cx,cy)/1000;let t=.3,d,AsF,r1,r2;
   const Ps=uv.filter(q=>q.P>0).map(q=>({...q,q:Math.min(press(q.P,q.M,B),3*q.P/B/B)}));
-  for(;t<=1.01;t=Math.round((t+.05)*100)/100){d=t-.075-.013;r1=r2=0;AsF=0;for(const q of Ps){const c=(B-cm)/2,M=q.q*B*c*c/2,sf=!jp||q.t!='L',b0=4*(cm+d),Vp=Math.max(0,q.q*(B*B-(cm+d)**2)),V1=Math.max(0,q.q*B*(c-d));
-    if(jp){const ft=q.t=='L'?ja.ftL:ja.ftS,fs=q.t=='L'?ja.fsL:ja.fsS;AsF=Math.max(AsF,M*1e6/(ft*.875*d*1000),.002*B*t*1e6);r1=Math.max(r1,V1/(B*.875*d*fs*1000));r2=Math.max(r2,Vp/(1.5*b0*.875*d*fs*1000))}
-    else{const u=1-2*M*1e6/(.9*B*1000*(d*1000)**2)/(.85*fc);AsF=Math.max(AsF,u<0?Infinity:.85*fc/fy*(1-Math.sqrt(u))*B*d*1e6,aMin*B*t*1e6);r2=Math.max(r2,Vp/(.75*.33*Math.sqrt(fc)*b0*d*1000));r1=Math.max(r1,V1/(.75*(us?.66*Math.cbrt(AsF/(B*d*1e6)):.17)*Math.sqrt(fc)*B*d*1000))}}
+  for(;t<=1.01;t=Math.round((t+.05)*100)/100){d=t-.075-dF/1000;r1=r2=0;AsF=0;for(const q of Ps){const c=(B-cm)/2,M=q.q*B*c*c/2,sf=!jp||q.t!='L',b0=4*(cm+d),Vp=Math.max(0,q.q*(B*B-(cm+d)**2)),V1=Math.max(0,q.q*B*(c-d));
+    if(jp){const ft=q.t=='L'?jf.ftL:jf.ftS,fs=q.t=='L'?jf.fsL:jf.fsS;AsF=Math.max(AsF,M*1e6/(ft*.875*d*1000),.002*B*t*1e6);r1=Math.max(r1,V1/(B*.875*d*fs*1000));r2=Math.max(r2,Vp/(1.5*b0*.875*d*fs*1000))}
+    else{const u=1-2*M*1e6/(.9*B*1000*(d*1000)**2)/(.85*fc);AsF=Math.max(AsF,u<0?Infinity:.85*fc/fF*(1-Math.sqrt(u))*B*d*1e6,aF*B*t*1e6);r2=Math.max(r2,Vp/(.75*.33*Math.sqrt(fc)*b0*d*1000));r1=Math.max(r1,V1/(.75*(us?.66*Math.cbrt(AsF/(B*d*1e6)):.17)*Math.sqrt(fc)*B*d*1000))}}
    if(r1<=1&&r2<=1&&isFinite(AsF))break}
-  const nb=Math.max(Math.ceil(AsF/AB(13)),Math.ceil((B*1000-150)/(jp?300:Math.min(3*t*1000,450)))+1);
-  foot.push({s:{TT:'Sudut',TS:'Tepi',SS:'Tengah'}[s],B,t,n:nb,jr:dn((B*1000-150)/(nb-1),10),P:Math.max(...sv.map(q=>q.P)),r:B>=4?1.1:Math.max(qz),big:B>2.5})}
+  const nb=Math.max(Math.ceil(AsF/AB(dF)),Math.ceil((B*1000-150)/(jp?300:Math.min(3*t*1000,450)))+1);
+  foot.push({u:BF[2],s:{TT:'Sudut',TS:'Tepi',SS:'Tengah'}[s],B,t,n:nb,jr:dn((B*1000-150)/(nb-1),10),P:Math.max(...sv.map(q=>q.P)),r:B>=4?1.1:Math.max(qz),big:B>2.5})}
  // ---- rekap ----
  const maxB=beams.reduce((a,b)=>b.r>a.r?b:a),maxD=drift.reduce((a,b)=>b.dcr>a.dcr?b:a),ck=[];
  const push=(nm,r,tx,sec)=>ck.push({nm,r,tx,sec,ok:r<=1.001});
  push('Balok',maxB.r,`${maxB.id} ${maxB.b}×${maxB.h}${maxB.err.length?', '+maxB.err[0]:maxB.rV>maxB.rM?', geser':', lentur'}`,'balok');
- push('Kolom',col.rt,`${cx}×${cy}, ${col.k}D${I.dc}${cErr.length?', '+cErr[0]:''}`,'kolom');
+ push('Kolom',col.rt,`${cx}×${cy}, ${col.k}${col.u}${cErr.length?', '+cErr[0]:''}`,'kolom');
  if(!noSlab){push('Tebal pelat',slab.rt,`${I.t} mm, minimum ${Math.ceil(tmin)} mm`,'pelat');if(slab.r>1)push('Tulangan pelat',slab.r,'jarak tulangan terlalu rapat','pelat')}
  push('Simpangan',maxD.dcr,`${maxD.mm.toFixed(1).replace('.',',')} mm di tingkat ${maxD.f+1}, batas ${(maxD.lim*hs[maxD.f]*1000).toFixed(0)} mm`,'gempa');
  push('Pondasi telapak',Math.max(...foot.map(f=>f.r)),`terbesar ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m × ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m`,'pondasi');
