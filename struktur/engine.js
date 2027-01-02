@@ -160,7 +160,7 @@ function run(I,code){
    const okA=q=>{const Aq=q*Ab;if(jp){const at=Math.max(Mu/(ja.ftS*.875*dd(q)),Ml/(ja.ftL*.875*dd(q)))*1e6;return Aq>=Math.min(Amin(q),4/3*at)-1}const r=reqA(Mu,dd(q));return Aq>=Math.min(Amin(q),4/3*r)-1};
    while(k<2*fit&&(dc(k)>1||!okA(k)||k<extra))k++;const need=k,use=ins||k,r=Math.max(dc(use),okA(use)?0:1.01,use<extra?1.02:0);
    o.loc.push({nm,Mu:Math.max(Mu,jp?Ml:0),Ml,need,use,cap:cap(use,2,1),r,A:use*Ab});if(use>2*fit)o.err.push('tulangan tidak muat');return use};
-  const C=I.cek,q1=sys=='K'?2:3,q2=sys=='K'?4:5,nt=pick('Tumpuan atas','nt',2,C.nt);
+  const C=Object.fromEntries(['nt','nb','nm','sb','sb2'].map(k=>[k,I.cek[k+sk]||I.cek[k]])),q1=sys=='K'?2:3,q2=sys=='K'?4:5,nt=pick('Tumpuan atas','nt',2,C.nt);
   const nb=pick('Tumpuan bawah','pt',jp?2:Math.max(2,Math.ceil(nt/q1)),C.nb),nmb=pick('Lapangan bawah','pm',2,C.nm),nma=pick('Lapangan atas','nm',jp?2:Math.max(2,Math.ceil(nt/q2)),0);
   // geser
   const ln=v.ln;let Vs,Vm,sT,sL,rV,note;
