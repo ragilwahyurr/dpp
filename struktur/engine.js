@@ -110,7 +110,7 @@ function run(I,code){
  const pw=jp?(()=>{const Er=1.7*(Math.max(H,5)/450)**.2;return .6*Er*Er*2.5*I.Vo*I.Vo/1000*1.2})():Math.max(.77,.613*2.01*(Math.max(H,4.6)/274)**(2/9.5)*.85*I.Vw**2/1000*.85*1.3);
  const th=hs.map((h,f)=>h/2+(f<n-1?hs[f+1]/2:0)),Wx=th.map(t=>pw*Ly*t),Wy=th.map(t=>pw*Lx*t);
  // portal
- const mk=(sp,d,EIc)=>Frame(sp,hs,hs.map((_,f)=>Ib(d,f)),EIc,EAc,I.pondasi=='sendi');
+ const mk=(sp,d,EIc)=>Frame(sp,hs,hs.map((_,f)=>Ib(d,f)),EIc,EAc,I.pondasi=='sendi'||I.fond=='batu');
  const FX=mk(bx,'x',EIcx),FY=mk(by,'y',EIcy),Vb=sum(Fx);
  const u1x=FX.solve(null,Fx,cx/1000).u,u1y=FY.solve(null,Fx,cy/1000).u,kx=Vb/u1x[n-1],ky=Vb/u1y[n-1];
  const pos=s=>{const p=[0];s.forEach(v=>p.push(p[p.length-1]+v));const m=sum(p)/p.length;return{p:p.map(v=>v-m),e:Math.abs(s.reduce((a,v)=>a+v,0)/2-m)}};
@@ -150,7 +150,7 @@ function run(I,code){
    }
    const gs=(k,a,l)=>a*r.D.B[f][i].V[k]+l*(r.L1.B[f][i].V[k]+r.L2.B[f][i].V[k]),Vg=(gs(0,jp?1:1.2+.2*SDS,jp?1:g)-gs(N,jp?1:1.2+.2*SDS,jp?1:g))/2;
    if(Vg>v.Vg){v.Vg=Vg;v.ln=ln}}));
-  const o={id:(nf?'RB':'B')+(x?'X':'Y')+(nf?'':'-'+(f+2)),d,f,b,h,loc:[],err:[],u:BU[sk][2],g:BG[sk][2],db,ds};
+  const o={id:(nf?'RB':'B')+(x?'X':'Y')+(nf?'':'-'+(f+2)),d,f,b,h,loc:[],err:b-2*(cov+ds)-2*db<25?['lebar balok tidak muat 2 batang']:[],u:BU[sk][2],g:BG[sk][2],db,ds};
   const reqA=(M,dv)=>{const q=1-2*M*1e6/(.9*b*dv*dv)/(.85*fc);return q<0?Infinity:.85*fc/fy*(1-Math.sqrt(q))*b*dv};
   const cap=(k,k2,sh)=>{const dv=dd(k),As=k*Ab;if(!jp){const a=As*fy/(.85*fc*b),c=a/b1,e=.003*(dv-c)/c;return phiE(e,fy/ES,lim)*As*fy*(dv-a/2)/1e6*(e<(us?lim:.004)-1e-6?.5:1)}
    const As2=k2*Ab,d2=h-d0,n1=nE,fcA=sh?ja.fcS:ja.fcL,ft=sh?ja.ftS:ja.ftL,B=n1*(As+As2),C=n1*(As*dv+As2*d2),xn=(-B+Math.sqrt(B*B+2*b*C))/b,In=b*xn**3/3+n1*As*(dv-xn)**2+n1*As2*(xn-d2)**2;return Math.min(fcA*In/xn,ft*In/(n1*(dv-xn)))/1e6};
@@ -237,8 +237,8 @@ function run(I,code){
    dir1.forEach(e=>{if(jp){sv.push({...get({...z,ex:e[0],ey:e[1]}),k:2});sv.push({...get({...z,wx:e[0],wy:e[1]}),k:2})}else{sv.push({...get({...z,D:1+.14*SDS,a:0,b:0,R:0,ex:.7*e[0],ey:.7*e[1]}),k:1});sv.push({...get({...z,D:.6-.14*SDS,a:0,b:0,R:0,ex:.7*e[0],ey:.7*e[1]}),k:1});sv.push({...get({...z,a:.75,b:.75,R:.75,wx:.45*e[0],wy:.45*e[1]}),k:1});sv.push({...get({...z,D:.6,a:0,b:0,R:0,wx:.6*e[0],wy:.6*e[1]}),k:1})}});
    for(const q of CB)uv.push({...get(q),t:q.t})}
   const press=(P,M,B)=>{const e=M/P;return P<=0||e>=B/2?Infinity:e<=B/6?P/B/B*(1+6*e/B):2*P/(3*B*(B/2-e))};
-  let B=.8;const soil=b=>20*I.df*b*b,okB=b=>sv.every(q=>press(q.P+soil(b),q.M,b)<=I.qa*q.k&&q.M/(q.P+soil(b))<=b/3);while(B<4&&!okB(B))B=Math.round((B+.1)*10)/10;
-  const qz=Math.max(...sv.map(q=>press(q.P+soil(B),q.M,B)/(I.qa*q.k))),cm=Math.min(cx,cy)/1000;let t=.3,d,AsF,r1,r2;
+  let B=.6;const soil=b=>20*I.df*b*b,okB=b=>sv.every(q=>press(q.P+soil(b),q.M,b)<=I.qa*q.k&&q.M/(q.P+soil(b))<=b/3);while(B<4&&!okB(B))B=Math.round((B+.1)*10)/10;
+  const qz=Math.max(...sv.map(q=>press(q.P+soil(B),q.M,B)/(I.qa*q.k))),cm=Math.min(cx,cy)/1000;let t=.25,d,AsF,r1,r2;
   const Ps=uv.filter(q=>q.P>0).map(q=>({...q,q:Math.min(press(q.P,q.M,B),3*q.P/B/B)}));
   for(;t<=1.01;t=Math.round((t+.05)*100)/100){d=t-.075-dF/1000;r1=r2=0;AsF=0;for(const q of Ps){const c=(B-cm)/2,M=q.q*B*c*c/2,sf=!jp||q.t!='L',b0=4*(cm+d),Vp=Math.max(0,q.q*(B*B-(cm+d)**2)),V1=Math.max(0,q.q*B*(c-d));
     if(jp){const ft=q.t=='L'?jf.ftL:jf.ftS,fs=q.t=='L'?jf.fsL:jf.fsS;AsF=Math.max(AsF,M*1e6/(ft*.875*d*1000),.002*B*t*1e6);r1=Math.max(r1,V1/(B*.875*d*fs*1000));r2=Math.max(r2,Vp/(1.5*b0*.875*d*fs*1000))}
@@ -246,6 +246,18 @@ function run(I,code){
    if(r1<=1&&r2<=1&&isFinite(AsF))break}
   const nb=Math.max(Math.ceil(AsF/AB(dF)),Math.ceil((B*1000-150)/(jp?300:Math.min(3*t*1000,450)))+1);
   foot.push({u:BF[2],s:{TT:'Sudut',TS:'Tepi',SS:'Tengah'}[s],B,t,n:nb,jr:dn((B*1000-150)/(nb-1),10),P:Math.max(...sv.map(q=>q.P)),r:B>=4?1.1:Math.max(qz),big:B>2.5})}
+ // ---- sloof dan pondasi batu belah menerus ----
+ const batu=I.fond=='batu',Lf=Lx*ny+Ly*nx,Lm=Math.max(...bx,...by),wl=I.dinding=='tanpa'?0:I.qw*hs[0],fyS=BF[1];
+ // sloof sebagai balok menerus: memikul dinding (telapak) atau menyebarkan beban kolom ke pasangan batu (batu belah)
+ const mkS=qu=>{for(const db of[13,16,19])for(let h=250;h<=(db==13?400:600);h+=50){const b=h>450?250:200,ds=BG.c[0],d=h-cov-ds-db/2,fit=Math.floor((b-2*(cov+ds)+25)/(db+25)),q=qu+(batu?0:1.2*24*b*h/1e6),M=q*Lm*Lm/10,z=1-2*M*1e6/(.9*b*d*d)/(.85*fc);if(z<0||fit<2)continue;
+   const As=Math.max(.85*fc/fyS*(1-Math.sqrt(z))*b*d,Math.min(Math.max(.25*Math.sqrt(fc)/fyS,1.4/fyS)*b*d,4/3*.85*fc/fyS*(1-Math.sqrt(z))*b*d)),k=Math.max(2,Math.ceil(As/AB(db)-.02));if(k>fit)continue;
+   const V=q*(Lm/2-d/1e3),Vc=.17*Math.sqrt(fc)*b*d/1e3,Vn=Math.max(0,V/.75-Vc);if(Vn>.33*Math.sqrt(fc)*b*d/1e3)continue;const sp=dn(Math.min(d/2,200,Vn?2*AB(ds)*BG.c[1]*d/1e3/Vn:1e9),10);if(sp<70)continue;return{b,h,k,db,u:'D'+db,g:BG.c[2],ds,s:sp,M,V}}return null};
+ const bt={};let slf;if(batu){const a=[];for(const c of all.filter(c=>c.f==0)){const rx=RX[c.j],ry=RY[c.i],T=((bx[c.i-1]||0)+(bx[c.i]||0)+(by[c.j-1]||0)+(by[c.j]||0))/2,P=q=>mix(rx,q,1,r=>r.C[0][c.i].P)+mix(ry,q,0,r=>r.C[0][c.j].P)+q.D*Pself(0),z={D:1,a:1,b:1,R:1,ex:0,ey:0,wx:0,wy:0},e=jp?1:.7;
+   a.push({s:Math.max(P(z),...dir1.flatMap(v=>[P({...z,D:1+.14*SDS,a:.75,b:.75,R:.75,ex:.75*e*v[0],ey:.75*e*v[1]}),P({...z,D:1+.14*SDS,a:0,b:0,R:0,ex:e*v[0],ey:e*v[1]}),P({...z,a:.75,b:.75,R:.75,wx:.45*v[0],wy:.45*v[1]})]))/T,m:Math.min(...dir1.flatMap(v=>[P({...z,D:.6-.14*SDS,a:0,b:0,R:0,ex:e*v[0],ey:e*v[1]}),P({...z,D:.6,a:0,b:0,R:0,wx:.6*v[0],wy:.6*v[1]})])),u:Math.max(...CB.map(P))/T})}
+  slf=mkS(Math.max(...a.map(v=>v.u)));bt.q=Math.max(...a.map(v=>v.s))+wl+(slf?24*slf.b*slf.h/1e6:2);let B=.6;const hb=b=>Math.max(.6,Math.round(2*(b-.3)/2*10)/10),pk=b=>bt.q/b+20*(hb(b)+.1);while(B<2&&pk(B)>I.qa)B=Math.round((B+.1)*10)/10;
+  Object.assign(bt,{B,hb:hb(B),r:pk(B)/I.qa,atas:.3,angkat:Math.min(...a.map(v=>v.m))<0});
+  bt.no=n>2?'bangunan lebih dari 2 lantai':I.qa<75?'daya dukung tanah kurang dari 75 kPa':n==2&&I.qa<150?'gedung 2 lantai perlu tanah keras, paling sedikit 150 kPa':!jp&&E.kd>=3?'gempa rencananya tinggi (KDS '+kds+')':bt.angkat?'ada kolom yang terangkat':!slf?'sloof menjadi terlalu besar':B>1.2?`lebar bawahnya perlu ${B.toFixed(1).replace('.',',')} m, lebih dari 1,2 m`:''}
+ else slf=mkS(1.2*wl)||{b:250,h:600,k:4,db:19,u:'D19',g:BG.c[2],ds:BG.c[0],s:100,gagal:1};
  // ---- rekap ----
  const maxB=beams.reduce((a,b)=>b.r>a.r?b:a),maxD=drift.reduce((a,b)=>b.dcr>a.dcr?b:a),ck=[];
  const push=(nm,r,tx,sec)=>ck.push({nm,r,tx,sec,ok:r<=1.001});
@@ -253,7 +265,7 @@ function run(I,code){
  push('Kolom',col.rt,`${cx}×${cy}, ${col.k}${col.u}${cErr.length?', '+cErr[0]:''}`,'kolom');
  if(!noSlab){push('Tebal pelat',slab.rt,`${I.t} mm, minimum ${Math.ceil(tmin)} mm`,'pelat');if(slab.r>1)push('Tulangan pelat',slab.r,'jarak tulangan terlalu rapat','pelat')}
  push('Simpangan',maxD.dcr,`${maxD.mm.toFixed(1).replace('.',',')} mm di tingkat ${maxD.f+1}, batas ${(maxD.lim*hs[maxD.f]*1000).toFixed(0)} mm`,'gempa');
- push('Pondasi telapak',Math.max(...foot.map(f=>f.r)),`terbesar ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m × ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m`,'pondasi');
+ if(batu)push('Pondasi batu belah',bt.no?1.5:bt.r,bt.no||`lebar bawah ${bt.B.toFixed(1).replace('.',',')} m, tinggi ${bt.hb.toFixed(1).replace('.',',')} m`,'pondasi');else push('Pondasi telapak',Math.max(...foot.map(f=>f.r)),`terbesar ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m × ${Math.max(...foot.map(f=>f.B)).toFixed(1).replace('.',',')} m`,'pondasi');
  if(!jp){const bad=E.kd>=3?sys!='K':E.kd==2&&sys=='B';if(bad)push('Sistem struktur',1.5,`${SIS[sys].n} tidak boleh untuk KDS ${kds}`,'gempa');
   const q=Math.max(...pd.map(p=>p.Q))*1;E.theta=q;if(q>.25)push('Stabilitas P-Δ',q/.25,'struktur terlalu lentur','gempa');
   if(sys=='K'){const w=beams.map(b=>[Math.max(250,.3*b.h)/b.b,`${b.id}: lebar ${b.b} mm, minimum ${Math.ceil(Math.max(250,.3*b.h))} mm`]),l=beams.map(b=>[4*b.d0/b.lmin,`${b.id}: bentang bersih kurang dari 4d`]),k=[[300/Math.min(cx,cy),`kolom ${Math.min(cx,cy)} mm, minimum 300 mm`],[.4*Math.max(cx,cy)/Math.min(cx,cy),'kolom terlalu pipih, rasio sisi minimum 0,4']],z=[...w,...l,...k].reduce((a,b)=>b[0]>a[0]?b:a);push('Ukuran SRPMK',z[0],z[1],'balok')}
@@ -261,13 +273,23 @@ function run(I,code){
   if(I.situs=='SE'&&I.S1>=.2||I.situs=='SE'&&I.Ss>=1)mut.push('Tanah lunak dengan gempa besar: diperlukan analisis respons spesifik situs')}
  else{const al=clamp(Math.sqrt(fc/18),1,Math.SQRT2);E.r1=Math.max(...E.Q.map((q,i)=>I.Z*sum(W.slice(i))*q.Ai*1000/(.7*al*nx*ny*Ac)));
   if(E.r1>1)mut.push('Portal tanpa dinding geser ini tidak masuk Jalur 1 Jepang (Σ2,5αAw + Σ0,7αAc ≥ Z·W·Ai). Di Jepang perlu dilanjutkan ke Jalur 2/3, yang tidak dihitung di sini')}
- if(foot.some(f=>f.big))mut.push('Telapak lebih dari 2,5 m: pertimbangkan pondasi tiang');
+ if(!batu&&foot.some(f=>f.big))mut.push('Telapak lebih dari 2,5 m: pertimbangkan pondasi tiang');
  if(ring)mut.push('Atap ringan dianggap punya ikatan angin yang cukup kaku untuk membagi gaya lateral');
  const lam=lu(0)*1000/(.3*Math.min(cx,cy));
- const vol={k:nx*ny*Ac/1e6*H,b:0,p:0,f:sum(foot.map(f=>f.B*f.B*f.t*all.filter(c=>c.f==0&&nm3(c.s)=={Sudut:'TT',Tepi:'TS',Tengah:'SS'}[f.s]).length))};
+ const vol={k:nx*ny*Ac/1e6*H,b:0,p:0,f:sum(foot.map(f=>f.B*f.B*f.t*all.filter(c=>c.f==0&&nm3(c.s)=={Sudut:'TT',Tepi:'TS',Tengah:'SS'}[f.s]).length))},cnt=s=>all.filter(c=>c.f==0&&nm3(c.s)=={Sudut:'TT',Tepi:'TS',Tengah:'SS'}[s]).length;if(batu)vol.f=0;vol.sl=slf?slf.b*slf.h/1e6*(Lf-nx*ny*(cx+cy)/1e3):0;
  for(let f=0;f<n;f++){const r=f==n-1&&ring;vol.b+=(Lx-nx*cx/1000)*ny*bm('x',f).b*(bm('x',f).h-(r?0:I.t))/1e6+(Ly-ny*cy/1000)*nx*bm('y',f).b*(bm('y',f).h-(r?0:I.t))/1e6;if(!r)vol.p+=A*I.t/1000}
- vol.s=vol.k+vol.b+vol.p+vol.f;
- return{code,E,W,Wt,Fx,drift,beams,col,cols,slab:noSlab?null:slab,foot,ck,warn:[...new Set(mut)],ok:ck.every(c=>c.ok),worst:Math.max(...ck.map(c=>c.r)),pw,lam,vol,A,H,nx,ny,hs,LL,pd,Ec,_:{RX,RY,Wx,Wy,all}}}
+ vol.s=vol.k+vol.b+vol.p+vol.f+vol.sl;
+ // ---- berat besi, bekisting, galian (untuk biaya) ----
+ const w_=d=>.006165*d*d,mat={};{let b=0,k=0;const Nk=nx*ny,tie=(p,q,l)=>(2*(p+q)-8*cov+150+(l-2)*(p-2*cov+150))/1e3;
+  b+=Nk*4*kU*w_(dc)*(H+n*.04*dc+.8);for(const h of hs)b+=Nk*w_(dsc)*tie(cx,cy,legs)*(2*col.lo/col.s[0]+Math.max(0,h*1e3-2*col.lo)/col.s[1]);mat.kk=b;
+  for(const o of beams){const L=o.d=='x'?Lx:Ly,m=o.d=='x'?ny:nx,ns=(o.d=='x'?bx:by).length,u=o.loc.map(l=>l.use),lo=Math.min(u[1],u[2]),t=u[3]+Math.max(0,u[0]-u[3])*.6,bw=lo+(u[2]-lo)*.7+(u[1]-lo)*.5,e=Math.min(4*o.h*ns,L*1e3);b+=m*(L*(t+bw)*w_(o.db)+w_(o.ds)*tie(o.b,o.h,2)*(e/o.cut[0]+(L*1e3-e)/o.cut[1]));k+=m*(L-(o.d=='x'?nx*cx:ny*cy)/1e3)*(o.b+2*(o.h-(o.f==n-1&&ring?0:I.t)))/1e3}mat.kb=b-mat.kk;
+  const np=n-(ring?1:0);if(np){const r=slab.rows.map(q=>1e3/Math.max(q.s,75));mat.kp=np*A*w_(BP[0])*(r[1]+r[3]+.5*(r[0]+r[2]));b+=mat.kp;k+=np*A}
+  if(!batu){let g=0,f=0;for(const q of foot){const c=cnt(q.s);f+=c*2*q.n*(q.B+.05)*w_(dF);k+=c*4*q.B*q.t;g+=c*(q.B+.4)**2*I.df}b+=f;mat.gal=g;mat.batu=0}else{mat.batu=(bt.B+.3)/2*bt.hb*Lf;mat.gal=(bt.B+.2)*(bt.hb+.25)*Lf}
+  if(slf){b+=Lf*(2*slf.k*w_(slf.db)+w_(slf.ds)*tie(slf.b,slf.h,2)*1e3/slf.s);k+=2*slf.h/1e3*Lf}
+  k+=Nk*2*(cx+cy)/1e3*(H-sum(hs.map((_,f)=>bm('x',f).h))/1e3);mat.besi=b*1.07;mat.bek=k;mat.beton=vol.s;mat.luas=A*n}
+ return{code,E,W,Wt,Fx,drift,beams,col,cols,slab:noSlab?null:slab,foot,ck,warn:[...new Set(mut)],ok:ck.every(c=>c.ok),worst:Math.max(...ck.map(c=>c.r)),pw,lam,vol,A,H,nx,ny,hs,LL,pd,Ec,sloof:slf,batu:batu?bt:null,mat,_:{RX,RY,Wx,Wy,all}}}
 const pos3=(i,n)=>i==0||i==n-1?'T':'S',nm3=s=>s=='ST'?'TS':s;
-return{run,FUNGSI,SITUS,SIS,KODE,Frame,pmACI,pmJP,capM,layers}})();
+// biaya dalam ribu rupiah
+const biaya=(m,I)=>m.beton*I.hBet*(1+.0062*(I.fc-25))+m.besi*I.hBes+m.bek*I.hBek+m.batu*I.hBat+m.gal*I.hGal;
+return{run,biaya,FUNGSI,SITUS,SIS,KODE,Frame,pmACI,pmJP,capM,layers}})();
 if(typeof module!='undefined')module.exports=Eng;
